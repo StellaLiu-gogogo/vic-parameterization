@@ -1,0 +1,19 @@
+{
+  "doy": 177,
+  "inventory_index": 11,
+  "product": "MOD13A1_NDVI",
+  "strict_class_cells": 17616,
+  "strict_range": [
+    -0.1607999950647354,
+    0.6315749883651733
+  ],
+  "strict_valid_subcells": 5220894,
+  "tile": "h21v06",
+  "usable_class_cells": 17700,
+  "usable_range": [
+    -0.17375454306602478,
+    0.6315749883651733
+  ],
+  "usable_valid_subcells": 5246261,
+  "year": 2003
+}

@@ -1,0 +1,40 @@
+# Representative native MODIS tiles for continuous-variable method QA.
+# Dates are product nominal dates, selected within the same seasonal window.
+samples:
+  - id: midlatitude_winter
+    tile: h18v03
+    land_cover_year: 2003
+    MCD15A2H: 2003-01-01
+    MCD43A3: 2003-01-01
+    MOD13A1: 2003-01-01
+    status: complete
+  - id: midlatitude_summer
+    tile: h18v03
+    land_cover_year: 2003
+    MCD15A2H: 2003-07-04
+    MCD43A3: 2003-07-04
+    MOD13A1: 2003-06-26
+  - id: tropical
+    tile: h10v08
+    land_cover_year: 2003
+    MCD15A2H: 2003-07-04
+    MCD43A3: 2003-07-04
+    MOD13A1: 2003-06-26
+  - id: arid
+    tile: h21v06
+    land_cover_year: 2003
+    MCD15A2H: 2003-07-04
+    MCD43A3: 2003-07-04
+    MOD13A1: 2003-06-26
+  - id: high_latitude
+    tile: h17v00
+    land_cover_year: 2003
+    MCD15A2H: 2003-07-04
+    MCD43A3: 2003-07-04
+    MOD13A1: 2003-06-26
+
+design_notes:
+  - The first sample is the completed winter prototype.
+  - Summer continuous observations use the nearest nominal composite dates.
+  - Every continuous observation is paired with annual MCD12Q1 LC_Type2.
+  - These samples test season, biome, coastline, high latitude, and projection geometry.

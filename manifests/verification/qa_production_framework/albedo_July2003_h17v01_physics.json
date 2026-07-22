@@ -1,0 +1,16 @@
+{
+  "field": "albedo_wsa_own_qa",
+  "finite_cells": 40845,
+  "finite_fraction": 0.030487895905985763,
+  "input": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/qa_albedo_monthly/albedo_July2003_h17v01_os20.nc",
+  "maximum": 0.8224088549613953,
+  "minimum": 0.006000000052154064,
+  "outside_physical_range_cells": 0,
+  "physical_range": [
+    0.0,
+    1.0
+  ],
+  "physics_pass": true,
+  "total_cells": 1339712,
+  "variable": "albedo_wsa"
+}

@@ -1,0 +1,1677 @@
+{
+  "audited_utc": "2026-07-22T13:21:58.446623+00:00",
+  "dimensions": {
+    "lat": {
+      "size": 1680,
+      "unlimited": false
+    },
+    "lon": {
+      "size": 4320,
+      "unlimited": false
+    },
+    "month": {
+      "size": 12,
+      "unlimited": false
+    },
+    "nlayer": {
+      "size": 3,
+      "unlimited": false
+    },
+    "root_zone": {
+      "size": 3,
+      "unlimited": false
+    },
+    "snow_band": {
+      "size": 5,
+      "unlimited": false
+    },
+    "veg_class": {
+      "size": 16,
+      "unlimited": false
+    }
+  },
+  "global_attributes": {
+    "CDI": "Climate Data Interface version 2.4.4 (https://mpimet.mpg.de/cdi)",
+    "CDO": "Climate Data Operators version 2.4.4 (https://mpimet.mpg.de/cdo)",
+    "Conventions": "CF-1.5",
+    "GDAL": "GDAL 3.10.1, released 2025/01/08",
+    "GDAL_AREA_OR_POINT": "Area",
+    "NCO": "netCDF Operators version 5.2.4 (Homepage = http://nco.sf.net, Code = http://github.com/nco/nco, Citation = 10.1016/j.envsoft.2008.03.004)",
+    "history": "Mon Jan 26 13:07:32 2026: ncks -A -v Cv landUseForcing/temp/updateParameters/landuseCoverage_2015_01_notime.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv_v2.nc\nMon Jan 26 13:05:43 2026: ncatted -O -a eulaVlliF_,Cv,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv_v2.nc\nMon Jan 26 13:05:35 2026: ncks -A -v Nveg landUseForcing/temp/updateParameters/updatedNveg.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv_v2.nc\nMon Jan 26 13:03:36 2026: ncatted -O -a eulaVlliF_,Nveg,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv_v2.nc\nMon Dec 15 17:51:56 2025: ncks -A -v Cv landUseForcing/output/updatedLanduseCoverage_2015_01.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 17:50:41 2025: ncatted -O -a eulaVlliF_,Cv,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 17:50:35 2025: ncks -A -v Nveg landUseForcing/output/updatedNveg.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 17:49:05 2025: ncatted -O -a eulaVlliF_,Nveg,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 15:25:45 2025: ncks -A -v Cv landUseForcing/output/updatedLanduseCoverage_2015_01.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 15:23:15 2025: ncatted -O -a _FillValue,Cv,c,double,-9999 parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 15:23:01 2025: ncatted -O -a eulaVlliF_,Cv,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 15:20:00 2025: ncks -A -v Nveg landUseForcing/output/updatedNveg.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 15:16:19 2025: ncatted -O -a _FillValue,Nveg,c,double,-9999 parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 15:15:50 2025: ncatted -O -a _FillValue,dp,c,double,-9999 parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 15:14:34 2025: ncatted -O -a eulaVlliF_,Nveg,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 12:18:02 2025: ncks -A -v Cv landUseForcing/output/updatedLanduseCoverage_2015_01.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 11:55:42 2025: ncks -A -v Nveg landUseForcing/output/updatedNveg.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 11:52:46 2025: ncatted -O -a eulaVlliF_,Cv,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nMon Dec 15 11:52:28 2025: ncatted -O -a eulaVlliF_,Nveg,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nFri Dec 12 12:54:55 2025: ncks -A -v Cv landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nFri Dec 12 12:49:26 2025: ncks -A -v Nveg landUseForcing/output/updatedNveg.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec 11 14:43:53 2025: ncks -A -v Cv landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec 11 14:33:48 2025: ncatted -O -a missing_value,Cv,c,i,-9999 parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec 11 14:33:41 2025: ncatted -O -a _FillValue,Cv,c,i,-9999 parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec 11 14:33:16 2025: ncatted -O -a eulaVlliF_,Cv,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec 11 14:24:04 2025: ncks -A -v Nveg landUseForcing/output/updatedNveg.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec 11 14:20:03 2025: ncatted -O -a eulaVlliF_,Nveg,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv.nc\nTue Dec  9 15:01:24 2025: ncks -A -v Nveg landUseForcing/output/totalNveg_final.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegTotal_rootreset2_dpfixed_Jan2015Cv.nc\nTue Dec  9 11:27:35 2025: ncks -A -v Nveg landUseForcing/output/totalNveg.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegTotal_rootreset2_dpfixed_Jan2015Cv.nc\nTue Dec  9 11:25:00 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegTotal_rootreset2_dpfixed_Jan2015Cv.nc\nTue Dec  9 11:25:00 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegTotal_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec  4 12:07:58 2025: ncks -A -v Nveg landUseForcing/output/adjustedNveg.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec  4 12:05:46 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2_dpfixed_Jan2015Cv.nc\nThu Dec  4 12:05:46 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2_dpfixed_Jan2015Cv.nc\nWed Dec  3 09:09:20 2025: ncks -A -v Cv landUseForcing/output/parameters/landuseCoverage_2015_01.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2_dpfixed_Jan2015Cv.nc\nThu Nov 27 14:13:47 2025: ncatted -O -a _FillValue,dp,c,double,NaN vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2_dpfixed.nc\nThu Nov 27 14:13:09 2025: ncatted -O -a eulaVlliF_,dp,d,, -a missing_value,dp,d,, -a standard_name,dp,d,, vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2_dpfixed.nc\nThu Nov 27 14:08:12 2025: ncks -A -v dp soil_depth/output/depth_params_fixed.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2_dpfixed.nc\nTue Nov 18 15:05:14 2025: ncatted -O -a _FillValue,lon,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:05:14 2025: ncatted -O -a _FillValue,lat,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:05:14 2025: ncatted -O -a _FillValue,root_depth,o,d,Nan parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:04:53 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:04:53 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:04:53 2025: ncatted -O -a eulaVlliF_,root_depth,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 14:54:58 2025: ncks -A -v root_depth root_depth/output/reset_root_depth.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nMon Nov 17 17:37:52 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:51 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:51 2025: ncatted -O -a eulaVlliF_,root_fract,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:15 2025: ncks -A -v root_fract root_fract/output/reset_root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:34:00 2025: ncks -A -v root_fract root_fract/output/root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nSun Nov 16 14:02:32 2025: ncatted -O -a _FillValue,root_fract,c,d,-9999 parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:14 2025: ncatted -O -a _FillValue,lon,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:09 2025: ncatted -O -a _FillValue,lat,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:05 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:01:59 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:01:55 2025: ncatted -O -a eulaVlliF_,root_fract,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:57:59 2025: ncks -A -v root_fract root_fract/output/root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:56:00 2025: ncatted -O -a eulaVlliF_,fs_active,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:56 2025: ncatted -O -a eulaVlliF_,dp,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:53 2025: ncatted -O -a eulaVlliF_,avg_T,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:49 2025: ncatted -O -a eulaVlliF_,Cv,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:23 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:12 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:06 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc",
+    "history_of_appended_files": "Mon Jan 26 13:07:32 2026: Appended file landUseForcing/temp/updateParameters/landuseCoverage_2015_01_notime.nc had following \"history\" attribute:\nMon Jan 26 13:05:43 2026: ncatted -O -a cell_methods,Cv,d,, landUseForcing/temp/updateParameters/landuseCoverage_2015_01_notime.nc\nMon Jan 26 13:05:39 2026: ncwa -O -a time landUseForcing/temp/updateParameters/landuseCoverage_2015_01_lesstime.nc landUseForcing/temp/updateParameters/landuseCoverage_2015_01_notime.nc\nMon Jan 26 13:05:37 2026: ncks -O -C -x -v time,time_bnds landUseForcing/temp/updateParameters/landuseCoverage_2015_01.nc landUseForcing/temp/updateParameters/landuseCoverage_2015_01_lesstime.nc\nMon Jan 26 13:05:36 2026: ncatted -O -a eulaVlliF_,Cv,d,, landUseForcing/temp/updateParameters/landuseCoverage_2015_01.nc\nMon Jan 26 12:35:40 2026: ncatted -a calendar,time,o,c,standard output/monthly/landuseCoverage_2015_01.nc\nMon Jan 26 12:35:40 2026: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/monthly/landuseCoverage_2015_01.nc\nMon Jan 26 12:35:35 2026: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/createCropCoverage/static/VICcoverageVegclass_01.nc temp/createCropCoverage/static/VICcoverageVegclass_02.nc temp/createCropCoverage/static/VICcoverageVegclass_03.nc temp/createCropCoverage/static/VICcoverageVegclass_04.nc temp/createCropCoverage/static/VICcoverageVegclass_05.nc temp/createCropCoverage/static/VICcoverageVegclass_06.nc temp/createCropCoverage/static/VICcoverageVegclass_07.nc temp/createCropCoverage/static/VICcoverageVegclass_08.nc temp/createCropCoverage/static/VICcoverageVegclass_09.nc temp/createCropCoverage/static/VICcoverageVegclass_10.nc temp/createCropCoverage/static/VICcoverageVegclass_11.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_12_2015_01.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_13_2015_01.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_14_2015_01.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_15_2015_01.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_16_2015_01.nc output/monthly/landuseCoverage_2015_01.nc\nMon Jan 26 12:01:05 2026: cdo ifthen input/landmask.nc -sellevel,1 temp/calculateCropCoverage/VICcoverage.nc temp/calculateCropCoverage/VICcoverageVegclass_01.nc\nMon Jan 26 12:01:00 2026: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc temp/calculateCropCoverage/VICcoverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Jan 26 13:05:35 2026: Appended file landUseForcing/temp/updateParameters/updatedNveg.nc had following \"history\" attribute:\nMon Jan 26 13:01:05 2026: ncatted -O -a eulaVlliF_,Nveg,d,, temp/updateParameters/updatedNveg.nc\nMon Jan 26 13:01:04 2026: ncatted -O -a units,Nveg,o,c,# -a long_name,Nveg,o,c,Total number of vegetation classes present at any time in 2015 (minus bare soil) temp/updateParameters/NvegValues.nc temp/updateParameters/updatedNveg.nc\nMon Jan 26 13:01:04 2026: ncap2 -O -s Nveg=int(Nveg) temp/updateParameters/NvegValues.nc temp/updateParameters/NvegValues.nc\nMon Jan 26 13:01:04 2026: ncpdq -O -a lat,lon temp/updateParameters/NvegValues.nc temp/updateParameters/NvegValues.nc\nMon Jan 26 13:01:03 2026: ncwa -O -a time temp/updateParameters/NvegValues.nc temp/updateParameters/NvegValues.nc\nMon Jan 26 13:01:03 2026: ncks -O -C -x -v time,time_bnds temp/updateParameters/NvegValues.nc temp/updateParameters/NvegValues.nc\nMon Jan 26 13:01:02 2026: ncrename -v Cv,Nveg temp/updateParameters/NvegValues.nc\nMon Jan 26 13:01:01 2026: cdo vertsum temp/updateParameters/landuseCoverage_2015_01_mask.nc temp/updateParameters/NvegValues.nc\nMon Jan 26 13:00:58 2026: cdo gtc,0 temp/updateParameters/landuseCoverage_2015_01_noBare.nc temp/updateParameters/landuseCoverage_2015_01_mask.nc\nMon Jan 26 13:00:54 2026: cdo sellevidx,1/15 output/monthly/landuseCoverage_2015_01.nc temp/updateParameters/landuseCoverage_2015_01_noBare.nc\nMon Jan 26 12:35:40 2026: ncatted -a calendar,time,o,c,standard output/monthly/landuseCoverage_2015_01.nc\nMon Jan 26 12:35:40 2026: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/monthly/landuseCoverage_2015_01.nc\nMon Jan 26 12:35:35 2026: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/createCropCoverage/static/VICcoverageVegclass_01.nc temp/createCropCoverage/static/VICcoverageVegclass_02.nc temp/createCropCoverage/static/VICcoverageVegclass_03.nc temp/createCropCoverage/static/VICcoverageVegclass_04.nc temp/createCropCoverage/static/VICcoverageVegclass_05.nc temp/createCropCoverage/static/VICcoverageVegclass_06.nc temp/createCropCoverage/static/VICcoverageVegclass_07.nc temp/createCropCoverage/static/VICcoverageVegclass_08.nc temp/createCropCoverage/static/VICcoverageVegclass_09.nc temp/createCropCoverage/static/VICcoverageVegclass_10.nc temp/createCropCoverage/static/VICcoverageVegclass_11.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_12_2015_01.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_13_2015_01.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_14_2015_01.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_15_2015_01.nc temp/createCropCoverage/dynamic/MIRCAcoverageVegclass_16_2015_01.nc output/monthly/landuseCoverage_2015_01.nc\nMon Jan 26 12:01:05 2026: cdo ifthen input/landmask.nc -sellevel,1 temp/calculateCropCoverage/VICcoverage.nc temp/calculateCropCoverage/VICcoverageVegclass_01.nc\nMon Jan 26 12:01:00 2026: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc temp/calculateCropCoverage/VICcoverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Dec 15 17:51:56 2025: Appended file landUseForcing/output/updatedLanduseCoverage_2015_01.nc had following \"history\" attribute:\nMon Dec 15 17:50:41 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 17:50:38 2025: ncks -O -C -x -v time,time_bnds landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 15:21:59 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 15:21:02 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 15:20:38 2025: ncks -O -C -x -v time,time_bnds landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 12:11:55 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 12:10:36 2025: ncwa -O -a time landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 12:10:17 2025: ncks -O -C -x -v time,time_bnds landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 11:46:36 2025: ncatted -O -a eulaVlliF_,Cv,d,, landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 11:46:33 2025: cdo seltimestep,1 landUseForcing/output/annual/landuseCoverage_2015.nc landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 10:54:26 2025: cdo div temp/updatedCv2015.nc -vertsum temp/updatedCv2015.nc annual/landuseCoverage_2015.nc\nMon Dec 15 10:53:22 2025: cdo max annual/raw/landuseCoverage_2015.nc -divc,1e2 -gtc,0 -timsum annual/raw/landuseCoverage_2015.nc temp/updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Dec 15 17:50:35 2025: Appended file landUseForcing/output/updatedNveg.nc had following \"history\" attribute:\nMon Dec 15 17:49:03 2025: ncatted -O -a eulaVlliF_,Nveg,d,, updatedNveg.nc\nMon Dec 15 17:49:03 2025: ncatted -O -a units,Nveg,o,c,# -a long_name,Nveg,o,c,Total number of vegetation classes present at any time in 2015 (minus bare soil) temp/updatedNveg.nc updatedNveg.nc\nMon Dec 15 17:49:03 2025: ncap2 -O -s Nveg=int(Nveg) temp/updatedNveg.nc temp/updatedNveg.nc\nMon Dec 15 17:49:03 2025: ncpdq -O -a lat,lon temp/updatedNveg.nc temp/updatedNveg.nc\nMon Dec 15 17:49:02 2025: ncwa -O -a time temp/updatedNveg.nc temp/updatedNveg.nc\nMon Dec 15 17:49:02 2025: ncks -O -C -x -v time,time_bnds temp/updatedNveg.nc temp/updatedNveg.nc\nMon Dec 15 17:49:02 2025: ncrename -v Cv,Nveg temp/updatedNveg.nc\nMon Dec 15 17:48:49 2025: cdo setrtoc,-1,0,0 -subc,1 -vertsum -gtc,0 -timsum annual/landuseCoverage_2015.nc temp/updatedNveg.nc\nMon Dec 15 17:46:19 2025: cdo div temp/updatedCv2015.nc -vertsum temp/updatedCv2015.nc annual/landuseCoverage_2015.nc\nMon Dec 15 17:44:49 2025: cdo max annual/raw/landuseCoverage_2015.nc -divc,1e6 -gtc,0 -timsum annual/raw/landuseCoverage_2015.nc temp/updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Dec 15 15:25:45 2025: Appended file landUseForcing/output/updatedLanduseCoverage_2015_01.nc had following \"history\" attribute:\nMon Dec 15 15:21:59 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 15:21:02 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 15:20:38 2025: ncks -O -C -x -v time,time_bnds landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 12:11:55 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 12:10:36 2025: ncwa -O -a time landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 12:10:17 2025: ncks -O -C -x -v time,time_bnds landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 11:46:36 2025: ncatted -O -a eulaVlliF_,Cv,d,, landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 11:46:33 2025: cdo seltimestep,1 landUseForcing/output/annual/landuseCoverage_2015.nc landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 10:54:26 2025: cdo div temp/updatedCv2015.nc -vertsum temp/updatedCv2015.nc annual/landuseCoverage_2015.nc\nMon Dec 15 10:53:22 2025: cdo max annual/raw/landuseCoverage_2015.nc -divc,1e2 -gtc,0 -timsum annual/raw/landuseCoverage_2015.nc temp/updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Dec 15 15:20:00 2025: Appended file landUseForcing/output/updatedNveg.nc had following \"history\" attribute:\nMon Dec 15 15:13:23 2025: ncatted -O -a eulaVlliF_,Nveg,d,, updatedNveg.nc\nMon Dec 15 15:13:19 2025: ncatted -O -a units,Nveg,o,c,# -a long_name,Nveg,o,c,Total number of vegetation classes present at any time in 2015 (minus bare soil) temp/updatedNveg.nc updatedNveg.nc\nMon Dec 15 15:12:57 2025: ncap2 -O -s Nveg=int(Nveg) temp/updatedNveg.nc temp/updatedNveg.nc\nMon Dec 15 15:12:54 2025: ncpdq -O -a lat,lon temp/updatedNveg.nc temp/updatedNveg.nc\nMon Dec 15 15:12:50 2025: ncwa -O -a time temp/updatedNveg.nc temp/updatedNveg.nc\nMon Dec 15 15:12:47 2025: ncks -O -C -x -v time,time_bnds temp/updatedNveg.nc temp/updatedNveg.nc\nMon Dec 15 15:12:43 2025: ncrename -v Cv,Nveg temp/updatedNveg.nc\nMon Dec 15 15:12:15 2025: cdo setrtoc,-1,0,0 -subc,1 -vertsum -gtc,0 -timsum annual/landuseCoverage_2015.nc temp/updatedNveg.nc\nMon Dec 15 12:18:02 2025: Appended file landUseForcing/output/updatedLanduseCoverage_2015_01.nc had following \"history\" attribute:\nMon Dec 15 12:11:55 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 12:10:36 2025: ncwa -O -a time landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 12:10:17 2025: ncks -O -C -x -v time,time_bnds landUseForcing/output/updatedLanduseCoverage_2015_01.nc landUseForcing/output/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 11:46:36 2025: ncatted -O -a eulaVlliF_,Cv,d,, landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 11:46:33 2025: cdo seltimestep,1 landUseForcing/output/annual/landuseCoverage_2015.nc landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nMon Dec 15 10:54:26 2025: cdo div temp/updatedCv2015.nc -vertsum temp/updatedCv2015.nc annual/landuseCoverage_2015.nc\nMon Dec 15 10:53:22 2025: cdo max annual/raw/landuseCoverage_2015.nc -divc,1e2 -gtc,0 -timsum annual/raw/landuseCoverage_2015.nc temp/updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Dec 15 11:55:42 2025: Appended file landUseForcing/output/updatedNveg.nc had following \"history\" attribute:\nMon Dec 15 11:45:06 2025: ncatted -O -a eulaVlliF_,Nveg,d,, updatedNveg.nc\nMon Dec 15 11:45:06 2025: ncatted -O -a units,Nveg,o,c,# -a long_name,Nveg,o,c,Total number of vegetation classes present at any time in 2015 (minus bare soil) temp/Nveg_int.nc updatedNveg.nc\nMon Dec 15 11:45:06 2025: ncap2 -O -s Nveg=int(Nveg) temp/Nveg_latlon.nc temp/Nveg_int.nc\nMon Dec 15 11:45:05 2025: ncpdq -O -a lat,lon temp/Nveg_notime.nc temp/Nveg_latlon.nc\nMon Dec 15 11:45:05 2025: ncwa -O -a time temp/Nveg_lesstime.nc temp/Nveg_notime.nc\nMon Dec 15 11:45:04 2025: ncks -O -C -x -v time,time_bnds temp/NvegCv.nc temp/Nveg_lesstime.nc\nMon Dec 15 11:45:03 2025: ncrename -v Cv,Nveg temp/NvegCv.nc\nMon Dec 15 11:44:39 2025: cdo setrtoc,-1,0,0 -subc,1 -vertsum -gtc,0 -timsum annual/landuseCoverage_2015.nc temp/NvegCv.nc\nMon Dec 15 10:54:26 2025: cdo div temp/updatedCv2015.nc -vertsum temp/updatedCv2015.nc annual/landuseCoverage_2015.nc\nMon Dec 15 10:53:22 2025: cdo max annual/raw/landuseCoverage_2015.nc -divc,1e2 -gtc,0 -timsum annual/raw/landuseCoverage_2015.nc temp/updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nFri Dec 12 12:54:55 2025: Appended file landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc had following \"history\" attribute:\nFri Dec 12 12:49:37 2025: ncatted -O -a eulaVlliF_,Cv,d,, landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nFri Dec 12 12:05:11 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nFri Dec 12 12:05:04 2025: ncwa -O -a time landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc landUseForcing/output/monthly/updatedLanduseCoverage_2015_01_notime.nc\nFri Dec 12 12:05:04 2025: ncatted -O -a eulaVlliF_,Cv,d,, landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nFri Dec 12 12:05:01 2025: cdo seltimestep,1 landUseForcing/output/annual/landuseCoverage_2015.nc landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nFri Dec 12 10:34:38 2025: cdo div temp/updatedCv2015.nc -vertsum temp/updatedCv2015.nc annual/landuseCoverage_2015.nc\nFri Dec 12 10:33:29 2025: cdo max annual/raw/landuseCoverage_2015.nc -divc,1000000 -gtc,0 -timsum annual/raw/landuseCoverage_2015.nc temp/updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nFri Dec 12 12:49:26 2025: Appended file landUseForcing/output/updatedNveg.nc had following \"history\" attribute:\nFri Dec 12 12:42:26 2025: ncatted -O -a eulaVlliF_,Nveg,d,, updatedNveg.nc\nFri Dec 12 12:42:21 2025: ncatted -O -a units,Nveg,o,c,# -a long_name,Nveg,o,c,Total number of vegetation classes present at any time in 2015 (minus bare soil) temp/Nveg_int.nc updatedNveg.nc\nFri Dec 12 12:41:53 2025: ncap2 -O -s Nveg=int(Nveg) temp/Nveg_latlon.nc temp/Nveg_int.nc\nFri Dec 12 12:41:49 2025: ncpdq -O -a lat,lon temp/Nveg_notime.nc temp/Nveg_latlon.nc\nFri Dec 12 12:41:46 2025: ncwa -O -a time temp/Nveg_lesstime.nc temp/Nveg_notime.nc\nFri Dec 12 12:41:42 2025: ncks -O -C -x -v time,time_bnds temp/NvegCv.nc temp/Nveg_lesstime.nc\nFri Dec 12 12:41:39 2025: ncrename -v Cv,Nveg temp/NvegCv.nc\nFri Dec 12 12:41:21 2025: cdo setrtoc,-1,0,0 -subc,1 -vertsum -gtc,0 -timsum annual/landuseCoverage_2015.nc temp/NvegCv.nc\nFri Dec 12 10:34:38 2025: cdo div temp/updatedCv2015.nc -vertsum temp/updatedCv2015.nc annual/landuseCoverage_2015.nc\nFri Dec 12 10:33:29 2025: cdo max annual/raw/landuseCoverage_2015.nc -divc,1000000 -gtc,0 -timsum annual/raw/landuseCoverage_2015.nc temp/updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nThu Dec 11 14:43:53 2025: Appended file landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc had following \"history\" attribute:\nThu Dec 11 14:40:13 2025: ncatted -O -a cell_methods,Cv,d,, landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nThu Dec 11 14:39:08 2025: ncwa -O -a time landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc landUseForcing/output/monthly/updatedLanduseCoverage_2015_01_notime.nc\nThu Dec 11 14:33:10 2025: ncatted -O -a eulaVlliF_,Cv,d,, landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nThu Dec 11 14:24:54 2025: cdo seltimestep,1 landUseForcing/output/annual/landuseCoverage_2015.nc landUseForcing/output/monthly/updatedLanduseCoverage_2015_01.nc\nThu Dec 11 11:41:01 2025: cdo div updatedCv2015.nc updatedVertsumCv2015.nc scaledCv2015.nc\nThu Dec 11 11:30:10 2025: cdo max annual/landuseCoverage_2015.nc minCv2015.nc updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nThu Dec 11 14:24:04 2025: Appended file landUseForcing/output/updatedNveg.nc had following \"history\" attribute:\nThu Dec 11 14:13:10 2025: ncatted -O -a eulaVlliF_,Nveg,d,, updatedNveg.nc\nThu Dec 11 14:03:30 2025: ncatted -O -a units,Nveg,o,c,# -a long_name,Nveg,o,c,Total number of vegetation classes present at any time in 2015 (minus bare soil) Nveg_int.nc updatedNveg.nc\nThu Dec 11 14:03:25 2025: ncap2 -O -s Nveg=int(Nveg) Nveg_latlon.nc Nveg_int.nc\nThu Dec 11 14:03:21 2025: ncpdq -O -a lat,lon Nveg_notime.nc Nveg_latlon.nc\nThu Dec 11 14:03:16 2025: ncwa -O -a time Nveg_lesstime.nc Nveg_notime.nc\nThu Dec 11 14:03:13 2025: ncks -O -C -x -v time,time_bnds NvegCv.nc Nveg_lesstime.nc\nThu Dec 11 14:02:56 2025: ncrename -v Cv,Nveg NvegCv.nc\nThu Dec 11 14:02:01 2025: cdo setrtoc,-1,0,0 -subc,1 -vertsum -gtc,0 -timsum annual/landuseCoverage_2015.nc NvegCv.nc\nThu Dec 11 11:41:01 2025: cdo div updatedCv2015.nc updatedVertsumCv2015.nc scaledCv2015.nc\nThu Dec 11 11:30:10 2025: cdo max annual/landuseCoverage_2015.nc minCv2015.nc updatedCv2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nTue Dec  9 15:01:24 2025: Appended file landUseForcing/output/totalNveg_final.nc had following \"history\" attribute:\nTue Dec  9 14:52:44 2025: ncatted -O -a units,Nveg,o,c,# -a long_name,Nveg,o,c,Total number of vegetation classes present at any time in 2015 (minus bare soil) tmp_nveg4.nc totalNveg_final.nc\nTue Dec  9 14:52:43 2025: ncap2 -O -s Nveg=int(Nveg) tmp_nveg3.nc tmp_nveg4.nc\nTue Dec  9 14:52:43 2025: ncpdq -O -a lat,lon tmp_nveg2.nc tmp_nveg3.nc\nTue Dec  9 14:52:43 2025: ncwa -O -a time tmp_nveg1.nc tmp_nveg2.nc\nTue Dec  9 14:52:42 2025: ncks -O -C -x -v time,time_bnds totalNveg.nc tmp_nveg1.nc\nTue Dec  9 14:36:28 2025: ncrename -v Cv,Nveg landUseForcing/output/totalNveg.nc\nTue Dec 09 14:27:35 2025: cdo setrtoc,-1,0,0 NvegMin1-2015.nc totalNveg.nc\nTue Dec 09 14:27:04 2025: cdo subc,1 NvegAll2015.nc NvegMin1-2015.nc\nTue Dec 09 14:26:20 2025: cdo vertsum presenceLanduseCoverage2015.nc NvegAll2015.nc\nTue Dec 09 14:24:37 2025: cdo gtc,0 timsumLanduseCoverage2015.nc presenceLanduseCoverage2015.nc\nTue Dec 09 14:22:27 2025: cdo timsum landuseCoverage_2015.nc ../timsumLanduseCoverage2015.nc\nWed Nov  5 11:02:07 2025: ncatted -a calendar,time,o,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nWed Nov  5 10:41:32 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:07:31 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:06:59 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 16:05:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:47:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:10 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:06 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:46:01 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:52 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:48 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:43 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:45:41 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Nov  4 15:41:13 2025: ncatted -a calendar,time,c,c,standard /lustre/backup/WUR/ESG/marin052/landUseForcing/output/annual/landuseCoverage_2015.nc\nTue Oct  7 08:54:18 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren output/annual/landuseCoverage_2015.nc\nMon Oct 06 17:17:07 2025: cdo -O mergetime temp/merge/landuseCoverage_2015_01.nc temp/merge/landuseCoverage_2015_02.nc temp/merge/landuseCoverage_2015_03.nc temp/merge/landuseCoverage_2015_04.nc temp/merge/landuseCoverage_2015_05.nc temp/merge/landuseCoverage_2015_06.nc temp/merge/landuseCoverage_2015_07.nc temp/merge/landuseCoverage_2015_08.nc temp/merge/landuseCoverage_2015_09.nc temp/merge/landuseCoverage_2015_10.nc temp/merge/landuseCoverage_2015_11.nc temp/merge/landuseCoverage_2015_12.nc temp/merge/landuseCoverage_2015.nc\nMon Oct  6 17:15:17 2025: ncatted -a long-name,veg_class,o,c,01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forets   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren temp/merge/landuseCoverage_2015_01.nc\nMon Oct 06 17:15:13 2025: cdo -O settaxis,2015-01-01,00:00:00,1day -setreftime,1900-01-01,00:00:00,1day -setmissval,-9999 -ifthen input/landmask.nc -merge temp/merge/static/coverage_vegclass01.nc temp/merge/static/coverage_vegclass02.nc temp/merge/static/coverage_vegclass03.nc temp/merge/static/coverage_vegclass04.nc temp/merge/static/coverage_vegclass05.nc temp/merge/static/coverage_vegclass06.nc temp/merge/static/coverage_vegclass07.nc temp/merge/static/coverage_vegclass08.nc temp/merge/static/coverage_vegclass09.nc temp/merge/static/coverage_vegclass10.nc temp/merge/static/coverage_vegclass11.nc temp/merge/dynamic/coverage_vegclass12_2015_01.nc temp/merge/dynamic/coverage_vegclass13_2015_01.nc temp/merge/dynamic/coverage_vegclass14_2015_01.nc temp/merge/dynamic/coverage_vegclass15_2015_01.nc temp/merge/dynamic/coverage_vegclass16_2015_01.nc temp/merge/landuseCoverage_2015_01.nc\nFri Oct 03 13:07:58 2025: cdo sellevel,1 input/landuse/coverage.nc temp/coverage_vegclass01.nc\nFri Oct 03 12:05:41 2025: cdo sellonlatbox,-180,180,-56,84 -selvar,Cv input/landuse/vic_global_5min_params_nogl.nc input/landuse/coverage.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nTue Dec  9 11:27:35 2025: Appended file landUseForcing/output/totalNveg.nc had no \"history\" attribute\nThu Dec  4 12:07:58 2025: Appended file landUseForcing/output/adjustedNveg.nc had no \"history\" attribute\nWed Dec  3 09:09:20 2025: Appended file landUseForcing/output/parameters/landuseCoverage_2015_01.nc had no \"history\" attribute\nThu Nov 27 14:08:12 2025: Appended file soil_depth/output/depth_params_fixed.nc had following \"history\" attribute:\nThu Nov 27 13:56:28 2025: ncap2 -s dp=depth(0,:,:)+depth(1,:,:)+depth(2,:,:) input/depth_params.nc output/depth_params_fixed.nc\nThu Nov 27 13:47:11 2025: ncks -v depth,dp parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc soil_depth/input/depth_params.nc\nTue Nov 18 15:05:14 2025: ncatted -O -a _FillValue,lon,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:05:14 2025: ncatted -O -a _FillValue,lat,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:05:14 2025: ncatted -O -a _FillValue,root_depth,o,d,Nan parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:04:53 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:04:53 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 15:04:53 2025: ncatted -O -a eulaVlliF_,root_depth,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nTue Nov 18 14:54:58 2025: ncks -A -v root_depth root_depth/output/reset_root_depth.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset2.nc\nMon Nov 17 17:37:52 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:51 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:51 2025: ncatted -O -a eulaVlliF_,root_fract,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:15 2025: ncks -A -v root_fract root_fract/output/reset_root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:34:00 2025: ncks -A -v root_fract root_fract/output/root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nSun Nov 16 14:02:32 2025: ncatted -O -a _FillValue,root_fract,c,d,-9999 parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:14 2025: ncatted -O -a _FillValue,lon,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:09 2025: ncatted -O -a _FillValue,lat,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:05 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:01:59 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:01:55 2025: ncatted -O -a eulaVlliF_,root_fract,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:57:59 2025: ncks -A -v root_fract root_fract/output/root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:56:00 2025: ncatted -O -a eulaVlliF_,fs_active,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:56 2025: ncatted -O -a eulaVlliF_,dp,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:53 2025: ncatted -O -a eulaVlliF_,avg_T,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:49 2025: ncatted -O -a eulaVlliF_,Cv,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:23 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:12 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:06 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nTue Nov 18 14:54:58 2025: Appended file root_depth/output/reset_root_depth.nc had following \"history\" attribute:\nTue Nov 18 14:45:58 2025: ncks -v root_depth parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc root_depth/input/root_depth.nc\nMon Nov 17 17:37:52 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:51 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:51 2025: ncatted -O -a eulaVlliF_,root_fract,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:37:15 2025: ncks -A -v root_fract root_fract/output/reset_root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nMon Nov 17 17:34:00 2025: ncks -A -v root_fract root_fract/output/root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootreset.nc\nSun Nov 16 14:02:32 2025: ncatted -O -a _FillValue,root_fract,c,d,-9999 parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:14 2025: ncatted -O -a _FillValue,lon,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:09 2025: ncatted -O -a _FillValue,lat,o,d,NaN parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:02:05 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:01:59 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 14:01:55 2025: ncatted -O -a eulaVlliF_,root_fract,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:57:59 2025: ncks -A -v root_fract root_fract/output/root_fract.nc parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:56:00 2025: ncatted -O -a eulaVlliF_,fs_active,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:56 2025: ncatted -O -a eulaVlliF_,dp,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:53 2025: ncatted -O -a eulaVlliF_,avg_T,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:55:49 2025: ncatted -O -a eulaVlliF_,Cv,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:23 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:12 2025: ncatted -O -a eulaVlliF_,lon,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nSun Nov 16 13:53:06 2025: ncatted -O -a eulaVlliF_,lat,d,, parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted_rootfix.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Nov 17 17:37:15 2025: Appended file root_fract/output/reset_root_fract.nc had following \"history\" attribute:\nMon Nov 17 17:29:12 2025: ncatted -O -a eulaVlliF_,lon,d,, output/reset_root_fract.nc\nMon Nov 17 17:29:12 2025: ncatted -O -a eulaVlliF_,lat,d,, output/reset_root_fract.nc\nMon Nov 17 17:29:11 2025: ncatted -O -a eulaVlliF_,root_fract,d,, output/reset_root_fract.nc\nSat Nov 15 21:23:06 2025: ncks -v root_fract /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted.nc root_fract.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Nov 17 17:34:00 2025: Appended file root_fract/output/root_fract.nc had following \"history\" attribute:\nSun Nov 16 13:45:02 2025: ncatted -O -a _FillValue,lon,o,d,NaN output/root_fract.nc\nSun Nov 16 13:44:58 2025: ncatted -O -a _FillValue,lat,o,d,NaN output/root_fract.nc\nSun Nov 16 13:44:54 2025: ncatted -O -a eulaVlliF_,lon,d,, output/root_fract.nc\nSun Nov 16 13:44:44 2025: ncatted -O -a eulaVlliF_,lat,d,, output/root_fract.nc\nSun Nov 16 13:42:11 2025: ncatted -O -a eulaVlliF_,root_fract,n,c,_FillValue output/root_fract.nc\nSun Nov 16 13:31:36 2025: ncrename -O -v updated_root_fract,root_fract root_fract/output/root_fract.nc\nSun Nov 16 13:06:45 2025: ncrename -O -v root_fract,updated_root_fract output/root_fract.nc\nSun Nov 16 12:46:21 2025: ncatted -O -a _FillValue,lon,d,, root_fract/output/root_fract.nc\nSun Nov 16 12:46:21 2025: ncatted -O -a _FillValue,lat,d,, root_fract/output/root_fract.nc\nSun Nov 16 12:23:14 2025: ncks -v root_fract output/updated_root_fract.nc output/root_fract.nc\nSun Nov 16 12:19:31 2025: ncap2 -O -s root_fract = root_fract * norm_ratio temp/updated_root_fract.nc output/updated_root_fract.nc\nSun Nov 16 12:18:07 2025: ncks -A temp/normalization_ratio.nc output/updated_root_fract.nc\nSun Nov 16 12:17:01 2025: ncrename -O -v Cv,norm_ratio temp/normalization_ratio.nc\nSun Nov 16 12:11:56 2025: cdo ifthen input/landmask.nc -setmisstoc,0 temp/normalization_ratio_miss.nc temp/normalization_ratio.nc\nSun Nov 16 12:09:11 2025: cdo div temp/Cv_mask.nc temp/sum_root_fract.nc temp/normalization_ratio.nc\nSun Nov 16 12:01:14 2025: cdo gtc,0 input/Cv.nc temp/Cv_mask.nc\nSun Nov 16 12:00:33 2025: ncks -v Cv /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted.nc input/Cv.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nSun Nov 16 13:57:59 2025: Appended file root_fract/output/root_fract.nc had following \"history\" attribute:\nSun Nov 16 13:45:02 2025: ncatted -O -a _FillValue,lon,o,d,NaN output/root_fract.nc\nSun Nov 16 13:44:58 2025: ncatted -O -a _FillValue,lat,o,d,NaN output/root_fract.nc\nSun Nov 16 13:44:54 2025: ncatted -O -a eulaVlliF_,lon,d,, output/root_fract.nc\nSun Nov 16 13:44:44 2025: ncatted -O -a eulaVlliF_,lat,d,, output/root_fract.nc\nSun Nov 16 13:42:11 2025: ncatted -O -a eulaVlliF_,root_fract,n,c,_FillValue output/root_fract.nc\nSun Nov 16 13:31:36 2025: ncrename -O -v updated_root_fract,root_fract root_fract/output/root_fract.nc\nSun Nov 16 13:06:45 2025: ncrename -O -v root_fract,updated_root_fract output/root_fract.nc\nSun Nov 16 12:46:21 2025: ncatted -O -a _FillValue,lon,d,, root_fract/output/root_fract.nc\nSun Nov 16 12:46:21 2025: ncatted -O -a _FillValue,lat,d,, root_fract/output/root_fract.nc\nSun Nov 16 12:23:14 2025: ncks -v root_fract output/updated_root_fract.nc output/root_fract.nc\nSun Nov 16 12:19:31 2025: ncap2 -O -s root_fract = root_fract * norm_ratio temp/updated_root_fract.nc output/updated_root_fract.nc\nSun Nov 16 12:18:07 2025: ncks -A temp/normalization_ratio.nc output/updated_root_fract.nc\nSun Nov 16 12:17:01 2025: ncrename -O -v Cv,norm_ratio temp/normalization_ratio.nc\nSun Nov 16 12:11:56 2025: cdo ifthen input/landmask.nc -setmisstoc,0 temp/normalization_ratio_miss.nc temp/normalization_ratio.nc\nSun Nov 16 12:09:11 2025: cdo div temp/Cv_mask.nc temp/sum_root_fract.nc temp/normalization_ratio.nc\nSun Nov 16 12:01:14 2025: cdo gtc,0 input/Cv.nc temp/Cv_mask.nc\nSun Nov 16 12:00:33 2025: ncks -v Cv /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegAdjusted.nc input/Cv.nc\nThu Apr 17 01:22:38 2025: ncap2 -s run_cell=int(run_cell) /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc\nThu Apr 17 01:10:28 2025: ncrename -v mask,run_cell /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_combined.nc\nThu Apr 17 00:47:24 2025: ncks -C -O -x -v run_cell vic_global_5min_params_combined.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:16 2025: ncks -A tmp_mask.nc vic_global_5min_params_combined.nc\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nThu Apr 17 00:36:16 2025: Appended file tmp_mask.nc had following \"history\" attribute:\nThu Apr 17 00:36:09 2025: ncks -v mask -C -O vic_global_5min_domain_nogl.nc tmp_mask.nc\nFri Nov 22 12:49:01 2024: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_domain_fullextent.nc ./vic_global_5min_domain.nc\nMon Mar 17 14:41:37 2025: Appended file ./temp2.nc had following \"history\" attribute:\nMon Mar 17 14:38:09 2025: ncks -v bubble,bulk_density,c,depth,Ds,Dsmax,expt,infilt,init)moist,Ksat,phi_s,quartz,resid_moist,rough,snow_rough,soil_density,Wcr_FRACT,Wfc_FRACT,Wpwp_FRACT,Ws /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vic/vic_params_priori_5m_global.nc ./temp2.nc\nThu Mar 13 17:30:00 2025: ncks -A /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vegetation/vic_veg_params_5m_global_liu.nc /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vic/vic_params_priori_5m_global.nc\nThu Mar 13 17:24:42 2025: ncks -A -v Cv /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/06Others/cv_fixed.nc /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vegetation/vic_veg_params_5m_global_liu.nc\nThu Mar 13 17:18:48 2025: ncks -O -v LAI,Nveg,RGL,albedo,displacement,fcanopy,overstory,rad_atten,rarc,rmin,root_depth,root_fract,trunk_ratio,veg_rough,wind_atten,wind_h /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/06Others/vic_global_5min_params_170125_scaled.nc /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vegetation/vic_veg_params_5m_global_liu.nc\nSat Jan 18 21:41:14 2025: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_params_170125.nc ./vic_global_5min_params_170125.nc\nThu Mar 13 17:30:00 2025: Appended file /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vegetation/vic_veg_params_5m_global_liu.nc had following \"history\" attribute:\nThu Mar 13 17:24:42 2025: ncks -A -v Cv /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/06Others/cv_fixed.nc /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vegetation/vic_veg_params_5m_global_liu.nc\nThu Mar 13 17:18:48 2025: ncks -O -v LAI,Nveg,RGL,albedo,displacement,fcanopy,overstory,rad_atten,rarc,rmin,root_depth,root_fract,trunk_ratio,veg_rough,wind_atten,wind_h /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/06Others/vic_global_5min_params_170125_scaled.nc /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vegetation/vic_veg_params_5m_global_liu.nc\nSat Jan 18 21:41:14 2025: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_params_170125.nc ./vic_global_5min_params_170125.nc\nThu Mar 13 17:24:42 2025: Appended file /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/06Others/cv_fixed.nc had following \"history\" attribute:\nThu Mar 13 14:45:59 2025: ncap2 -s cv_sum(:,:) = Cv.total($veg_class) Cv_only.nc -O Cv_only.nc\nThu Mar 13 14:45:53 2025: ncap2 -s cv_sum[lat,lon]=0.0 Cv_only.nc -O Cv_only.nc\nThu Mar 13 14:45:15 2025: ncap2 -s cv_sum=Cv.total($veg_classs) Cv_only.nc -O Cv_only.nc\nThu Mar 13 14:44:59 2025: ncap2 -s cv_sum[lat,lon]=0.0 Cv_only.nc -O Cv_only.nc\nThu Mar 13 14:43:47 2025: ncap2 -s cv_sum=Cv.total($veg_classs) Cv_only.nc -O Cv_only.nc\nThu Mar 13 14:40:46 2025: ncap2 -s cv_sum(:,:) = sum(Cv, \"veg_class\") Cv_only.nc -O Cv_only.nc\nThu Mar 13 14:39:36 2025: ncap2 -s cv_sum[lat,lon]=0.0 Cv_only.nc -O Cv_only.nc\nThu Mar 13 14:39:34 2025: ncks -v Cv ./scaled2.nc -o ./Cv_only.nc\nWed Mar 12 14:44:30 2025: ncks -A -v avg_T /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vic/vic_params_priori_5m_global.nc /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/06Others/scaled2.nc\nSat Jan 18 21:41:14 2025: ncks --msa -O -d lat,-55.95835,83.95835 ./vic_global_5min_params_170125.nc ./vic_global_5min_params_170125.nc\n"
+  },
+  "schema_version": 1,
+  "source": "/lustre/backup/WUR/ESG/marin052/parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv_v2.nc",
+  "source_size_bytes": 73770396258,
+  "variables": {
+    "AreaFract": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Fraction of grid cell area in each snow band",
+        "units": "fraction"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "snow_band",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        5,
+        1680,
+        4320
+      ]
+    },
+    "Cv": {
+      "attributes": {
+        "eulaVlliF_": -9999.0,
+        "missing_value": -9999.0
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    },
+    "Ds": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Linear reservoir coefficient for Nijssen baseflow.",
+        "long_name": "D1",
+        "missing_value": -9999.0,
+        "standard_name": "Ds",
+        "units": "day-1"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "Dsmax": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Nonlinear reservoir coefficient for Nijssen baseflow.",
+        "long_name": "D2",
+        "missing_value": -9999.0,
+        "standard_name": "Dsmax",
+        "units": "mm-2 day-1"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "Ksat": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Saturated hydrologic conductivity",
+        "long_name": "Ksat_out",
+        "missing_value": -9999.0,
+        "standard_name": "Ksat",
+        "units": "mm day-1"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "LAI": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "leaf area index",
+        "units": "m^2/m^2"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "month",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        12,
+        1680,
+        4320
+      ]
+    },
+    "Nelev": {
+      "attributes": {
+        "_FillValue": -1,
+        "long_name": "Number of active snow bands",
+        "units": "index"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "Nlayer": {
+      "attributes": {
+        "_FillValue": -9999,
+        "long_name": "Number of soil layers",
+        "units": "unitless"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "Nveg": {
+      "attributes": {
+        "cell_methods": "time: mean",
+        "eulaVlliF_": -9999,
+        "long_name": "Total number of vegetation classes present at any time in 2015 (minus bare soil)",
+        "missing_value": -9999.0,
+        "units": "#"
+      },
+      "chunking": [
+        840,
+        2160
+      ],
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 4,
+        "fletcher32": false,
+        "shuffle": true,
+        "szip": false,
+        "zlib": true,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "Pfactor": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Fraction of cell precipitation that falls on each elevation band",
+        "units": "fraction"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "snow_band",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        5,
+        1680,
+        4320
+      ]
+    },
+    "RGL": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "minimum incoming shortwave radiation",
+        "units": "W/m^2"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    },
+    "Wcr_FRACT": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Fractional soil moisture content at the critical point (~70% of field capacity) (fraction of maximum moisture)",
+        "long_name": "Wcr_FRACT",
+        "missing_value": -9999.0,
+        "units": "-"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "Wfc_FRACT": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Field capacity as fraction of critical moisture content.",
+        "long_name": "Wfc_FRACT",
+        "missing_value": -9999.0,
+        "units": "-"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "Wpwp_FRACT": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Fractional soil moisture content at the wilting point (fraction of maximum moisture)",
+        "long_name": "Wpwp_FRACT",
+        "missing_value": -9999.0,
+        "units": "-"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "Ws": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Soil moisture depth at which baseflow transitions from linear to nonlinear.",
+        "long_name": "D3",
+        "missing_value": -9999.0,
+        "standard_name": "Ws",
+        "units": ",mm"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "albedo": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "units": "#"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "month",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        12,
+        1680,
+        4320
+      ]
+    },
+    "annual_prec": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "annual precipitation",
+        "units": "mm/year"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "avg_T": {
+      "attributes": {
+        "_FillValue": NaN,
+        "description": "Average soil temperature, used as the bottom boundary for soil heat flux solutions",
+        "long_name": "average temperature",
+        "missing_value": -9999.0,
+        "standard_name": "avg_T",
+        "units": "C"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "bubble": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Bubbling pressure of soil. Values should be >0.",
+        "long_name": "bubble",
+        "missing_value": -9999.0,
+        "standard_name": "bubble",
+        "units": "cm"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "bulk_density": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Bulk density of soil layer.",
+        "long_name": "bulk_density",
+        "missing_value": -9999.0,
+        "standard_name": "bulk_density",
+        "units": "kg m-3"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "c": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Exponent used in baseflow curve, normally set to 2",
+        "missing_value": -9999.0,
+        "standard_name": "c",
+        "units": "-"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "depth": {
+      "attributes": {
+        "_FillValue": NaN,
+        "missing_value": -9e+33,
+        "standard_name": "depth",
+        "units": "m"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "displacement": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "vegetation displacement",
+        "units": "meters"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "month",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        12,
+        1680,
+        4320
+      ]
+    },
+    "dp": {
+      "attributes": {
+        "eulaVlliF_": NaN,
+        "long_name": "Depth of soil column",
+        "units": "m"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "elev": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Elevation of grid cell center",
+        "units": "m"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "elevation": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Elevation of snow bands",
+        "units": "m"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "snow_band",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        5,
+        1680,
+        4320
+      ]
+    },
+    "expt": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Exponent n (=3+2/lambda) in Campbell's eqn for hydraulic conductivity, HBH 5.6 (where lambda = soil pore size distribution parameter). Values should be > 3.0.",
+        "long_name": "expt",
+        "missing_value": -9999.0,
+        "standard_name": "expt",
+        "units": "-"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "fcanopy": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "canopy coverage",
+        "units": "#"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "month",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        12,
+        1680,
+        4320
+      ]
+    },
+    "fs_active": {
+      "attributes": {
+        "_FillValue": NaN,
+        "long_name": "Active soil fraction",
+        "units": "unitless"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "infilt": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Variable infiltration curve parameter (binfilt) for Nijssen baseflow.",
+        "long_name": "infilt_nijssen",
+        "missing_value": -9999.0,
+        "standard_name": "infilt",
+        "units": "-"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "init_moist": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Initial soil moisture content",
+        "units": "m3/m3"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "lat": {
+      "attributes": {
+        "_FillValue": NaN,
+        "axis": "Y",
+        "long_name": "latitude of grid cell center",
+        "standard_name": "latitude",
+        "units": "degrees_north"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680
+      ]
+    },
+    "lon": {
+      "attributes": {
+        "_FillValue": NaN,
+        "axis": "X",
+        "long_name": "longitude of grid cell center",
+        "standard_name": "longitude",
+        "units": "degrees_east"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        4320
+      ]
+    },
+    "max_moist": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Maximum soil moisture content",
+        "units": "m3/m3"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "month": {
+      "attributes": {
+        "long_name": "month of year",
+        "units": "month"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "month"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        12
+      ]
+    },
+    "nlayer": {
+      "attributes": {
+        "long_name": "Soil layer index",
+        "units": "index"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3
+      ]
+    },
+    "overstory": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "units": "#"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    },
+    "phi_s": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Soil moisture diffusion parameter)",
+        "missing_value": -9999.0,
+        "standard_name": "depth",
+        "units": "m"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "quartz": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Quartz content of soil.",
+        "long_name": "quartz",
+        "missing_value": -9999.0,
+        "standard_name": "quartz",
+        "units": "-"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "rad_atten": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "radiation attenuation factor",
+        "units": "#"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    },
+    "rarc": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "architectural resistance",
+        "units": "m^2/m^2"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    },
+    "resid_moist": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Soil moisture layer residual moisture content in units of residual moisture content volume / total layer volume [mm/mm].",
+        "long_name": "resid_moist",
+        "missing_value": -9999.0,
+        "units": "-"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "rmin": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "minimum stomatal resistance",
+        "units": "s/m"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    },
+    "root_depth": {
+      "attributes": {
+        "_FillValue": NaN,
+        "long_name": "root depth",
+        "units": "meters"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "root_zone",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        3,
+        1680,
+        4320
+      ]
+    },
+    "root_fract": {
+      "attributes": {
+        "_FillValue": NaN,
+        "long_name": "root zone fraction",
+        "units": "fraction"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "root_zone",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        3,
+        1680,
+        4320
+      ]
+    },
+    "root_zone": {
+      "attributes": {
+        "long_name": "root zone",
+        "units": "zone"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "root_zone"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3
+      ]
+    },
+    "rough": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Surface roughness of bare soil",
+        "missing_value": -9999.0,
+        "standard_name": "rough",
+        "units": "m"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "run_cell": {
+      "attributes": {
+        "_FillValue": 0
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "snow_band": {
+      "attributes": {
+        "long_name": "snow band",
+        "units": "band"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "snow_band"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        5
+      ]
+    },
+    "snow_rough": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Surface roughness of snowpack",
+        "missing_value": -9999.0,
+        "standard_name": "snow_rough",
+        "units": "m"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "soil_density": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "description": "Soil particle density, normally 2685 kg/m3",
+        "long_name": "soil_density",
+        "missing_value": -9999.0,
+        "standard_name": "soil_density",
+        "units": "kg m-3"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "nlayer",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        3,
+        1680,
+        4320
+      ]
+    },
+    "trunk_ratio": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "trunk ratio",
+        "units": "#"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    },
+    "veg_class": {
+      "attributes": {
+        "axis": "Z",
+        "long-name": "01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren",
+        "long_name": "vegetation class [ 1 = Evergreen needleleaf forests 2 = Evergreen broadleaf forests 3 = Deciduous needleleaf forests 4 = Deciduous broadleaf forests 5 = Mixed forests 6 = Closed shrublands 7 = Open shrublands 8 = Woody savannas 9 = Savannas 10 = Grassland",
+        "units": "class"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16
+      ]
+    },
+    "veg_rough": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "vegetation roughness length",
+        "units": "meters"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "month",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        12,
+        1680,
+        4320
+      ]
+    },
+    "wind_atten": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "wind speed attenuation",
+        "units": "#"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    },
+    "wind_h": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "measurement wind height",
+        "units": "meters"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "veg_class",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        16,
+        1680,
+        4320
+      ]
+    }
+  }
+}

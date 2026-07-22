@@ -1,0 +1,134 @@
+{
+  "dynamic_by_year": [
+    {
+      "active_compositions": 5348710,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.8315854388717412e-09,
+      "year": 2003
+    },
+    {
+      "active_compositions": 5348719,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.7978837307808249e-09,
+      "year": 2004
+    },
+    {
+      "active_compositions": 5348722,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "mean_cv_closure_error": 1.7905613658442121e-09,
+      "year": 2005
+    },
+    {
+      "active_compositions": 5348721,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "mean_cv_closure_error": 1.7826050635605384e-09,
+      "year": 2006
+    },
+    {
+      "active_compositions": 5348719,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.8057288997397336e-09,
+      "year": 2007
+    },
+    {
+      "active_compositions": 5348719,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.7926462536621557e-09,
+      "year": 2008
+    },
+    {
+      "active_compositions": 5348716,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.7871756297083152e-09,
+      "year": 2009
+    },
+    {
+      "active_compositions": 5348726,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.798694859722616e-09,
+      "year": 2010
+    },
+    {
+      "active_compositions": 5348723,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.7980383848481551e-09,
+      "year": 2011
+    },
+    {
+      "active_compositions": 5348727,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.8044336025369034e-09,
+      "year": 2012
+    },
+    {
+      "active_compositions": 5348727,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.79636550079465e-09,
+      "year": 2013
+    },
+    {
+      "active_compositions": 5348730,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.8076530272637115e-09,
+      "year": 2014
+    },
+    {
+      "active_compositions": 5348730,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.8203902829583285e-09,
+      "year": 2015
+    },
+    {
+      "active_compositions": 5348725,
+      "maximum_cv_closure_error": 1.1920928955078125e-07,
+      "mean_cv_closure_error": 1.8344887831034384e-09,
+      "year": 2016
+    },
+    {
+      "active_compositions": 5348719,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.8288744962902115e-09,
+      "year": 2017
+    },
+    {
+      "active_compositions": 5348724,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.8179519001293443e-09,
+      "year": 2018
+    },
+    {
+      "active_compositions": 5348726,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.8100392296105383e-09,
+      "year": 2019
+    },
+    {
+      "active_compositions": 5348728,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "mean_cv_closure_error": 1.8094367115750742e-09,
+      "year": 2020
+    },
+    {
+      "active_compositions": 5348723,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.783328706927989e-09,
+      "year": 2021
+    },
+    {
+      "active_compositions": 5348715,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "mean_cv_closure_error": 1.744551170190789e-09,
+      "year": 2022
+    }
+  ],
+  "dynamic_time_resolution": "annual",
+  "end_year": 2022,
+  "monthly_interface_rule": "repeat annual Cv for 12 months without interpolation",
+  "small_fraction_threshold": null,
+  "start_year": 2003,
+  "static": {
+    "active_compositions": 5348735,
+    "maximum_cv_closure_error": 5.960464477539062e-07,
+    "mean_cv_closure_error": 1.5321571567028514e-08
+  }
+}

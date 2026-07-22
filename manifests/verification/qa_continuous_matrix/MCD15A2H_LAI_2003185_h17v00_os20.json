@@ -1,0 +1,19 @@
+{
+  "doy": 185,
+  "inventory_index": 1,
+  "product": "MCD15A2H_LAI",
+  "strict_class_cells": 2783,
+  "strict_range": [
+    0.10000000149011612,
+    0.7406250238418579
+  ],
+  "strict_valid_subcells": 107364,
+  "tile": "h17v00",
+  "usable_class_cells": 4779,
+  "usable_range": [
+    0.0,
+    7.0
+  ],
+  "usable_valid_subcells": 238400,
+  "year": 2003
+}

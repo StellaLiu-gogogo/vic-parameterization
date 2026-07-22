@@ -1,0 +1,17 @@
+{
+  "actual_bytes": 1484395545,
+  "complete": true,
+  "expected_count": 288,
+  "inventory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/MCD12Q1_061_2003_2022_nogl_inventory_v2.json",
+  "missing": [],
+  "partial": [],
+  "present_count": 288,
+  "products": [
+    "MCD12Q1"
+  ],
+  "schema_version": 1,
+  "unexpected": [],
+  "verified_utc": "2026-07-22T15:07:54.616139+00:00",
+  "wrong_size": [],
+  "year": 2009
+}

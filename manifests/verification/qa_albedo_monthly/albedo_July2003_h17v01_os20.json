@@ -1,0 +1,11 @@
+{
+  "common_class_cells": 8648,
+  "dropper_class_cells": 8648,
+  "maximum_absolute_difference": 0.5120370388031006,
+  "mean_absolute_difference": 0.03207436576485634,
+  "mean_difference_dropper_minus_own": -0.022194791585206985,
+  "oversample": 20,
+  "own_qa_class_cells": 40845,
+  "p95_absolute_difference": 0.15927075445652003,
+  "tile": "h17v01"
+}

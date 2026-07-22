@@ -1,0 +1,10 @@
+{
+  "active_target_cells": 4755342,
+  "intersecting_source_tiles": 249,
+  "maximum_fraction_closure_error": 1.043081283569336e-07,
+  "maximum_source_tile_count": 2,
+  "maximum_tile_fraction": 1.0,
+  "maximum_valid_fraction": 1.0000001192092896,
+  "skipped_nonintersecting_tiles": 39,
+  "source_tiles": 288
+}

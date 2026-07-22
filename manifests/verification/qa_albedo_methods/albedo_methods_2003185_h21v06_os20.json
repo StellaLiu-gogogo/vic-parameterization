@@ -1,0 +1,9 @@
+{
+  "common_class_cells": 4934,
+  "dropper_class_cells": 4938,
+  "maximum_absolute_difference": 0.19165626168251038,
+  "mcd43_own_qa_class_cells": 18319,
+  "mean_absolute_difference": 0.01216780673712492,
+  "mean_difference_dropper_minus_own": -0.010453170165419579,
+  "p95_absolute_difference": 0.052074692398309703
+}

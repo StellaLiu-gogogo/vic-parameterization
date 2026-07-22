@@ -1,0 +1,324 @@
+{
+  "active_domain_cells": 2188551,
+  "cells_with_at_least_one_year_pair": 2188547,
+  "class_summary": [
+    {
+      "mean_absolute_interannual_change": 0.0002912832424044609,
+      "p95_absolute_interannual_change": 0.000953947426751256,
+      "veg_class": 1
+    },
+    {
+      "mean_absolute_interannual_change": 0.0017535591032356024,
+      "p95_absolute_interannual_change": 0.012763158418238163,
+      "veg_class": 2
+    },
+    {
+      "mean_absolute_interannual_change": 0.0014452178729698062,
+      "p95_absolute_interannual_change": 0.009703947231173515,
+      "veg_class": 3
+    },
+    {
+      "mean_absolute_interannual_change": 0.0008764638332650065,
+      "p95_absolute_interannual_change": 0.001809210516512394,
+      "veg_class": 4
+    },
+    {
+      "mean_absolute_interannual_change": 0.00224414374679327,
+      "p95_absolute_interannual_change": 0.014210524968802929,
+      "veg_class": 5
+    },
+    {
+      "mean_absolute_interannual_change": 0.002423260360956192,
+      "p95_absolute_interannual_change": 0.016907894983887672,
+      "veg_class": 6
+    },
+    {
+      "mean_absolute_interannual_change": 0.0006834493251517415,
+      "p95_absolute_interannual_change": 0.0006907894276082516,
+      "veg_class": 7
+    },
+    {
+      "mean_absolute_interannual_change": 0.006783115677535534,
+      "p95_absolute_interannual_change": 0.0415460467338562,
+      "veg_class": 8
+    },
+    {
+      "mean_absolute_interannual_change": 0.008127674460411072,
+      "p95_absolute_interannual_change": 0.040460530668497086,
+      "veg_class": 9
+    },
+    {
+      "mean_absolute_interannual_change": 0.010109856724739075,
+      "p95_absolute_interannual_change": 0.047368425875902176,
+      "veg_class": 10
+    },
+    {
+      "mean_absolute_interannual_change": 0.012793083675205708,
+      "p95_absolute_interannual_change": 0.055888157337903976,
+      "veg_class": 11
+    },
+    {
+      "mean_absolute_interannual_change": 0.0,
+      "p95_absolute_interannual_change": 0.0,
+      "veg_class": 12
+    },
+    {
+      "mean_absolute_interannual_change": 0.004027722869068384,
+      "p95_absolute_interannual_change": 0.02677631936967373,
+      "veg_class": 13
+    },
+    {
+      "mean_absolute_interannual_change": 1.5971705579431728e-05,
+      "p95_absolute_interannual_change": 0.0,
+      "veg_class": 14
+    },
+    {
+      "mean_absolute_interannual_change": 0.0,
+      "p95_absolute_interannual_change": 0.0,
+      "veg_class": 15
+    },
+    {
+      "mean_absolute_interannual_change": 0.0027788293082267046,
+      "p95_absolute_interannual_change": 0.015427633188664913,
+      "veg_class": 16
+    }
+  ],
+  "end_year": 2022,
+  "mean_longterm_composition_range": 0.19963838160037994,
+  "mean_of_cell_mean_interannual_total_variation": 0.02717682346701622,
+  "monthly_change": null,
+  "monthly_change_reason": "MCD12Q1 provides annual, not monthly, land-cover observations",
+  "p95_longterm_composition_range": 0.6228125095367432,
+  "p95_of_cell_mean_interannual_total_variation": 0.08164473623037338,
+  "start_year": 2003,
+  "yearly_transitions": [
+    {
+      "common_active_cells": 2188525,
+      "fraction_cells_change_gt_0_01": 0.5780203561759633,
+      "fraction_cells_change_gt_0_05": 0.22950800196479365,
+      "fraction_cells_change_gt_0_10": 0.08034178270753133,
+      "from_year": 2003,
+      "maximum_total_variation": 1.0,
+      "mean_total_variation": 0.03409441560506821,
+      "median_total_variation": 0.01625000685453415,
+      "p95_total_variation": 0.12687501311302185,
+      "to_year": 2004
+    },
+    {
+      "common_active_cells": 2188532,
+      "fraction_cells_change_gt_0_01": 0.557624014636295,
+      "fraction_cells_change_gt_0_05": 0.20073775480550432,
+      "fraction_cells_change_gt_0_10": 0.06458393114654024,
+      "from_year": 2004,
+      "maximum_total_variation": 0.9675000309944153,
+      "mean_total_variation": 0.030360901728272438,
+      "median_total_variation": 0.014375001192092896,
+      "p95_total_variation": 0.11312501132488251,
+      "to_year": 2005
+    },
+    {
+      "common_active_cells": 2188533,
+      "fraction_cells_change_gt_0_01": 0.5382221789664584,
+      "fraction_cells_change_gt_0_05": 0.17349201497075895,
+      "fraction_cells_change_gt_0_10": 0.05189595039234044,
+      "from_year": 2005,
+      "maximum_total_variation": 0.9612500071525574,
+      "mean_total_variation": 0.02743443101644516,
+      "median_total_variation": 0.012500004842877388,
+      "p95_total_variation": 0.10187499970197678,
+      "to_year": 2006
+    },
+    {
+      "common_active_cells": 2188531,
+      "fraction_cells_change_gt_0_01": 0.5362715903955667,
+      "fraction_cells_change_gt_0_05": 0.17398017208803532,
+      "fraction_cells_change_gt_0_10": 0.05092685458876296,
+      "from_year": 2006,
+      "maximum_total_variation": 1.0,
+      "mean_total_variation": 0.027002409100532532,
+      "median_total_variation": 0.012499997392296791,
+      "p95_total_variation": 0.10062501579523087,
+      "to_year": 2007
+    },
+    {
+      "common_active_cells": 2188532,
+      "fraction_cells_change_gt_0_01": 0.5292885824836009,
+      "fraction_cells_change_gt_0_05": 0.16129304940480652,
+      "fraction_cells_change_gt_0_10": 0.04643752067595996,
+      "from_year": 2007,
+      "maximum_total_variation": 0.9750000238418579,
+      "mean_total_variation": 0.025952886790037155,
+      "median_total_variation": 0.011875016614794731,
+      "p95_total_variation": 0.09687498211860657,
+      "to_year": 2008
+    },
+    {
+      "common_active_cells": 2188531,
+      "fraction_cells_change_gt_0_01": 0.5311434930553873,
+      "fraction_cells_change_gt_0_05": 0.16625078648646055,
+      "fraction_cells_change_gt_0_10": 0.049401630591478944,
+      "from_year": 2008,
+      "maximum_total_variation": 0.996874988079071,
+      "mean_total_variation": 0.026683930307626724,
+      "median_total_variation": 0.012499988079071045,
+      "p95_total_variation": 0.09937500208616257,
+      "to_year": 2009
+    },
+    {
+      "common_active_cells": 2188532,
+      "fraction_cells_change_gt_0_01": 0.5299689472212423,
+      "fraction_cells_change_gt_0_05": 0.1696662420289034,
+      "fraction_cells_change_gt_0_10": 0.0520627525665606,
+      "from_year": 2009,
+      "maximum_total_variation": 1.0,
+      "mean_total_variation": 0.027179108932614326,
+      "median_total_variation": 0.012499975971877575,
+      "p95_total_variation": 0.10187500715255737,
+      "to_year": 2010
+    },
+    {
+      "common_active_cells": 2188536,
+      "fraction_cells_change_gt_0_01": 0.5311696951752222,
+      "fraction_cells_change_gt_0_05": 0.17201224928445316,
+      "fraction_cells_change_gt_0_10": 0.05312912376127238,
+      "from_year": 2010,
+      "maximum_total_variation": 1.0,
+      "mean_total_variation": 0.027566079050302505,
+      "median_total_variation": 0.01249998901039362,
+      "p95_total_variation": 0.10312499105930328,
+      "to_year": 2011
+    },
+    {
+      "common_active_cells": 2188535,
+      "fraction_cells_change_gt_0_01": 0.5317470362594156,
+      "fraction_cells_change_gt_0_05": 0.16969982202706377,
+      "fraction_cells_change_gt_0_10": 0.05151482612798059,
+      "from_year": 2011,
+      "maximum_total_variation": 0.9412499666213989,
+      "mean_total_variation": 0.0269046351313591,
+      "median_total_variation": 0.012499991804361343,
+      "p95_total_variation": 0.10125000774860382,
+      "to_year": 2012
+    },
+    {
+      "common_active_cells": 2188538,
+      "fraction_cells_change_gt_0_01": 0.5306990328703454,
+      "fraction_cells_change_gt_0_05": 0.1701843879338627,
+      "fraction_cells_change_gt_0_10": 0.05333332114863895,
+      "from_year": 2012,
+      "maximum_total_variation": 0.9518750309944153,
+      "mean_total_variation": 0.02740446850657463,
+      "median_total_variation": 0.012499983422458172,
+      "p95_total_variation": 0.10312502086162567,
+      "to_year": 2013
+    },
+    {
+      "common_active_cells": 2188540,
+      "fraction_cells_change_gt_0_01": 0.5295937017372312,
+      "fraction_cells_change_gt_0_05": 0.16390378974110595,
+      "fraction_cells_change_gt_0_10": 0.04889012766501869,
+      "from_year": 2013,
+      "maximum_total_variation": 0.9750000238418579,
+      "mean_total_variation": 0.026462804526090622,
+      "median_total_variation": 0.011875016614794731,
+      "p95_total_variation": 0.09875001013278961,
+      "to_year": 2014
+    },
+    {
+      "common_active_cells": 2188541,
+      "fraction_cells_change_gt_0_01": 0.5338611431085823,
+      "fraction_cells_change_gt_0_05": 0.1660407550052752,
+      "fraction_cells_change_gt_0_10": 0.05002099572272121,
+      "from_year": 2014,
+      "maximum_total_variation": 0.936619758605957,
+      "mean_total_variation": 0.026773806661367416,
+      "median_total_variation": 0.012499993667006493,
+      "p95_total_variation": 0.10000000894069672,
+      "to_year": 2015
+    },
+    {
+      "common_active_cells": 2188541,
+      "fraction_cells_change_gt_0_01": 0.5329724231805573,
+      "fraction_cells_change_gt_0_05": 0.16528454344698135,
+      "fraction_cells_change_gt_0_10": 0.04793330351133472,
+      "from_year": 2015,
+      "maximum_total_variation": 0.9962499737739563,
+      "mean_total_variation": 0.02634882926940918,
+      "median_total_variation": 0.012499993667006493,
+      "p95_total_variation": 0.09812499582767487,
+      "to_year": 2016
+    },
+    {
+      "common_active_cells": 2188536,
+      "fraction_cells_change_gt_0_01": 0.5275412421819883,
+      "fraction_cells_change_gt_0_05": 0.15711873142593955,
+      "fraction_cells_change_gt_0_10": 0.045511245873954095,
+      "from_year": 2016,
+      "maximum_total_variation": 0.9932659864425659,
+      "mean_total_variation": 0.025675170123577118,
+      "median_total_variation": 0.011874998919665813,
+      "p95_total_variation": 0.09562499821186066,
+      "to_year": 2017
+    },
+    {
+      "common_active_cells": 2188535,
+      "fraction_cells_change_gt_0_01": 0.5290306072326922,
+      "fraction_cells_change_gt_0_05": 0.15782566876929088,
+      "fraction_cells_change_gt_0_10": 0.045591685762393565,
+      "from_year": 2017,
+      "maximum_total_variation": 1.0,
+      "mean_total_variation": 0.02571972832083702,
+      "median_total_variation": 0.011875011958181858,
+      "p95_total_variation": 0.09562500566244125,
+      "to_year": 2018
+    },
+    {
+      "common_active_cells": 2188538,
+      "fraction_cells_change_gt_0_01": 0.5287479586829198,
+      "fraction_cells_change_gt_0_05": 0.15335854346600333,
+      "fraction_cells_change_gt_0_10": 0.04509860007000107,
+      "from_year": 2018,
+      "maximum_total_variation": 1.0,
+      "mean_total_variation": 0.025813626125454903,
+      "median_total_variation": 0.011875004507601261,
+      "p95_total_variation": 0.0950000137090683,
+      "to_year": 2019
+    },
+    {
+      "common_active_cells": 2188541,
+      "fraction_cells_change_gt_0_01": 0.5315655498343417,
+      "fraction_cells_change_gt_0_05": 0.16098304761025725,
+      "fraction_cells_change_gt_0_10": 0.04638935254125922,
+      "from_year": 2019,
+      "maximum_total_variation": 0.9474999904632568,
+      "mean_total_variation": 0.02600088156759739,
+      "median_total_variation": 0.012499988079071045,
+      "p95_total_variation": 0.09687497466802597,
+      "to_year": 2020
+    },
+    {
+      "common_active_cells": 2188539,
+      "fraction_cells_change_gt_0_01": 0.5232819703007349,
+      "fraction_cells_change_gt_0_05": 0.15864876065722383,
+      "fraction_cells_change_gt_0_10": 0.04734345606818065,
+      "from_year": 2020,
+      "maximum_total_variation": 0.9862499833106995,
+      "mean_total_variation": 0.02584906294941902,
+      "median_total_variation": 0.011874975636601448,
+      "p95_total_variation": 0.09749999642372131,
+      "to_year": 2021
+    },
+    {
+      "common_active_cells": 2188530,
+      "fraction_cells_change_gt_0_01": 0.5297775218982604,
+      "fraction_cells_change_gt_0_05": 0.1703102082219572,
+      "fraction_cells_change_gt_0_10": 0.05158302604944872,
+      "from_year": 2021,
+      "maximum_total_variation": 0.9937499761581421,
+      "mean_total_variation": 0.02712925896048546,
+      "median_total_variation": 0.012499982491135597,
+      "p95_total_variation": 0.10125003010034561,
+      "to_year": 2022
+    }
+  ]
+}

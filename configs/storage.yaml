@@ -1,0 +1,14 @@
+netcdf:
+  engine: netcdf4
+  format: NETCDF4
+  compression: gzip
+  compression_level: 4
+  shuffle: true
+  checksum: fletcher32
+  target_chunk_mib: 16
+  overwrite: false
+modis_cache:
+  retain_raw_granules: until_verified_aggregate
+  delete_after_success: true
+  keep_inventory_and_checksums: true
+  partial_suffix: .partial

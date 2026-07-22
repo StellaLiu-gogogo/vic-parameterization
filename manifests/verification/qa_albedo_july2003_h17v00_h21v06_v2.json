@@ -1,0 +1,15 @@
+{
+  "actual_bytes": 4344343804,
+  "complete": true,
+  "expected_count": 74,
+  "inventory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/qa_albedo_july2003_h17v00_h21v06_v2.json",
+  "missing": [],
+  "partial": [],
+  "present_count": 74,
+  "product": "MCD15A2H",
+  "schema_version": 1,
+  "unexpected": [],
+  "verified_utc": "2026-07-22T14:39:29.703647+00:00",
+  "wrong_size": [],
+  "year": 2003
+}

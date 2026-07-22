@@ -1,0 +1,19 @@
+{
+  "doy": 185,
+  "inventory_index": 7,
+  "product": "MCD43A3_WSA",
+  "strict_class_cells": 17802,
+  "strict_range": [
+    0.01966666802763939,
+    0.46078503131866455
+  ],
+  "strict_valid_subcells": 5183383,
+  "tile": "h21v06",
+  "usable_class_cells": 18319,
+  "usable_range": [
+    0.0,
+    0.46078503131866455
+  ],
+  "usable_valid_subcells": 5338805,
+  "year": 2003
+}

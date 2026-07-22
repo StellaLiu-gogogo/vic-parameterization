@@ -1,0 +1,25 @@
+references:
+  bram_vic_support: /lustre/backup/WUR/ESG/dropp001/VIC_support
+  legacy_5min: /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min
+  marin_human: /lustre/backup/WUR/ESG/marin052
+  lisanne_vic_mpr: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr
+modis:
+  years: [2003, 2022]
+  collection: "061"
+  products:
+    land_cover:
+      short_name: MCD12Q1
+      concept_id: C2484079608-LPCLOUD
+    lai_fpar:
+      short_name: MCD15A2H
+      concept_id: C2222147000-LPCLOUD
+    albedo:
+      short_name: MCD43A3
+      concept_id: C2278860820-LPCLOUD
+    ndvi:
+      short_name: MOD13A1
+      concept_id: C2565788901-LPCLOUD
+  credentials:
+    provider: nasa_earthdata_login
+    netrc_machine: urs.earthdata.nasa.gov
+    credentials_must_not_be_stored_in_project: true

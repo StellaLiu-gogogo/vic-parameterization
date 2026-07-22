@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vic-parameter"
+version = "0.1.0"
+description = "Reproducible VIC-WUR global 5 arc-minute parameter generation"
+requires-python = ">=3.10"
+dependencies = [
+  "cartopy",
+  "netCDF4",
+  "numpy",
+  "pyproj",
+  "pyyaml",
+  "rasterio",
+  "xarray",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+vic-modis = "vic_parameter.modis.cli:main"
+vic-modis-regrid = "vic_parameter.modis.regrid_cli:main"
+vic-modis-annual = "vic_parameter.modis.annual_cli:main"
+vic-modis-continuous = "vic_parameter.modis.continuous_cli:main"
+vic-modis-by-class = "vic_parameter.modis.class_conditioned_cli:main"
+vic-modis-qa-matrix = "vic_parameter.modis.qa_matrix_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

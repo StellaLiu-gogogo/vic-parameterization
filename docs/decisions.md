@@ -1,0 +1,57 @@
+# Confirmed design decisions
+
+## 2026-07-22
+
+- Create the new project at `vic_global/vic_parameter`.
+- Existing files are immutable reference inputs.
+- Re-download MODIS 2003-2022 because the previous raw HDF inventory was
+  deleted for space.
+- Process MODIS granules in bounded tile/year batches and retain compact,
+  validated aggregates instead of a permanent full raw archive.
+- Treat MODIS sinusoidal-to-EPSG:4326 conversion as an explicit scientific
+  transformation with independent verification.
+- Do not reproduce Lisanne's MPR workflow. Locate, validate, and extract its
+  final VIC soil product as the second soil alternative.
+- Compress generated NetCDF files. Raw downloads may be removed only after the
+  aggregate derived from them is verified and its manifest is durable.
+- Keep vegetation-class-specific root parameters initially. Root refinement is
+  a recorded future extension.
+- Keep static and dynamic vegetation/albedo alternatives because VIC is run
+  with the energy balance enabled.
+- Use xarray's `netcdf4` backend initially. The existing `vic_global`
+  environment provides netCDF4 1.6.2 and passed the compressed atomic-write
+  smoke test; installing `h5netcdf` is therefore not currently necessary.
+- Use 40 by 40 aligned subcell sampling for categorical MCD12Q1 aggregation.
+  The initially proposed 20 by 20 method passed mean-fraction convergence but
+  one heterogeneous QA tile fell below the predeclared 99.5 percent dominant-
+  class agreement gate. Continuous MODIS products require their own resampling
+  and QA design and do not inherit this categorical setting.
+- Derive VIC fcanopy linearly from class-conditioned monthly NDVI as
+  `clip((NDVI - 0.1) / (0.8 - 0.1), 0.01, 1.0)`. Do not square the normalized
+  NDVI term. This choice was confirmed by the user after literature review.
+- Use daily MCD43A3 shortwave white-sky albedo with the product's own
+  mandatory-quality flag for production. Aggregate valid daily retrievals by
+  vegetation class and month. Keep the Dropper-compatible LAI-QA/eight-day
+  weighting route only as a reproducibility diagnostic. This was confirmed by
+  the user after July 2003 gates in an arid tile (h21v06) and a high-latitude
+  tile (h17v01); the legacy route had substantially lower coverage and a
+  systematic negative difference.
+- Treat MODIS sinusoidal tiles whose transformed geographic bounds have
+  `left > right` as antimeridian-crossing tiles. Reproject those tiles through
+  the full canonical longitude window and retain the geometric footprint mask.
+  Do not classify them as non-intersecting. This rule was added after the
+  otherwise numerically valid 2003 MCD12Q1 v1 mosaic left about 131,000 active
+  VIC cells uncovered in Alaska and northern Russia. The v1 files are retained
+  as rejected diagnostics; corrected production candidates use `annual_v2`.
+- Keep MCD12Q1-derived Cv at its observed annual resolution. If a VIC input
+  interface requires a monthly Cv axis, repeat each annual Cv unchanged for
+  that year's 12 months. Do not interpolate between annual maps, because that
+  would create unobserved monthly land-cover change. The user confirmed this
+  representation after clarifying the MCD12Q1 temporal resolution.
+- Build multi-year Cv NetCDFs with a bounded direct writer that reads and
+  writes one `year × vegetation class` slice at a time. The initial xarray
+  whole-expression implementation exceeded a 48 GiB Slurm cgroup during
+  duplicated calculation/write validation. That attempt published no output.
+  The streaming implementation preserves the same formulas while avoiding
+  whole-product copies in memory. Higher Slurm memory up to 500 GiB remains
+  acceptable when a scientifically appropriate algorithm genuinely needs it.

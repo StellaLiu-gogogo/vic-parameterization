@@ -1,0 +1,239 @@
+{
+  "count": 12,
+  "created_utc": "2026-07-22T14:00:57.507497+00:00",
+  "expected_bytes": 514761297,
+  "granules": [
+    {
+      "concept_id": "G2279095815-LPCLOUD",
+      "doy": 185,
+      "granule_id": "MCD15A2H.A2003185.h10v08.061.2020097124828",
+      "producer_granule_id": "MCD15A2H.A2003185.h10v08.061.2020097124828",
+      "product": "MCD15A2H",
+      "size_bytes": 12926845,
+      "tile": "h10v08",
+      "time_start": "2003-07-04T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MCD15A2H.061/MCD15A2H.A2003185.h10v08.061.2020097124828/MCD15A2H.A2003185.h10v08.061.2020097124828.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2279085650-LPCLOUD",
+      "doy": 185,
+      "granule_id": "MCD15A2H.A2003185.h17v00.061.2020097130756",
+      "producer_granule_id": "MCD15A2H.A2003185.h17v00.061.2020097130756",
+      "product": "MCD15A2H",
+      "size_bytes": 555241,
+      "tile": "h17v00",
+      "time_start": "2003-07-04T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MCD15A2H.061/MCD15A2H.A2003185.h17v00.061.2020097130756/MCD15A2H.A2003185.h17v00.061.2020097130756.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2279087034-LPCLOUD",
+      "doy": 185,
+      "granule_id": "MCD15A2H.A2003185.h18v03.061.2020097123850",
+      "producer_granule_id": "MCD15A2H.A2003185.h18v03.061.2020097123850",
+      "product": "MCD15A2H",
+      "size_bytes": 9915083,
+      "tile": "h18v03",
+      "time_start": "2003-07-04T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MCD15A2H.061/MCD15A2H.A2003185.h18v03.061.2020097123850/MCD15A2H.A2003185.h18v03.061.2020097123850.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2279089491-LPCLOUD",
+      "doy": 185,
+      "granule_id": "MCD15A2H.A2003185.h21v06.061.2020097124247",
+      "producer_granule_id": "MCD15A2H.A2003185.h21v06.061.2020097124247",
+      "product": "MCD15A2H",
+      "size_bytes": 999451,
+      "tile": "h21v06",
+      "time_start": "2003-07-04T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MCD15A2H.061/MCD15A2H.A2003185.h21v06.061.2020097124247/MCD15A2H.A2003185.h21v06.061.2020097124247.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2361477043-LPCLOUD",
+      "doy": 185,
+      "granule_id": "MCD43A3.A2003185.h10v08.061.2020109111548",
+      "producer_granule_id": "MCD43A3.A2003185.h10v08.061.2020109111548",
+      "product": "MCD43A3",
+      "size_bytes": 74297586,
+      "tile": "h10v08",
+      "time_start": "2003-06-26T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MCD43A3.061/MCD43A3.A2003185.h10v08.061.2020109111548/MCD43A3.A2003185.h10v08.061.2020109111548.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2361444538-LPCLOUD",
+      "doy": 185,
+      "granule_id": "MCD43A3.A2003185.h17v00.061.2020111193555",
+      "producer_granule_id": "MCD43A3.A2003185.h17v00.061.2020111193555",
+      "product": "MCD43A3",
+      "size_bytes": 36730044,
+      "tile": "h17v00",
+      "time_start": "2003-06-26T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MCD43A3.061/MCD43A3.A2003185.h17v00.061.2020111193555/MCD43A3.A2003185.h17v00.061.2020111193555.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2361411411-LPCLOUD",
+      "doy": 185,
+      "granule_id": "MCD43A3.A2003185.h18v03.061.2020109102732",
+      "producer_granule_id": "MCD43A3.A2003185.h18v03.061.2020109102732",
+      "product": "MCD43A3",
+      "size_bytes": 96934874,
+      "tile": "h18v03",
+      "time_start": "2003-06-26T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MCD43A3.061/MCD43A3.A2003185.h18v03.061.2020109102732/MCD43A3.A2003185.h18v03.061.2020109102732.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2361423338-LPCLOUD",
+      "doy": 185,
+      "granule_id": "MCD43A3.A2003185.h21v06.061.2020109144242",
+      "producer_granule_id": "MCD43A3.A2003185.h21v06.061.2020109144242",
+      "product": "MCD43A3",
+      "size_bytes": 97409040,
+      "tile": "h21v06",
+      "time_start": "2003-06-26T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MCD43A3.061/MCD43A3.A2003185.h21v06.061.2020109144242/MCD43A3.A2003185.h21v06.061.2020109144242.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2596440674-LPCLOUD",
+      "doy": 177,
+      "granule_id": "MOD13A1.A2003177.h10v08.061.2020096212412",
+      "producer_granule_id": "MOD13A1.A2003177.h10v08.061.2020096212412",
+      "product": "MOD13A1",
+      "size_bytes": 60298363,
+      "tile": "h10v08",
+      "time_start": "2003-06-26T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD13A1.061/MOD13A1.A2003177.h10v08.061.2020096212412/MOD13A1.A2003177.h10v08.061.2020096212412.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2596444622-LPCLOUD",
+      "doy": 177,
+      "granule_id": "MOD13A1.A2003177.h17v00.061.2020097003819",
+      "producer_granule_id": "MOD13A1.A2003177.h17v00.061.2020097003819",
+      "product": "MOD13A1",
+      "size_bytes": 20033044,
+      "tile": "h17v00",
+      "time_start": "2003-06-26T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD13A1.061/MOD13A1.A2003177.h17v00.061.2020097003819/MOD13A1.A2003177.h17v00.061.2020097003819.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2596440036-LPCLOUD",
+      "doy": 177,
+      "granule_id": "MOD13A1.A2003177.h18v03.061.2020096214906",
+      "producer_granule_id": "MOD13A1.A2003177.h18v03.061.2020096214906",
+      "product": "MOD13A1",
+      "size_bytes": 41118125,
+      "tile": "h18v03",
+      "time_start": "2003-06-26T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD13A1.061/MOD13A1.A2003177.h18v03.061.2020096214906/MOD13A1.A2003177.h18v03.061.2020096214906.hdf",
+      "year": 2003
+    },
+    {
+      "concept_id": "G2596440001-LPCLOUD",
+      "doy": 177,
+      "granule_id": "MOD13A1.A2003177.h21v06.061.2020096223424",
+      "producer_granule_id": "MOD13A1.A2003177.h21v06.061.2020096223424",
+      "product": "MOD13A1",
+      "size_bytes": 63543601,
+      "tile": "h21v06",
+      "time_start": "2003-06-26T00:00:00.000Z",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD13A1.061/MOD13A1.A2003177.h21v06.061.2020096223424/MOD13A1.A2003177.h21v06.061.2020096223424.hdf",
+      "year": 2003
+    }
+  ],
+  "requests": [
+    {
+      "nominal_date": "2003-07-04",
+      "producer_granule_id": "MCD15A2H.A2003185.h18v03.061.2020097123850",
+      "product": "MCD15A2H",
+      "sample": "midlatitude_summer",
+      "tile": "h18v03"
+    },
+    {
+      "nominal_date": "2003-07-04",
+      "producer_granule_id": "MCD43A3.A2003185.h18v03.061.2020109102732",
+      "product": "MCD43A3",
+      "sample": "midlatitude_summer",
+      "tile": "h18v03"
+    },
+    {
+      "nominal_date": "2003-06-26",
+      "producer_granule_id": "MOD13A1.A2003177.h18v03.061.2020096214906",
+      "product": "MOD13A1",
+      "sample": "midlatitude_summer",
+      "tile": "h18v03"
+    },
+    {
+      "nominal_date": "2003-07-04",
+      "producer_granule_id": "MCD15A2H.A2003185.h10v08.061.2020097124828",
+      "product": "MCD15A2H",
+      "sample": "tropical",
+      "tile": "h10v08"
+    },
+    {
+      "nominal_date": "2003-07-04",
+      "producer_granule_id": "MCD43A3.A2003185.h10v08.061.2020109111548",
+      "product": "MCD43A3",
+      "sample": "tropical",
+      "tile": "h10v08"
+    },
+    {
+      "nominal_date": "2003-06-26",
+      "producer_granule_id": "MOD13A1.A2003177.h10v08.061.2020096212412",
+      "product": "MOD13A1",
+      "sample": "tropical",
+      "tile": "h10v08"
+    },
+    {
+      "nominal_date": "2003-07-04",
+      "producer_granule_id": "MCD15A2H.A2003185.h21v06.061.2020097124247",
+      "product": "MCD15A2H",
+      "sample": "arid",
+      "tile": "h21v06"
+    },
+    {
+      "nominal_date": "2003-07-04",
+      "producer_granule_id": "MCD43A3.A2003185.h21v06.061.2020109144242",
+      "product": "MCD43A3",
+      "sample": "arid",
+      "tile": "h21v06"
+    },
+    {
+      "nominal_date": "2003-06-26",
+      "producer_granule_id": "MOD13A1.A2003177.h21v06.061.2020096223424",
+      "product": "MOD13A1",
+      "sample": "arid",
+      "tile": "h21v06"
+    },
+    {
+      "nominal_date": "2003-07-04",
+      "producer_granule_id": "MCD15A2H.A2003185.h17v00.061.2020097130756",
+      "product": "MCD15A2H",
+      "sample": "high_latitude",
+      "tile": "h17v00"
+    },
+    {
+      "nominal_date": "2003-07-04",
+      "producer_granule_id": "MCD43A3.A2003185.h17v00.061.2020111193555",
+      "product": "MCD43A3",
+      "sample": "high_latitude",
+      "tile": "h17v00"
+    },
+    {
+      "nominal_date": "2003-06-26",
+      "producer_granule_id": "MOD13A1.A2003177.h17v00.061.2020097003819",
+      "product": "MOD13A1",
+      "sample": "high_latitude",
+      "tile": "h17v00"
+    }
+  ],
+  "schema_version": 1,
+  "source_config": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/configs/modis_continuous_qa_samples.yml"
+}

@@ -1,0 +1,14 @@
+name: vic_global_5min_nogl
+resolution_degrees: 0.08333333333333333
+longitude:
+  minimum_edge: -180.0
+  maximum_edge: 180.0
+  count: 4320
+latitude:
+  minimum_edge: -56.0
+  maximum_edge: 84.0
+  count: 1680
+  storage_order: south_to_north
+cell_reference: center
+greenland_policy: masked_as_inactive
+crs: EPSG:4326
