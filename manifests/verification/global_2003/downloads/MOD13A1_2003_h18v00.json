@@ -1,0 +1,17 @@
+{
+  "actual_bytes": 71055760,
+  "complete": true,
+  "expected_count": 18,
+  "inventory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/production/global_2003/by_tile/MOD13A1/MOD13A1_2003_h18v00_inventory.json",
+  "missing": [],
+  "partial": [],
+  "present_count": 18,
+  "products": [
+    "MOD13A1"
+  ],
+  "schema_version": 1,
+  "unexpected": [],
+  "verified_utc": "2026-07-23T10:57:21.083946+00:00",
+  "wrong_size": [],
+  "year": 2003
+}

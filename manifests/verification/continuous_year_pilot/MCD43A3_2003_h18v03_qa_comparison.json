@@ -1,0 +1,138 @@
+{
+  "months": [
+    {
+      "common_finite_cells": 7238,
+      "common_mean_absolute_difference": 0.04711303487420082,
+      "common_mean_signed_difference": -0.010846314020454884,
+      "common_p95_absolute_difference": 0.14279026091098784,
+      "month": 1,
+      "strict_finite_cells": 7238,
+      "usable_finite_cells": 79885,
+      "usable_only_cells": 72647,
+      "usable_only_fraction_of_usable": 0.9093947549602553
+    },
+    {
+      "common_finite_cells": 65648,
+      "common_mean_absolute_difference": 0.020504873245954514,
+      "common_mean_signed_difference": 0.00520306034013629,
+      "common_p95_absolute_difference": 0.07353395894169797,
+      "month": 2,
+      "strict_finite_cells": 65648,
+      "usable_finite_cells": 83548,
+      "usable_only_cells": 17900,
+      "usable_only_fraction_of_usable": 0.21424809690237948
+    },
+    {
+      "common_finite_cells": 76433,
+      "common_mean_absolute_difference": 0.009663908742368221,
+      "common_mean_signed_difference": 0.005253179930150509,
+      "common_p95_absolute_difference": 0.04044961035251611,
+      "month": 3,
+      "strict_finite_cells": 76433,
+      "usable_finite_cells": 83475,
+      "usable_only_cells": 7042,
+      "usable_only_fraction_of_usable": 0.08436058700209643
+    },
+    {
+      "common_finite_cells": 76862,
+      "common_mean_absolute_difference": 0.003393719205632806,
+      "common_mean_signed_difference": -0.000866153568495065,
+      "common_p95_absolute_difference": 0.013592264428734778,
+      "month": 4,
+      "strict_finite_cells": 76862,
+      "usable_finite_cells": 84022,
+      "usable_only_cells": 7160,
+      "usable_only_fraction_of_usable": 0.08521577682035657
+    },
+    {
+      "common_finite_cells": 72169,
+      "common_mean_absolute_difference": 0.006563992239534855,
+      "common_mean_signed_difference": -0.00312009803019464,
+      "common_p95_absolute_difference": 0.020087622106075287,
+      "month": 5,
+      "strict_finite_cells": 72169,
+      "usable_finite_cells": 84090,
+      "usable_only_cells": 11921,
+      "usable_only_fraction_of_usable": 0.14176477583541444
+    },
+    {
+      "common_finite_cells": 75573,
+      "common_mean_absolute_difference": 0.00371058052405715,
+      "common_mean_signed_difference": -0.0011139654088765383,
+      "common_p95_absolute_difference": 0.012772706151008565,
+      "month": 6,
+      "strict_finite_cells": 75573,
+      "usable_finite_cells": 84074,
+      "usable_only_cells": 8501,
+      "usable_only_fraction_of_usable": 0.10111330494564312
+    },
+    {
+      "common_finite_cells": 82008,
+      "common_mean_absolute_difference": 0.002869491232559085,
+      "common_mean_signed_difference": -0.0007982986862771213,
+      "common_p95_absolute_difference": 0.01062088645994663,
+      "month": 7,
+      "strict_finite_cells": 82008,
+      "usable_finite_cells": 84156,
+      "usable_only_cells": 2148,
+      "usable_only_fraction_of_usable": 0.025524026807357766
+    },
+    {
+      "common_finite_cells": 77881,
+      "common_mean_absolute_difference": 0.0025110633578151464,
+      "common_mean_signed_difference": -0.0018138799350708723,
+      "common_p95_absolute_difference": 0.00819607824087143,
+      "month": 8,
+      "strict_finite_cells": 77881,
+      "usable_finite_cells": 84140,
+      "usable_only_cells": 6259,
+      "usable_only_fraction_of_usable": 0.07438792488709293
+    },
+    {
+      "common_finite_cells": 76085,
+      "common_mean_absolute_difference": 0.002578180516138673,
+      "common_mean_signed_difference": -0.0007739673019386828,
+      "common_p95_absolute_difference": 0.008985572308301926,
+      "month": 9,
+      "strict_finite_cells": 76085,
+      "usable_finite_cells": 84125,
+      "usable_only_cells": 8040,
+      "usable_only_fraction_of_usable": 0.09557206537890045
+    },
+    {
+      "common_finite_cells": 72696,
+      "common_mean_absolute_difference": 0.0034340969286859035,
+      "common_mean_signed_difference": 0.000134223053464666,
+      "common_p95_absolute_difference": 0.011510759592056274,
+      "month": 10,
+      "strict_finite_cells": 72696,
+      "usable_finite_cells": 84105,
+      "usable_only_cells": 11409,
+      "usable_only_fraction_of_usable": 0.1356518637417514
+    },
+    {
+      "common_finite_cells": 43209,
+      "common_mean_absolute_difference": 0.007298319600522518,
+      "common_mean_signed_difference": 0.00025368499336764216,
+      "common_p95_absolute_difference": 0.023732069134712208,
+      "month": 11,
+      "strict_finite_cells": 43209,
+      "usable_finite_cells": 83894,
+      "usable_only_cells": 40685,
+      "usable_only_fraction_of_usable": 0.48495720790521374
+    },
+    {
+      "common_finite_cells": 19871,
+      "common_mean_absolute_difference": 0.011183707974851131,
+      "common_mean_signed_difference": 0.0064363740384578705,
+      "common_p95_absolute_difference": 0.039641521871089935,
+      "month": 12,
+      "strict_finite_cells": 19871,
+      "usable_finite_cells": 64002,
+      "usable_only_cells": 44131,
+      "usable_only_fraction_of_usable": 0.6895253273335208
+    }
+  ],
+  "source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/continuous_year_pilot/MCD43A3_2003_h18v03_monthly.nc",
+  "variable": "albedo_wsa"
+}

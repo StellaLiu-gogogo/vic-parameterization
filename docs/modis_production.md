@@ -70,8 +70,28 @@ from 0.046 to 0.157 and usable from 0.093 to 0.157. These denominators include
 all 16 classes across the tile, including class-cell combinations that are not
 present, so they are comparative diagnostics rather than land-only coverage.
 
+Across all months, usable QA adds 176,768 LAI class-cells and 91,802 NDVI
+class-cells relative to strict QA, predominantly in winter. Where both tiers
+are finite, their weighted mean absolute differences are 0.337 for LAI and
+0.00919 for NDVI. Linear monthly fcanopy has also been produced for both tiers.
+Of usable fcanopy values, 0.757% clip to 0.01 and 7.244% clip to 1.0.
+
 The zero strict-LAI winter month is expected retrieval behavior and shows why
 the production QA tier cannot be selected from summer scenes alone. No final
-LAI or NDVI tier is fixed until the seasonal maps and class-specific support
-are reviewed. MCD43A3 download and the corresponding full-year aggregation are
-still in progress.
+LAI, NDVI, or albedo tier is fixed until global coverage diagnostics are
+reviewed. The 2003 albedo pilot has completed monthly aggregation and passed
+physical-range QA.
+
+## Long-term tile and global benchmark status
+
+Tile `h18v03` now has validated 2003-2022 dynamic (240-month) and static
+(12-month support-weighted climatology) LAI, NDVI, and linear fcanopy products.
+The corresponding 2004-2022 albedo raw archive is downloading.
+
+The global 2003 LAI/NDVI inventories cover 288 tiles. LAI contains 13,136
+granules (50.05 GiB) and NDVI contains 6,580 granules (186.68 GiB). Sixteen
+`v00/v01` high-latitude tiles lack some polar-winter acquisitions in both
+products; these are documented source gaps rather than download failures.
+There are no empty tiles, unexpected acquisition days, or duplicate
+acquisitions. Download job `41626830` verifies each of 576 product-tile
+batches independently.

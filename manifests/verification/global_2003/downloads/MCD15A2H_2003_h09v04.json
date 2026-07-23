@@ -1,0 +1,17 @@
+{
+  "actual_bytes": 386474136,
+  "complete": true,
+  "expected_count": 46,
+  "inventory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/production/global_2003/by_tile/MCD15A2H/MCD15A2H_2003_h09v04_inventory.json",
+  "missing": [],
+  "partial": [],
+  "present_count": 46,
+  "products": [
+    "MCD15A2H"
+  ],
+  "schema_version": 1,
+  "unexpected": [],
+  "verified_utc": "2026-07-23T10:27:42.693747+00:00",
+  "wrong_size": [],
+  "year": 2003
+}

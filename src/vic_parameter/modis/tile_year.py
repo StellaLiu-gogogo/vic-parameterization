@@ -35,6 +35,7 @@ def aggregate_tile_year_monthly(
     product: str,
     year: int,
     oversample: int = 20,
+    allowed_missing_doys: set[int] | None = None,
 ) -> xr.Dataset:
     """Process each HDF once and accumulate strict/usable calendar months."""
     if product not in PRODUCT_KEYS:
@@ -46,10 +47,16 @@ def aggregate_tile_year_monthly(
         for item in monthly_contributions(product, year, month):
             expected_doys.add(item.doy)
             month_lookup.setdefault(item.doy, []).append((month - 1, item.overlap_days))
-    if set(paths) != expected_doys:
+    allowed_missing_doys = set() if allowed_missing_doys is None else set(allowed_missing_doys)
+    unknown_allowed = allowed_missing_doys - expected_doys
+    if unknown_allowed:
+        raise ValueError(f"Allowed missing DOYs are not expected acquisitions: {sorted(unknown_allowed)}")
+    required_doys = expected_doys - allowed_missing_doys
+    if set(paths) != required_doys:
         raise ValueError(
-            f"Unexpected DOYs for {product} {year}: missing={sorted(expected_doys-set(paths))}, "
-            f"extra={sorted(set(paths)-expected_doys)}"
+            f"Unexpected DOYs for {product} {year}: missing={sorted(required_doys-set(paths))}, "
+            f"extra={sorted(set(paths)-required_doys)}, "
+            f"allowed_missing={sorted(allowed_missing_doys)}"
         )
     product_key = PRODUCT_KEYS[product]
     variable = CONTINUOUS_PRODUCTS[product_key].output_name
@@ -109,6 +116,7 @@ def aggregate_tile_year_monthly(
             "product": product,
             "year": year,
             "source_observations": len(files),
+            "allowed_missing_doys": ",".join(str(doy) for doy in sorted(allowed_missing_doys)),
             "temporal_weighting": "calendar overlap days * valid subcell count",
             "qa_tiers": "strict and usable retained for production-tier decision",
             "oversample": oversample,

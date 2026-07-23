@@ -55,3 +55,10 @@
   The streaming implementation preserves the same formulas while avoiding
   whole-product copies in memory. Higher Slurm memory up to 500 GiB remains
   acceptable when a scientifically appropriate algorithm genuinely needs it.
+- Allow raw MODIS files to remain concurrently cached up to a project soft
+  limit of 10 TB. Continue to produce deletion-candidate manifests, but never
+  delete raw inputs automatically.
+- Gate global continuous-vegetation production with a full 2003 benchmark:
+  download and aggregate all 288 tiles, build support-weighted mosaics, and
+  validate antimeridian behavior, seams, coverage, and high-latitude missing
+  observations before expanding globally through 2022.

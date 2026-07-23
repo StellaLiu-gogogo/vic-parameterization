@@ -1,0 +1,489 @@
+{
+  "months": [
+    {
+      "calendar_days": 31,
+      "month": 1,
+      "strict": {
+        "expected_temporal_days": 31,
+        "finite_cells": 7238,
+        "finite_fraction": 0.015577651515151515,
+        "full_temporal_coverage_cells": 0,
+        "maximum": 0.7473333477973938,
+        "mean_valid_temporal_days": 5.729068756103516,
+        "minimum": 0.015000000596046448,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 7238,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 31,
+        "finite_cells": 79885,
+        "finite_fraction": 0.17192880509641872,
+        "full_temporal_coverage_cells": 21614,
+        "maximum": 0.8530000448226929,
+        "mean_valid_temporal_days": 22.560518264770508,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 79885,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 28,
+      "month": 2,
+      "strict": {
+        "expected_temporal_days": 28,
+        "finite_cells": 65648,
+        "finite_fraction": 0.1412878787878788,
+        "full_temporal_coverage_cells": 534,
+        "maximum": 0.831000030040741,
+        "mean_valid_temporal_days": 16.09715461730957,
+        "minimum": 0.00800000037997961,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 65648,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 28,
+        "finite_cells": 83548,
+        "finite_fraction": 0.17981232782369147,
+        "full_temporal_coverage_cells": 54722,
+        "maximum": 0.8435385227203369,
+        "mean_valid_temporal_days": 26.418094635009766,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 83548,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 31,
+      "month": 3,
+      "strict": {
+        "expected_temporal_days": 31,
+        "finite_cells": 76433,
+        "finite_fraction": 0.1644993973829201,
+        "full_temporal_coverage_cells": 3614,
+        "maximum": 0.8080000281333923,
+        "mean_valid_temporal_days": 21.752241134643555,
+        "minimum": 0.004000000189989805,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 76433,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 31,
+        "finite_cells": 83475,
+        "finite_fraction": 0.17965521694214875,
+        "full_temporal_coverage_cells": 67982,
+        "maximum": 0.8278571963310242,
+        "mean_valid_temporal_days": 29.94171905517578,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 83475,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 30,
+      "month": 4,
+      "strict": {
+        "expected_temporal_days": 30,
+        "finite_cells": 76862,
+        "finite_fraction": 0.16542269283746555,
+        "full_temporal_coverage_cells": 25124,
+        "maximum": 0.7856667041778564,
+        "mean_valid_temporal_days": 25.126083374023438,
+        "minimum": 0.004000000189989805,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 76862,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 30,
+        "finite_cells": 84022,
+        "finite_fraction": 0.18083247245179063,
+        "full_temporal_coverage_cells": 79387,
+        "maximum": 0.7311920523643494,
+        "mean_valid_temporal_days": 29.735450744628906,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 84022,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 31,
+      "month": 5,
+      "strict": {
+        "expected_temporal_days": 31,
+        "finite_cells": 72169,
+        "finite_fraction": 0.15532240013774104,
+        "full_temporal_coverage_cells": 4441,
+        "maximum": 0.7151256203651428,
+        "mean_valid_temporal_days": 16.72191619873047,
+        "minimum": 0.0020000000949949026,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 72169,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 31,
+        "finite_cells": 84090,
+        "finite_fraction": 0.18097882231404958,
+        "full_temporal_coverage_cells": 68474,
+        "maximum": 0.725600004196167,
+        "mean_valid_temporal_days": 29.983945846557617,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 84090,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 30,
+      "month": 6,
+      "strict": {
+        "expected_temporal_days": 30,
+        "finite_cells": 75573,
+        "finite_fraction": 0.1626485020661157,
+        "full_temporal_coverage_cells": 11940,
+        "maximum": 0.5812000036239624,
+        "mean_valid_temporal_days": 18.96318817138672,
+        "minimum": 0.0010000000474974513,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 75573,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 30,
+        "finite_cells": 84074,
+        "finite_fraction": 0.1809443870523416,
+        "full_temporal_coverage_cells": 78684,
+        "maximum": 0.6112592816352844,
+        "mean_valid_temporal_days": 29.574220657348633,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 84074,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 31,
+      "month": 7,
+      "strict": {
+        "expected_temporal_days": 31,
+        "finite_cells": 82008,
+        "finite_fraction": 0.17649793388429752,
+        "full_temporal_coverage_cells": 10862,
+        "maximum": 0.24470701813697815,
+        "mean_valid_temporal_days": 20.572420120239258,
+        "minimum": 0.0020000000949949026,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 82008,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 31,
+        "finite_cells": 84156,
+        "finite_fraction": 0.18112086776859504,
+        "full_temporal_coverage_cells": 75508,
+        "maximum": 0.5870958566665649,
+        "mean_valid_temporal_days": 30.64532470703125,
+        "minimum": 0.0026875000912696123,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 84156,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 31,
+      "month": 8,
+      "strict": {
+        "expected_temporal_days": 31,
+        "finite_cells": 77881,
+        "finite_fraction": 0.16761578856749312,
+        "full_temporal_coverage_cells": 21988,
+        "maximum": 0.3430146872997284,
+        "mean_valid_temporal_days": 23.839588165283203,
+        "minimum": 0.003000000026077032,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 77881,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 31,
+        "finite_cells": 84140,
+        "finite_fraction": 0.18108643250688705,
+        "full_temporal_coverage_cells": 78636,
+        "maximum": 0.3421374261379242,
+        "mean_valid_temporal_days": 30.66763687133789,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 84140,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 30,
+      "month": 9,
+      "strict": {
+        "expected_temporal_days": 30,
+        "finite_cells": 76085,
+        "finite_fraction": 0.16375043044077134,
+        "full_temporal_coverage_cells": 13100,
+        "maximum": 0.332776814699173,
+        "mean_valid_temporal_days": 21.899795532226562,
+        "minimum": 0.003000000026077032,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 76085,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 30,
+        "finite_cells": 84125,
+        "finite_fraction": 0.1810541494490358,
+        "full_temporal_coverage_cells": 78743,
+        "maximum": 0.3787271976470947,
+        "mean_valid_temporal_days": 29.655595779418945,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 84125,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 31,
+      "month": 10,
+      "strict": {
+        "expected_temporal_days": 31,
+        "finite_cells": 72696,
+        "finite_fraction": 0.15645661157024793,
+        "full_temporal_coverage_cells": 10298,
+        "maximum": 0.6914117932319641,
+        "mean_valid_temporal_days": 20.785146713256836,
+        "minimum": 0.003000000026077032,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 72696,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 31,
+        "finite_cells": 84105,
+        "finite_fraction": 0.18101110537190082,
+        "full_temporal_coverage_cells": 72108,
+        "maximum": 0.6910784840583801,
+        "mean_valid_temporal_days": 30.447677612304688,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 84105,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 30,
+      "month": 11,
+      "strict": {
+        "expected_temporal_days": 30,
+        "finite_cells": 43209,
+        "finite_fraction": 0.092994576446281,
+        "full_temporal_coverage_cells": 5,
+        "maximum": 0.6967782974243164,
+        "mean_valid_temporal_days": 8.545534133911133,
+        "minimum": 0.01100000087171793,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 43209,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 30,
+        "finite_cells": 83894,
+        "finite_fraction": 0.18055699035812672,
+        "full_temporal_coverage_cells": 25567,
+        "maximum": 0.6856111288070679,
+        "mean_valid_temporal_days": 24.954538345336914,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 83894,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "calendar_days": 31,
+      "month": 12,
+      "strict": {
+        "expected_temporal_days": 31,
+        "finite_cells": 19871,
+        "finite_fraction": 0.042766442837465564,
+        "full_temporal_coverage_cells": 0,
+        "maximum": 0.531000018119812,
+        "mean_valid_temporal_days": 10.21347713470459,
+        "minimum": 0.01900000125169754,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 19871,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "expected_temporal_days": 31,
+        "finite_cells": 64002,
+        "finite_fraction": 0.1377453512396694,
+        "full_temporal_coverage_cells": 21293,
+        "maximum": 0.7930000424385071,
+        "mean_valid_temporal_days": 24.3198184967041,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "supported_cells": 64002,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    }
+  ],
+  "oversample": 20,
+  "product": "MCD43A3",
+  "source_files": 365,
+  "tile": "h18v03",
+  "year": 2003
+}

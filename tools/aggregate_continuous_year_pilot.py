@@ -29,6 +29,7 @@ def main() -> int:
     parser.add_argument("--map-dir", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--oversample", type=int, default=20)
+    parser.add_argument("--allow-missing-doy", type=int, action="append", default=[])
     args = parser.parse_args()
     if args.output.exists() or args.report.exists() or args.map_dir.exists():
         raise FileExistsError("Refusing to overwrite pilot output/report/map directory")
@@ -39,6 +40,7 @@ def main() -> int:
     dataset = aggregate_tile_year_monthly(
         files, land_cover[0], product=args.product, year=args.year,
         oversample=args.oversample,
+        allowed_missing_doys=set(args.allow_missing_doy),
     )
     variable = CONTINUOUS_PRODUCTS[PRODUCT_KEYS[args.product]].output_name
     physics_variable = {
@@ -77,6 +79,7 @@ def main() -> int:
     report = {
         "product": args.product, "year": args.year, "tile": args.tile,
         "source_files": len(files), "oversample": args.oversample,
+        "allowed_missing_doys": sorted(set(args.allow_missing_doy)),
         "months": reports,
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
