@@ -1,0 +1,28 @@
+{
+  "active_domain_cells": 2188551,
+  "coverage": {
+    "strict": {
+      "cells_with_all_12_months": 946362,
+      "cells_with_any_month": 2148747,
+      "cells_with_zero_months": 39804,
+      "fraction_with_all_12_months": 0.43241487175761495,
+      "fraction_with_any_month": 0.9818126239690096,
+      "fraction_with_zero_months": 0.018187376030990368,
+      "mean_supported_months": 9.071918360595664
+    },
+    "usable": {
+      "cells_with_all_12_months": 1134845,
+      "cells_with_any_month": 2164084,
+      "cells_with_zero_months": 24467,
+      "fraction_with_all_12_months": 0.5185371508363296,
+      "fraction_with_any_month": 0.9888204570055713,
+      "fraction_with_zero_months": 0.011179542994428734,
+      "mean_supported_months": 9.716062819646423
+    }
+  },
+  "diagnostic": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_2003/qa/MOD13A1_2003_global_qa.nc",
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+  "product": "MOD13A1",
+  "schema_version": 1,
+  "year": 2003
+}

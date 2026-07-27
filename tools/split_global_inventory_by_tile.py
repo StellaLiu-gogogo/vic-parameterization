@@ -14,8 +14,6 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--tile-list", type=Path, required=True)
     args = parser.parse_args()
-    if args.tile_list.exists():
-        raise FileExistsError(f"Refusing to overwrite: {args.tile_list}")
     documents = [json.loads(path.read_text()) for path in args.inventory]
     tiles = sorted(set(documents[0]["tiles"]))
     if len(tiles) != 288:
@@ -42,7 +40,7 @@ def main() -> int:
                 "schema_version": 1,
                 "created_utc": document["created_utc"],
                 "source": document["source"],
-                "purpose": "global 2003 tile download and verification",
+                "purpose": "global tile-year download and verification",
                 "parent_inventory": str(
                     args.inventory[[d["product"] for d in documents].index(product)].resolve()
                 ),
@@ -60,10 +58,15 @@ def main() -> int:
             temporary.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
             temporary.replace(destination)
             created += 1
-    args.tile_list.parent.mkdir(parents=True, exist_ok=True)
-    temporary = args.tile_list.with_suffix(args.tile_list.suffix + ".partial")
-    temporary.write_text("\n".join(tiles) + "\n")
-    temporary.replace(args.tile_list)
+    expected_tile_text = "\n".join(tiles) + "\n"
+    if args.tile_list.exists():
+        if args.tile_list.read_text() != expected_tile_text:
+            raise ValueError("Existing tile list differs from inventory tile set")
+    else:
+        args.tile_list.parent.mkdir(parents=True, exist_ok=True)
+        temporary = args.tile_list.with_suffix(args.tile_list.suffix + ".partial")
+        temporary.write_text(expected_tile_text)
+        temporary.replace(args.tile_list)
     print(json.dumps({"tiles": len(tiles), "inventories": created}))
     return 0
 

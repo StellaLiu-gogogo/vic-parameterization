@@ -1,0 +1,39 @@
+{
+  "grid": {
+    "lat_cells": 1680,
+    "lat_edges": [
+      -56.0,
+      84.0
+    ],
+    "lon_cells": 4320,
+    "lon_edges": [
+      -180.0,
+      180.0
+    ],
+    "resolution_degrees": 0.08333333333333333
+  },
+  "mosaic_weighting": "sum(mean * weighted_subcell_days) / sum(weighted_subcell_days)",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_2003/mosaic/MOD13A1_2003_global_monthly.nc",
+  "product": "MOD13A1",
+  "schema_version": 1,
+  "stats": {
+    "strict": {
+      "maximum": 0.9991000294685364,
+      "maximum_tile_contributions": 2,
+      "minimum": -0.20000001788139343,
+      "overlap_class_cells": 396480,
+      "supported_class_cells": 56083276
+    },
+    "usable": {
+      "maximum": 0.9991000294685364,
+      "maximum_tile_contributions": 2,
+      "minimum": -0.20000001788139343,
+      "overlap_class_cells": 427905,
+      "supported_class_cells": 60360784
+    }
+  },
+  "tile_count": 288,
+  "tiles_file": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/production/global_2003/tiles.txt",
+  "variable": "ndvi",
+  "year": 2003
+}

@@ -1,0 +1,28 @@
+{
+  "active_domain_cells": 2188551,
+  "coverage": {
+    "strict": {
+      "cells_with_all_12_months": 878235,
+      "cells_with_any_month": 1941587,
+      "cells_with_zero_months": 246964,
+      "fraction_with_all_12_months": 0.4012860563907352,
+      "fraction_with_any_month": 0.8871563879480077,
+      "fraction_with_zero_months": 0.11284361205199239,
+      "mean_supported_months": 8.320544049464692
+    },
+    "usable": {
+      "cells_with_all_12_months": 1176479,
+      "cells_with_any_month": 1944755,
+      "cells_with_zero_months": 243796,
+      "fraction_with_all_12_months": 0.5375606965521936,
+      "fraction_with_any_month": 0.8886039210418217,
+      "fraction_with_zero_months": 0.11139607895817827,
+      "mean_supported_months": 9.021778336442697
+    }
+  },
+  "diagnostic": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_2003/qa/MCD15A2H_2003_global_qa.nc",
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+  "product": "MCD15A2H",
+  "schema_version": 1,
+  "year": 2003
+}

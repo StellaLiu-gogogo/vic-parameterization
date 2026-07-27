@@ -1,0 +1,56 @@
+{
+  "coverage": {
+    "strict": {
+      "cells_with_all_12_months": 946919,
+      "cells_with_any_month": 2176192,
+      "cells_with_overlapping_tile_contributions": 25267,
+      "maximum_tile_contributions": 2
+    },
+    "usable": {
+      "cells_with_all_12_months": 1135838,
+      "cells_with_any_month": 2198852,
+      "cells_with_overlapping_tile_contributions": 25585,
+      "maximum_tile_contributions": 2
+    }
+  },
+  "diagnostic_output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_2003/qa/MOD13A1_2003_global_qa.nc",
+  "input": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_2003/mosaic/MOD13A1_2003_global_monthly.nc",
+  "month_supported_cells": {
+    "strict": [
+      1150047,
+      1202714,
+      1344225,
+      1587052,
+      1837198,
+      2062365,
+      2085062,
+      2084956,
+      2092751,
+      1835629,
+      1390675,
+      1290703
+    ],
+    "usable": [
+      1330117,
+      1423454,
+      1548857,
+      1691309,
+      1929037,
+      2141022,
+      2152143,
+      2145155,
+      2143450,
+      1926831,
+      1564557,
+      1425487
+    ]
+  },
+  "product": "MOD13A1",
+  "schema_version": 1,
+  "usable_gain": {
+    "cells": 728333,
+    "maximum_additional_months": 12,
+    "negative_cells": 0
+  },
+  "year": 2003
+}

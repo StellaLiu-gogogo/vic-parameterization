@@ -1,0 +1,56 @@
+{
+  "coverage": {
+    "strict": {
+      "cells_with_all_12_months": 35,
+      "cells_with_any_month": 69,
+      "cells_with_overlapping_tile_contributions": 0,
+      "maximum_tile_contributions": 1
+    },
+    "usable": {
+      "cells_with_all_12_months": 60,
+      "cells_with_any_month": 70,
+      "cells_with_overlapping_tile_contributions": 0,
+      "maximum_tile_contributions": 1
+    }
+  },
+  "diagnostic_output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_2003/smoke/MCD15A2H_2003_dateline_smoke_south_qa.nc",
+  "input": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_2003/smoke/MCD15A2H_2003_dateline_smoke_south.nc",
+  "month_supported_cells": {
+    "strict": [
+      53,
+      55,
+      57,
+      52,
+      53,
+      49,
+      54,
+      59,
+      59,
+      59,
+      62,
+      54
+    ],
+    "usable": [
+      68,
+      68,
+      69,
+      68,
+      66,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69
+    ]
+  },
+  "product": "MCD15A2H",
+  "schema_version": 1,
+  "usable_gain": {
+    "cells": 34,
+    "maximum_additional_months": 10,
+    "negative_cells": 0
+  },
+  "year": 2003
+}

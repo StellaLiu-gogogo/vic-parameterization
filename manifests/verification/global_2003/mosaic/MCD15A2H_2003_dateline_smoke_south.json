@@ -1,0 +1,39 @@
+{
+  "grid": {
+    "lat_cells": 12,
+    "lat_edges": [
+      -18.0,
+      -17.0
+    ],
+    "lon_cells": 4320,
+    "lon_edges": [
+      -180.0,
+      180.0
+    ],
+    "resolution_degrees": 0.08333333333333333
+  },
+  "mosaic_weighting": "sum(mean * weighted_subcell_days) / sum(weighted_subcell_days)",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_2003/smoke/MCD15A2H_2003_dateline_smoke_south.nc",
+  "product": "MCD15A2H",
+  "schema_version": 1,
+  "stats": {
+    "strict": {
+      "maximum": 6.8000006675720215,
+      "maximum_tile_contributions": 1,
+      "minimum": 0.25,
+      "overlap_class_cells": 0,
+      "supported_class_cells": 1311
+    },
+    "usable": {
+      "maximum": 7.0,
+      "maximum_tile_contributions": 1,
+      "minimum": 0.25,
+      "overlap_class_cells": 0,
+      "supported_class_cells": 1644
+    }
+  },
+  "tile_count": 2,
+  "tiles_file": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/production/global_2003/dateline_smoke_tiles.txt",
+  "variable": "lai",
+  "year": 2003
+}
