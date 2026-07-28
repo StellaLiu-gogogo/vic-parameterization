@@ -1,0 +1,402 @@
+{
+  "dynamic_months": 240,
+  "product": "MCD43A3",
+  "source_observations_by_year": {
+    "2003": 365,
+    "2004": 366,
+    "2005": 365,
+    "2006": 365,
+    "2007": 365,
+    "2008": 366,
+    "2009": 365,
+    "2010": 365,
+    "2011": 365,
+    "2012": 366,
+    "2013": 365,
+    "2014": 365,
+    "2015": 365,
+    "2016": 366,
+    "2017": 365,
+    "2018": 365,
+    "2019": 365,
+    "2020": 366,
+    "2021": 365,
+    "2022": 364
+  },
+  "static_monthly_qa": [
+    {
+      "month": 1,
+      "strict": {
+        "finite_cells": 73467,
+        "finite_fraction": 0.15811596074380166,
+        "maximum": 0.8045000433921814,
+        "minimum": 0.01400000136345625,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 93791,
+        "finite_fraction": 0.20185735192837465,
+        "maximum": 0.8912500739097595,
+        "minimum": 0.006444444414228201,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 2,
+      "strict": {
+        "finite_cells": 86669,
+        "finite_fraction": 0.18652935606060606,
+        "maximum": 0.8240000605583191,
+        "minimum": 0.004000000189989805,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94499,
+        "finite_fraction": 0.20338111225895317,
+        "maximum": 0.8283750414848328,
+        "minimum": 0.006783857010304928,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 3,
+      "strict": {
+        "finite_cells": 92198,
+        "finite_fraction": 0.198428891184573,
+        "maximum": 0.79872727394104,
+        "minimum": 0.0035000003408640623,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94610,
+        "finite_fraction": 0.20362000688705234,
+        "maximum": 0.8166428804397583,
+        "minimum": 0.005717252381145954,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 4,
+      "strict": {
+        "finite_cells": 94132,
+        "finite_fraction": 0.20259125344352616,
+        "maximum": 0.7760000228881836,
+        "minimum": 0.003200000151991844,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94619,
+        "finite_fraction": 0.20363937672176308,
+        "maximum": 0.7802222967147827,
+        "minimum": 0.0032724114134907722,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 5,
+      "strict": {
+        "finite_cells": 94042,
+        "finite_fraction": 0.20239755509641874,
+        "maximum": 0.7230000495910645,
+        "minimum": 0.0026227759663015604,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94612,
+        "finite_fraction": 0.20362431129476585,
+        "maximum": 0.796000063419342,
+        "minimum": 0.002284005982801318,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 6,
+      "strict": {
+        "finite_cells": 94079,
+        "finite_fraction": 0.20247718663911846,
+        "maximum": 0.5948205590248108,
+        "minimum": 0.0024513276293873787,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94612,
+        "finite_fraction": 0.20362431129476585,
+        "maximum": 0.7086500525474548,
+        "minimum": 0.0023080657701939344,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 7,
+      "strict": {
+        "finite_cells": 93926,
+        "finite_fraction": 0.2021478994490358,
+        "maximum": 0.4322461783885956,
+        "minimum": 0.00357078667730093,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94606,
+        "finite_fraction": 0.20361139807162534,
+        "maximum": 0.6040000319480896,
+        "minimum": 0.003090566024184227,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 8,
+      "strict": {
+        "finite_cells": 93789,
+        "finite_fraction": 0.20185304752066116,
+        "maximum": 0.3413001000881195,
+        "minimum": 0.0034504951909184456,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94610,
+        "finite_fraction": 0.20362000688705234,
+        "maximum": 0.43924790620803833,
+        "minimum": 0.003276610281318426,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 9,
+      "strict": {
+        "finite_cells": 93061,
+        "finite_fraction": 0.20028624311294765,
+        "maximum": 0.6452353596687317,
+        "minimum": 0.0010000000474974513,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94616,
+        "finite_fraction": 0.20363292011019285,
+        "maximum": 0.5245371460914612,
+        "minimum": 0.003309777472168207,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 10,
+      "strict": {
+        "finite_cells": 90289,
+        "finite_fraction": 0.19432033402203858,
+        "maximum": 0.6113904714584351,
+        "minimum": 0.004000000189989805,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94600,
+        "finite_fraction": 0.20359848484848486,
+        "maximum": 0.7780000567436218,
+        "minimum": 0.004697247873991728,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 11,
+      "strict": {
+        "finite_cells": 86538,
+        "finite_fraction": 0.1862474173553719,
+        "maximum": 0.6911458969116211,
+        "minimum": 0.010000000707805157,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 94449,
+        "finite_fraction": 0.2032735020661157,
+        "maximum": 0.8680000305175781,
+        "minimum": 0.007000000216066837,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    },
+    {
+      "month": 12,
+      "strict": {
+        "finite_cells": 45517,
+        "finite_fraction": 0.0979618629476584,
+        "maximum": 0.7157500386238098,
+        "minimum": 0.013000000268220901,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      },
+      "usable": {
+        "finite_cells": 84861,
+        "finite_fraction": 0.1826381714876033,
+        "maximum": 0.8740000128746033,
+        "minimum": 0.0,
+        "outside_physical_range_cells": 0,
+        "physical_range": [
+          0.0,
+          1.0
+        ],
+        "physics_pass": true,
+        "total_cells": 464640,
+        "variable": "albedo_wsa"
+      }
+    }
+  ],
+  "static_months": 12,
+  "variable": "albedo_wsa"
+}

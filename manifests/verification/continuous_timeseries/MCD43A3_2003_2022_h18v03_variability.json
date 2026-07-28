@@ -1,0 +1,1834 @@
+{
+  "classes": [
+    {
+      "months": [
+        {
+          "interannual_range": 0.019029133021831512,
+          "interannual_standard_deviation": 0.003945267057259995,
+          "linear_trend_per_decade": -0.003757928477082037,
+          "mean_absolute_adjacent_year_change": 0.0028489186967674053,
+          "month": 1,
+          "spatial_mean_climatology": 0.0308348941616714,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.03130101412534714,
+          "interannual_standard_deviation": 0.007505845769400215,
+          "linear_trend_per_decade": -0.006393956006469585,
+          "mean_absolute_adjacent_year_change": 0.005704864859580994,
+          "month": 2,
+          "spatial_mean_climatology": 0.02702304869890213,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.03567814826965332,
+          "interannual_standard_deviation": 0.009217775469496479,
+          "linear_trend_per_decade": -0.007376519178873607,
+          "mean_absolute_adjacent_year_change": 0.00883474426442071,
+          "month": 3,
+          "spatial_mean_climatology": 0.020206473115831614,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0058416808024048805,
+          "interannual_standard_deviation": 0.0014983715331627475,
+          "linear_trend_per_decade": -0.00136939401185154,
+          "mean_absolute_adjacent_year_change": 0.001358472889191226,
+          "month": 4,
+          "spatial_mean_climatology": 0.01151270167902112,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0024572359398007393,
+          "interannual_standard_deviation": 0.0005905591818603976,
+          "linear_trend_per_decade": -0.0007785867297447715,
+          "mean_absolute_adjacent_year_change": 0.00035846061808498283,
+          "month": 5,
+          "spatial_mean_climatology": 0.010247017117217183,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0023834239691495895,
+          "interannual_standard_deviation": 0.0006439868840217973,
+          "linear_trend_per_decade": -0.0005809273850872981,
+          "mean_absolute_adjacent_year_change": 0.0005765201916035853,
+          "month": 6,
+          "spatial_mean_climatology": 0.011022835224866866,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0022259941324591637,
+          "interannual_standard_deviation": 0.0005685045881438072,
+          "linear_trend_per_decade": -7.551133324553179e-05,
+          "mean_absolute_adjacent_year_change": 0.0008417805656790733,
+          "month": 7,
+          "spatial_mean_climatology": 0.01095035201869905,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0033537661656737328,
+          "interannual_standard_deviation": 0.0007607077578586959,
+          "linear_trend_per_decade": -0.0002435954651774323,
+          "mean_absolute_adjacent_year_change": 0.0008670635717479806,
+          "month": 8,
+          "spatial_mean_climatology": 0.01068671648390591,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.004919790662825108,
+          "interannual_standard_deviation": 0.0010953019325127163,
+          "linear_trend_per_decade": 7.75288930513014e-06,
+          "mean_absolute_adjacent_year_change": 0.0011014425146736596,
+          "month": 9,
+          "spatial_mean_climatology": 0.011532601062208414,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.009021363221108913,
+          "interannual_standard_deviation": 0.002346244678008379,
+          "linear_trend_per_decade": 0.0013134783988160302,
+          "mean_absolute_adjacent_year_change": 0.003002770343109181,
+          "month": 10,
+          "spatial_mean_climatology": 0.01464377176016569,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.007534036412835121,
+          "interannual_standard_deviation": 0.0019512426660887425,
+          "linear_trend_per_decade": -0.001243496005584425,
+          "mean_absolute_adjacent_year_change": 0.0024339701784284492,
+          "month": 11,
+          "spatial_mean_climatology": 0.024159575719386338,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.008539801463484764,
+          "interannual_standard_deviation": 0.0022022565117934224,
+          "linear_trend_per_decade": -0.0021025156672287723,
+          "mean_absolute_adjacent_year_change": 0.001729058101773262,
+          "month": 12,
+          "spatial_mean_climatology": 0.03289332576096058,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.022646308643743396,
+      "veg_class": 1
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.15846797078847885,
+          "interannual_standard_deviation": 0.04097799717459888,
+          "linear_trend_per_decade": -0.015223825448437773,
+          "mean_absolute_adjacent_year_change": 0.057399700738881766,
+          "month": 1,
+          "spatial_mean_climatology": 0.17331671044230462,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.16265683621168137,
+          "interannual_standard_deviation": 0.04266730314185087,
+          "linear_trend_per_decade": -0.026324490519394513,
+          "mean_absolute_adjacent_year_change": 0.049895796336625754,
+          "month": 2,
+          "spatial_mean_climatology": 0.16379509791731833,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.14403565973043442,
+          "interannual_standard_deviation": 0.04208634770325994,
+          "linear_trend_per_decade": -0.022464530528487972,
+          "mean_absolute_adjacent_year_change": 0.04735718393012097,
+          "month": 3,
+          "spatial_mean_climatology": 0.13939888440072537,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.032170623540878296,
+          "interannual_standard_deviation": 0.009042304744765826,
+          "linear_trend_per_decade": 0.0016174318086832123,
+          "mean_absolute_adjacent_year_change": 0.00964023525777616,
+          "month": 4,
+          "spatial_mean_climatology": 0.10514991469681263,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.009791769087314606,
+          "interannual_standard_deviation": 0.002788786027875856,
+          "linear_trend_per_decade": 0.00295311341384299,
+          "mean_absolute_adjacent_year_change": 0.0026334673166275024,
+          "month": 5,
+          "spatial_mean_climatology": 0.10496257208287715,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.008749209344387054,
+          "interannual_standard_deviation": 0.0020057593556189425,
+          "linear_trend_per_decade": 0.0025512690942986658,
+          "mean_absolute_adjacent_year_change": 0.0014792841516043011,
+          "month": 6,
+          "spatial_mean_climatology": 0.11091381572186947,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.011135049164295197,
+          "interannual_standard_deviation": 0.002511942789693884,
+          "linear_trend_per_decade": 0.0035711415952309777,
+          "mean_absolute_adjacent_year_change": 0.0014356641392958792,
+          "month": 7,
+          "spatial_mean_climatology": 0.11195427998900413,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.009538941085338593,
+          "interannual_standard_deviation": 0.00275360535259423,
+          "linear_trend_per_decade": 0.004204389015982924,
+          "mean_absolute_adjacent_year_change": 0.0018022895643585606,
+          "month": 8,
+          "spatial_mean_climatology": 0.1084711093455553,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.010251760482788086,
+          "interannual_standard_deviation": 0.0027150655375765545,
+          "linear_trend_per_decade": 0.0035198394181136954,
+          "mean_absolute_adjacent_year_change": 0.0016782185749003762,
+          "month": 9,
+          "spatial_mean_climatology": 0.10252089090645314,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.011036597192287445,
+          "interannual_standard_deviation": 0.00248998839090471,
+          "linear_trend_per_decade": 0.002613057431421769,
+          "mean_absolute_adjacent_year_change": 0.0022992523092972604,
+          "month": 10,
+          "spatial_mean_climatology": 0.09433723539113999,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.03093138337135315,
+          "interannual_standard_deviation": 0.008230633135655361,
+          "linear_trend_per_decade": -0.000978909040752215,
+          "mean_absolute_adjacent_year_change": 0.008534550274673262,
+          "month": 11,
+          "spatial_mean_climatology": 0.09962522685527801,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.1412264034152031,
+          "interannual_standard_deviation": 0.03630251551071492,
+          "linear_trend_per_decade": 0.0007604838986145928,
+          "mean_absolute_adjacent_year_change": 0.0351738682702968,
+          "month": 12,
+          "spatial_mean_climatology": 0.12558637633919717,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.07897947505116464,
+      "veg_class": 2
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.02247609943151474,
+          "interannual_standard_deviation": 0.0057617987071661375,
+          "linear_trend_per_decade": -0.0010986091162925296,
+          "mean_absolute_adjacent_year_change": 0.006571348168348011,
+          "month": 1,
+          "spatial_mean_climatology": 0.12398819290101529,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.060761064291000366,
+          "interannual_standard_deviation": 0.012874029204767642,
+          "linear_trend_per_decade": 0.004792006616305596,
+          "mean_absolute_adjacent_year_change": 0.012197164328474747,
+          "month": 2,
+          "spatial_mean_climatology": 0.1280032701790333,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.015438906848430634,
+          "interannual_standard_deviation": 0.0038969288170830185,
+          "linear_trend_per_decade": 0.0033321341961846554,
+          "mean_absolute_adjacent_year_change": 0.0036967098712921143,
+          "month": 3,
+          "spatial_mean_climatology": 0.12885076366364956,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.02488251030445099,
+          "interannual_standard_deviation": 0.006874726578050503,
+          "linear_trend_per_decade": 0.006476740415831297,
+          "mean_absolute_adjacent_year_change": 0.007380818850115726,
+          "month": 4,
+          "spatial_mean_climatology": 0.13696915954351424,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.03387518227100372,
+          "interannual_standard_deviation": 0.0081595108919489,
+          "linear_trend_per_decade": 0.005174378143217355,
+          "mean_absolute_adjacent_year_change": 0.008954062273627833,
+          "month": 5,
+          "spatial_mean_climatology": 0.14746148213744165,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.03810925781726837,
+          "interannual_standard_deviation": 0.008545749698764614,
+          "linear_trend_per_decade": 0.003540383581828363,
+          "mean_absolute_adjacent_year_change": 0.00783711436547731,
+          "month": 6,
+          "spatial_mean_climatology": 0.15140246078372002,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.024784445762634277,
+          "interannual_standard_deviation": 0.006313375395438015,
+          "linear_trend_per_decade": 0.00449951855759873,
+          "mean_absolute_adjacent_year_change": 0.006062562528409456,
+          "month": 7,
+          "spatial_mean_climatology": 0.14966535568237305,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.041400231420993805,
+          "interannual_standard_deviation": 0.008795877763145834,
+          "linear_trend_per_decade": 0.0057404572914417674,
+          "mean_absolute_adjacent_year_change": 0.009772020735238729,
+          "month": 8,
+          "spatial_mean_climatology": 0.14485260508954526,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.025125175714492798,
+          "interannual_standard_deviation": 0.005381255161589207,
+          "linear_trend_per_decade": 0.0032442063093185564,
+          "mean_absolute_adjacent_year_change": 0.005736119653049268,
+          "month": 9,
+          "spatial_mean_climatology": 0.1419987253844738,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.01831933856010437,
+          "interannual_standard_deviation": 0.005264279849224219,
+          "linear_trend_per_decade": 0.004135217881740496,
+          "mean_absolute_adjacent_year_change": 0.004968269875175075,
+          "month": 10,
+          "spatial_mean_climatology": 0.13538334816694259,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.02605506032705307,
+          "interannual_standard_deviation": 0.0068690731221091,
+          "linear_trend_per_decade": 0.007188614037700173,
+          "mean_absolute_adjacent_year_change": 0.006582412280534443,
+          "month": 11,
+          "spatial_mean_climatology": 0.12810626924037932,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.032306164503097534,
+          "interannual_standard_deviation": 0.008063649766519493,
+          "linear_trend_per_decade": 0.0008126595862825775,
+          "mean_absolute_adjacent_year_change": 0.007844103402213046,
+          "month": 12,
+          "spatial_mean_climatology": 0.12730514481663704,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.027414267882704735,
+      "veg_class": 3
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.23015554249286652,
+          "interannual_standard_deviation": 0.06949254522373638,
+          "linear_trend_per_decade": -0.06244712927959915,
+          "mean_absolute_adjacent_year_change": 0.06968376197313007,
+          "month": 1,
+          "spatial_mean_climatology": 0.17031056247651577,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.29989801347255707,
+          "interannual_standard_deviation": 0.07573832980390331,
+          "linear_trend_per_decade": -0.05579667465579242,
+          "mean_absolute_adjacent_year_change": 0.06951307701437097,
+          "month": 2,
+          "spatial_mean_climatology": 0.15661229565739632,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.12414876371622086,
+          "interannual_standard_deviation": 0.03570604715565841,
+          "linear_trend_per_decade": -0.03354491506304061,
+          "mean_absolute_adjacent_year_change": 0.027468740547958174,
+          "month": 3,
+          "spatial_mean_climatology": 0.12091749757528306,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.017248012125492096,
+          "interannual_standard_deviation": 0.004378710073583197,
+          "linear_trend_per_decade": -0.0028168453757924303,
+          "mean_absolute_adjacent_year_change": 0.0036879464199668483,
+          "month": 4,
+          "spatial_mean_climatology": 0.10031031295657158,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.028524547815322876,
+          "interannual_standard_deviation": 0.006408422815140198,
+          "linear_trend_per_decade": -0.0008740453679758948,
+          "mean_absolute_adjacent_year_change": 0.006873863308053268,
+          "month": 5,
+          "spatial_mean_climatology": 0.10902287699282169,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.02286955714225769,
+          "interannual_standard_deviation": 0.005530050827572364,
+          "linear_trend_per_decade": -0.001393941840282946,
+          "mean_absolute_adjacent_year_change": 0.005159870966484672,
+          "month": 6,
+          "spatial_mean_climatology": 0.11552611626684665,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.015432246029376984,
+          "interannual_standard_deviation": 0.00449959795904543,
+          "linear_trend_per_decade": -0.0023397296330982553,
+          "mean_absolute_adjacent_year_change": 0.0037216108880544965,
+          "month": 7,
+          "spatial_mean_climatology": 0.11540924347937107,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.014876194298267365,
+          "interannual_standard_deviation": 0.0036991881265945542,
+          "linear_trend_per_decade": -0.00017645697396502004,
+          "mean_absolute_adjacent_year_change": 0.003055341933902941,
+          "month": 8,
+          "spatial_mean_climatology": 0.1133883349597454,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012361183762550354,
+          "interannual_standard_deviation": 0.0034708545999659634,
+          "linear_trend_per_decade": -0.0013507860607670326,
+          "mean_absolute_adjacent_year_change": 0.0030049450303378856,
+          "month": 9,
+          "spatial_mean_climatology": 0.10738112591207027,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012041918933391571,
+          "interannual_standard_deviation": 0.003655318507991695,
+          "linear_trend_per_decade": -0.0009557554932465296,
+          "mean_absolute_adjacent_year_change": 0.0032050366464414096,
+          "month": 10,
+          "spatial_mean_climatology": 0.10134938322007656,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.015112355351448059,
+          "interannual_standard_deviation": 0.004160496081683734,
+          "linear_trend_per_decade": -0.0029498603110922833,
+          "mean_absolute_adjacent_year_change": 0.003420753698599966,
+          "month": 11,
+          "spatial_mean_climatology": 0.10045645087957382,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.2049248367547989,
+          "interannual_standard_deviation": 0.04836127014307,
+          "linear_trend_per_decade": 0.001827552410444839,
+          "mean_absolute_adjacent_year_change": 0.04189138585015347,
+          "month": 12,
+          "spatial_mean_climatology": 0.12710795141756534,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.07000024951994419,
+      "veg_class": 4
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.161415696144104,
+          "interannual_standard_deviation": 0.04599027504966129,
+          "linear_trend_per_decade": -0.016899005082765012,
+          "mean_absolute_adjacent_year_change": 0.06162989531692706,
+          "month": 1,
+          "spatial_mean_climatology": 0.16641887538135053,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.16029717028141022,
+          "interannual_standard_deviation": 0.044948336377362286,
+          "linear_trend_per_decade": -0.03262640804724589,
+          "mean_absolute_adjacent_year_change": 0.05157679084100222,
+          "month": 2,
+          "spatial_mean_climatology": 0.15750132873654366,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.09410973638296127,
+          "interannual_standard_deviation": 0.028190793527882504,
+          "linear_trend_per_decade": -0.014317945374133861,
+          "mean_absolute_adjacent_year_change": 0.025150933548023825,
+          "month": 3,
+          "spatial_mean_climatology": 0.13403129614889622,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.013647176325321198,
+          "interannual_standard_deviation": 0.003848301045669375,
+          "linear_trend_per_decade": 0.0035377050700940533,
+          "mean_absolute_adjacent_year_change": 0.004547302268053356,
+          "month": 4,
+          "spatial_mean_climatology": 0.12720157206058502,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.019713997840881348,
+          "interannual_standard_deviation": 0.005610009318081847,
+          "linear_trend_per_decade": 0.0024796362434114966,
+          "mean_absolute_adjacent_year_change": 0.006772523647860477,
+          "month": 5,
+          "spatial_mean_climatology": 0.1516112394630909,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012046784162521362,
+          "interannual_standard_deviation": 0.0028904108001257915,
+          "linear_trend_per_decade": 0.0025620805589776207,
+          "mean_absolute_adjacent_year_change": 0.0027384687411157707,
+          "month": 6,
+          "spatial_mean_climatology": 0.1592692419886589,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012498006224632263,
+          "interannual_standard_deviation": 0.0033858418935868383,
+          "linear_trend_per_decade": 0.003740348762139348,
+          "mean_absolute_adjacent_year_change": 0.0038850440790778712,
+          "month": 7,
+          "spatial_mean_climatology": 0.15475480854511262,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012437492609024048,
+          "interannual_standard_deviation": 0.003330717434634223,
+          "linear_trend_per_decade": 0.004086071723385872,
+          "mean_absolute_adjacent_year_change": 0.0029243779809851396,
+          "month": 8,
+          "spatial_mean_climatology": 0.1490716092288494,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.010728999972343445,
+          "interannual_standard_deviation": 0.0027414990729826357,
+          "linear_trend_per_decade": 0.0037839785778432705,
+          "mean_absolute_adjacent_year_change": 0.0018241766252015765,
+          "month": 9,
+          "spatial_mean_climatology": 0.14247035458683968,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012638896703720093,
+          "interannual_standard_deviation": 0.00321863182451008,
+          "linear_trend_per_decade": 0.0036965111144503454,
+          "mean_absolute_adjacent_year_change": 0.0030783626594041522,
+          "month": 10,
+          "spatial_mean_climatology": 0.13436052799224854,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.02740127593278885,
+          "interannual_standard_deviation": 0.005454560901197939,
+          "linear_trend_per_decade": 0.0018493258079191762,
+          "mean_absolute_adjacent_year_change": 0.005681868446500678,
+          "month": 11,
+          "spatial_mean_climatology": 0.12262663282454014,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.17022911459207535,
+          "interannual_standard_deviation": 0.043066646022533614,
+          "linear_trend_per_decade": -0.0019795820677190826,
+          "mean_absolute_adjacent_year_change": 0.039297996775100104,
+          "month": 12,
+          "spatial_mean_climatology": 0.13955783545970918,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.043792242556810385,
+      "veg_class": 5
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.16062383353710175,
+          "interannual_standard_deviation": 0.04020570364962717,
+          "linear_trend_per_decade": -0.013391627629000417,
+          "mean_absolute_adjacent_year_change": 0.05476522877028114,
+          "month": 1,
+          "spatial_mean_climatology": 0.16471664160490035,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.164257250726223,
+          "interannual_standard_deviation": 0.04211069894082321,
+          "linear_trend_per_decade": -0.027453071920943425,
+          "mean_absolute_adjacent_year_change": 0.04893035402423457,
+          "month": 2,
+          "spatial_mean_climatology": 0.15942577235400676,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.12006604671478271,
+          "interannual_standard_deviation": 0.035379636023045696,
+          "linear_trend_per_decade": -0.02033476946049164,
+          "mean_absolute_adjacent_year_change": 0.03798483429770721,
+          "month": 3,
+          "spatial_mean_climatology": 0.13597214594483376,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0178249329328537,
+          "interannual_standard_deviation": 0.004350768457601029,
+          "linear_trend_per_decade": 0.003131121901193067,
+          "mean_absolute_adjacent_year_change": 0.004874805478673232,
+          "month": 4,
+          "spatial_mean_climatology": 0.11582722701132298,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012843094766139984,
+          "interannual_standard_deviation": 0.0036282222877568743,
+          "linear_trend_per_decade": 0.002916106323998689,
+          "mean_absolute_adjacent_year_change": 0.003948690859895004,
+          "month": 5,
+          "spatial_mean_climatology": 0.12744280360639096,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.008739307522773743,
+          "interannual_standard_deviation": 0.0020568004262906804,
+          "linear_trend_per_decade": 0.0026087665692307925,
+          "mean_absolute_adjacent_year_change": 0.0014848003261967709,
+          "month": 6,
+          "spatial_mean_climatology": 0.13547626957297326,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012958139181137085,
+          "interannual_standard_deviation": 0.002721025286239272,
+          "linear_trend_per_decade": 0.0038591742067408553,
+          "mean_absolute_adjacent_year_change": 0.001914809408940767,
+          "month": 7,
+          "spatial_mean_climatology": 0.13411324322223664,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.010889098048210144,
+          "interannual_standard_deviation": 0.0028820043201349577,
+          "linear_trend_per_decade": 0.004412371525190839,
+          "mean_absolute_adjacent_year_change": 0.0018943705056843005,
+          "month": 8,
+          "spatial_mean_climatology": 0.12910044118762015,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.00974322110414505,
+          "interannual_standard_deviation": 0.0026664185691276693,
+          "linear_trend_per_decade": 0.0037561174958272068,
+          "mean_absolute_adjacent_year_change": 0.0015458519521512482,
+          "month": 9,
+          "spatial_mean_climatology": 0.12221117429435253,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.011674121022224426,
+          "interannual_standard_deviation": 0.0024940852640299967,
+          "linear_trend_per_decade": 0.003231810223787342,
+          "mean_absolute_adjacent_year_change": 0.0019491373708373622,
+          "month": 10,
+          "spatial_mean_climatology": 0.11265634000301361,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0246819406747818,
+          "interannual_standard_deviation": 0.0059982555511167756,
+          "linear_trend_per_decade": -0.00017581521568440204,
+          "mean_absolute_adjacent_year_change": 0.006729471056084884,
+          "month": 11,
+          "spatial_mean_climatology": 0.11022651791572571,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.16127432137727737,
+          "interannual_standard_deviation": 0.04171781868578765,
+          "linear_trend_per_decade": 4.943762730836008e-05,
+          "mean_absolute_adjacent_year_change": 0.04098445922136307,
+          "month": 12,
+          "spatial_mean_climatology": 0.13104081563651562,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.054490123689174635,
+      "veg_class": 6
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.5995873287320137,
+          "interannual_standard_deviation": 0.1745915112447686,
+          "linear_trend_per_decade": -0.16838617394868838,
+          "mean_absolute_adjacent_year_change": 0.11630157328077725,
+          "month": 1,
+          "spatial_mean_climatology": 0.5372537571717712,
+          "valid_years": 17
+        },
+        {
+          "interannual_range": 0.6014212146401405,
+          "interannual_standard_deviation": 0.19441218269831478,
+          "linear_trend_per_decade": -0.23107678252727457,
+          "mean_absolute_adjacent_year_change": 0.06801536600840719,
+          "month": 2,
+          "spatial_mean_climatology": 0.5696134429425002,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.5669097304344177,
+          "interannual_standard_deviation": 0.19430525966754378,
+          "linear_trend_per_decade": -0.23388604651716405,
+          "mean_absolute_adjacent_year_change": 0.06428875342795723,
+          "month": 3,
+          "spatial_mean_climatology": 0.5621008291840554,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.5078396201133728,
+          "interannual_standard_deviation": 0.16343708109874783,
+          "linear_trend_per_decade": -0.1964805027596035,
+          "mean_absolute_adjacent_year_change": 0.07654620471753572,
+          "month": 4,
+          "spatial_mean_climatology": 0.4869442194700241,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.35542210936546326,
+          "interannual_standard_deviation": 0.11217994677171544,
+          "linear_trend_per_decade": -0.10648884069650687,
+          "mean_absolute_adjacent_year_change": 0.0832565575838089,
+          "month": 5,
+          "spatial_mean_climatology": 0.3210788831114769,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.1607569456100464,
+          "interannual_standard_deviation": 0.033952206979793724,
+          "linear_trend_per_decade": 0.017432388618476423,
+          "mean_absolute_adjacent_year_change": 0.023379915638973837,
+          "month": 6,
+          "spatial_mean_climatology": 0.1516813762485981,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.034031942486763,
+          "interannual_standard_deviation": 0.010031415259753002,
+          "linear_trend_per_decade": 0.010140431554693949,
+          "mean_absolute_adjacent_year_change": 0.007543421889606275,
+          "month": 7,
+          "spatial_mean_climatology": 0.1522014006972313,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.026572182774543762,
+          "interannual_standard_deviation": 0.007390165760496051,
+          "linear_trend_per_decade": 0.006666232208560286,
+          "mean_absolute_adjacent_year_change": 0.006314301961346676,
+          "month": 8,
+          "spatial_mean_climatology": 0.15321938171982766,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.06287536770105362,
+          "interannual_standard_deviation": 0.01299686587249057,
+          "linear_trend_per_decade": 0.0077116898912236095,
+          "mean_absolute_adjacent_year_change": 0.01078422602854277,
+          "month": 9,
+          "spatial_mean_climatology": 0.14899171702563763,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.2251318395137787,
+          "interannual_standard_deviation": 0.04708415352370586,
+          "linear_trend_per_decade": -0.02559862874056162,
+          "mean_absolute_adjacent_year_change": 0.038773874703206514,
+          "month": 10,
+          "spatial_mean_climatology": 0.1807643987238407,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.4738965407013893,
+          "interannual_standard_deviation": 0.15924536462351696,
+          "linear_trend_per_decade": -0.15369575504297603,
+          "mean_absolute_adjacent_year_change": 0.10548750271922663,
+          "month": 11,
+          "spatial_mean_climatology": 0.37452040053904057,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.27291855216026306,
+          "interannual_standard_deviation": 0.11606517352712872,
+          "linear_trend_per_decade": -0.08218792021274574,
+          "mean_absolute_adjacent_year_change": 0.11161007980505626,
+          "month": 12,
+          "spatial_mean_climatology": 0.24964562058448792,
+          "valid_years": 5
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.42062172591686253,
+      "veg_class": 7
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.19663012027740479,
+          "interannual_standard_deviation": 0.048339958676381974,
+          "linear_trend_per_decade": -0.01475675616945529,
+          "mean_absolute_adjacent_year_change": 0.061824604084617214,
+          "month": 1,
+          "spatial_mean_climatology": 0.5756586283445358,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.09495788812637329,
+          "interannual_standard_deviation": 0.024330731581561037,
+          "linear_trend_per_decade": -0.013116932453069472,
+          "mean_absolute_adjacent_year_change": 0.029559759717238576,
+          "month": 2,
+          "spatial_mean_climatology": 0.625777804851532,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.18187594413757324,
+          "interannual_standard_deviation": 0.03787792910501354,
+          "linear_trend_per_decade": -0.006846123171928184,
+          "mean_absolute_adjacent_year_change": 0.03809486564837004,
+          "month": 3,
+          "spatial_mean_climatology": 0.6394633293151856,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.2310464084148407,
+          "interannual_standard_deviation": 0.05624076744982091,
+          "linear_trend_per_decade": -0.022070341092303325,
+          "mean_absolute_adjacent_year_change": 0.07022363574881303,
+          "month": 4,
+          "spatial_mean_climatology": 0.5583490908145905,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.3274969458580017,
+          "interannual_standard_deviation": 0.0979468372784836,
+          "linear_trend_per_decade": -0.018394212973745248,
+          "mean_absolute_adjacent_year_change": 0.12490946054458618,
+          "month": 5,
+          "spatial_mean_climatology": 0.33129418045282366,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.05237412452697754,
+          "interannual_standard_deviation": 0.011169440547364524,
+          "linear_trend_per_decade": 0.0022605715837693535,
+          "mean_absolute_adjacent_year_change": 0.009628739796186747,
+          "month": 6,
+          "spatial_mean_climatology": 0.1396668866276741,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.01262800395488739,
+          "interannual_standard_deviation": 0.003438430987538506,
+          "linear_trend_per_decade": 0.0032533863209243934,
+          "mean_absolute_adjacent_year_change": 0.0027327568907486765,
+          "month": 7,
+          "spatial_mean_climatology": 0.1418401174247265,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.016945794224739075,
+          "interannual_standard_deviation": 0.004148214146549672,
+          "linear_trend_per_decade": 0.0026659796336539845,
+          "mean_absolute_adjacent_year_change": 0.004132117880018134,
+          "month": 8,
+          "spatial_mean_climatology": 0.14232862815260888,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.021744444966316223,
+          "interannual_standard_deviation": 0.005224192036855361,
+          "linear_trend_per_decade": 0.002714525151969781,
+          "mean_absolute_adjacent_year_change": 0.003893078942047922,
+          "month": 9,
+          "spatial_mean_climatology": 0.1360424168407917,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.17488792538642883,
+          "interannual_standard_deviation": 0.04649633369472969,
+          "linear_trend_per_decade": -0.012645087071827493,
+          "mean_absolute_adjacent_year_change": 0.04495649353453988,
+          "month": 10,
+          "spatial_mean_climatology": 0.16477749347686768,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.36465559899806976,
+          "interannual_standard_deviation": 0.11661376333289025,
+          "linear_trend_per_decade": -0.09436282941273279,
+          "mean_absolute_adjacent_year_change": 0.13260413392593987,
+          "month": 11,
+          "spatial_mean_climatology": 0.3282535016536713,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.4976915344595909,
+          "interannual_standard_deviation": 0.13612437779947362,
+          "linear_trend_per_decade": 0.0571787189028608,
+          "mean_absolute_adjacent_year_change": 0.13877118247396805,
+          "month": 12,
+          "spatial_mean_climatology": 0.31607197303521006,
+          "valid_years": 19
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.5034209124743938,
+      "veg_class": 8
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.23457454144954681,
+          "interannual_standard_deviation": 0.0606401391664748,
+          "linear_trend_per_decade": -0.02634103730657042,
+          "mean_absolute_adjacent_year_change": 0.08184754299490075,
+          "month": 1,
+          "spatial_mean_climatology": 0.2584738828241825,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.2395908534526825,
+          "interannual_standard_deviation": 0.06394397485820064,
+          "linear_trend_per_decade": -0.0456309524693884,
+          "mean_absolute_adjacent_year_change": 0.07654610511503722,
+          "month": 2,
+          "spatial_mean_climatology": 0.25464834570884703,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.228455051779747,
+          "interannual_standard_deviation": 0.06749044197554625,
+          "linear_trend_per_decade": -0.039568828236787805,
+          "mean_absolute_adjacent_year_change": 0.0760584018732372,
+          "month": 3,
+          "spatial_mean_climatology": 0.2086893782019615,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.06407886743545532,
+          "interannual_standard_deviation": 0.01599928588022622,
+          "linear_trend_per_decade": 0.0018169125892165963,
+          "mean_absolute_adjacent_year_change": 0.018449053168296814,
+          "month": 4,
+          "spatial_mean_climatology": 0.14156332835555077,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.014291316270828247,
+          "interannual_standard_deviation": 0.003890377810103567,
+          "linear_trend_per_decade": 0.005001314264491076,
+          "mean_absolute_adjacent_year_change": 0.003112365540705229,
+          "month": 5,
+          "spatial_mean_climatology": 0.12691841870546341,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.010711908340454102,
+          "interannual_standard_deviation": 0.002760878891519772,
+          "linear_trend_per_decade": 0.0041347896694240854,
+          "mean_absolute_adjacent_year_change": 0.001593904275643198,
+          "month": 6,
+          "spatial_mean_climatology": 0.1315073162317276,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.011540070176124573,
+          "interannual_standard_deviation": 0.0028324015923851726,
+          "linear_trend_per_decade": 0.0044209810351966946,
+          "mean_absolute_adjacent_year_change": 0.0016969889402389526,
+          "month": 7,
+          "spatial_mean_climatology": 0.1323608301579952,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.011397279798984528,
+          "interannual_standard_deviation": 0.0032568939243154764,
+          "linear_trend_per_decade": 0.004863033057155476,
+          "mean_absolute_adjacent_year_change": 0.0026329034253170618,
+          "month": 8,
+          "spatial_mean_climatology": 0.1279841311275959,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.009638965129852295,
+          "interannual_standard_deviation": 0.0026379638436973213,
+          "linear_trend_per_decade": 0.0035084392455287717,
+          "mean_absolute_adjacent_year_change": 0.0017275174981669376,
+          "month": 9,
+          "spatial_mean_climatology": 0.12189034782350064,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.011016927659511566,
+          "interannual_standard_deviation": 0.0024372980699064106,
+          "linear_trend_per_decade": 0.002144859809624505,
+          "mean_absolute_adjacent_year_change": 0.002717080084901107,
+          "month": 10,
+          "spatial_mean_climatology": 0.11397669166326523,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.05802103132009506,
+          "interannual_standard_deviation": 0.015082606045260929,
+          "linear_trend_per_decade": -0.0059464583383467134,
+          "mean_absolute_adjacent_year_change": 0.015916234960681515,
+          "month": 11,
+          "spatial_mean_climatology": 0.12739199884235858,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.23316746205091476,
+          "interannual_standard_deviation": 0.06117114522941215,
+          "linear_trend_per_decade": -0.0021131332207443296,
+          "mean_absolute_adjacent_year_change": 0.060038120338791294,
+          "month": 12,
+          "spatial_mean_climatology": 0.16913413852453232,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.14449719116091725,
+      "veg_class": 9
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.26265542209148407,
+          "interannual_standard_deviation": 0.06488165201405899,
+          "linear_trend_per_decade": -0.03907180807196105,
+          "mean_absolute_adjacent_year_change": 0.06940958688133642,
+          "month": 1,
+          "spatial_mean_climatology": 0.20924096927046776,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.28640443086624146,
+          "interannual_standard_deviation": 0.06744481000773198,
+          "linear_trend_per_decade": -0.03123173980336434,
+          "mean_absolute_adjacent_year_change": 0.07317985280563957,
+          "month": 2,
+          "spatial_mean_climatology": 0.20788023844361306,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.12988170981407166,
+          "interannual_standard_deviation": 0.03853376920219411,
+          "linear_trend_per_decade": -0.0241211064552006,
+          "mean_absolute_adjacent_year_change": 0.0365886727446004,
+          "month": 3,
+          "spatial_mean_climatology": 0.17761525586247445,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.015877142548561096,
+          "interannual_standard_deviation": 0.003981153265970216,
+          "linear_trend_per_decade": 0.0015173749367993635,
+          "mean_absolute_adjacent_year_change": 0.0039960028309571115,
+          "month": 4,
+          "spatial_mean_climatology": 0.16003576368093492,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.014555871486663818,
+          "interannual_standard_deviation": 0.0034945379583194982,
+          "linear_trend_per_decade": 0.0023210760121955046,
+          "mean_absolute_adjacent_year_change": 0.003776478924249348,
+          "month": 5,
+          "spatial_mean_climatology": 0.1652454100549221,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.00929763913154602,
+          "interannual_standard_deviation": 0.002369160427621074,
+          "linear_trend_per_decade": 0.0019788529191698623,
+          "mean_absolute_adjacent_year_change": 0.0025440211358823276,
+          "month": 6,
+          "spatial_mean_climatology": 0.1667656421661377,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.011187061667442322,
+          "interannual_standard_deviation": 0.0025922123219981304,
+          "linear_trend_per_decade": 0.0032738425901958014,
+          "mean_absolute_adjacent_year_change": 0.0024344709358717267,
+          "month": 7,
+          "spatial_mean_climatology": 0.165220258384943,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.01040591299533844,
+          "interannual_standard_deviation": 0.0026733334634023082,
+          "linear_trend_per_decade": 0.0031263706155289167,
+          "mean_absolute_adjacent_year_change": 0.0022645639745812666,
+          "month": 8,
+          "spatial_mean_climatology": 0.16093721613287926,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.010998055338859558,
+          "interannual_standard_deviation": 0.0027497850038282917,
+          "linear_trend_per_decade": 0.0018590104983265813,
+          "mean_absolute_adjacent_year_change": 0.0027045395813490216,
+          "month": 9,
+          "spatial_mean_climatology": 0.1539662577211857,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.00822998583316803,
+          "interannual_standard_deviation": 0.0019694476734396743,
+          "linear_trend_per_decade": 0.0016669159320960429,
+          "mean_absolute_adjacent_year_change": 0.0020112473713724236,
+          "month": 10,
+          "spatial_mean_climatology": 0.14318218007683753,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.04208649694919586,
+          "interannual_standard_deviation": 0.009180379327780626,
+          "linear_trend_per_decade": -0.0020992089258997223,
+          "mean_absolute_adjacent_year_change": 0.009552161944539924,
+          "month": 11,
+          "spatial_mean_climatology": 0.14156321659684182,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.27746571600437164,
+          "interannual_standard_deviation": 0.06385499503256613,
+          "linear_trend_per_decade": -0.007058364556248026,
+          "mean_absolute_adjacent_year_change": 0.054515454329942405,
+          "month": 12,
+          "spatial_mean_climatology": 0.17042873054742813,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.06767775267362594,
+      "veg_class": 10
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.2795732319355011,
+          "interannual_standard_deviation": 0.07324426556237056,
+          "linear_trend_per_decade": -0.03278447049004685,
+          "mean_absolute_adjacent_year_change": 0.09212324807518407,
+          "month": 1,
+          "spatial_mean_climatology": 0.2628749445080757,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.3204724043607712,
+          "interannual_standard_deviation": 0.07847334506964568,
+          "linear_trend_per_decade": -0.05541771258178511,
+          "mean_absolute_adjacent_year_change": 0.0891674584464023,
+          "month": 2,
+          "spatial_mean_climatology": 0.2924698211252689,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.19098016619682312,
+          "interannual_standard_deviation": 0.050342584389730494,
+          "linear_trend_per_decade": -0.03295251021259708,
+          "mean_absolute_adjacent_year_change": 0.050999533188970464,
+          "month": 3,
+          "spatial_mean_climatology": 0.26544018760323523,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.05851450562477112,
+          "interannual_standard_deviation": 0.015228188179788748,
+          "linear_trend_per_decade": -0.007358983271104132,
+          "mean_absolute_adjacent_year_change": 0.017683491110801697,
+          "month": 4,
+          "spatial_mean_climatology": 0.2457437500357628,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.06358437240123749,
+          "interannual_standard_deviation": 0.01824005571888808,
+          "linear_trend_per_decade": -0.0031035809140456264,
+          "mean_absolute_adjacent_year_change": 0.022792323639518337,
+          "month": 5,
+          "spatial_mean_climatology": 0.2093663513660431,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0324554443359375,
+          "interannual_standard_deviation": 0.007814441581816574,
+          "linear_trend_per_decade": -0.0005281959709368111,
+          "mean_absolute_adjacent_year_change": 0.009289587798871492,
+          "month": 6,
+          "spatial_mean_climatology": 0.16942676156759262,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.009842216968536377,
+          "interannual_standard_deviation": 0.002516446603956531,
+          "linear_trend_per_decade": 0.0018909396533679532,
+          "mean_absolute_adjacent_year_change": 0.002392493580517016,
+          "month": 7,
+          "spatial_mean_climatology": 0.15940168499946594,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.01062096655368805,
+          "interannual_standard_deviation": 0.0025194143171112003,
+          "linear_trend_per_decade": 0.0014961944486861808,
+          "mean_absolute_adjacent_year_change": 0.002555133480774729,
+          "month": 8,
+          "spatial_mean_climatology": 0.15521744638681412,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.016610994935035706,
+          "interannual_standard_deviation": 0.003590676712161109,
+          "linear_trend_per_decade": -8.039568599905356e-05,
+          "mean_absolute_adjacent_year_change": 0.0037447143542139153,
+          "month": 9,
+          "spatial_mean_climatology": 0.14987712800502778,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0489497035741806,
+          "interannual_standard_deviation": 0.011705494583276155,
+          "linear_trend_per_decade": -0.004190838650653278,
+          "mean_absolute_adjacent_year_change": 0.010780463877477144,
+          "month": 10,
+          "spatial_mean_climatology": 0.1536955252289772,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.10399211943149567,
+          "interannual_standard_deviation": 0.02520688601009387,
+          "linear_trend_per_decade": -0.018999750004675152,
+          "mean_absolute_adjacent_year_change": 0.02765375140466188,
+          "month": 11,
+          "spatial_mean_climatology": 0.17812819629907609,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.30271604657173157,
+          "interannual_standard_deviation": 0.07137115641975857,
+          "linear_trend_per_decade": -0.005163175607086104,
+          "mean_absolute_adjacent_year_change": 0.062483678522862886,
+          "month": 12,
+          "spatial_mean_climatology": 0.18543903902173042,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.14259269312024114,
+      "veg_class": 11
+    },
+    {
+      "months": [
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 1,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 2,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 3,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 4,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 5,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 6,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 7,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 8,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 9,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 10,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 11,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 12,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": null,
+      "veg_class": 12
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.32975536584854126,
+          "interannual_standard_deviation": 0.08687556069790824,
+          "linear_trend_per_decade": -0.0494924784827053,
+          "mean_absolute_adjacent_year_change": 0.10808953878126647,
+          "month": 1,
+          "spatial_mean_climatology": 0.24904244467616082,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.35461968183517456,
+          "interannual_standard_deviation": 0.08704044272529987,
+          "linear_trend_per_decade": -0.04596237322889768,
+          "mean_absolute_adjacent_year_change": 0.09639423379772588,
+          "month": 2,
+          "spatial_mean_climatology": 0.2289418675005436,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.17524532973766327,
+          "interannual_standard_deviation": 0.055036379204407064,
+          "linear_trend_per_decade": -0.0275726513306897,
+          "mean_absolute_adjacent_year_change": 0.05105508942353098,
+          "month": 3,
+          "spatial_mean_climatology": 0.18392656445503236,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.02349117398262024,
+          "interannual_standard_deviation": 0.005761922219651478,
+          "linear_trend_per_decade": 0.005551854022463492,
+          "mean_absolute_adjacent_year_change": 0.006381031713987652,
+          "month": 4,
+          "spatial_mean_climatology": 0.1675584614276886,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.012915059924125671,
+          "interannual_standard_deviation": 0.00378006715688897,
+          "linear_trend_per_decade": 0.0030224564156137793,
+          "mean_absolute_adjacent_year_change": 0.004013067797610634,
+          "month": 5,
+          "spatial_mean_climatology": 0.18524032905697824,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.009454920887947083,
+          "interannual_standard_deviation": 0.0024082319159741774,
+          "linear_trend_per_decade": 0.001001338537474333,
+          "mean_absolute_adjacent_year_change": 0.0029546767473220825,
+          "month": 6,
+          "spatial_mean_climatology": 0.1892063334584236,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.021165400743484497,
+          "interannual_standard_deviation": 0.005661228579856338,
+          "linear_trend_per_decade": 0.0038086371986489707,
+          "mean_absolute_adjacent_year_change": 0.007125081200348704,
+          "month": 7,
+          "spatial_mean_climatology": 0.18476509377360345,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.014712050557136536,
+          "interannual_standard_deviation": 0.004248793227092304,
+          "linear_trend_per_decade": 0.004085772579773907,
+          "mean_absolute_adjacent_year_change": 0.004134834596985265,
+          "month": 8,
+          "spatial_mean_climatology": 0.1773979090154171,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.010721355676651001,
+          "interannual_standard_deviation": 0.002711167179145045,
+          "linear_trend_per_decade": 5.512208418735212e-05,
+          "mean_absolute_adjacent_year_change": 0.0036314325897317183,
+          "month": 9,
+          "spatial_mean_climatology": 0.16520331129431726,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.015018031001091003,
+          "interannual_standard_deviation": 0.0033439250131521935,
+          "linear_trend_per_decade": 0.0009813477894417457,
+          "mean_absolute_adjacent_year_change": 0.003368162795117027,
+          "month": 10,
+          "spatial_mean_climatology": 0.15027662888169288,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.04711082577705383,
+          "interannual_standard_deviation": 0.009638648749900895,
+          "linear_trend_per_decade": -0.001072087010046606,
+          "mean_absolute_adjacent_year_change": 0.009130103023428666,
+          "month": 11,
+          "spatial_mean_climatology": 0.14822135120630264,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.3261575996875763,
+          "interannual_standard_deviation": 0.07611312493918505,
+          "linear_trend_per_decade": -0.00043152810487529186,
+          "mean_absolute_adjacent_year_change": 0.061808149281300996,
+          "month": 12,
+          "spatial_mean_climatology": 0.19221957847476007,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.10082109346985818,
+      "veg_class": 13
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.19917668402194977,
+          "interannual_standard_deviation": 0.048934829454919095,
+          "linear_trend_per_decade": -0.026506074949314683,
+          "mean_absolute_adjacent_year_change": 0.05079713542210428,
+          "month": 1,
+          "spatial_mean_climatology": 0.16347274109721183,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.197030209004879,
+          "interannual_standard_deviation": 0.0468838525350067,
+          "linear_trend_per_decade": -0.01601949860726978,
+          "mean_absolute_adjacent_year_change": 0.05004944495464626,
+          "month": 2,
+          "spatial_mean_climatology": 0.15715186223387717,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.058378010988235474,
+          "interannual_standard_deviation": 0.018759232101638736,
+          "linear_trend_per_decade": -0.009694531335866537,
+          "mean_absolute_adjacent_year_change": 0.017210588643425388,
+          "month": 3,
+          "spatial_mean_climatology": 0.1385407902300358,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.011803492903709412,
+          "interannual_standard_deviation": 0.003198195018139526,
+          "linear_trend_per_decade": 0.003259856898085509,
+          "mean_absolute_adjacent_year_change": 0.003479075274969402,
+          "month": 4,
+          "spatial_mean_climatology": 0.13734785914421083,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.010403960943222046,
+          "interannual_standard_deviation": 0.0026110399683974615,
+          "linear_trend_per_decade": 0.0014689975887313038,
+          "mean_absolute_adjacent_year_change": 0.0032318469725157086,
+          "month": 5,
+          "spatial_mean_climatology": 0.14948761239647865,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.006058365106582642,
+          "interannual_standard_deviation": 0.001528074032311415,
+          "linear_trend_per_decade": 0.001036750418799274,
+          "mean_absolute_adjacent_year_change": 0.0018389954378730373,
+          "month": 6,
+          "spatial_mean_climatology": 0.15210360735654832,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.009522929787635803,
+          "interannual_standard_deviation": 0.002472002912137796,
+          "linear_trend_per_decade": 0.002126717141696375,
+          "mean_absolute_adjacent_year_change": 0.0030669781722520526,
+          "month": 7,
+          "spatial_mean_climatology": 0.14999450668692588,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.007729634642601013,
+          "interannual_standard_deviation": 0.0021066405578429046,
+          "linear_trend_per_decade": 0.0019652810984088047,
+          "mean_absolute_adjacent_year_change": 0.0019363360969643843,
+          "month": 8,
+          "spatial_mean_climatology": 0.1453715108335018,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.0053381770849227905,
+          "interannual_standard_deviation": 0.0016690845059100844,
+          "linear_trend_per_decade": 0.0011443076725292985,
+          "mean_absolute_adjacent_year_change": 0.0018578705034757916,
+          "month": 9,
+          "spatial_mean_climatology": 0.13863555192947388,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.006210044026374817,
+          "interannual_standard_deviation": 0.0017154311906284788,
+          "linear_trend_per_decade": 0.001573590295655368,
+          "mean_absolute_adjacent_year_change": 0.0017061790353373478,
+          "month": 10,
+          "spatial_mean_climatology": 0.12926288321614265,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.029834814369678497,
+          "interannual_standard_deviation": 0.005840174627336789,
+          "linear_trend_per_decade": 0.0005634509979334484,
+          "mean_absolute_adjacent_year_change": 0.004918650576942845,
+          "month": 11,
+          "spatial_mean_climatology": 0.12359239161014557,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.23098836094141006,
+          "interannual_standard_deviation": 0.05213334129063021,
+          "linear_trend_per_decade": -0.006288178881308195,
+          "mean_absolute_adjacent_year_change": 0.041150094255020746,
+          "month": 12,
+          "spatial_mean_climatology": 0.14537117257714272,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.03988034948706626,
+      "veg_class": 14
+    },
+    {
+      "months": [
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 1,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 2,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 3,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 4,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 5,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 6,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 7,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 8,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 9,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 10,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 11,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        },
+        {
+          "interannual_range": null,
+          "interannual_standard_deviation": null,
+          "linear_trend_per_decade": null,
+          "mean_absolute_adjacent_year_change": null,
+          "month": 12,
+          "spatial_mean_climatology": null,
+          "valid_years": 0
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": null,
+      "veg_class": 15
+    },
+    {
+      "months": [
+        {
+          "interannual_range": 0.278134360909462,
+          "interannual_standard_deviation": 0.08708607779195571,
+          "linear_trend_per_decade": 0.06769810056776031,
+          "mean_absolute_adjacent_year_change": 0.0960102136197843,
+          "month": 1,
+          "spatial_mean_climatology": 0.3662679649889469,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.2802527993917465,
+          "interannual_standard_deviation": 0.07077022582074302,
+          "linear_trend_per_decade": 0.006519327598406795,
+          "mean_absolute_adjacent_year_change": 0.07940529522142913,
+          "month": 2,
+          "spatial_mean_climatology": 0.43272473737597467,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.2597602605819702,
+          "interannual_standard_deviation": 0.06134689224667251,
+          "linear_trend_per_decade": 0.04285527485653874,
+          "mean_absolute_adjacent_year_change": 0.06361188386615954,
+          "month": 3,
+          "spatial_mean_climatology": 0.4629085540771484,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.1794591248035431,
+          "interannual_standard_deviation": 0.05246025218721039,
+          "linear_trend_per_decade": 0.058064172814663126,
+          "mean_absolute_adjacent_year_change": 0.042914324685146936,
+          "month": 4,
+          "spatial_mean_climatology": 0.49901105612516405,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.25270071625709534,
+          "interannual_standard_deviation": 0.06857643307213032,
+          "linear_trend_per_decade": 0.06490824948576161,
+          "mean_absolute_adjacent_year_change": 0.0793501123001701,
+          "month": 5,
+          "spatial_mean_climatology": 0.4320380687713623,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.29567740857601166,
+          "interannual_standard_deviation": 0.08404504594082506,
+          "linear_trend_per_decade": 0.000356853344386753,
+          "mean_absolute_adjacent_year_change": 0.08554877576075103,
+          "month": 6,
+          "spatial_mean_climatology": 0.27799638733267784,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.17961783707141876,
+          "interannual_standard_deviation": 0.04057942836293169,
+          "linear_trend_per_decade": 0.03565706251035058,
+          "mean_absolute_adjacent_year_change": 0.04032082032216223,
+          "month": 7,
+          "spatial_mean_climatology": 0.13356394357979298,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.08777064085006714,
+          "interannual_standard_deviation": 0.02029017743401153,
+          "linear_trend_per_decade": 0.018212065044650463,
+          "mean_absolute_adjacent_year_change": 0.015980168392783718,
+          "month": 8,
+          "spatial_mean_climatology": 0.11319519914686679,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.29797302186489105,
+          "interannual_standard_deviation": 0.06260843044920422,
+          "linear_trend_per_decade": 0.024441541753765336,
+          "mean_absolute_adjacent_year_change": 0.05335453074229391,
+          "month": 9,
+          "spatial_mean_climatology": 0.14284117333590984,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.299874410033226,
+          "interannual_standard_deviation": 0.07699647981390641,
+          "linear_trend_per_decade": 0.06029697703687772,
+          "mean_absolute_adjacent_year_change": 0.07971515310438056,
+          "month": 10,
+          "spatial_mean_climatology": 0.2642212055623531,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.22874683141708374,
+          "interannual_standard_deviation": 0.05972439331782355,
+          "linear_trend_per_decade": 0.037235597582688094,
+          "mean_absolute_adjacent_year_change": 0.053673042278540764,
+          "month": 11,
+          "spatial_mean_climatology": 0.33931067809462545,
+          "valid_years": 20
+        },
+        {
+          "interannual_range": 0.23172295838594437,
+          "interannual_standard_deviation": 0.06164590862200833,
+          "linear_trend_per_decade": -0.0006255843025400984,
+          "mean_absolute_adjacent_year_change": 0.052245267911961206,
+          "month": 12,
+          "spatial_mean_climatology": 0.11812018938362598,
+          "valid_years": 20
+        }
+      ],
+      "seasonal_amplitude_of_spatial_mean": 0.38581585697829723,
+      "veg_class": 16
+    }
+  ],
+  "schema_version": 1,
+  "source": "work/modis_regrid/continuous_timeseries/MCD43A3_dynamic_monthly_2003_2022_h18v03.nc",
+  "spatial_mean_weighting": "weighted_subcell_days_usable",
+  "tier": "usable",
+  "variable": "albedo_wsa",
+  "years": "2003-2022"
+}
