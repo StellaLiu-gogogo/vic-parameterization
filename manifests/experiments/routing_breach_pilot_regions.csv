@@ -1,0 +1,9 @@
+region,core_west,core_east,core_south,core_north,buffer_west,buffer_east,buffer_south,buffer_north
+amazon,-82,-44,-22,8,-87,-39,-27,13
+congo,8,34,-14,8,3,39,-19,13
+nile,20,42,-5,32,15,47,-10,37
+mississippi,-116,-75,27,50,-121,-70,22,55
+yangtze,90,123,24,36,85,128,19,41
+ganges_brahmaputra,72,96,20,32,67,101,15,37
+indus,65,82,22,38,60,87,17,43
+mekong,94,108,8,34,89,113,3,39

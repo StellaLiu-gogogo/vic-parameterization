@@ -1,0 +1,14 @@
+case_id,dist,max_cost,flat_increment,fill,min_dist,changed_factor
+baseline,100,100,0.001,true,false,baseline
+dist_25,25,100,0.001,true,false,dist
+dist_50,50,100,0.001,true,false,dist
+dist_200,200,100,0.001,true,false,dist
+cost_25,100,25,0.001,true,false,max_cost
+cost_50,100,50,0.001,true,false,max_cost
+cost_250,100,250,0.001,true,false,max_cost
+cost_500,100,500,0.001,true,false,max_cost
+flat_0,100,100,0,true,false,flat_increment
+flat_0p0001,100,100,0.0001,true,false,flat_increment
+flat_0p01,100,100,0.01,true,false,flat_increment
+no_fill,100,100,0.001,false,false,fill
+min_dist,100,100,0.001,true,true,min_dist
