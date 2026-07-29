@@ -49,6 +49,7 @@ gdal_translate \
 
 breach_args=(
   -r=BreachDepressionsLeastCost
+  --max_procs=1
   -v
   "--dem=${input_dem}"
   "--output=${breached_dem}"
@@ -63,7 +64,8 @@ if [[ "${min_dist}" == "true" ]]; then
   breach_args+=(--min_dist)
 fi
 "${WBT}" "${breach_args[@]}"
-"${WBT}" -r=D8Pointer -v "--dem=${breached_dem}" "--output=${flowdir}"
+"${WBT}" -r=D8Pointer --max_procs=1 -v \
+  "--dem=${breached_dem}" "--output=${flowdir}"
 
 export PYTHONPATH=src
 conda run --no-capture-output -n vic_global python \
