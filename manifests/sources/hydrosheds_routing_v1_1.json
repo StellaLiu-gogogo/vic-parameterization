@@ -1,0 +1,26 @@
+{
+  "retrieved_utc_date": "2026-07-29",
+  "source_page": "https://www.hydrosheds.org/hydrosheds-core-downloads",
+  "product_version_reported_by_source_page": "1.1",
+  "files": [
+    {
+      "layer": "flow_direction",
+      "resolution": "30 arc-seconds",
+      "url": "https://data.hydrosheds.org/file/hydrosheds-v1-dir/hyd_glo_dir_30s.zip",
+      "archive": "cache/routing/hydrosheds_v1_1/hyd_glo_dir_30s.zip",
+      "sha256": "9409772b696a440b1050f1fd3221420a6148a93bf66d13f44c96f5d64d48ec29"
+    },
+    {
+      "layer": "flow_accumulation_grid_cells",
+      "resolution": "30 arc-seconds",
+      "url": "https://data.hydrosheds.org/file/hydrosheds-v1-acc/hyd_glo_acc_30s.zip",
+      "archive": "cache/routing/hydrosheds_v1_1/hyd_glo_acc_30s.zip",
+      "sha256": "7e483833c68f93cb98bef31d8744b157ddd317b3f8013e5075fabfc5f82464d6"
+    }
+  ],
+  "notes": [
+    "The extracted rasters are 43200 x 16800, EPSG:4326, and span -180..180 longitude and -56..84 latitude.",
+    "The flow accumulation layer stores accumulated upstream grid-cell count (ACC), not accumulated area.",
+    "Raw archives and extracted rasters are cache products and are excluded from Git."
+  ]
+}

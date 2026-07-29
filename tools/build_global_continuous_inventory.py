@@ -14,7 +14,7 @@ from pathlib import Path
 from vic_parameter.modis.inventory import CMR_GRANULES, query_inventory
 
 
-CADENCE = {"MCD15A2H": 8, "MOD13A1": 16}
+CADENCE = {"MCD15A2H": 8, "MCD43A3": 1, "MOD13A1": 16}
 
 
 def main() -> int:

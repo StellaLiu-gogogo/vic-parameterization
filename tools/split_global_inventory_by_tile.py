@@ -22,7 +22,7 @@ def main() -> int:
         raise ValueError("Global inventories do not contain identical tile sets")
 
     created = 0
-    for document in documents:
+    for inventory_path, document in zip(args.inventory, documents):
         product = document["product"]
         year = int(document["year"])
         missing = document.get("missing_doys_by_tile", {})
@@ -41,9 +41,7 @@ def main() -> int:
                 "created_utc": document["created_utc"],
                 "source": document["source"],
                 "purpose": "global tile-year download and verification",
-                "parent_inventory": str(
-                    args.inventory[[d["product"] for d in documents].index(product)].resolve()
-                ),
+                "parent_inventory": str(inventory_path.resolve()),
                 "product": product,
                 "year": year,
                 "tile": tile,
