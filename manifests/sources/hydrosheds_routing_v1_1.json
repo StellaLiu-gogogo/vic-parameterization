@@ -16,11 +16,19 @@
       "url": "https://data.hydrosheds.org/file/hydrosheds-v1-acc/hyd_glo_acc_30s.zip",
       "archive": "cache/routing/hydrosheds_v1_1/hyd_glo_acc_30s.zip",
       "sha256": "7e483833c68f93cb98bef31d8744b157ddd317b3f8013e5075fabfc5f82464d6"
+    },
+    {
+      "layer": "flow_direction",
+      "resolution": "5 arc-minutes",
+      "url": "https://data.hydrosheds.org/file/hydrosheds-v1-dir/hyd_glo_dir_5m.zip",
+      "archive": "cache/routing/hydrosheds_v1_1/hyd_glo_dir_5m.zip",
+      "sha256": "5728dde79d3d191ab0f139a9f67643195dd9127c192931bc596f8cade2901678"
     }
   ],
   "notes": [
     "The extracted rasters are 43200 x 16800, EPSG:4326, and span -180..180 longitude and -56..84 latitude.",
     "The flow accumulation layer stores accumulated upstream grid-cell count (ACC), not accumulated area.",
+    "The official 5 arc-minute flow direction is retained as an independent upscaled topology benchmark.",
     "Raw archives and extracted rasters are cache products and are excluded from Git."
   ]
 }
