@@ -10,6 +10,9 @@
 #SBATCH --mem=300G
 #SBATCH --qos=std
 
+# Jobs submitted through a non-interactive SSH session do not inherit the
+# shell function that initializes Lmod.
+source /shared/apps/lmod/lmod/init/bash
 set -euo pipefail
 
 project=/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter
