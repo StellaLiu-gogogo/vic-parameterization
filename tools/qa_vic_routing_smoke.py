@@ -28,30 +28,53 @@ def main() -> None:
     args = parser.parse_args()
     smoke_root = args.smoke_root.resolve()
     arrays: dict[str, np.ndarray] = {}
+    finite_masks: dict[str, np.ndarray] = {}
     files: dict[str, str] = {}
+    value_qa = {}
     for label in LABELS:
         path = only_output(smoke_root / f"2010_daily_{label}" / "results")
         with xr.open_dataset(path, decode_times=False) as ds:
             if "OUT_DISCHARGE" not in ds:
                 raise KeyError(f"OUT_DISCHARGE missing from {path}")
             values = np.asarray(ds["OUT_DISCHARGE"].values, dtype=np.float64)
-            if not np.isfinite(values).all():
-                raise ValueError(f"non-finite discharge in {path}")
+            finite = np.isfinite(values)
+            if not finite.any():
+                raise ValueError(f"no finite discharge in {path}")
             arrays[label] = values
+            finite_masks[label] = finite
             files[label] = str(path)
+            value_qa[label] = {
+                "finite_values": int(finite.sum()),
+                "inactive_or_fill_values": int((~finite).sum()),
+                "negative_finite_values": int((finite & (values < 0)).sum()),
+                "minimum_finite": float(values[finite].min()),
+                "maximum_finite": float(values[finite].max()),
+            }
     baseline = arrays["baseline"]
+    baseline_finite = finite_masks["baseline"]
     comparisons = {}
     for label in LABELS[1:]:
         if arrays[label].shape != baseline.shape:
             raise ValueError(f"shape mismatch for {label}")
-        delta = arrays[label] - baseline
+        if not np.array_equal(finite_masks[label], baseline_finite):
+            raise ValueError(f"finite/fill mask mismatch for {label}")
+        delta = arrays[label][baseline_finite] - baseline[baseline_finite]
         comparisons[label] = {
             "changed_values": int(np.count_nonzero(delta)),
             "mean_absolute_difference": float(np.mean(np.abs(delta))),
             "maximum_absolute_difference": float(np.max(np.abs(delta))),
             "signed_sum_difference": float(np.sum(delta)),
         }
-    report = {"files": files, "comparisons_to_baseline": comparisons}
+    report = {
+        "files": files,
+        "value_qa": value_qa,
+        "comparisons_to_baseline": comparisons,
+        "interpretation": (
+            "Non-finite values are accepted only where all candidates share the "
+            "same inactive/fill mask; negative finite discharge is reported, "
+            "not silently discarded."
+        ),
+    }
     args.output_json.parent.mkdir(parents=True, exist_ok=True)
     if args.output_json.exists():
         raise FileExistsError(f"refusing to overwrite {args.output_json}")
