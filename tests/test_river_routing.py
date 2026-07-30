@@ -63,6 +63,23 @@ def test_slope_floor_prevents_unbounded_time_to_peak():
     assert tp[0] == tp[1]
 
 
+def test_topology_audit_accepts_topology_only_candidate(tmp_path):
+    import netCDF4
+
+    path = tmp_path / "topology.nc"
+    with netCDF4.Dataset(path, "w") as dataset:
+        dataset.createDimension("lat", 1)
+        dataset.createDimension("lon", 1)
+        dataset.createVariable("lat", "f8", ("lat",))[:] = [0]
+        dataset.createVariable("lon", "f8", ("lon",))[:] = [0]
+        dataset.createVariable("downstream_id", "i4", ("lat", "lon"))[:] = [[1]]
+        dataset.createVariable("downstream", "i4", ("lat", "lon"))[:] = [[1]]
+    report = MODULE.audit(path)
+    assert report["cell_dist"]["status"] == "not_present_topology_only"
+    assert report["cell_area"]["status"] == "not_present_topology_only"
+    assert report["tp"]["status"] == "not_present_topology_only"
+
+
 def test_recomputed_runoff_uh_is_normalized():
     times = np.array([0.0, 1.0, 2.0])
     tp = np.array([1.0, 2.0])

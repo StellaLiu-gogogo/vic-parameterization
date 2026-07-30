@@ -119,6 +119,9 @@ def audit(routing_file: Path) -> dict:
             },
         }
         for variable in ("cell_dist", "cell_area", "tp"):
+            if variable not in ds.variables:
+                summary[variable] = {"status": "not_present_topology_only"}
+                continue
             values = read_filled(ds[variable], np.nan).astype(np.float64)[active]
             values = values[np.isfinite(values) & (values < 1.0e19)]
             summary[variable] = {
