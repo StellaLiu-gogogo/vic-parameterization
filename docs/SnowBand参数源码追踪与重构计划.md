@@ -1,6 +1,7 @@
 # Snow band 参数源码追踪与重构计划
 
-> 状态更新：2026-07-30。Python实现、真实HydroSHEDS DEM代表性格点pilot、QA和地图均已完成；尚未发布最终全球snow-band参数文件。
+> 状态更新：2026-07-30。全球HydroSHEDS候选已生成并通过内部一致性、
+> 历史参考差异和partial DEM coverage专项验收；尚未并入最终natural/human bundle。
 
 ## 1. 结论摘要
 
@@ -145,7 +146,9 @@ Marin v2参数文件的相关结构：
 - Cartopy QA检查和显示`Nelev`、平均高程、band高差和面积闭合误差；
 - 核心单元测试覆盖平坦格点、边界值、缺测值和band数超限。
 
-目前没有提交全球生产任务。
+全球生产任务`41788874`已完成，产物为
+`outputs/snowbands/snowbands_hydrosheds_5min_nogl.nc`。该文件是新工程候选，
+不是已经发布的最终bundle。
 
 ## 6. 已确认的科学选择（2026-07-29）
 
@@ -194,7 +197,52 @@ VIC主物理循环明确只求解`AreaFract > 0`的band。因此第6条是源码
 强制QA。soil elev、snow band和routing共享同一HydroSHEDS DEM及同一land mask；
 最终bundle不得由soil路线再次覆盖成另一套高程。
 
-## 7. 下一步
+## 7. 全球候选验收（2026-07-30）
+
+任务`41788874`生成的候选包含2,188,551个active cell，现有硬性QA全部通过：
+
+- active cell无缺测，inactive cell的`Nelev/elev`全部为fill；
+- `AreaFract`与`Pfactor`逐格闭合，容差`1e-5`内零失败；
+- `elev = sum(elevation * AreaFract)`逐格零失败；
+- 无负面积或负降水比例；
+- 保留8,413个负高程active cell；
+- 全域实际最大`Nelev=5`，没有触发8-band上限。
+
+新建的只读验收工具
+`tools/audit_snowbands_terrain_acceptance.py`同时对比三个参考文件。候选与当前
+natural参数以及未压缩全纬度elevation参数的结果为：
+
+- `Nelev`、`AreaFract`、`Pfactor`完全一致；
+- active snow-band的`elevation`及格点`elev`只有25个机器精度差，
+  最大绝对差`4.44e-16 m`，大于`1e-5 m`的格点为0；
+- 压缩备份的`elev`最大差`2.34e-4 m`，属于压缩/精度转换产生的微小量化差；
+- 旧文件在8,665,611个inactive band slot中用`elevation=0`，新文件用
+  `elevation=elev`。这些slot的`AreaFract=Pfactor=0`，物理上不参与计算；
+  新表示还保证潜在`Tfactor=0`。
+
+### Partial DEM coverage
+
+115,627个active cell只包含1–99个有效30″像元，占active cells的5.283%：
+
+- 83,215个紧邻land-mask边界；
+- 32,412个不紧邻land-mask边界；
+- 21,444个只有不超过10个有效像元；
+- 有效像元数中位数为48，95%分位为97；
+- 114,058个partial cell只有一个snow band；
+- partial cell平均高程范围为−32.67至1320.80 m。
+
+经度边界分类使用周期wrap，避免把日期线两侧误判为海岸。喜马拉雅、安第斯、
+阿尔卑斯、荷兰海岸、恒河三角洲和死海区域均已生成局部图。32,412个非边界
+partial cell仍需在后续区分内陆水体、DEM void和mask不一致；但由于新候选
+逐值复现未压缩历史参考，这一分类不阻止当前“数值一致性通过”的验收。
+
+机器可读报告和正式图为：
+
+- `manifests/verification/snowbands/snowbands_terrain_global_acceptance_v3.json`
+- `figures/snowbands/snowbands_terrain_global_acceptance_v3.png`
+- `figures/snowbands/snowbands_terrain_regional_acceptance_v3.png`
+
+## 8. 下一步
 
 2026-07-29已用真实HydroSHEDS DEM完成第一轮代表性格点pilot：
 
@@ -212,8 +260,7 @@ VIC主物理循环明确只求解`AreaFract > 0`的band。因此第6条是源码
 
 后续步骤：
 
-1. 对现有历史参数运行只读基准QA；
-2. 提交一个新的HydroSHEDS全域生成任务（当前仍未提交）；
-3. 比较新旧`Nelev`、`elev`、`elevation`、`AreaFract`、`Pfactor`；
-4. 核对日期线、全部海岸active cells、高山区和负高程盆地；
-5. 通过后再把snow-band产物接入natural参数bundle组装器。
+1. 在bundle assembler中把该候选作为snow-band与terrain `elev`的共同来源；
+2. 将32,412个非边界partial cell按内陆水体、DEM void、mask差异进一步分类；
+3. 对最终assembled bundle重新执行相同schema、闭合、地图和参考差异QA；
+4. 后期若引入orographic precipitation方案，另生成`Pfactor`候选，不覆盖本版。
