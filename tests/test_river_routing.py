@@ -17,6 +17,16 @@ SLOPE_MODULE = importlib.util.module_from_spec(SLOPE_SPEC)
 assert SLOPE_SPEC.loader is not None
 SLOPE_SPEC.loader.exec_module(SLOPE_MODULE)
 
+FLOOR_BUILD_SCRIPT = (
+    Path(__file__).parents[1] / "tools" / "build_routing_slope_floor_candidate.py"
+)
+FLOOR_BUILD_SPEC = importlib.util.spec_from_file_location(
+    "slope_floor_builder", FLOOR_BUILD_SCRIPT
+)
+FLOOR_BUILD_MODULE = importlib.util.module_from_spec(FLOOR_BUILD_SPEC)
+assert FLOOR_BUILD_SPEC.loader is not None
+FLOOR_BUILD_SPEC.loader.exec_module(FLOOR_BUILD_MODULE)
+
 
 def test_graph_cycles_accept_outlet_self_loops():
     assert sorted(MODULE.graph_cycle_lengths([1, 2, 3], [2, 2, 2])) == [1]
@@ -51,3 +61,22 @@ def test_slope_floor_prevents_unbounded_time_to_peak():
     tp = SLOPE_MODULE.calculate_tp(distance, slope, floor=1.0e-5)
     assert np.all(np.isfinite(tp))
     assert tp[0] == tp[1]
+
+
+def test_recomputed_runoff_uh_is_normalized():
+    times = np.array([0.0, 1.0, 2.0])
+    tp = np.array([1.0, 2.0])
+    uh_x = np.array([0.0, 1.0, 2.0])
+    uh_y = np.array([0.0, 1.0, 0.0])
+    total, valid = FLOOR_BUILD_MODULE.runoff_uh_values(
+        times, tp, uh_x, uh_y
+    )
+    reconstructed = np.stack(
+        [
+            np.interp(time / tp, uh_x, uh_y, left=uh_y[0], right=uh_y[-1])
+            / total
+            for time in times
+        ]
+    )
+    assert np.all(valid)
+    np.testing.assert_allclose(reconstructed.sum(axis=0), 1.0)

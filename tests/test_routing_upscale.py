@@ -2,8 +2,11 @@ import numpy as np
 import pytest
 
 from vic_parameter.routing_upscale import (
+    grid_cell_id,
+    match_grid_coordinate,
     select_mainstem_anchor,
     trace_anchor_to_next_coarse_cell,
+    verified_dateline_links,
 )
 
 
@@ -76,3 +79,36 @@ def test_fine_loop_is_detected():
         factor_x=2,
     )
     assert result.status == "fine_loop"
+
+
+def test_strict_grid_cell_id_is_one_based_row_major():
+    assert grid_cell_id(2, 3, 10) == 24
+
+
+def test_match_grid_coordinate_rejects_missing_coordinate():
+    with pytest.raises(ValueError, match="matched 0"):
+        match_grid_coordinate(np.array([-0.5, 0.5]), 0.0)
+
+
+def test_verified_dateline_links_only_accepts_clear_periodic_records():
+    latitude = np.array([65.0, 66.0])
+    longitude = np.array([-179.5, -178.5, 178.5, 179.5])
+    records = [
+        {
+            "lat": "65",
+            "lon": "179.5",
+            "best_target_lat": "65",
+            "best_target_lon": "-179.5",
+            "best_is_periodic_wrap": "1",
+            "clear_downhill_wrap_candidate": "1",
+        },
+        {
+            "lat": "66",
+            "lon": "-179.5",
+            "best_target_lat": "66",
+            "best_target_lon": "179.5",
+            "best_is_periodic_wrap": "1",
+            "clear_downhill_wrap_candidate": "0",
+        },
+    ]
+    assert verified_dateline_links(latitude, longitude, records) == [(0, 3, 0, 0)]

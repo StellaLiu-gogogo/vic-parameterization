@@ -10,13 +10,12 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from vic_parameter.routing_upscale import calculate_time_to_peak
+
 
 def calculate_tp(distance, slope, floor, min_tp=1000.0):
-    slope_safe = np.maximum(slope, floor)
-    tc = 0.01947 * distance**0.77 / slope_safe**0.385
-    tc = np.maximum(tc, min_tp / 60.0)
-    duration = np.minimum(0.133 * tc, 0.17 * tc)
-    return np.maximum((duration / 2.0 + 0.6 * tc) * 60.0, min_tp)
+    """Backward-compatible wrapper used by the existing QA and tests."""
+    return calculate_time_to_peak(distance, slope, floor, min_tp)
 
 
 def main() -> None:

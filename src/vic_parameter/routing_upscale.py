@@ -20,6 +20,22 @@ ESRI_D8_OFFSETS = {
 }
 
 
+def calculate_time_to_peak(
+    distance: np.ndarray,
+    slope: np.ndarray,
+    slope_floor: float,
+    min_tp: float = 1000.0,
+) -> np.ndarray:
+    """Calculate strict-workflow Kirpich time to peak with a slope floor."""
+    if slope_floor <= 0:
+        raise ValueError("slope_floor must be positive")
+    slope_safe = np.maximum(slope, slope_floor)
+    tc = 0.01947 * distance**0.77 / slope_safe**0.385
+    tc = np.maximum(tc, min_tp / 60.0)
+    duration = np.minimum(0.133 * tc, 0.17 * tc)
+    return np.maximum((duration / 2.0 + 0.6 * tc) * 60.0, min_tp)
+
+
 @dataclass(frozen=True)
 class CoarseLink:
     """Result of tracing one fine-grid anchor out of its coarse cell."""
@@ -34,6 +50,69 @@ class CoarseLink:
     exit_fine_col: int
     fine_steps: int
     status: str
+
+
+def grid_cell_id(row: int, col: int, nlon: int) -> int:
+    """Return the one-based row-major routing ID used by the strict workflow."""
+    if row < 0 or col < 0 or col >= nlon:
+        raise ValueError("grid indices must be non-negative and col < nlon")
+    return row * nlon + col + 1
+
+
+def match_grid_coordinate(
+    values: np.ndarray,
+    coordinate: float,
+    *,
+    tolerance: float = 1.0e-6,
+) -> int:
+    """Match a coordinate to exactly one regularly gridded cell centre."""
+    axis = np.asarray(values, dtype=np.float64)
+    if axis.ndim != 1 or axis.size == 0:
+        raise ValueError("coordinate axis must be a non-empty 1-D array")
+    matches = np.flatnonzero(np.isclose(axis, coordinate, atol=tolerance, rtol=0))
+    if matches.size != 1:
+        raise ValueError(
+            f"coordinate {coordinate} matched {matches.size} grid cells"
+        )
+    return int(matches[0])
+
+
+def verified_dateline_links(
+    latitude: np.ndarray,
+    longitude: np.ndarray,
+    records: list[dict[str, str]],
+    *,
+    tolerance: float = 1.0e-6,
+) -> list[tuple[int, int, int, int]]:
+    """Resolve verified CSV records to source/target row-column links.
+
+    Only records explicitly marked as both periodic-wrap and clear-downhill are
+    accepted.  Every accepted link must cross between the first and last
+    longitude columns; this prevents an accidental interior edit.
+    """
+    links: list[tuple[int, int, int, int]] = []
+    nlon = len(longitude)
+    for record in records:
+        if int(record["best_is_periodic_wrap"]) != 1:
+            continue
+        if int(record["clear_downhill_wrap_candidate"]) != 1:
+            continue
+        source_row = match_grid_coordinate(
+            latitude, float(record["lat"]), tolerance=tolerance
+        )
+        source_col = match_grid_coordinate(
+            longitude, float(record["lon"]), tolerance=tolerance
+        )
+        target_row = match_grid_coordinate(
+            latitude, float(record["best_target_lat"]), tolerance=tolerance
+        )
+        target_col = match_grid_coordinate(
+            longitude, float(record["best_target_lon"]), tolerance=tolerance
+        )
+        if {source_col, target_col} != {0, nlon - 1}:
+            raise ValueError("verified date-line link does not cross edge columns")
+        links.append((source_row, source_col, target_row, target_col))
+    return links
 
 
 def select_mainstem_anchor(
