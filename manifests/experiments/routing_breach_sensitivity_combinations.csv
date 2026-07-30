@@ -1,0 +1,7 @@
+case_id,dist,max_cost,flat_increment,fill,min_dist,changed_factor
+baseline,100,100,0.001,true,false,baseline
+conservative,25,100,0.0001,true,false,combination
+balanced_250,25,250,0.0001,true,false,combination
+aggressive_500,25,500,0.0001,true,false,combination
+min_dist_250,25,250,0.0001,true,true,combination
+no_fill_diag,25,100,0.0001,false,false,diagnostic
