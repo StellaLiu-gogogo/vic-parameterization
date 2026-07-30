@@ -221,3 +221,101 @@ def trace_anchor_to_next_coarse_cell(
         fine_steps=len(visited) - 1,
         status=status,
     )
+
+
+def trace_anchors_vectorized(
+    direction: np.ndarray,
+    start_rows: np.ndarray,
+    start_cols: np.ndarray,
+    *,
+    factor_y: int,
+    factor_x: int,
+    periodic_longitude: bool = True,
+    nodata: int = 255,
+    max_steps: int = 400,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Trace many fine-grid anchors to their first new coarse cell.
+
+    Returns target coarse rows, target coarse columns, step counts and status
+    codes. Status codes are 1=crossed, 0=sink/self, 2=nodata,
+    3=invalid direction, 4=latitude edge, 5=longitude edge, 6=step limit.
+    Terminal paths remain coarse self-links.
+    """
+    flow = np.asarray(direction)
+    rows = np.asarray(start_rows, dtype=np.int64).copy()
+    cols = np.asarray(start_cols, dtype=np.int64).copy()
+    if flow.ndim != 2 or rows.shape != cols.shape or rows.ndim != 1:
+        raise ValueError("direction must be 2-D and starts matching 1-D arrays")
+    if factor_y < 1 or factor_x < 1 or max_steps < 1:
+        raise ValueError("factors and max_steps must be positive")
+    nrows, ncols = flow.shape
+    if np.any((rows < 0) | (rows >= nrows) | (cols < 0) | (cols >= ncols)):
+        raise IndexError("an anchor lies outside direction grid")
+
+    source_rows = rows // factor_y
+    source_cols = cols // factor_x
+    target_rows = source_rows.copy()
+    target_cols = source_cols.copy()
+    steps = np.zeros(rows.size, dtype=np.int16)
+    status = np.full(rows.size, 6, dtype=np.int8)
+    pending = np.ones(rows.size, dtype=bool)
+    row_lookup = np.zeros(129, dtype=np.int8)
+    col_lookup = np.zeros(129, dtype=np.int8)
+    for code, (drow, dcol) in ESRI_D8_OFFSETS.items():
+        row_lookup[code] = drow
+        col_lookup[code] = dcol
+
+    for step in range(1, max_steps + 1):
+        indices = np.flatnonzero(pending)
+        if not indices.size:
+            break
+        codes = flow[rows[indices], cols[indices]].astype(np.int16)
+        sink = codes == 0
+        missing = codes == nodata
+        valid = np.isin(codes, np.fromiter(ESRI_D8_OFFSETS, dtype=np.int16))
+        invalid = ~(sink | missing | valid)
+        for terminal, status_code in ((sink, 0), (missing, 2), (invalid, 3)):
+            chosen = indices[terminal]
+            status[chosen] = status_code
+            pending[chosen] = False
+
+        moving = indices[valid]
+        if not moving.size:
+            continue
+        moving_codes = codes[valid]
+        drows = row_lookup[moving_codes].astype(np.int64)
+        dcols = col_lookup[moving_codes].astype(np.int64)
+        next_rows = rows[moving] + drows
+        next_cols = cols[moving] + dcols
+        bad_lat = (next_rows < 0) | (next_rows >= nrows)
+        selected = moving[bad_lat]
+        status[selected] = 4
+        pending[selected] = False
+
+        remaining = moving[~bad_lat]
+        next_rows = next_rows[~bad_lat]
+        next_cols = next_cols[~bad_lat]
+        if periodic_longitude:
+            next_cols %= ncols
+        else:
+            bad_lon = (next_cols < 0) | (next_cols >= ncols)
+            selected = remaining[bad_lon]
+            status[selected] = 5
+            pending[selected] = False
+            remaining = remaining[~bad_lon]
+            next_rows = next_rows[~bad_lon]
+            next_cols = next_cols[~bad_lon]
+        rows[remaining] = next_rows
+        cols[remaining] = next_cols
+        steps[remaining] = step
+        coarse_rows = next_rows // factor_y
+        coarse_cols = next_cols // factor_x
+        crossed = (coarse_rows != source_rows[remaining]) | (
+            coarse_cols != source_cols[remaining]
+        )
+        selected = remaining[crossed]
+        target_rows[selected] = coarse_rows[crossed]
+        target_cols[selected] = coarse_cols[crossed]
+        status[selected] = 1
+        pending[selected] = False
+    return target_rows, target_cols, steps, status

@@ -6,6 +6,7 @@ from vic_parameter.routing_upscale import (
     match_grid_coordinate,
     select_mainstem_anchor,
     trace_anchor_to_next_coarse_cell,
+    trace_anchors_vectorized,
     verified_dateline_links,
 )
 
@@ -112,3 +113,35 @@ def test_verified_dateline_links_only_accepts_clear_periodic_records():
         },
     ]
     assert verified_dateline_links(latitude, longitude, records) == [(0, 3, 0, 0)]
+
+
+def test_vectorized_trace_matches_cross_sink_and_wrap_on_synthetic_grid():
+    direction = np.zeros((4, 6), dtype=np.uint8)
+    direction[0, 1] = 1  # east, crosses from coarse col 0 to 1
+    direction[2, 0] = 16  # west, wraps to final coarse column
+    rows, cols, steps, status = trace_anchors_vectorized(
+        direction,
+        np.array([0, 1, 2]),
+        np.array([1, 3, 0]),
+        factor_y=2,
+        factor_x=2,
+        periodic_longitude=True,
+    )
+    np.testing.assert_array_equal(rows, [0, 0, 1])
+    np.testing.assert_array_equal(cols, [1, 1, 2])
+    np.testing.assert_array_equal(steps, [1, 0, 1])
+    np.testing.assert_array_equal(status, [1, 0, 1])
+
+
+def test_vectorized_trace_reports_invalid_nodata_and_latitude_edge():
+    direction = np.array([[64, 255, 9]], dtype=np.uint8)
+    rows, cols, _, status = trace_anchors_vectorized(
+        direction,
+        np.array([0, 0, 0]),
+        np.array([0, 1, 2]),
+        factor_y=1,
+        factor_x=1,
+    )
+    np.testing.assert_array_equal(rows, [0, 0, 0])
+    np.testing.assert_array_equal(cols, [0, 1, 2])
+    np.testing.assert_array_equal(status, [4, 2, 3])
