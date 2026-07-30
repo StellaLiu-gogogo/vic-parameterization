@@ -31,6 +31,8 @@ def entries(config: dict) -> list[dict]:
             "code": "lakes",
             "name": config["hydrolakes"]["dataset"],
             "url": config["hydrolakes"]["url"],
+            "content_length_bytes": config["hydrolakes"].get("content_length_bytes"),
+            "sha1": config["hydrolakes"].get("sha1"),
         }
     )
     return result
