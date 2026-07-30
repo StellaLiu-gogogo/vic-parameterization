@@ -69,6 +69,9 @@ def main() -> None:
     replacements = {
         "ENDDAY": str(args.end_day),
         "STATEDAY": str(args.end_day + 1),
+        # A three-day smoke never reaches the monthly aggregation boundary.
+        # Daily output is required for a routing comparison to produce data.
+        "AGGFREQ": "NDAYS 1",
         "STATENAME": str(state_prefix),
         "ROUTING_PARAMETERS": str(args.routing.resolve()),
         "RESULT_DIR": str(result_directory),

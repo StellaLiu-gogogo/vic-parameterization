@@ -117,6 +117,24 @@
 - `src/vic_parameter/routing_basins.py`：拓扑校验、下游跳转判断、终点分类、受约束锚点选择；
 - `tests/test_routing_basins.py`：同流域、合法下游、非法上游、inactive target、海岸、内流、湖泊和拓扑环的合成测试；
 - `tools/inventory_routing_constraint_data.py`：只读本地数据盘点工具。
+- `src/vic_parameter/routing_constraint_archive.py`：安全选择性解压、全局ID/字段/CRS审计，以及O(n)的`NEXT_DOWN`百万节点无环检查；
+- `tools/prepare_routing_constraint_data.py`和对应Slurm脚本：只提取level 12和技术文档，拒绝覆盖且不删除archive；
+- `tools/rasterize_routing_constraints_30s.py`和对应Slurm脚本：以现有DIR为唯一模板，直接流式栅格化为分块压缩GeoTIFF，统计覆盖、重叠、空洞、日期线边列和VIC active-domain覆盖。
+
+已只读确认的30″栅格契约为：
+
+- DIR与ACC：`16800 × 43200`；
+- EPSG:4326；
+- transform为西界-180°、北界84°、像元1/120°、行方向由北向南；
+- 范围为经度-180至180°、纬度-56至84°；
+- VIC 5′ mask为相同范围的`1680 × 4320`，坐标由南向北，恰好对应每格10×10个30″像元。
+
+湖泊边缘存在尚未冻结的科学选择：
+
+- `center`：仅像元中心位于湖泊多边形内时赋湖泊ID；
+- `all_touched`：与湖泊多边形有任何接触的像元均赋ID。
+
+前者更保守，后者能保留更多小湖但扩大湖泊覆盖。栅格化Slurm脚本要求提交者显式设置`ROUTING_LAKE_SEMANTICS`，当前没有替用户固定选择。两种语义都会写入manifest，不能混淆。
 
 拿到官方数据后依次执行：
 

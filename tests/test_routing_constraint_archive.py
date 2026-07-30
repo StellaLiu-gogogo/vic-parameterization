@@ -10,6 +10,7 @@ from vic_parameter.routing_constraint_archive import (
     extract_selected_atomic,
     safe_member_name,
     selected_members,
+    validate_next_down_acyclic,
     write_json_new,
 )
 
@@ -92,3 +93,24 @@ def test_global_audit_allows_cross_region_next_down(tmp_path):
     assert report["hydrobasins"]["next_down_missing_global"] == 0
     assert report["hydrobasins"]["terminal_classes"]["endorheic"] == 1
     assert report["hydrolakes"]["unique_ids"] == 1
+
+
+def test_next_down_graph_detects_cycle_and_missing_reference():
+    report = validate_next_down_acyclic([1, 2, 3], [2, 3, 0])
+    assert report["acyclic"]
+    with pytest.raises(ValueError, match="cycle"):
+        validate_next_down_acyclic([1, 2], [2, 1])
+    with pytest.raises(ValueError, match="absent globally"):
+        validate_next_down_acyclic([1], [99])
+
+
+def test_next_down_graph_scales_linearly():
+    size = 100_000
+    ids = range(1, size + 1)
+    downstream = list(range(2, size + 1)) + [0]
+    report = validate_next_down_acyclic(ids, downstream)
+    assert report == {
+        "nodes": size,
+        "acyclic": True,
+        "maximum_walk_nodes": size,
+    }

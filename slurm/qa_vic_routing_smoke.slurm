@@ -15,4 +15,4 @@ smoke_root="${project}/work/routing/smoke"
 cd "$project"
 conda run -n vic_global python tools/qa_vic_routing_smoke.py \
     --smoke-root "$smoke_root" \
-    --output-json "${smoke_root}/routing_smoke_comparison.json"
+    --output-json "${smoke_root}/routing_daily_smoke_comparison.json"

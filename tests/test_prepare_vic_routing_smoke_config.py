@@ -25,3 +25,10 @@ def test_replace_setting_rejects_duplicate_active_keys():
 
 def test_setting_value_ignores_comment():
     assert setting_value(["# DOMAIN /wrong\n", "DOMAIN /right\n"], "DOMAIN") == "/right"
+
+
+def test_replace_setting_supports_multi_token_value():
+    lines = ["AGGFREQ NMONTHS 1\n"]
+    replace_setting(lines, "AGGFREQ", "NDAYS 1")
+    assert setting_value(lines, "AGGFREQ") == "NDAYS"
+    assert lines == ["AGGFREQ                 NDAYS 1\n"]

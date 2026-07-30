@@ -105,6 +105,48 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def validate_next_down_acyclic(
+    basin_ids: Iterable[int], next_down: Iterable[int]
+) -> dict:
+    """Validate a million-node functional graph in O(n) time.
+
+    Each node has at most one downstream edge.  State 0/1/2 means unseen,
+    visiting and complete.  Terminal ID 0 is deliberately outside the graph.
+    """
+    ids = [int(value) for value in basin_ids]
+    downstream = [int(value) for value in next_down]
+    if len(ids) != len(downstream):
+        raise ValueError("basin_ids and next_down lengths differ")
+    if len(set(ids)) != len(ids):
+        raise ValueError("basin IDs are not unique")
+    index = {basin_id: position for position, basin_id in enumerate(ids)}
+    state = bytearray(len(ids))
+    maximum_path = 0
+    for start in range(len(ids)):
+        if state[start] == 2:
+            continue
+        path: list[int] = []
+        current = start
+        while current is not None and state[current] == 0:
+            state[current] = 1
+            path.append(current)
+            target = downstream[current]
+            if target == 0:
+                current = None
+            else:
+                current = index.get(target)
+                if current is None:
+                    raise ValueError(f"NEXT_DOWN ID absent globally: {target}")
+        if current is not None and state[current] == 1:
+            cycle_start = path.index(current) if current in path else 0
+            cycle_ids = [ids[position] for position in path[cycle_start:]]
+            raise ValueError(f"cycle in NEXT_DOWN graph: {cycle_ids[:20]}")
+        maximum_path = max(maximum_path, len(path))
+        for position in path:
+            state[position] = 2
+    return {"nodes": len(ids), "acyclic": True, "maximum_walk_nodes": maximum_path}
+
+
 def _field_names(reader: shapefile.Reader) -> list[str]:
     return [field[0] for field in reader.fields[1:]]
 
@@ -122,6 +164,7 @@ def _crs_report(shapefile_path: Path) -> dict:
 def audit_constraints(basin_shapes: Iterable[Path], lake_shape: Path) -> dict:
     """Audit nine level-12 basin layers and one HydroLAKES layer globally."""
     global_ids: set[int] = set()
+    ordered_ids: list[int] = []
     next_down: list[int] = []
     regional = []
     terminals = Counter()
@@ -143,6 +186,7 @@ def audit_constraints(basin_shapes: Iterable[Path], lake_shape: Path) -> dict:
                     raise ValueError(f"invalid/duplicate HYBAS_ID {basin_id}")
                 local_ids.add(basin_id)
                 global_ids.add(basin_id)
+                ordered_ids.append(basin_id)
                 next_down.append(downstream)
                 if int(values["ENDO"]) > 0:
                     terminal = "endorheic"
@@ -179,6 +223,7 @@ def audit_constraints(basin_shapes: Iterable[Path], lake_shape: Path) -> dict:
             f"{len(missing_references)} NEXT_DOWN IDs absent globally; "
             f"first={missing_references[:10]}"
         )
+    graph_report = validate_next_down_acyclic(ordered_ids, next_down)
 
     with shapefile.Reader(str(lake_shape)) as reader:
         fields = _field_names(reader)
@@ -206,6 +251,7 @@ def audit_constraints(basin_shapes: Iterable[Path], lake_shape: Path) -> dict:
             "records": len(global_ids),
             "unique_ids": len(global_ids),
             "next_down_missing_global": 0,
+            "next_down_graph": graph_report,
             "terminal_classes": dict(terminals),
         },
         "hydrolakes": {

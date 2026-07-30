@@ -16,7 +16,7 @@ project=/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter
 smoke_root="${project}/work/routing/smoke"
 labels=(baseline dateline6 dateline6_slope1e-5)
 label="${labels[$SLURM_ARRAY_TASK_ID]}"
-config="${smoke_root}/audited_config_2010_${label}.txt"
+config="${smoke_root}/audited_daily_config_2010_${label}.txt"
 vic=/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/99VICWUR/vic/drivers/image/vic_image_5min.exe
 
 module purge
@@ -31,7 +31,7 @@ conda run -n vic_global python tools/audit_vic_routing_smoke.py \
     --config "$config" \
     --allowed-root "$smoke_root"
 test -x "$vic"
-mkdir -p "${smoke_root}/2010_${label}/results" "${smoke_root}/2010_${label}/state"
+mkdir -p "${smoke_root}/2010_daily_${label}/results" "${smoke_root}/2010_daily_${label}/state"
 
 echo "label=${label}"
 echo "binary=${vic}"

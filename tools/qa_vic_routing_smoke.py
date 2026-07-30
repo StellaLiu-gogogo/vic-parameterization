@@ -30,7 +30,7 @@ def main() -> None:
     arrays: dict[str, np.ndarray] = {}
     files: dict[str, str] = {}
     for label in LABELS:
-        path = only_output(smoke_root / f"2010_{label}" / "results")
+        path = only_output(smoke_root / f"2010_daily_{label}" / "results")
         with xr.open_dataset(path, decode_times=False) as ds:
             if "OUT_DISCHARGE" not in ds:
                 raise KeyError(f"OUT_DISCHARGE missing from {path}")
