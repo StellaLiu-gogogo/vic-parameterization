@@ -1,5 +1,7 @@
 # MODIS continuous vegetation production design
 
+> Status updated 2026-07-30. The production framework now passes 50 tests; LAI/NDVI multiyear aggregation and the 2003 albedo retry/dependency chain are the active runs.
+
 ## Scope
 
 Production covers 2003–2022 on 288 MODIS tiles and creates class-conditioned
@@ -48,7 +50,7 @@ fcanopy 0.01–1. Coverage remains a reported metric rather than a silent fill.
 Every production stage writes class maps and JSON statistics. Filling is a
 separate, traceable stage.
 
-The framework test suite currently passes 19 tests. The environment emits one
+The framework test suite currently passes 50 tests. The environment emits one
 pre-existing NumPy binary-size runtime warning while exercising NetCDF, but
 the atomic compressed-write test succeeds; this warning remains recorded for
 dependency cleanup before final production publication.

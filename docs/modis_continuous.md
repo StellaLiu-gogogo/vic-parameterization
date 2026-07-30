@@ -1,5 +1,7 @@
 # Continuous MODIS products: pinned inputs and provisional QA policy
 
+> Status updated 2026-07-30. The strict and usable QA branches remain intentionally available until multiyear comparisons support a final scientific choice.
+
 ## Pinned Collection 6.1 inputs
 
 The production period is 2003-2022. Real HDF4 granules from `h18v03` on

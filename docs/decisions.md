@@ -1,5 +1,14 @@
 # Confirmed design decisions
 
+> Status updated 2026-07-30. Newer dated entries supersede conflicting provisional notes.
+
+## 2026-07-29 to 2026-07-30
+
+- Snow bands use HydroSHEDS 30 arc-second DEM, 1000 m elevation intervals, at most eight non-empty bands, retained negative elevations, active-cell checks, and fill values for inactive cells.
+- Routing breach sensitivity retained the baseline `dist=100`, `max_cost=100`, `flat_increment=0.001`, `fill=true`, `min_dist=false`; alternatives did not justify their additional coastal outlet shifts or deeper cuts.
+- Six verified periodic dateline connections will be applied explicitly. A minimum slope of `1e-5 m/m` remains the leading candidate pending the formal routing/VIC smoke test.
+- Albedo production will run one year at a time through download, aggregation, mosaic, QA, and an explicit cleanup-eligibility audit. Raw HDF deletion is never automatic.
+
 ## 2026-07-22
 
 - Create the new project at `vic_global/vic_parameter`.

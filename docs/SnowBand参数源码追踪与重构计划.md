@@ -1,5 +1,7 @@
 # Snow band 参数源码追踪与重构计划
 
+> 状态更新：2026-07-30。Python实现、真实HydroSHEDS DEM代表性格点pilot、QA和地图均已完成；尚未发布最终全球snow-band参数文件。
+
 ## 1. 结论摘要
 
 当前5 arc-minute参数中的snow band并非直接来自Dropper的半度ETOPO5产品。

@@ -1,5 +1,7 @@
 # VIC global 5 arc-minute parameter workflow
 
+> 状态更新：2026-07-30。工程已进入全球生产与并行参数模块验证阶段；当前实时状态以 `docs/项目状态与遗留事项.md` 和 `docs/MODIS生产监控记录.md` 为准。
+
 This project builds reproducible natural and human-impact parameter bundles for
 the VIC-WUR 5 arc-minute grid. Existing files elsewhere in `vic_global` and all
 reference trees are treated as read-only inputs.
@@ -28,5 +30,7 @@ reference trees are treated as read-only inputs.
   dams, irrigation, water use, and pumping capacity. Climate forcing is out of
   scope for now.
 
-The project is currently in Phase 1: contracts, inventory, safe I/O, and
-regridding design. It does not yet produce scientific parameter bundles.
+The project now has tested MODIS production code plus pilot implementations for
+snow bands, terrain, and routing. LAI/NDVI multiyear production and the 2003
+albedo retry chain are active. No final scientific parameter bundle has yet
+been published.

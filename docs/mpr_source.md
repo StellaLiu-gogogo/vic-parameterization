@@ -1,5 +1,7 @@
 # Lisanne VIC-MPR source audit
 
+> Status updated 2026-07-30. Reproducing the MPR soil workflow remains paused by user decision; this document is retained as a read-only source audit for later extraction/comparison.
+
 Reference project:
 
 `/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr`

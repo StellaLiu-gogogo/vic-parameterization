@@ -1,5 +1,7 @@
 # MODIS acquisition and storage design
 
+> Status updated 2026-07-30. Authentication and download mechanisms are operational; the current albedo retry addresses wall-time limits, not Earthdata credentials or memory.
+
 ## Authentication
 
 NASA's Earthdata Login documentation currently describes authenticated command
