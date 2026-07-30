@@ -100,12 +100,99 @@ def _rasterize_burn(dataset, shape: Path, value: int, options=()):
     )
 
 
+def _ids_at_points(shape: Path, points: list[tuple[float, float]]) -> list[set[int]]:
+    vector = ogr.Open(str(shape), 0)
+    layer = vector.GetLayer(0)
+    result = []
+    for lon, lat in points:
+        layer.SetSpatialFilterRect(lon, lat, lon, lat)
+        ids = set()
+        point = ogr.Geometry(ogr.wkbPoint)
+        point.AddPoint_2D(lon, lat)
+        for feature in layer:
+            if feature.GetGeometryRef().Intersects(point):
+                ids.add(int(feature.GetField("HYBAS_ID")))
+        result.append(ids)
+    layer.SetSpatialFilter(None)
+    return result
+
+
+def classify_overlap_id_sets(id_sets: list[set[int]]) -> tuple[list[int], list[int]]:
+    """Return ambiguous and unmatched indices for raster overlap centres."""
+    ambiguous = [index for index, ids in enumerate(id_sets) if len(ids) > 1]
+    unmatched = [index for index, ids in enumerate(id_sets) if not ids]
+    return ambiguous, unmatched
+
+
+def resolve_basin_overlaps(
+    basin_path: Path,
+    coverage_path: Path,
+    extracted: Path,
+    policy: str,
+) -> dict:
+    """Distinguish multipart self-overlap from genuinely ambiguous IDs."""
+    with rasterio.open(coverage_path) as coverage:
+        values = coverage.read(1)
+        rows, cols = np.where(values > 1)
+        points = [
+            coverage.xy(int(row), int(col)) for row, col in zip(rows, cols)
+        ]
+    all_ids = [set() for _ in points]
+    for region in BASIN_REGIONS:
+        shape = (
+            extracted
+            / "hydrobasins"
+            / region
+            / f"hybas_{region}_lev12_v1c.shp"
+        )
+        for index, ids in enumerate(_ids_at_points(shape, points)):
+            all_ids[index].update(ids)
+    ambiguous, unmatched = classify_overlap_id_sets(all_ids)
+    if unmatched:
+        raise ValueError(
+            f"{len(unmatched)} overlap centres did not match any vector feature"
+        )
+    if policy == "mask_ambiguous" and ambiguous:
+        dataset = gdal.Open(str(basin_path), gdal.GA_Update)
+        band = dataset.GetRasterBand(1)
+        for index in ambiguous:
+            band.WriteArray(
+                np.zeros((1, 1), dtype=np.uint64),
+                int(cols[index]),
+                int(rows[index]),
+            )
+        band.FlushCache()
+        dataset = None
+    records = [
+        {
+            "row": int(rows[index]),
+            "col": int(cols[index]),
+            "lon": float(points[index][0]),
+            "lat": float(points[index][1]),
+            "candidate_hybas_ids": sorted(all_ids[index]),
+            "masked_to_zero": policy == "mask_ambiguous" and index in ambiguous,
+        }
+        for index in ambiguous
+    ]
+    return {
+        "policy": policy,
+        "coverage_gt1_pixels": len(points),
+        "single_unique_id_self_overlap_pixels": len(points) - len(ambiguous),
+        "ambiguous_multiple_id_pixels": len(ambiguous),
+        "ambiguous_masked_to_zero": (
+            len(ambiguous) if policy == "mask_ambiguous" else 0
+        ),
+        "ambiguous_records": records,
+    }
+
+
 def rasterize(
     extracted: Path,
     reference: Path,
     output_dir: Path,
     lake_semantics: str,
-) -> tuple[Path, Path, Path]:
+    basin_overlap_policy: str,
+) -> tuple[Path, Path, Path, dict]:
     if output_dir.exists():
         raise FileExistsError(f"refusing to overwrite {output_dir}")
     temporary = output_dir.with_name(f".{output_dir.name}.tmp-{os.getpid()}")
@@ -139,6 +226,9 @@ def rasterize(
         _rasterize_attribute(lake, lake_shape, "Hylak_id", lake_options)
         lake.FlushCache()
         lake = None
+        overlap_resolution = resolve_basin_overlaps(
+            basin_path, coverage_path, extracted, basin_overlap_policy
+        )
         temporary.rename(output_dir)
     except Exception:
         # Partial staging remains isolated and is never mistaken for a product.
@@ -147,6 +237,7 @@ def rasterize(
         output_dir / basin_path.name,
         output_dir / coverage_path.name,
         output_dir / lake_path.name,
+        overlap_resolution,
     )
 
 
@@ -217,8 +308,6 @@ def qa_rasters(
             if x1 == basins.width:
                 edge["east_covered"] += int((basin[:, -1] > 0).sum())
                 edge["east_overlap"] += int((cover[:, -1] > 1).sum())
-    if counts["basin_overlap"]:
-        raise ValueError(f"basin raster has {counts['basin_overlap']} overlapping pixels")
     return {"counts": counts, "dateline_edge_columns": edge}
 
 
@@ -233,19 +322,36 @@ def main() -> None:
     parser.add_argument(
         "--lake-semantics", choices=("center", "all_touched"), required=True
     )
+    parser.add_argument(
+        "--basin-overlap-policy",
+        choices=("fail", "mask_ambiguous"),
+        required=True,
+    )
     args = parser.parse_args()
     contract = assert_reference_contract(args.direction, args.accumulation)
-    basin, coverage, lake = rasterize(
-        args.extracted, args.direction, args.output_dir, args.lake_semantics
+    basin, coverage, lake, overlap_resolution = rasterize(
+        args.extracted,
+        args.direction,
+        args.output_dir,
+        args.lake_semantics,
+        args.basin_overlap_policy,
     )
     report = {
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "grid_contract": contract,
         "lake_rasterization_semantics": args.lake_semantics,
+        "basin_overlap_resolution": overlap_resolution,
         "outputs": [str(basin), str(coverage), str(lake)],
         "qa": qa_rasters(basin, coverage, lake, args.direction, args.domain),
     }
     write_json_new(args.manifest, report)
+    if (
+        args.basin_overlap_policy == "fail"
+        and overlap_resolution["ambiguous_multiple_id_pixels"] > 0
+    ):
+        raise ValueError(
+            "ambiguous HydroBASINS IDs found; failed manifest was written"
+        )
 
 
 if __name__ == "__main__":

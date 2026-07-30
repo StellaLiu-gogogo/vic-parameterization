@@ -3,7 +3,10 @@ from pathlib import Path
 import pytest
 import rasterio
 
-from tools.rasterize_routing_constraints_30s import assert_reference_contract
+from tools.rasterize_routing_constraints_30s import (
+    assert_reference_contract,
+    classify_overlap_id_sets,
+)
 
 
 def test_real_hydrosheds_dir_acc_contract():
@@ -16,3 +19,11 @@ def test_real_hydrosheds_dir_acc_contract():
     assert report["shape"] == [16800, 43200]
     assert report["crs"] == "EPSG:4326"
     assert report["bounds"] == pytest.approx([-180, -56, 180, 84])
+
+
+def test_overlap_classification_distinguishes_self_overlap_from_ambiguity():
+    ambiguous, unmatched = classify_overlap_id_sets(
+        [{10}, {20, 30}, set(), {40}]
+    )
+    assert ambiguous == [1]
+    assert unmatched == [2]

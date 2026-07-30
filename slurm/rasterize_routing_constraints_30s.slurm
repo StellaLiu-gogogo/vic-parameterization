@@ -13,6 +13,7 @@ project=/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter
 # Set this to the successful extraction directory after its manifest passes.
 : "${ROUTING_CONSTRAINT_EXTRACTED:?export ROUTING_CONSTRAINT_EXTRACTED first}"
 : "${ROUTING_LAKE_SEMANTICS:?set center or all_touched explicitly}"
+: "${ROUTING_BASIN_OVERLAP_POLICY:?set fail or mask_ambiguous explicitly}"
 direction="${project}/cache/routing/hydrosheds_v1_1/flow_direction/hyd_glo_dir_30s.tif"
 accumulation="${project}/cache/routing/hydrosheds_v1_1/flow_accumulation/hyd_glo_acc_30s.tif"
 domain=/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc
@@ -30,4 +31,5 @@ conda run -n vic_global python tools/rasterize_routing_constraints_30s.py \
   --domain "${domain}" \
   --output-dir "${output}" \
   --manifest "${manifest}" \
-  --lake-semantics "${ROUTING_LAKE_SEMANTICS}"
+  --lake-semantics "${ROUTING_LAKE_SEMANTICS}" \
+  --basin-overlap-policy "${ROUTING_BASIN_OVERLAP_POLICY}"

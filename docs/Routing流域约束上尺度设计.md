@@ -136,6 +136,59 @@
 
 前者更保守，后者能保留更多小湖但扩大湖泊覆盖。栅格化Slurm脚本要求提交者显式设置`ROUTING_LAKE_SEMANTICS`，当前没有替用户固定选择。两种语义都会写入manifest，不能混淆。
 
+## 8. VIC-WUR中self-link与缺失downstream的精确语义
+
+只读审计的原始strict文件为：
+
+`/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/03Routing/strict_generation/save/routing_param/vic_global_5min_routing_param_strict_domain_nogl_python.nc`
+
+变量契约：
+
+- `downstream_id(lat,lon)`：当前active cell自身的整数ID；
+- `downstream(lat,lon)`：目标cell ID；
+- 两者均为int32、fill value为-1；
+- `lat`由南向北，shape为1680×4320；
+- 当前共有2,188,551个active cell、20,369个显式self-link，目标ID不存在于active ID集合的cell为0。
+
+VIC-WUR源码证据位于
+`01oc_natural/02vic_src/plugins/routing/src/rout_init.c`：
+
+- 第148至152行读取`downstream_id`和`downstream`；
+- 第155至163行通过目标ID与active ID匹配建立下游索引。因此显式
+  `downstream == downstream_id`会正常匹配自身，不会进入错误分支；
+- 第165至176行对找不到目标ID的cell计数、发出warning，并把
+  `rout_con[i].downstream = i`，即强制作为outflow point；
+- master-node路线在第227至255行执行相同逻辑；
+- 第285至298行建立上游关系时显式要求`i != j`，因此self-link不会把自身登记为自身的upstream。
+
+`rout_decomposition.c`第61至65行读取同一对变量，第68至81行执行目标ID匹配；找不到目标时同样令`downstream_basin[i] = i`，第84至89行明确记录“Setting cell as outflow point”。
+
+因此后续湖泊审计必须区分：
+
+- `self_link`：输入文件显式自连接，VIC将其作为outflow；
+- `missing_downstream`：输入目标ID不存在，VIC初始化时隐式改成self/outflow；
+- `internal_link`：下游仍属于同一个HydroLAKES ID涉及的active 5′ cell；
+- `external_outlet`：合法下游active cell不再属于同一个湖。
+
+新增`tools/audit_hydrolakes_strict_routing.py`在center语义栅格通过QA后运行。它按100个30″行分块，统计每个HydroLAKES ID涉及的不同active 5′ cell、上述四类routing关系、有/无external outlet的湖数，并通过level-12 basin ID区分`ENDO any/all/mixed`。输入的栅格manifest必须明确写为`center`；输出JSON和逐湖CSV均拒绝覆盖。对应Slurm脚本只提供入口，尚未提交。
+
+## 9. HydroBASINS栅格重叠的处理
+
+首次center栅格化任务41793077的coverage QA报告169个`coverage > 1`像元。只读逐点回查九区level-12矢量后确认：
+
+- 169个全部是VIC active cell内的HydroSHEDS DIR land像元；
+- 没有任何九区之间的交叠；
+- 区域分布为SA 144、AS 7、AF 7、EU 6、AU 3、SI 1、NA 1；
+- 154个像元中心只命中一个唯一`HYBAS_ID`，是同一多部件几何在`MERGE_ALG=ADD` coverage中的重复累计，并非流域归属歧义；
+- 15个像元中心命中两个不同`HYBAS_ID`，是真正的边界归属歧义。
+
+因此不能把全部169个像元清空，也不能依据九区先后顺序静默保留“最后写入”的ID。新策略显式区分：
+
+- `fail`：保留原始栅格并写失败manifest，存在多ID歧义时任务非零退出；
+- `mask_ambiguous`：154个唯一ID像元保留其ID，仅将15个多ID像元设为0；manifest逐点记录行列、经纬度、候选ID和处理结果。
+
+`mask_ambiguous`是保守且可恢复的策略：它不伪造科学归属，15个点会在后续空洞QA和routing unresolved分类中继续可见。原任务41793077不修改；修复只能用新job ID生成隔离输出。诊断证据保存于`diagnostics/tables/routing_constraint_overlaps_41793077.json`。
+
 拿到官方数据后依次执行：
 
 1. 建下载manifest、记录精确体量和checksum；
