@@ -18,11 +18,9 @@ report="${project}/diagnostics/tables/routing_hydrosheds30s_mainstem_5min_report
 
 cd "${project}"
 mkdir -p logs work/routing diagnostics/tables
-source /home/WUR/liu297/miniconda3/etc/profile.d/conda.sh
-conda activate vic_global
 export PYTHONPATH="${project}/src"
 
-python tools/build_routing_mainstem_30s.py \
+conda run -n vic_global python tools/build_routing_mainstem_30s.py \
   --direction "${direction}" \
   --accumulation "${accumulation}" \
   --domain "${domain}" \

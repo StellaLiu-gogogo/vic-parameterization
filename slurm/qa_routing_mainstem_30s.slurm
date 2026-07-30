@@ -18,17 +18,15 @@ comparison_figure="${project}/figures/routing/routing_strict_vs_hydrosheds30s_ma
 
 cd "${project}"
 mkdir -p logs diagnostics/tables figures/routing
-source /home/WUR/liu297/miniconda3/etc/profile.d/conda.sh
-conda activate vic_global
 export PYTHONPATH="${project}:${project}/src"
 export MPLCONFIGDIR="${project}/work/matplotlib"
 mkdir -p "${MPLCONFIGDIR}"
 
-python tools/audit_river_routing_topology.py \
+conda run -n vic_global python tools/audit_river_routing_topology.py \
   "${mainstem}" \
   "${topology_report}"
 
-python tools/compare_routing_candidates.py \
+conda run -n vic_global python tools/compare_routing_candidates.py \
   --route-a "${strict}" \
   --route-b "${mainstem}" \
   --label-a "strict 5min DEM-D8" \
