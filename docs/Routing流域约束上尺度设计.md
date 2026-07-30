@@ -128,3 +128,22 @@
 6. 再提交全球Slurm生产与对比。
 
 在第4至5步产生证据前，不请求选择最终Routing，也不修改任何旧产物。
+
+## 8. 官方下载入口核验（2026-07-30）
+
+已从HydroSHEDS官方产品页核验下载入口，无需Earthdata式账户。直接下载代表接受
+相应许可。固定清单见`configs/routing_constraints.yaml`。
+
+- HydroBASINS standard v1c level 01–12九区直链遵循
+  `hybas_{region}_lev01-12_v1c.zip`；
+- 九区代码为`af/ar/as/au/eu/gr/na/sa/si`；
+- HydroLAKES v1.0 polygon shapefile为
+  `HydroLAKES_polys_v10_shp.zip`；
+- HydroLAKES采用CC-BY 4.0；HydroBASINS沿用HydroSHEDS core许可；
+- Africa包HEAD返回`549,296,874 bytes`，官方响应头SHA1为
+  `70d84cdb9ae631b4ef18f813a6529049b79aed77`。
+
+HydroLAKES产品页标注shapefile约820 MB，但尚未取得精确`Content-Length`。
+其余包的并行HEAD因官方data端点响应很慢而停止；因此配置中未猜测其体量或
+checksum。正式下载器必须支持断点续传并保存响应头，逐包补全size/checksum后
+再解压。

@@ -1,0 +1,35 @@
+schema_version: 1
+verified_date: "2026-07-30"
+source_family: HydroSHEDS
+
+hydrobasins:
+  product_version: "version 1; technical documentation v1.c"
+  product_page: https://www.hydrosheds.org/products/hydrobasins
+  license_note: HydroSHEDS core license; direct download implies acceptance
+  level: 12
+  required_attributes: [HYBAS_ID, NEXT_DOWN, ENDO, COAST]
+  regions:
+    - {code: af, name: Africa, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_af_lev01-12_v1c.zip", content_length_bytes: 549296874, sha1: "70d84cdb9ae631b4ef18f813a6529049b79aed77"}
+    - {code: ar, name: Arctic, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_ar_lev01-12_v1c.zip"}
+    - {code: as, name: Asia, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_as_lev01-12_v1c.zip"}
+    - {code: au, name: Australia, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_au_lev01-12_v1c.zip"}
+    - {code: eu, name: Europe, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_eu_lev01-12_v1c.zip"}
+    - {code: gr, name: Greenland, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_gr_lev01-12_v1c.zip"}
+    - {code: na, name: North America, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_na_lev01-12_v1c.zip"}
+    - {code: sa, name: South America, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_sa_lev01-12_v1c.zip"}
+    - {code: si, name: Siberia, url: "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_si_lev01-12_v1c.zip"}
+
+hydrolakes:
+  product_version: "version 1; technical documentation v1.0"
+  product_page: https://www.hydrosheds.org/products/hydrolakes
+  license: CC-BY-4.0
+  dataset: polygon shapefile
+  url: https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10_shp.zip
+  published_size_note: "official product page reports 820 MB; exact Content-Length not yet verified"
+
+download_policy:
+  authentication_required: false
+  resume_required: true
+  record_response_headers: true
+  verify_archive_before_extract: true
+  retain_archives_until_raster_and_topology_qa_pass: true
