@@ -1,6 +1,6 @@
 # Routing流域约束上尺度设计
 
-> 状态：2026-07-30完成本地数据盘点、数据契约、纯函数核心和合成测试；尚未下载数据、生成全球候选或提交Slurm。
+> 状态：2026-07-30已完成官方数据下载、选择性解压和属性/全局下游引用审计；下一步为30″栅格化、重点流域pilot和全球候选。
 
 ## 1. 为什么需要流域约束
 
@@ -20,7 +20,7 @@
 - `/lustre/backup/WUR/ESG/marin052`
 - `/lustre/backup/WUR/ESG/dropp001`
 
-按 `hydrobasin/hybas/hydrolake/hylak/endorheic` 文件名检索，没有找到可确认版本的 HydroBASINS、HydroLAKES 或独立 endorheic 数据。因此目前不能运行全球 basin-constrained 候选。
+按 `hydrobasin/hybas/hydrolake/hylak/endorheic` 文件名检索，没有找到可确认版本的 HydroBASINS、HydroLAKES 或独立 endorheic 数据。因此没有复用来源不明的本地副本，随后从官方端点下载了固定版本。
 
 可复用的已有数据是 HydroSHEDS 30″ DIR、ACC、DEM、VIC 5′ active mask和已经生成的sink诊断；这些数据不能替代流域多边形及其下游拓扑。
 
@@ -143,7 +143,21 @@
 - Africa包HEAD返回`549,296,874 bytes`，官方响应头SHA1为
   `70d84cdb9ae631b4ef18f813a6529049b79aed77`。
 
-HydroLAKES产品页标注shapefile约820 MB，但尚未取得精确`Content-Length`。
-其余包的并行HEAD因官方data端点响应很慢而停止；因此配置中未猜测其体量或
-checksum。正式下载器必须支持断点续传并保存响应头，逐包补全size/checksum后
-再解压。
+## 9. 官方数据生产验收（2026-07-30）
+
+下载作业 `41790389` 已完成。九个HydroBASINS压缩包和一个HydroLAKES压缩包
+共 `3,435,784,042 bytes`（约3.20 GiB），均通过ZIP完整性检查；实测size和
+SHA1已固定到`configs/routing_constraints.yaml`，archive继续保留。
+
+选择性解压与审计作业 `41790812` 已完成，只提取level-12 basin、HydroLAKES
+polygon及其必要shapefile组件和技术文档。解压产物约2.8 GiB。结果为：
+
+- HydroBASINS九区共1,034,083条记录，`HYBAS_ID`全局唯一；
+- 所有非零`NEXT_DOWN`均能在九区全局找到，缺失引用为0；
+- 终端分类：普通下游750,444、内流235,708、海岸或其他官方终端47,931；
+- HydroLAKES共1,427,688条记录，`Hylak_id`全部唯一；
+- 所有矢量为一致的WGS84地理坐标系；
+- manifest为`manifests/verification/routing/constraints_41790812.json`。
+
+该检查证明源数据的属性和跨区引用完整，但尚未证明图无环，也尚未证明栅格化
+后与30″DIR/ACC完全对齐。二者仍是下一阶段的硬门禁。
