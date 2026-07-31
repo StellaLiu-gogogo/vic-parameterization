@@ -19,7 +19,11 @@ from vic_parameter.modis.global_mosaic import (
 )
 
 
-PRODUCT_VARIABLES = {"MCD15A2H": "lai", "MOD13A1": "ndvi"}
+PRODUCT_VARIABLES = {
+    "MCD15A2H": "lai",
+    "MOD13A1": "ndvi",
+    "MCD43A3": "albedo_wsa",
+}
 TIERS = ("strict", "usable")
 
 

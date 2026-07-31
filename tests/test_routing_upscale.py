@@ -133,6 +133,22 @@ def test_vectorized_trace_matches_cross_sink_and_wrap_on_synthetic_grid():
     np.testing.assert_array_equal(status, [1, 0, 1])
 
 
+def test_vectorized_trace_optionally_returns_fine_exit_coordinates():
+    direction = np.zeros((4, 4), dtype=np.uint8)
+    direction[0, 0] = 1
+    result = trace_anchors_vectorized(
+        direction,
+        np.array([0]),
+        np.array([0]),
+        factor_y=1,
+        factor_x=1,
+        return_exit=True,
+    )
+    assert len(result) == 6
+    np.testing.assert_array_equal(result[4], [0])
+    np.testing.assert_array_equal(result[5], [1])
+
+
 def test_vectorized_trace_reports_invalid_nodata_and_latitude_edge():
     direction = np.array([[64, 255, 9]], dtype=np.uint8)
     rows, cols, _, status = trace_anchors_vectorized(

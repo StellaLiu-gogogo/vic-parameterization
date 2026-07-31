@@ -189,6 +189,73 @@ VIC-WUR源码证据位于
 
 `mask_ambiguous`是保守且可恢复的策略：它不伪造科学归属，15个点会在后续空洞QA和routing unresolved分类中继续可见。原任务41793077不修改；修复只能用新job ID生成隔离输出。诊断证据保存于`diagnostics/tables/routing_constraint_overlaps_41793077.json`。
 
+## 10. Basin-constrained topology-only候选
+
+新增`tools/build_basin_constrained_topology_30s.py`及对应未提交Slurm脚本。它必须使用成功manifest明确声明的：
+
+- HydroLAKES `center`语义；
+- HydroBASINS `mask_ambiguous`策略；
+- 与DIR/ACC完全一致的30″栅格；
+- 审计通过的九区`NEXT_DOWN`图。
+
+算法对每个5′ active cell执行：
+
+1. 以最高ACC的有效30″像元确定primary basin/lake；
+2. 对格内所有合法非零D8候选沿原生30″路径追踪到首次跨越5′边界；
+3. 目标必须是VIC active，并保持同一level-12 basin或沿一步`NEXT_DOWN`进入合法下游basin；
+4. primary位于湖泊时，候选必须来自同一个HydroLAKES ID，不能偷偷切换到陆地或另一湖泊像元绕开问题；
+5. 允许沿原生D8连接同湖的下一5′ cell，也允许沿原生D8离开湖泊形成external outlet；
+6. 完成全域拓扑后逐湖追踪。非ENDO湖的链必须最终离开该湖；若终止、循环或找不到外部出口，相关cell标记`unresolved_external_lake_no_outlet`；
+7. 只有`ENDO > 0`的湖允许以`endorheic_lake_terminal`终止；
+8. 非湖泊终端分别标为`endorheic_land_terminal`、`coastal_terminal`或`unresolved_no_legal_native_d8`。
+
+输出只包括：
+
+- `downstream_id`与topology候选`downstream`；
+- `topology_reason`及稳定flag映射；
+- primary `source_basin_id`、`source_lake_id`与anchor ACC；
+- reason统计、missing downstream、self-link、非self cycle和unresolved QA。
+
+明确不生成`cell_dist`、坡度、`tp`、UH或传播参数，因此不会与后续完整Routing参数组装冲突。所有unresolved cell在拓扑数组中暂以self表示以保持ID合法，但其reason明确说明它不是科学上接受的outlet，不能直接用于最终模拟。
+
+## 41797623 粗网格环路诊断与修复规则
+
+首版 basin-constrained topology 有 30,831 个 non-self cycle nodes，组成
+14,880 个环。环长以 2 为主（14,280 个），另有 349 个四格环、224 个三格环，
+最大环长 42。环节点中 30,146 个原因为普通 `basin_native_d8`，湖泊节点只有
+685 个；13,918 个环完全位于单一 HydroBASINS level-12 流域内。因此主因不是
+HydroSHEDS 30″ D8 有环，也不是湖泊规则，而是每个 5′格独立选择本格最高 ACC
+的30″流路后，两个相邻粗格可能分别选择了不同的细网格支流，从而在粗网格上
+互指。原始30″ D8仍然保持无环。
+
+修复不允许把所有环节点改为 self-link。生成器现在为每个5′格保留所有满足以下
+条件的第一跨格出口（最多八个）：
+
+1. 来自当前格 primary basin；湖格还必须来自同一 primary lake；
+2. 沿真实30″ D8到达第一个不同的5′活动格；
+3. 目标属于当前 basin 或其明确的 `NEXT_DOWN` basin；
+4. 目标不是 native nodata，且在 VIC active mask 内。
+
+对每个环，仅改动一条边：在所有不会沿当前拓扑重新流回该环的合法候选中，
+选择 native accumulation 最大者，ID只用于完全相同分数时的确定性 tie-break。
+若一个环确实没有任何可离环的合法 native-D8 候选，只把当前 native
+accumulation 最弱的一条边标为 self-link，并赋予
+`unresolved_cycle_no_acyclic_native_d8`，其余环内边保持不变。该规则避免牺牲
+主干流，也不会伪造跨流域连接。
+
+输出新增 `topology_cycle_repair`：
+
+- `not_repaired`
+- `cycle_repaired_with_legal_native_d8`
+- `unresolved_cycle_no_acyclic_native_d8`
+
+manifest 同时记录修复前环数、节点数、环长分布、湖泊节点数、跨 basin 环数，
+以及合法改道和不得已 unresolved 的数量。最终硬性 QA 是：
+`downstream_id_not_found == 0` 且 `nonself_cycle_nodes == 0`。修复版必须生成
+新文件，不能覆盖 `basin_constrained_topology_41797623.nc`。
+
+当前修复版center+mask栅格尚未产生成功manifest，因此湖泊strict audit和topology候选均只准备代码与Slurm入口，尚未运行或提交。
+
 拿到官方数据后依次执行：
 
 1. 建下载manifest、记录精确体量和checksum；

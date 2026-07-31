@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=fcanopy-global
 #SBATCH --time=48:00:00
-#SBATCH --mem=16G
+#SBATCH --mem=64G
 #SBATCH --cpus-per-task=1
 #SBATCH --chdir=/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter
 #SBATCH --output=logs/fcanopy_global_%j.out

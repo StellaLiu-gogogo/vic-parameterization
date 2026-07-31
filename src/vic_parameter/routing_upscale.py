@@ -233,7 +233,8 @@ def trace_anchors_vectorized(
     periodic_longitude: bool = True,
     nodata: int = 255,
     max_steps: int = 400,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    return_exit: bool = False,
+) -> tuple[np.ndarray, ...]:
     """Trace many fine-grid anchors to their first new coarse cell.
 
     Returns target coarse rows, target coarse columns, step counts and status
@@ -318,4 +319,7 @@ def trace_anchors_vectorized(
         target_cols[selected] = coarse_cols[crossed]
         status[selected] = 1
         pending[selected] = False
-    return target_rows, target_cols, steps, status
+    result = (target_rows, target_cols, steps, status)
+    if return_exit:
+        return (*result, rows, cols)
+    return result
