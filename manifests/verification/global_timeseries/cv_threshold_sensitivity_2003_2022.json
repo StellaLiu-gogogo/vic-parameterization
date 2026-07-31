@@ -1,0 +1,734 @@
+{
+  "status": "candidate_threshold_evidence",
+  "cv": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/cv/MCD12Q1_Cv_dynamic_annual_2003_2022.nc",
+  "thresholds": [
+    0.0,
+    9.999999747378752e-05,
+    0.0010000000474974513,
+    0.004999999888241291,
+    0.009999999776482582
+  ],
+  "years": [
+    {
+      "year_index": 0,
+      "active_cells": 5348710,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8308390247368056,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8308390247368056,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999956629923321,
+          "mean_nveg_active_cell": 1.8239020249742461,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996427692355064,
+          "mean_nveg_active_cell": 1.7197124166387783,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990391166899277,
+          "mean_nveg_active_cell": 1.6406686845987164,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 1,
+      "active_cells": 5348719,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8177630943035146,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8177630943035146,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957226607139,
+          "mean_nveg_active_cell": 1.8109210822254824,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996513724122509,
+          "mean_nveg_active_cell": 1.7092122431557912,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990605742003025,
+          "mean_nveg_active_cell": 1.631924017694704,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 2,
+      "active_cells": 5348722,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8121214749990746,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8121214749990746,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957272583635,
+          "mean_nveg_active_cell": 1.8052863842989035,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996534867921839,
+          "mean_nveg_active_cell": 1.7042328989990505,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990668089387071,
+          "mean_nveg_active_cell": 1.627483350228335,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 3,
+      "active_cells": 5348721,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.80673604026084,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.80673604026084,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957172565286,
+          "mean_nveg_active_cell": 1.7998848696725815,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.99965680092081,
+          "mean_nveg_active_cell": 1.6997493419454857,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990726525446803,
+          "mean_nveg_active_cell": 1.6233458428659862,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 4,
+      "active_cells": 5348719,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.811760909481317,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.811760909481317,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999956665459853,
+          "mean_nveg_active_cell": 1.8048285954076106,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996535267865575,
+          "mean_nveg_active_cell": 1.703830206821484,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990642810476711,
+          "mean_nveg_active_cell": 1.6266816409686133,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 5,
+      "active_cells": 5348719,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8115713313785973,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8115713313785973,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.999995705449974,
+          "mean_nveg_active_cell": 1.8047012752025298,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996556685262284,
+          "mean_nveg_active_cell": 1.7041577618865378,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990677289248651,
+          "mean_nveg_active_cell": 1.6272821585878787,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 6,
+      "active_cells": 5348716,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8103122319450127,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8103122319450127,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957391739502,
+          "mean_nveg_active_cell": 1.8034962035748392,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996598001575749,
+          "mean_nveg_active_cell": 1.7041327301729985,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990777345305523,
+          "mean_nveg_active_cell": 1.6280129661025189,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 7,
+      "active_cells": 5348726,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8118479054638432,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8118479054638432,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957265626013,
+          "mean_nveg_active_cell": 1.8050116981127842,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996594187520234,
+          "mean_nveg_active_cell": 1.7055809177736905,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990782113694017,
+          "mean_nveg_active_cell": 1.6295370149826331,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 8,
+      "active_cells": 5348723,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8151970105761692,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8151970105761692,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957459281609,
+          "mean_nveg_active_cell": 1.808391647875577,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996590637524764,
+          "mean_nveg_active_cell": 1.7088778012994879,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990736249397322,
+          "mean_nveg_active_cell": 1.6322843789068904,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 9,
+      "active_cells": 5348727,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8142827255905938,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8142827255905938,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957467336663,
+          "mean_nveg_active_cell": 1.8074786767019517,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996605085788155,
+          "mean_nveg_active_cell": 1.7084545537657838,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990759990890452,
+          "mean_nveg_active_cell": 1.6319436381778318,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 10,
+      "active_cells": 5348727,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.813493939772959,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.813493939772959,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957352333234,
+          "mean_nveg_active_cell": 1.8066715687676713,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996621191086208,
+          "mean_nveg_active_cell": 1.7080903549573572,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990800665370665,
+          "mean_nveg_active_cell": 1.6319241942989426,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 11,
+      "active_cells": 5348730,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8188549431360341,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8188549431360341,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957193921638,
+          "mean_nveg_active_cell": 1.8120073363209583,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996590365396297,
+          "mean_nveg_active_cell": 1.712422388118301,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990743585197341,
+          "mean_nveg_active_cell": 1.6359427378087883,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 12,
+      "active_cells": 5348730,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8217995673739373,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8217995673739373,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957003991529,
+          "mean_nveg_active_cell": 1.8149218599555408,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996586034138392,
+          "mean_nveg_active_cell": 1.7152615667644469,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990732068457729,
+          "mean_nveg_active_cell": 1.6387041409829997,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 13,
+      "active_cells": 5348725,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8252660213415346,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8252660213415346,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999956981348878,
+          "mean_nveg_active_cell": 1.818384568284965,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996568750269842,
+          "mean_nveg_active_cell": 1.7182102276710804,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.999067776808056,
+          "mean_nveg_active_cell": 1.641157098186951,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 14,
+      "active_cells": 5348719,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8235938362063888,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8235938362063888,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957076842565,
+          "mean_nveg_active_cell": 1.816727332282739,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996588544320262,
+          "mean_nveg_active_cell": 1.7172412684233365,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990715122555407,
+          "mean_nveg_active_cell": 1.640422314202709,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 15,
+      "active_cells": 5348724,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.821354588496247,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.821354588496247,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957109307069,
+          "mean_nveg_active_cell": 1.8144935128453066,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996605089167735,
+          "mean_nveg_active_cell": 1.7154773736689348,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990761612350816,
+          "mean_nveg_active_cell": 1.6390432559242167,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 16,
+      "active_cells": 5348726,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8176956531331012,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8176956531331012,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957131979538,
+          "mean_nveg_active_cell": 1.8108377583746111,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996621374569168,
+          "mean_nveg_active_cell": 1.7123645892498514,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990790417456962,
+          "mean_nveg_active_cell": 1.6361168996131041,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 17,
+      "active_cells": 5348728,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.816756058636745,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.816756058636745,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957177795665,
+          "mean_nveg_active_cell": 1.8099054578957838,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996609647648763,
+          "mean_nveg_active_cell": 1.710999325447097,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990781149700728,
+          "mean_nveg_active_cell": 1.6347712951565307,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 18,
+      "active_cells": 5348723,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8084206267552088,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.8084206267552088,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999957863615303,
+          "mean_nveg_active_cell": 1.8016801393528885,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996669061060152,
+          "mean_nveg_active_cell": 1.7044644114118455,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9990906677536531,
+          "mean_nveg_active_cell": 1.6290856714770983,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    },
+    {
+      "year_index": 19,
+      "active_cells": 5348715,
+      "thresholds": [
+        {
+          "threshold": 0.0,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.7936951211646162,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 9.999999747378752e-05,
+          "retained_cv_fraction": 1.0,
+          "mean_nveg_active_cell": 1.7936951211646162,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.0010000000474974513,
+          "retained_cv_fraction": 0.9999958675542213,
+          "mean_nveg_active_cell": 1.787084561432045,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.004999999888241291,
+          "retained_cv_fraction": 0.9996739258839464,
+          "mean_nveg_active_cell": 1.6920161197596058,
+          "cells_losing_all_vegetation": 0
+        },
+        {
+          "threshold": 0.009999999776482582,
+          "retained_cv_fraction": 0.9991065384748711,
+          "mean_nveg_active_cell": 1.617765575469996,
+          "cells_losing_all_vegetation": 0
+        }
+      ]
+    }
+  ],
+  "diagnostic": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/netcdf/global_vegetation_tier_qa/cv_threshold_sensitivity_2003_2022.nc"
+}

@@ -1,0 +1,6 @@
+{
+  "formula": "linear NDVI; no square",
+  "bare_class_16": 0,
+  "dynamic_months": 240,
+  "static_months": 12
+}

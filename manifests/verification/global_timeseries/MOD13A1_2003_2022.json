@@ -1,0 +1,7 @@
+{
+  "product": "MOD13A1",
+  "years": "2003-2022",
+  "dynamic_months": 240,
+  "static_months": 12,
+  "method": "streamed latitude blocks; static weighted_subcell_days"
+}

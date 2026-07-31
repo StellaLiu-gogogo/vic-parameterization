@@ -2,6 +2,18 @@
 
 > Status updated 2026-07-30. Newer dated entries supersede conflicting provisional notes.
 
+## 2026-07-31
+
+- In each annual 2003--2022 Cv field, retain vegetation class fractions strictly
+  greater than `0.001`, set smaller positive fractions to zero, then renormalize
+  the retained fractions to sum to one in every active grid cell and year. The
+  union activity mask for vegetation histories contains class-cells exceeding
+  the threshold in at least one year. Among the fully removed class-cells,
+  41,793 have zero valid LAI and NDVI observations in all 240 months under both
+  strict and usable QA, while no active grid cell loses all vegetation.
+  Thresholds of `0.005` or greater are rejected because they remove class-tiles
+  that already contain valid local MODIS observations and broadly alter nveg.
+
 ## 2026-07-29 to 2026-07-30
 
 - Snow bands use HydroSHEDS 30 arc-second DEM, 1000 m elevation intervals, at most eight non-empty bands, retained negative elevations, active-cell checks, and fill values for inactive cells.

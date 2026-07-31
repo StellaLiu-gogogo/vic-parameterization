@@ -11,6 +11,7 @@ FLAG_NEIGHBOUR_SAME_CLASS = np.uint8(2)
 FLAG_GLOBAL_CLASS_MONTH = np.uint8(3)
 FLAG_BARE_RULE = np.uint8(4)
 FLAG_UNRESOLVED = np.uint8(5)
+FLAG_USABLE_FALLBACK = np.uint8(6)
 
 FLAG_MEANINGS = {
     0: "original_valid_observation",
@@ -19,6 +20,7 @@ FLAG_MEANINGS = {
     3: "global_same_vegetation_class_same_month_climatology",
     4: "explicit_bare_soil_physical_rule",
     5: "unresolved",
+    6: "original_usable_observation_used_when_strict_missing",
     255: "inactive_vegetation_tile",
 }
 

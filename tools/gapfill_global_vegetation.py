@@ -15,6 +15,8 @@ import numpy as np
 
 from vic_parameter.vegetation_gapfill import (
     FLAG_MEANINGS,
+    FLAG_ORIGINAL,
+    FLAG_USABLE_FALLBACK,
     fill_class_month,
     neighbour_same_class_mean,
     valid_physical,
@@ -47,13 +49,53 @@ def _active_union(cv, class_index: int, threshold: float) -> np.ndarray:
     return result
 
 
+def _hybrid_observation(dynamic, product: str, key) -> tuple[np.ndarray, np.ndarray]:
+    """Use strict where valid and usable only where strict is unavailable."""
+    strict = _read(dynamic[f"{product}_strict"], key)
+    usable = _read(dynamic[f"{product}_usable"], key)
+    strict_good = np.isfinite(strict)
+    fallback = ~strict_good & np.isfinite(usable)
+    return np.where(strict_good, strict, usable).astype("float32"), fallback
+
+
+def _hybrid_climatology(dynamic, product: str, month_index: int, class_index: int):
+    """Build the exact support-weighted hybrid same-cell monthly climatology."""
+    numerator = np.zeros(
+        (len(dynamic.dimensions["lat"]), len(dynamic.dimensions["lon"])),
+        dtype="float64",
+    )
+    denominator = np.zeros_like(numerator)
+    for time_index in range(month_index, 240, 12):
+        strict = _read(dynamic[f"{product}_strict"], (time_index, class_index))
+        usable = _read(dynamic[f"{product}_usable"], (time_index, class_index))
+        strict_support = _read(
+            dynamic["weighted_subcell_days_strict"], (time_index, class_index)
+        )
+        usable_support = _read(
+            dynamic["weighted_subcell_days_usable"], (time_index, class_index)
+        )
+        choose_strict = np.isfinite(strict) & np.isfinite(strict_support) & (strict_support > 0)
+        choose_usable = (
+            ~choose_strict & np.isfinite(usable) & np.isfinite(usable_support)
+            & (usable_support > 0)
+        )
+        values = np.where(choose_strict, strict, usable)
+        support = np.where(choose_strict, strict_support, usable_support)
+        chosen = choose_strict | choose_usable
+        numerator += np.where(chosen, values * support, 0.0)
+        denominator += np.where(chosen, support, 0.0)
+    result = np.full(numerator.shape, np.nan, dtype="float32")
+    np.divide(numerator, denominator, out=result, where=denominator > 0)
+    return result
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--dynamic", type=Path, required=True)
     p.add_argument("--static", type=Path, required=True)
     p.add_argument("--dynamic-cv", type=Path, required=True)
     p.add_argument("--product", choices=PRODUCTS, required=True)
-    p.add_argument("--tier", choices=("strict", "usable"), required=True)
+    p.add_argument("--tier", choices=("strict", "usable", "hybrid"), required=True)
     p.add_argument("--cv-threshold", type=float, required=True)
     p.add_argument("--output", type=Path)
     p.add_argument("--manifest", type=Path, required=True)
@@ -80,7 +122,15 @@ def main() -> None:
             netCDF4.Dataset(args.static) as static,
             netCDF4.Dataset(args.dynamic_cv) as cv,
         ):
-            if variable not in dynamic.variables or variable not in static.variables:
+            if args.tier == "hybrid":
+                required = (
+                    f"{args.product}_strict", f"{args.product}_usable",
+                    "weighted_subcell_days_strict", "weighted_subcell_days_usable",
+                )
+                missing = [name for name in required if name not in dynamic.variables]
+                if missing:
+                    raise KeyError(f"hybrid inputs missing: {missing}")
+            elif variable not in dynamic.variables or variable not in static.variables:
                 raise KeyError(variable)
             for dim, expected in (("veg_class", 16), ("time", 240), ("month", 12)):
                 source = static if dim == "month" else dynamic
@@ -99,15 +149,18 @@ def main() -> None:
                     dst.createDimension(name, len(dim))
                 for name in ("time", "veg_class", "lat", "lon"):
                     _copy_coordinate(dynamic, dst, name)
-                shape = dynamic[variable].shape
+                shape_variable = (
+                    f"{args.product}_strict" if args.tier == "hybrid" else variable
+                )
+                shape = dynamic[shape_variable].shape
                 chunks = (1, 1, min(120, shape[2]), min(240, shape[3]))
                 out = dst.createVariable(
-                    args.product, "f4", dynamic[variable].dimensions,
+                    args.product, "f4", dynamic[shape_variable].dimensions,
                     fill_value=np.nan, zlib=True, complevel=4, shuffle=True,
                     fletcher32=True, chunksizes=chunks,
                 )
                 flag = dst.createVariable(
-                    "gapfill_flag", "u1", dynamic[variable].dimensions,
+                    "gapfill_flag", "u1", dynamic[shape_variable].dimensions,
                     fill_value=np.uint8(255), zlib=True, complevel=4,
                     shuffle=True, fletcher32=True, chunksizes=chunks,
                 )
@@ -120,7 +173,13 @@ def main() -> None:
                 active = _active_union(cv, class_index, args.cv_threshold)
                 active_counts[class_index + 1] = int(active.sum())
                 for month_index in range(12):
-                    climate = _read(static[variable], (month_index, class_index))
+                    climate = (
+                        _hybrid_climatology(
+                            dynamic, args.product, month_index, class_index
+                        )
+                        if args.tier == "hybrid"
+                        else _read(static[variable], (month_index, class_index))
+                    )
                     climate_valid = np.where(
                         valid_physical(climate, limits), climate, np.nan
                     )
@@ -130,7 +189,13 @@ def main() -> None:
                         float(np.median(reference)) if reference.size else None
                     )
                     for time_index in range(month_index, 240, 12):
-                        observed = _read(dynamic[variable], (time_index, class_index))
+                        if args.tier == "hybrid":
+                            observed, usable_fallback = _hybrid_observation(
+                                dynamic, args.product, (time_index, class_index)
+                            )
+                        else:
+                            observed = _read(dynamic[variable], (time_index, class_index))
+                            usable_fallback = np.zeros(observed.shape, dtype=bool)
                         out_of_range += int(
                             (
                                 np.isfinite(observed)
@@ -144,6 +209,9 @@ def main() -> None:
                             neighbour_reference=neighbour,
                             global_reference=global_reference,
                         )
+                        flags[
+                            usable_fallback & (flags == FLAG_ORIGINAL)
+                        ] = FLAG_USABLE_FALLBACK
                         values, frequencies = np.unique(
                             flags[active], return_counts=True
                         )
@@ -162,6 +230,10 @@ def main() -> None:
             if dst is not None:
                 dst.product = args.product
                 dst.qa_tier = args.tier
+                if args.tier == "hybrid":
+                    dst.qa_tier_rule = (
+                        "strict observation first; usable observation only when strict is missing"
+                    )
                 dst.cv_mask = "union of annual Cv strictly above explicit threshold"
                 dst.cv_threshold = args.cv_threshold
                 dst.candidate_status = (

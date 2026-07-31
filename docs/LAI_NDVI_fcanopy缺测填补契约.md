@@ -9,14 +9,15 @@ annual `Cv(year, veg_class, lat, lon)`，文件属性明确记录：
 - `small_fraction_threshold = none`；
 - `domain_mask_applied = none; intermediate full-grid product`。
 
-项目文档同时记录最终小比例Cv阈值、dynamic类别并集和Nveg初始化规则仍未确认。
-因此缺测工具把“20年中任一年 `Cv > 显式阈值`”称为 **reference mask**，
-而不是最终VIC活动tile掩膜。manifest必须保存阈值；阈值未获批准前，填补结果
-只能标记为candidate。
+2026-07-31已确认最终规则：每年保留Cv严格大于`0.001`的class fraction、其余
+小正值置0，并在该年每个活动网格内重新归一化；植被历史活动掩膜取20年中任一
+年超过该阈值的class-cell并集。现有`Cv > 0` gap-fill文件仍只是阈值开发阶段
+candidate，必须按已确认阈值重跑后才能验收。
 
 ## 分层规则
 
-每个QA tier独立处理，绝不以usable值填入strict产品：
+strict与usable独立candidate仍保留。另建立可审计的混合candidate：strict原观测
+优先，仅当strict缺失时才采用usable原观测，并把后者标记为独立来源；随后执行：
 
 1. 保留物理范围内的原观测；
 2. 使用同格点、同植被类、同月份的2003–2022气候态；
@@ -24,8 +25,9 @@ annual `Cv(year, veg_class, lat, lon)`，文件属性明确记录：
 4. 使用全球同植被类同月气候态中位数；
 5. 若仍无参考，保持缺测并标记unresolved。
 
-flag编码为：`0`原值、`1`同格气候态、`2`邻域同类、`3`全球同类月、
-`4`裸地物理规则、`5`未解决、`255`非活动tile。
+flag编码为：`0`strict或单层原值、`1`同格气候态、`2`邻域同类、`3`全球同类月、
+`4`裸地物理规则、`5`未解决、`6`strict缺失时采用的usable原值、
+`255`非活动tile。
 
 物理范围为LAI `[0,10]`、NDVI `[-1,1]`、fcanopy `[0,1]`。VIC class 16
 裸地的LAI和fcanopy明确置0；NDVI是诊断/中间产品，不人为设为0，仍执行上述

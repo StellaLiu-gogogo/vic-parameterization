@@ -1,0 +1,42 @@
+{
+  "status": "audit_only",
+  "product": "ndvi",
+  "tier": "strict",
+  "physical_limits": [
+    -1.0,
+    1.0
+  ],
+  "dynamic_source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_timeseries/MOD13A1_dynamic_monthly_2003_2022.nc",
+  "cv_mask_source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/cv/MCD12Q1_Cv_dynamic_annual_2003_2022.nc",
+  "cv_mask_rule": "annual union; Cv > 0.0",
+  "warning": "Cv threshold is not yet a final project decision; this is not a final VIC parameter product.",
+  "active_cells_by_class": {
+    "1": 3463345,
+    "2": 367144,
+    "3": 349392,
+    "4": 159510,
+    "5": 446342,
+    "6": 496003,
+    "7": 156396,
+    "8": 729149,
+    "9": 962637,
+    "10": 1100408,
+    "11": 1620689,
+    "12": 0,
+    "13": 524744,
+    "14": 161129,
+    "15": 0,
+    "16": 734955
+  },
+  "flag_counts": {
+    "original_valid_observation": 1111499812,
+    "same_gridcell_multiyear_same_month_climatology": 428451848,
+    "spatial_neighbour_same_vegetation_class_same_month_climatology": 93912660,
+    "global_same_vegetation_class_same_month_climatology": 1071378000,
+    "explicit_bare_soil_physical_rule": 0,
+    "unresolved": 0,
+    "inactive_vegetation_tile": 0
+  },
+  "original_out_of_physical_range": 0,
+  "unresolved_active_values": 0
+}
