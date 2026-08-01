@@ -1,0 +1,152 @@
+{
+  "threshold": 0.001,
+  "mapping": "Dropper VIC-14",
+  "dynamic": [
+    {
+      "year": 2003,
+      "active_cells": 2174023,
+      "active_domain_cells_without_terrestrial_class": 14528,
+      "active_cells_with_excluded_water": 361308,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2004,
+      "active_cells": 2173985,
+      "active_domain_cells_without_terrestrial_class": 14566,
+      "active_cells_with_excluded_water": 360569,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2005,
+      "active_cells": 2173990,
+      "active_domain_cells_without_terrestrial_class": 14561,
+      "active_cells_with_excluded_water": 360222,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2006,
+      "active_cells": 2173978,
+      "active_domain_cells_without_terrestrial_class": 14573,
+      "active_cells_with_excluded_water": 359845,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2007,
+      "active_cells": 2173982,
+      "active_domain_cells_without_terrestrial_class": 14569,
+      "active_cells_with_excluded_water": 358941,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2008,
+      "active_cells": 2174018,
+      "active_domain_cells_without_terrestrial_class": 14533,
+      "active_cells_with_excluded_water": 359282,
+      "maximum_closure_error": 2.384185791015625e-07
+    },
+    {
+      "year": 2009,
+      "active_cells": 2173983,
+      "active_domain_cells_without_terrestrial_class": 14568,
+      "active_cells_with_excluded_water": 358870,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2010,
+      "active_cells": 2174071,
+      "active_domain_cells_without_terrestrial_class": 14480,
+      "active_cells_with_excluded_water": 356427,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2011,
+      "active_cells": 2174150,
+      "active_domain_cells_without_terrestrial_class": 14401,
+      "active_cells_with_excluded_water": 354270,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2012,
+      "active_cells": 2174148,
+      "active_domain_cells_without_terrestrial_class": 14403,
+      "active_cells_with_excluded_water": 353730,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2013,
+      "active_cells": 2174031,
+      "active_domain_cells_without_terrestrial_class": 14520,
+      "active_cells_with_excluded_water": 354125,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2014,
+      "active_cells": 2174061,
+      "active_domain_cells_without_terrestrial_class": 14490,
+      "active_cells_with_excluded_water": 354759,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2015,
+      "active_cells": 2174054,
+      "active_domain_cells_without_terrestrial_class": 14497,
+      "active_cells_with_excluded_water": 355840,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2016,
+      "active_cells": 2174024,
+      "active_domain_cells_without_terrestrial_class": 14527,
+      "active_cells_with_excluded_water": 357997,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2017,
+      "active_cells": 2174067,
+      "active_domain_cells_without_terrestrial_class": 14484,
+      "active_cells_with_excluded_water": 357273,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2018,
+      "active_cells": 2174063,
+      "active_domain_cells_without_terrestrial_class": 14488,
+      "active_cells_with_excluded_water": 356331,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2019,
+      "active_cells": 2174080,
+      "active_domain_cells_without_terrestrial_class": 14471,
+      "active_cells_with_excluded_water": 356323,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2020,
+      "active_cells": 2174076,
+      "active_domain_cells_without_terrestrial_class": 14475,
+      "active_cells_with_excluded_water": 355354,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2021,
+      "active_cells": 2174065,
+      "active_domain_cells_without_terrestrial_class": 14486,
+      "active_cells_with_excluded_water": 354463,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2022,
+      "active_cells": 2174102,
+      "active_domain_cells_without_terrestrial_class": 14449,
+      "active_cells_with_excluded_water": 353625,
+      "maximum_closure_error": 1.1920928955078125e-07
+    }
+  ],
+  "domain_active_cells": 2188551,
+  "static": {
+    "active_cells": 2174045,
+    "active_domain_cells_without_terrestrial_class": 14506,
+    "maximum_closure_error": 1.7881393432617188e-07
+  }
+}

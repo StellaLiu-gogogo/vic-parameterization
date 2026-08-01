@@ -1,0 +1,41 @@
+{
+  "status": "final_approved_dynamic_product",
+  "product": "ndvi",
+  "tier": "hybrid",
+  "physical_limits": [
+    -1.0,
+    1.0
+  ],
+  "dynamic_source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_timeseries/MOD13A1_dynamic_monthly_2003_2022.nc",
+  "cv_mask_source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/cv/MCD12Q1_LC_Type2_Cv_VIC14_dynamic_annual_2003_2022_domain_nogl_cv_gt_0p001.nc",
+  "cv_mask_rule": "annual union; Cv > 0.001",
+  "decision_status": "approved: strict-first/usable-fallback and Cv > 0.001",
+  "active_cells_by_class": {
+    "1": 362337,
+    "2": 347468,
+    "3": 157645,
+    "4": 442595,
+    "5": 492806,
+    "6": 154633,
+    "7": 724257,
+    "8": 957655,
+    "9": 1093658,
+    "10": 1584150,
+    "11": 0,
+    "12": 522306,
+    "13": 158931,
+    "14": 627158
+  },
+  "flag_counts": {
+    "original_valid_observation": 1066662198,
+    "same_gridcell_multiyear_same_month_climatology": 426195857,
+    "spatial_neighbour_same_vegetation_class_same_month_climatology": 95603180,
+    "global_same_vegetation_class_same_month_climatology": 164238920,
+    "explicit_bare_soil_physical_rule": 0,
+    "unresolved": 0,
+    "original_usable_observation_used_when_strict_missing": 77443605,
+    "inactive_vegetation_tile": 0
+  },
+  "original_out_of_physical_range": 0,
+  "unresolved_active_values": 0
+}

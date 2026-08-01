@@ -1,0 +1,14 @@
+{
+  "status": "final_approved_static_product",
+  "product": "ndvi",
+  "dynamic_source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/ndvi_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/ndvi_VIC14_static_climatology_2003_2022_domain_nogl.nc",
+  "months": 12,
+  "source_years": 20,
+  "valid_values": 91507188,
+  "missing_values": 1127769612,
+  "out_of_physical_range": 0,
+  "minimum": -0.20000001788139343,
+  "maximum": 0.9990000128746033,
+  "fcanopy_note": null
+}

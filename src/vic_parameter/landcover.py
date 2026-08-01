@@ -8,6 +8,42 @@ import numpy as np
 import xarray as xr
 
 
+# Zero-based MCD12Q1 LC_Type2 slots contributing to each VIC class.
+# Water (raw 0) is excluded; cropland (12) and crop/natural mosaic (14)
+# share VIC class 12, following Dropper's vegetation_mapping.csv.
+LCTYPE2_TO_VIC14: tuple[tuple[int, ...], ...] = (
+    (1,), (2,), (3,), (4,), (5,), (6,), (7,),
+    (8,), (9,), (10,), (11,), (12, 14), (13,), (15,),
+)
+
+
+def remap_lctype2_to_vic14(values: np.ndarray) -> np.ndarray:
+    """Remap a leading 16-class LC_Type2 axis to Dropper's 14 VIC classes.
+
+    Input values are additive quantities such as class fractions or support;
+    water is deliberately discarded and the two crop classes are summed.
+    """
+    values = np.asarray(values)
+    if values.ndim < 1 or values.shape[0] != 16:
+        raise ValueError("expected a leading 16-class LC_Type2 axis")
+    return np.stack(
+        [np.nansum(values[list(indices)], axis=0) for indices in LCTYPE2_TO_VIC14],
+        axis=0,
+    )
+
+
+def threshold_and_normalize_cv(values: np.ndarray, threshold: float) -> np.ndarray:
+    """Zero annual Cv at or below a threshold and renormalize each grid cell."""
+    values = np.asarray(values, dtype="float32")
+    if values.ndim < 1 or threshold < 0:
+        raise ValueError("Cv needs a class axis and a nonnegative threshold")
+    kept = np.where(np.isfinite(values) & (values > threshold), values, 0.0)
+    total = kept.sum(axis=0, dtype="float64")
+    result = np.full(values.shape, np.nan, dtype="float32")
+    np.divide(kept, total, out=result, where=total > 0)
+    return result
+
+
 def assemble_cv(annual: Sequence[xr.Dataset]) -> tuple[xr.Dataset, xr.Dataset]:
     """Return annual dynamic Cv and coverage-weighted static Cv.
 

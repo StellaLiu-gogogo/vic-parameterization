@@ -92,9 +92,28 @@ def test_hybrid_uses_strict_then_usable_and_weighted_climatology():
         "weighted_subcell_days_strict": _FakeVariable(strict_support),
         "weighted_subcell_days_usable": _FakeVariable(usable_support),
     })
-    observed, fallback = _hybrid_observation(dataset, "lai", (0, 0))
+    observed, fallback = _hybrid_observation(dataset, "lai", 0, (0,))
     assert np.allclose(observed, [[2, 4]])
     assert np.array_equal(fallback, [[False, True]])
-    climate = _hybrid_climatology(dataset, "lai", 0, 0)
+    climate = _hybrid_climatology(dataset, "lai", 0, (0,))
     assert np.allclose(climate, [[5, 7]])
     assert FLAG_USABLE_FALLBACK in FLAG_MEANINGS
+
+
+def test_hybrid_support_weights_merged_lctype2_classes():
+    shape = (240, 2, 1, 1)
+    strict = np.full(shape, np.nan, dtype="f4")
+    usable = np.full(shape, np.nan, dtype="f4")
+    strict_support = np.full(shape, np.nan, dtype="f4")
+    usable_support = np.full(shape, np.nan, dtype="f4")
+    strict[0, :, 0, 0] = [2, 8]
+    strict_support[0, :, 0, 0] = [3, 1]
+    dataset = _FakeDataset({
+        "lai_strict": _FakeVariable(strict),
+        "lai_usable": _FakeVariable(usable),
+        "weighted_subcell_days_strict": _FakeVariable(strict_support),
+        "weighted_subcell_days_usable": _FakeVariable(usable_support),
+    })
+    observed, fallback = _hybrid_observation(dataset, "lai", 0, (0, 1))
+    assert np.allclose(observed, [[3.5]])
+    assert not fallback.any()

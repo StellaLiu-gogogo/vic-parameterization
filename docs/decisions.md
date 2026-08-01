@@ -1,6 +1,23 @@
 # Confirmed design decisions
 
-> Status updated 2026-07-30. Newer dated entries supersede conflicting provisional notes.
+> Status updated 2026-08-01. Newer dated entries supersede conflicting provisional notes.
+
+## 2026-08-01
+
+- Continue using MCD12Q1 `LC_Type2` and apply the explicit Dropper VIC-14
+  mapping before final vegetation production: exclude raw water class 0,
+  retain raw 1--11 as VIC 1--11, merge raw cropland classes 12 and 14 into
+  VIC class 12, map raw 13 to VIC 13, and raw 15 to VIC 14. Apply the current
+  no-Greenland domain mask, then retain `Cv > 0.001` and normalize terrestrial
+  fractions. Do not treat the earlier raw-class-plus-one 16-slot candidate as
+  a VIC-ready product.
+- Formally accept the 2003--2022 VIC-14 LAI and NDVI dynamic histories and
+  static monthly climatologies. They use strict-first/usable-fallback QA,
+  contain no unresolved active values or physical-range violations, and pass
+  domain, antimeridian, compression, seasonal-pattern, class and provenance
+  map checks. Permanent-wetland class 11 remains an explicit empty slot because
+  it is absent from the LC_Type2 observations. Elevated high-latitude global
+  class-month fallback remains a documented future refinement.
 
 ## 2026-07-31
 

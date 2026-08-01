@@ -21,6 +21,7 @@ from vic_parameter.vegetation_gapfill import (
     neighbour_same_class_mean,
     valid_physical,
 )
+from vic_parameter.landcover import LCTYPE2_TO_VIC14
 
 PRODUCTS = {
     "lai": ((0.0, 10.0), 0.0),
@@ -49,16 +50,33 @@ def _active_union(cv, class_index: int, threshold: float) -> np.ndarray:
     return result
 
 
-def _hybrid_observation(dynamic, product: str, key) -> tuple[np.ndarray, np.ndarray]:
+def _tier_observation(dynamic, product: str, time_index: int, raw_indices, tier: str):
+    """Support-weight one or more raw LC_Type2 classes for one QA tier."""
+    numerator = denominator = None
+    for raw_index in raw_indices:
+        value = _read(dynamic[f"{product}_{tier}"], (time_index, raw_index))
+        support = _read(dynamic[f"weighted_subcell_days_{tier}"], (time_index, raw_index))
+        good = np.isfinite(value) & np.isfinite(support) & (support > 0)
+        if numerator is None:
+            numerator = np.zeros(value.shape, dtype="float64")
+            denominator = np.zeros(value.shape, dtype="float64")
+        numerator += np.where(good, value * support, 0.0)
+        denominator += np.where(good, support, 0.0)
+    result = np.full(numerator.shape, np.nan, dtype="float32")
+    np.divide(numerator, denominator, out=result, where=denominator > 0)
+    return result, denominator.astype("float32")
+
+
+def _hybrid_observation(dynamic, product: str, time_index: int, raw_indices) -> tuple[np.ndarray, np.ndarray]:
     """Use strict where valid and usable only where strict is unavailable."""
-    strict = _read(dynamic[f"{product}_strict"], key)
-    usable = _read(dynamic[f"{product}_usable"], key)
+    strict, _ = _tier_observation(dynamic, product, time_index, raw_indices, "strict")
+    usable, _ = _tier_observation(dynamic, product, time_index, raw_indices, "usable")
     strict_good = np.isfinite(strict)
     fallback = ~strict_good & np.isfinite(usable)
     return np.where(strict_good, strict, usable).astype("float32"), fallback
 
 
-def _hybrid_climatology(dynamic, product: str, month_index: int, class_index: int):
+def _hybrid_climatology(dynamic, product: str, month_index: int, raw_indices):
     """Build the exact support-weighted hybrid same-cell monthly climatology."""
     numerator = np.zeros(
         (len(dynamic.dimensions["lat"]), len(dynamic.dimensions["lon"])),
@@ -66,18 +84,15 @@ def _hybrid_climatology(dynamic, product: str, month_index: int, class_index: in
     )
     denominator = np.zeros_like(numerator)
     for time_index in range(month_index, 240, 12):
-        strict = _read(dynamic[f"{product}_strict"], (time_index, class_index))
-        usable = _read(dynamic[f"{product}_usable"], (time_index, class_index))
-        strict_support = _read(
-            dynamic["weighted_subcell_days_strict"], (time_index, class_index)
+        strict, strict_support = _tier_observation(
+            dynamic, product, time_index, raw_indices, "strict"
         )
-        usable_support = _read(
-            dynamic["weighted_subcell_days_usable"], (time_index, class_index)
+        usable, usable_support = _tier_observation(
+            dynamic, product, time_index, raw_indices, "usable"
         )
-        choose_strict = np.isfinite(strict) & np.isfinite(strict_support) & (strict_support > 0)
+        choose_strict = np.isfinite(strict) & (strict_support > 0)
         choose_usable = (
-            ~choose_strict & np.isfinite(usable) & np.isfinite(usable_support)
-            & (usable_support > 0)
+            ~choose_strict & np.isfinite(usable)
         )
         values = np.where(choose_strict, strict, usable)
         support = np.where(choose_strict, strict_support, usable_support)
@@ -100,6 +115,8 @@ def main() -> None:
     p.add_argument("--output", type=Path)
     p.add_argument("--manifest", type=Path, required=True)
     p.add_argument("--audit-only", action="store_true")
+    p.add_argument("--approved-final", action="store_true",
+                   help="mark output as using project-approved tier and Cv threshold")
     args = p.parse_args()
     if args.cv_threshold < 0:
         raise ValueError("--cv-threshold must be nonnegative")
@@ -141,14 +158,19 @@ def main() -> None:
                     raise ValueError("latitude mismatch")
                 if not np.array_equal(dynamic["lon"][:], source["lon"][:]):
                     raise ValueError("longitude mismatch")
+            if len(cv.dimensions["veg_class"]) != 14:
+                raise ValueError("corrected Cv must contain 14 VIC classes")
             if args.output:
                 args.output.parent.mkdir(parents=True, exist_ok=True)
                 tmp = args.output.with_name(f".{args.output.name}.{uuid4().hex}.tmp.nc")
                 dst = netCDF4.Dataset(tmp, "w", format="NETCDF4")
                 for name, dim in dynamic.dimensions.items():
-                    dst.createDimension(name, len(dim))
-                for name in ("time", "veg_class", "lat", "lon"):
+                    dst.createDimension(name, 14 if name == "veg_class" else len(dim))
+                for name in ("time", "lat", "lon"):
                     _copy_coordinate(dynamic, dst, name)
+                vc = dst.createVariable("veg_class", "i2", ("veg_class",))
+                vc[:] = np.arange(1, 15, dtype="int16")
+                vc.source_mapping = "Dropper VIC-14 mapping from MCD12Q1 LC_Type2"
                 shape_variable = (
                     f"{args.product}_strict" if args.tier == "hybrid" else variable
                 )
@@ -169,13 +191,13 @@ def main() -> None:
                     FLAG_MEANINGS[key] for key in sorted(FLAG_MEANINGS)
                 )
 
-            for class_index in range(16):
+            for class_index, raw_indices in enumerate(LCTYPE2_TO_VIC14):
                 active = _active_union(cv, class_index, args.cv_threshold)
                 active_counts[class_index + 1] = int(active.sum())
                 for month_index in range(12):
                     climate = (
                         _hybrid_climatology(
-                            dynamic, args.product, month_index, class_index
+                            dynamic, args.product, month_index, raw_indices
                         )
                         if args.tier == "hybrid"
                         else _read(static[variable], (month_index, class_index))
@@ -191,7 +213,7 @@ def main() -> None:
                     for time_index in range(month_index, 240, 12):
                         if args.tier == "hybrid":
                             observed, usable_fallback = _hybrid_observation(
-                                dynamic, args.product, (time_index, class_index)
+                                dynamic, args.product, time_index, raw_indices
                             )
                         else:
                             observed = _read(dynamic[variable], (time_index, class_index))
@@ -205,7 +227,7 @@ def main() -> None:
                         )
                         filled, flags = fill_class_month(
                             observed, climate, active, limits=limits,
-                            bare_value=bare_value if class_index == 15 else None,
+                            bare_value=bare_value if class_index == 13 else None,
                             neighbour_reference=neighbour,
                             global_reference=global_reference,
                         )
@@ -236,24 +258,36 @@ def main() -> None:
                     )
                 dst.cv_mask = "union of annual Cv strictly above explicit threshold"
                 dst.cv_threshold = args.cv_threshold
-                dst.candidate_status = (
-                    "not a final VIC product until Cv threshold and QA tier are approved"
+                dst.class_mapping = (
+                    "LC_Type2 water excluded; raw 1-11 -> VIC 1-11; "
+                    "raw 12+14 -> VIC 12; raw 13 -> VIC 13; raw 15 -> VIC 14"
                 )
+                if args.approved_final:
+                    dst.product_status = "final approved vegetation-history product"
+                else:
+                    dst.candidate_status = (
+                        "not a final VIC product until Cv threshold and QA tier are approved"
+                    )
                 dst.close()
                 dst = None
                 os.replace(tmp, args.output)
 
         report = {
-            "status": "audit_only" if args.audit_only else "candidate_gapfilled_product",
+            "status": (
+                "audit_only" if args.audit_only else
+                "final_approved_dynamic_product" if args.approved_final else
+                "candidate_gapfilled_product"
+            ),
             "product": args.product,
             "tier": args.tier,
             "physical_limits": limits,
             "dynamic_source": str(args.dynamic.resolve()),
             "cv_mask_source": str(args.dynamic_cv.resolve()),
             "cv_mask_rule": f"annual union; Cv > {args.cv_threshold}",
-            "warning": (
-                "Cv threshold is not yet a final project decision; this is not a final "
-                "VIC parameter product."
+            "decision_status": (
+                "approved: strict-first/usable-fallback and Cv > 0.001"
+                if args.approved_final else
+                "Cv threshold or QA tier is not yet a final project decision"
             ),
             "active_cells_by_class": dict(active_counts),
             "flag_counts": {
