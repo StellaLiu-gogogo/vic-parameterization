@@ -1,6 +1,20 @@
 # Confirmed design decisions
 
-> Status updated 2026-08-01. Newer dated entries supersede conflicting provisional notes.
+> Status updated 2026-08-04. Newer dated entries supersede conflicting provisional notes.
+
+## 2026-08-04
+
+- Treat Lake Alexandrina as an external-draining lake and connect the Murray
+  system to the coastal outlet near 35.54 S, 138.96 E. The reviewed
+  implementation routes all 16 connected 5 arc-minute lake cells through an
+  eight-neighbour internal tree to lake outlet 1066548, then to the unique
+  coastal terminal 1062228. It removes all 15 lake-internal self terminals,
+  has one external lake edge, no downstream IDs outside the active mask and no
+  multi-cell cycles. Global GRDC 100/500/1000 km2 statistics and all 2,361
+  station matches are unchanged. Retain the original lake-terminal topology,
+  the earlier six-cell mainstem sensitivity, and the unique-outlet candidate as
+  immutable evidence. This confirms the lake/outlet treatment only; it does not
+  freeze or publish a final routing product.
 
 ## 2026-08-01
 
@@ -18,6 +32,21 @@
   map checks. Permanent-wetland class 11 remains an explicit empty slot because
   it is absent from the LC_Type2 observations. Elevated high-latitude global
   class-month fallback remains a documented future refinement.
+- Apply vegetation gap filling in this immutable priority order: strict direct
+  observation, usable direct observation only when strict is absent, same-cell
+  same-class calendar-month climatology, eight-neighbour same-class climatology,
+  global class-month median, approved bare-soil physical fallback, unresolved.
+  In provenance plots, all accepted direct observations include the usable
+  fallback subset; they are not mutually exclusive diagnostics.
+
+## 2026-08-02
+
+- Formally accept VIC-14 fcanopy dynamic and static products after the same
+  domain, class, compression, range, completeness and provenance checks used
+  for LAI and NDVI. Regenerate all three acceptance suites with unambiguous
+  direct-observation/subset labels (33 figures each, 99 total), and remove the
+  superseded misleading figure suites and inventories only after successful
+  replacement.
 
 ## 2026-07-31
 

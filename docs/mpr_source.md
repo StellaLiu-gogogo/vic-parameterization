@@ -1,6 +1,10 @@
 # Lisanne VIC-MPR source audit
 
-> Status updated 2026-07-30. Reproducing the MPR soil workflow remains paused by user decision; this document is retained as a read-only source audit for later extraction/comparison.
+> Historical status updated 2026-07-30. The earlier pause has been superseded by
+> the 2026-08-04 authorization to plan both soil reconstruction routes. This file
+> remains the source audit; the current implementation design is recorded in
+> `docs/Nauta_MPR与Dropper_5分复刻实施计划.md`. Full global production is still
+> not authorized.
 
 Reference project:
 

@@ -11,7 +11,7 @@ import numpy as np
 import xarray as xr
 
 
-LABELS = ("baseline", "dateline6", "dateline6_slope1e-5")
+DEFAULT_LABELS = ("baseline", "dateline6", "dateline6_slope1e-5")
 
 
 def only_output(directory: Path) -> Path:
@@ -25,14 +25,33 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke-root", type=Path, required=True)
     parser.add_argument("--output-json", type=Path, required=True)
+    parser.add_argument(
+        "--candidate",
+        action="append",
+        help="Optional LABEL=RESULT_DIRECTORY; first candidate is the comparison reference.",
+    )
     args = parser.parse_args()
     smoke_root = args.smoke_root.resolve()
+    if args.candidate:
+        candidates = []
+        for item in args.candidate:
+            label, separator, directory = item.partition("=")
+            if not separator or not label or not directory:
+                raise ValueError(f"invalid --candidate {item!r}; expected LABEL=DIRECTORY")
+            candidates.append((label, Path(directory)))
+    else:
+        candidates = [
+            (label, smoke_root / f"2010_daily_{label}" / "results")
+            for label in DEFAULT_LABELS
+        ]
+    if len(candidates) < 2:
+        raise ValueError("at least two smoke candidates are required")
     arrays: dict[str, np.ndarray] = {}
     finite_masks: dict[str, np.ndarray] = {}
     files: dict[str, str] = {}
     value_qa = {}
-    for label in LABELS:
-        path = only_output(smoke_root / f"2010_daily_{label}" / "results")
+    for label, directory in candidates:
+        path = only_output(directory)
         with xr.open_dataset(path, decode_times=False) as ds:
             if "OUT_DISCHARGE" not in ds:
                 raise KeyError(f"OUT_DISCHARGE missing from {path}")
@@ -50,10 +69,11 @@ def main() -> None:
                 "minimum_finite": float(values[finite].min()),
                 "maximum_finite": float(values[finite].max()),
             }
-    baseline = arrays["baseline"]
-    baseline_finite = finite_masks["baseline"]
+    reference = candidates[0][0]
+    baseline = arrays[reference]
+    baseline_finite = finite_masks[reference]
     comparisons = {}
-    for label in LABELS[1:]:
+    for label, _ in candidates[1:]:
         if arrays[label].shape != baseline.shape:
             raise ValueError(f"shape mismatch for {label}")
         if not np.array_equal(finite_masks[label], baseline_finite):
@@ -67,6 +87,7 @@ def main() -> None:
         }
     report = {
         "files": files,
+        "reference_candidate": reference,
         "value_qa": value_qa,
         "comparisons_to_baseline": comparisons,
         "interpretation": (

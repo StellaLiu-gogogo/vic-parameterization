@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=albedo-year-dl
 #SBATCH --array=0-287%16
-#SBATCH --time=12:00:00
+#SBATCH --time=24:00:00
 #SBATCH --mem=2G
 #SBATCH --cpus-per-task=1
 #SBATCH --chdir=/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter

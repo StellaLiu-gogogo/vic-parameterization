@@ -1,37 +1,48 @@
 # LAI、NDVI、fcanopy 缺测审计与填补契约
 
-## 当前掩膜状态
+## 最终掩膜状态
 
-当前可明确追溯的植被掩膜候选是
-`work/modis_regrid/cv/MCD12Q1_Cv_dynamic_annual_2003_2022.nc`。它包含20年
-annual `Cv(year, veg_class, lat, lon)`，文件属性明确记录：
-
-- `small_fraction_threshold = none`；
-- `domain_mask_applied = none; intermediate full-grid product`。
-
-2026-07-31已确认最终规则：每年保留Cv严格大于`0.001`的class fraction、其余
-小正值置0，并在该年每个活动网格内重新归一化；植被历史活动掩膜取20年中任一
-年超过该阈值的class-cell并集。现有`Cv > 0` gap-fill文件仍只是阈值开发阶段
-candidate，必须按已确认阈值重跑后才能验收。
+最终掩膜来自
+`work/modis_regrid/cv/MCD12Q1_LC_Type2_Cv_VIC14_dynamic_annual_2003_2022_domain_nogl_cv_gt_0p001.nc`。
+它已排除LC_Type2 water、执行Dropper VIC-14映射，并应用no-Greenland domain。
+每年保留Cv严格大于`0.001`的class fraction、其余小正值置0，再逐格归一化；
+植被历史活动掩膜取20年中任一年超过阈值的class-cell并集。
 
 ## 分层规则
 
-strict与usable独立candidate仍保留。另建立可审计的混合candidate：strict原观测
-优先，仅当strict缺失时才采用usable原观测，并把后者标记为独立来源；随后执行：
+最终采用可审计的`strict-first / usable-fallback`混合方案。对每个
+`year-month × VIC class × 5′ cell`按以下顺序处理，一旦某一级提供有效值，就停止，
+不会被更低优先级覆盖：
 
-1. 保留物理范围内的原观测；
-2. 使用同格点、同植被类、同月份的2003–2022气候态；
-3. 使用八邻域中同植被类的同月气候态均值（经度在日期线循环，纬度不跨极点）；
-4. 使用全球同植被类同月气候态中位数；
-5. 若仍无参考，保持缺测并标记unresolved。
+1. **strict原始观测**：同年月、同格点、同植被类且通过最严格QA；
+2. **usable fallback原始观测**：只有strict缺失时才采用同年月的usable观测；
+3. **same-cell climatology**：同格点、同植被类、同一个日历月的2003–2022
+   多年气候态。例如缺2010年7月，只使用其他年份7月，不混入6月、8月或邻格；
+4. **same-class spatial neighbour**：八邻域中同植被类、同月气候态的均值；
+   经度在日期线循环，纬度不跨极点；
+5. **global class-month median**：全球同植被类、同日历月的中位数；
+6. **显式裸地物理规则**：仅在前述来源均失败且该变量有批准规则时使用；
+7. **unresolved**：仍无参考时保持缺测并明确标记。
+
+same-cell climatology保留本地空间、植被类型和季节特征，但会用多年正常状态替代
+缺测年份的真实年际异常。因此它比空间或全球fallback优先，但不等同于原始观测。
+Dynamic中的same-cell climatology是逐个缺测年月的回退；static climatology则是
+对填补完成的240个月按日历月求20年平均，两者不可混为一谈。
 
 flag编码为：`0`strict或单层原值、`1`同格气候态、`2`邻域同类、`3`全球同类月、
 `4`裸地物理规则、`5`未解决、`6`strict缺失时采用的usable原值、
 `255`非活动tile。
 
-物理范围为LAI `[0,10]`、NDVI `[-1,1]`、fcanopy `[0,1]`。VIC class 16
-裸地的LAI和fcanopy明确置0；NDVI是诊断/中间产品，不人为设为0，仍执行上述
+物理范围为LAI `[0,10]`、NDVI `[-1,1]`、fcanopy `[0,1]`。VIC-14 class 14
+裸地的LAI和fcanopy使用批准的显式物理规则；NDVI是诊断/中间产品，不人为设为0，仍执行上述
 观测填补层级。
+
+## Provenance图术语
+
+`all accepted direct observations (strict + usable)`表示所有直接来自当月MODIS的
+最终值，是strict与usable fallback之和；`usable fallback subset`只表示其中
+strict缺失、依靠usable保留的子集。二者是包含关系，不是互斥类别。验收统计表中
+则分别列出strict-only和usable fallback，二者相加才是全部直接观测覆盖率。
 
 ## 决策证据
 

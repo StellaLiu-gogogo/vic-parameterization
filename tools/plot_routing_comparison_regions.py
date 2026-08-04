@@ -24,6 +24,14 @@ REGIONS = {
     "ganges_brahmaputra": (72, 96, 20, 32),
     "indus": (65, 82, 22, 38),
     "mekong": (94, 108, 8, 34),
+    "danube": (7, 31, 42, 51),
+    "murray_darling": (138, 153, -38, -24),
+    "ob": (55, 90, 45, 70),
+    "yenisei": (80, 115, 45, 75),
+    "lena": (105, 145, 50, 74),
+    "aral_caspian_endorheic": (45, 80, 35, 52),
+    "great_lakes_st_lawrence": (-95, -58, 40, 53),
+    "ganges_brahmaputra_delta": (86, 94, 20, 26),
 }
 
 DIRECTION_LABELS = {

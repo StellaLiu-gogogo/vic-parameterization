@@ -102,8 +102,11 @@ def main() -> None:
     if args.output.exists() or args.report.exists():
         raise FileExistsError("refusing to overwrite topology output/report")
     manifest = json.loads(args.constraint_manifest.read_text(encoding="utf-8"))
-    if manifest.get("lake_rasterization_semantics") != "center":
-        raise ValueError("topology requires reviewed center lake semantics")
+    lake_semantics = manifest.get("lake_rasterization_semantics")
+    if lake_semantics not in {"center", "all_touched"}:
+        raise ValueError(
+            "topology requires explicit center or all_touched lake semantics"
+        )
     resolution = manifest.get("basin_overlap_resolution", {})
     if resolution.get("policy") != "mask_ambiguous":
         raise ValueError("topology requires explicit mask_ambiguous basin policy")
@@ -350,9 +353,19 @@ def main() -> None:
         post_repair_lake_unresolved & ~lake_unresolved_active
     )
     if newly_unresolved_lakes.any():
-        raise RuntimeError(
-            "cycle repair created an external lake path without an outlet"
-        )
+        # Never invent an outlet after cycle repair.  Keep these cells as
+        # explicit unresolved terminals so the candidate remains acyclic but
+        # cannot be mistaken for a scientifically accepted lake topology.
+        active_downstream = downstream[active]
+        active_downstream[newly_unresolved_lakes] = active_ids[
+            newly_unresolved_lakes
+        ]
+        downstream[active] = active_downstream
+        active_reason = reason[active]
+        active_reason[newly_unresolved_lakes] = REASONS[
+            "unresolved_external_lake_no_outlet"
+        ]
+        reason[active] = active_reason
 
     counts = Counter()
     reverse_reason = {value: key for key, value in REASONS.items()}
@@ -390,11 +403,14 @@ def main() -> None:
         output.createVariable("anchor_accumulation_cells", "u4", ("lat", "lon"), fill_value=0, **kwargs)[:] = anchor_acc[::-1]
         output.product_scope = "topology-only candidate; no UH, slope, distance, tp, or propagation parameters"
         output.constraint_manifest = str(args.constraint_manifest)
+        output.lake_rasterization_semantics = lake_semantics
     temporary.rename(args.output)
     report = {
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "output": str(args.output),
         "scope": "topology_only",
+        "lake_rasterization_semantics": lake_semantics,
+        "constraint_manifest": str(args.constraint_manifest),
         "active_cells": int(active.sum()),
         "reason_counts": dict(counts),
         "downstream_id_not_found": missing,
@@ -421,6 +437,9 @@ def main() -> None:
         ),
         "cycle_repaired_with_legal_native_d8": repair.repaired_cycles,
         "unresolved_cycles_without_acyclic_native_d8": repair.unresolved_cycles,
+        "external_lake_cells_unresolved_after_cycle_repair": int(
+            newly_unresolved_lakes.sum()
+        ),
         "unresolved_cells": int(
             np.isin(
                 reason,

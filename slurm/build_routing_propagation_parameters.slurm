@@ -24,6 +24,7 @@ test ! -e "$ROUTING_OUTPUT"
 mkdir -p "$project/work/routing/logs"
 
 cd "$project"
+export PYTHONPATH="${project}/src:${project}"
 conda run -n vic_global python tools/build_routing_propagation_parameters.py \
   --topology "$ROUTING_TOPOLOGY" \
   --slope "$slope" \

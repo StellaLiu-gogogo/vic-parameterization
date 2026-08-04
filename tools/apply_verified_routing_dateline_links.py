@@ -29,6 +29,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--evidence-csv", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-links", type=int, default=6)
+    parser.add_argument(
+        "--allow-replace-nonself",
+        action="store_true",
+        help="Explicitly replace an existing link when the verified periodic link is authoritative.",
+    )
     return parser.parse_args()
 
 
@@ -52,13 +57,19 @@ def main() -> None:
             )
         ids = np.ma.filled(source["downstream_id"][:], -1)
         downstream = np.ma.filled(source["downstream"][:], -1)
+        replaced_nonself = 0
+        previous_targets = []
         for source_row, source_col, target_row, target_col in links:
             source_id = grid_cell_id(source_row, source_col, longitude.size)
             target_id = grid_cell_id(target_row, target_col, longitude.size)
             if ids[source_row, source_col] != source_id:
                 raise ValueError("source ID does not follow strict row-major convention")
-            if downstream[source_row, source_col] != source_id:
-                raise ValueError("verified source is no longer an outlet")
+            previous_target = int(downstream[source_row, source_col])
+            previous_targets.append(previous_target)
+            if previous_target != source_id:
+                if not args.allow_replace_nonself:
+                    raise ValueError("verified source is no longer an outlet")
+                replaced_nonself += 1
             if ids[target_row, target_col] != target_id:
                 raise ValueError("verified target is not active")
 
@@ -71,6 +82,10 @@ def main() -> None:
                     target_row, target_col, longitude.size
                 )
             output.dateline_periodic_repairs = len(links)
+            output.dateline_existing_nonself_links_replaced = replaced_nonself
+            output.dateline_previous_downstream_ids = ",".join(
+                str(value) for value in previous_targets
+            )
             output.dateline_repair_evidence = str(args.evidence_csv.resolve())
             output.dateline_repair_method = (
                 "periodic breached-DEM steepest-descent inference; "

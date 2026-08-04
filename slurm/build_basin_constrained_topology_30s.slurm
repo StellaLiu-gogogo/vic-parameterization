@@ -11,7 +11,7 @@ set -euo pipefail
 
 project=/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter
 : "${ROUTING_CONSTRAINT_EXTRACTED:?export successful extraction directory}"
-: "${ROUTING_CONSTRAINT_RASTERS:?export successful center+mask_ambiguous directory}"
+: "${ROUTING_CONSTRAINT_RASTERS:?export successful center or all_touched + mask_ambiguous directory}"
 : "${ROUTING_CONSTRAINT_MANIFEST:?export successful raster manifest}"
 direction="${project}/cache/routing/hydrosheds_v1_1/flow_direction/hyd_glo_dir_30s.tif"
 accumulation="${project}/cache/routing/hydrosheds_v1_1/flow_accumulation/hyd_glo_acc_30s.tif"

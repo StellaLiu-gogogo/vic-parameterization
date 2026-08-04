@@ -78,7 +78,7 @@ def main():
                 root/"regional"/f"{base}_cv-weighted-gridcell_representative-months-01-04-07-10_region-{region}.png",
                 inventory,2,2,vmin,vmax,cmap,extent)
     # Gap-fill provenance at the same plotting grid.
-    categories=((0,6),(6,), (1,), (2,), (3,)); labels=("observed strict+usable","usable fallback only","same-cell climatology","same-class neighbour","global class-month median")
+    categories=((0,6),(6,), (1,), (2,), (3,)); labels=("all accepted direct observations (strict + usable)","usable fallback subset","same-cell climatology","same-class neighbour","global class-month median")
     class_counts=np.zeros((14,len(categories)),dtype="i8"); weighted_maps=np.zeros((len(categories),len(lat),len(lon)),dtype="f8"); weight_sum=np.zeros((len(lat),len(lon)),dtype="f8")
     with netCDF4.Dataset(a.dynamic) as ds:
         for k in range(14):
