@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "source_archive": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/vicsoil_global.tar.gz",
+  "destination": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_fao_wise_cosby_5m_v1/source_surfaces_v1",
+  "files": [
+    {
+      "name": "Sand30",
+      "member": "vicsoil_global/soilprogram/SURFACES/Sand30.srf.gz",
+      "bytes": 754659,
+      "sha256": "8efa6b61691c26c1fb7b00313ace951214404925b3969421af4d90d28ec10417"
+    },
+    {
+      "name": "Sand100",
+      "member": "vicsoil_global/soilprogram/SURFACES/Sand100.srf.gz",
+      "bytes": 754234,
+      "sha256": "efc6f559a8c3208e0143eaea1a9c9ff0f72c76f38e0878642dd5035cc860d517"
+    },
+    {
+      "name": "Silt30",
+      "member": "vicsoil_global/soilprogram/SURFACES/Silt30.srf.gz",
+      "bytes": 755354,
+      "sha256": "36e17bbddea52efda7f307a7b7511e99cacf31fb3e93f816a5b9441b8c966100"
+    },
+    {
+      "name": "Silt100",
+      "member": "vicsoil_global/soilprogram/SURFACES/Silt100.srf.gz",
+      "bytes": 754999,
+      "sha256": "cf24f315496105262da6e70ea479686cf3e8624719cdeaaab8749172763dcb4c"
+    },
+    {
+      "name": "Clay30",
+      "member": "vicsoil_global/soilprogram/SURFACES/Clay30.srf.gz",
+      "bytes": 758455,
+      "sha256": "d00a02859c105c8097049b4ed052e11bae2ea8658eedab470e8c95ff284285d9"
+    },
+    {
+      "name": "Clay100",
+      "member": "vicsoil_global/soilprogram/SURFACES/Clay100.srf.gz",
+      "bytes": 756383,
+      "sha256": "a970c466da906f88b0d9631c04df9aceee1f5699d366a7bb67ea255afbe7d04e"
+    },
+    {
+      "name": "BulkDens30",
+      "member": "vicsoil_global/soilprogram/SURFACES/BulkDens30.srf.gz",
+      "bytes": 787246,
+      "sha256": "a4f32fe6a4e3922a52a2bef0ee0cd10c2eb8a6ef1992cc1e006a7846e598ea0a"
+    },
+    {
+      "name": "BulkDens100",
+      "member": "vicsoil_global/soilprogram/SURFACES/BulkDens100.srf.gz",
+      "bytes": 785926,
+      "sha256": "e3b4515d35891aca26c43653647e85b7ae8d88dd4628f72d9698ad22efed8d6c"
+    }
+  ]
+}

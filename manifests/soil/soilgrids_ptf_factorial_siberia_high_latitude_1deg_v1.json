@@ -1,0 +1,204 @@
+{
+  "cells_with_any_silt_membership": 0,
+  "cells_without_hydraulic_class": 0,
+  "continuous_tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/siberia_high_latitude_1deg_cosby_5min_intermediate_v1.nc",
+  "controlled_components": [
+    "SoilGrids predictor files",
+    "texture closure",
+    "working grid",
+    "vertical remapping",
+    "spatial aggregation"
+  ],
+  "factorial_contrast": "archived_11_class_lookup minus continuous_Cosby",
+  "lookup_tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/siberia_high_latitude_1deg_cosby11_lookup_5min_factorial_v1.nc",
+  "schema_version": 1,
+  "silt_membership_fraction_mean": 0.0,
+  "variables": {
+    "Ksat": {
+      "all_layers": {
+        "bias": -69.12465327762804,
+        "count": 432,
+        "mae": 69.12465327762804,
+        "rmse": 71.72554419004923
+      },
+      "by_layer": [
+        {
+          "bias": -57.23672022917055,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 57.23672022917055,
+          "rmse": 59.72455948754534
+        },
+        {
+          "bias": -70.95143625167104,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 70.95143625167104,
+          "rmse": 72.90817219296035
+        },
+        {
+          "bias": -79.18580335204254,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 79.18580335204254,
+          "rmse": 80.93847348187647
+        }
+      ]
+    },
+    "cosby_b": {
+      "all_layers": {
+        "bias": -0.9456970814987021,
+        "count": 432,
+        "mae": 0.9456970814987021,
+        "rmse": 0.978919628694476
+      },
+      "by_layer": [
+        {
+          "bias": -1.0717510241047155,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 1.0717510241047155,
+          "rmse": 1.0873690588363871
+        },
+        {
+          "bias": -0.9083187911421484,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.9083187911421484,
+          "rmse": 0.9467072767375613
+        },
+        {
+          "bias": -0.8570214292492422,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.8570214292492422,
+          "rmse": 0.8923142834155534
+        }
+      ]
+    },
+    "expt": {
+      "all_layers": {
+        "bias": -1.8913941629974036,
+        "count": 432,
+        "mae": 1.8913941629974036,
+        "rmse": 1.9578392573889516
+      },
+      "by_layer": [
+        {
+          "bias": -2.143502048209429,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 2.143502048209429,
+          "rmse": 2.1747381176727725
+        },
+        {
+          "bias": -1.8166375822842977,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 1.8166375822842977,
+          "rmse": 1.893414553475123
+        },
+        {
+          "bias": -1.7140428584984844,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 1.7140428584984844,
+          "rmse": 1.784628566831107
+        }
+      ]
+    },
+    "porosity": {
+      "all_layers": {
+        "bias": -0.0020191713328551876,
+        "count": 432,
+        "mae": 0.0025179220400145873,
+        "rmse": 0.003158448523957698
+      },
+      "by_layer": [
+        {
+          "bias": -0.0027558249469108818,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.0032116311054733743,
+          "rmse": 0.003882580786775139
+        },
+        {
+          "bias": -0.002030703828650191,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.0025203675225180877,
+          "rmse": 0.0030711759488646065
+        },
+        {
+          "bias": -0.0012709852230044887,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.0018217674920523001,
+          "rmse": 0.002328268876386877
+        }
+      ]
+    },
+    "theta_fc": {
+      "all_layers": {
+        "bias": -0.004290620069400098,
+        "count": 432,
+        "mae": 0.005753220776129285,
+        "rmse": 0.007087603436113776
+      },
+      "by_layer": [
+        {
+          "bias": -0.008025955429543938,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.008204169484690703,
+          "rmse": 0.00923242224116821
+        },
+        {
+          "bias": -0.003602854738588349,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.004904007996625738,
+          "rmse": 0.006166228263730523
+        },
+        {
+          "bias": -0.001243050040068007,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.0041514848470714134,
+          "rmse": 0.005238547123314711
+        }
+      ]
+    },
+    "theta_wp": {
+      "all_layers": {
+        "bias": -0.016881339155238644,
+        "count": 432,
+        "mae": 0.016881339155238644,
+        "rmse": 0.01802491091304233
+      },
+      "by_layer": [
+        {
+          "bias": -0.0208703876795369,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.0208703876795369,
+          "rmse": 0.021266285859906434
+        },
+        {
+          "bias": -0.0159079446420535,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.0159079446420535,
+          "rmse": 0.017086825833671538
+        },
+        {
+          "bias": -0.013865685144125527,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.013865685144125527,
+          "rmse": 0.015181492315443046
+        }
+      ]
+    }
+  }
+}

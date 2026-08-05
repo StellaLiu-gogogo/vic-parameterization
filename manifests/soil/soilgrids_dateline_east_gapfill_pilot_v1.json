@@ -1,0 +1,14 @@
+{
+  "active_missing_after_gapfill": 9,
+  "active_value_count": 9,
+  "complete_for_active_tile": false,
+  "schema_version": 1,
+  "source_counts": {
+    "fao_wise_texture_fallback": 0,
+    "inactive": 423,
+    "soilgrids": 0,
+    "unresolved_active": 9
+  },
+  "third_layer_fallback_count": 0,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/dateline_east_1deg_gapfill_pilot_v1.nc"
+}

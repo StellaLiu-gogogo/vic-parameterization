@@ -1,0 +1,74 @@
+{
+  "Ksat_aggregation_sensitivity": {
+    "Ksat_geometric_over_arithmetic": {
+      "maximum": 0.9987435132273844,
+      "mean": 0.9969501536581411,
+      "minimum": 0.9924268088496325
+    },
+    "Ksat_harmonic_over_arithmetic": {
+      "maximum": 0.9974550964114329,
+      "mean": 0.9938976789636732,
+      "minimum": 0.9848176661298497
+    }
+  },
+  "Ksat_valid_fraction": {
+    "maximum": 1.0,
+    "mean": 0.09935329861111111,
+    "minimum": 0.0
+  },
+  "complete_for_tile": false,
+  "completeness_status": "severely_incomplete_needs_gapfill",
+  "dimensions": {
+    "depth": 3,
+    "lat": 12,
+    "lon": 12
+  },
+  "physical_violations": {
+    "field_capacity_not_above_wilting_point": 0,
+    "nonpositive_ksat": 0,
+    "porosity_not_above_field_capacity": 0
+  },
+  "schema_version": 1,
+  "scientific_ok": true,
+  "structural_ok": true,
+  "summaries": {
+    "Ksat": {
+      "maximum": 260.62449196766505,
+      "mean": 194.52613005284832,
+      "minimum": 163.15246611292463,
+      "missing_count": 387,
+      "valid_count": 45
+    },
+    "clay_percent": {
+      "maximum": 46.23948911847346,
+      "mean": 40.877919158186145,
+      "minimum": 30.99787893976865,
+      "missing_count": 387,
+      "valid_count": 45
+    },
+    "porosity": {
+      "maximum": 0.4527549667576378,
+      "mean": 0.44947659231561665,
+      "minimum": 0.44040023921984756,
+      "missing_count": 387,
+      "valid_count": 45
+    },
+    "sand_percent": {
+      "maximum": 36.19475069652235,
+      "mean": 28.449702532291884,
+      "minimum": 25.170367956591683,
+      "missing_count": 387,
+      "valid_count": 45
+    },
+    "silt_percent": {
+      "maximum": 35.91818248910891,
+      "mean": 30.672378309521985,
+      "minimum": 26.4318578189692,
+      "missing_count": 387,
+      "valid_count": 45
+    }
+  },
+  "target_value_count": 432,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_cosby_5min_intermediate_v1.nc",
+  "valid_value_fraction": 0.10416666666666667
+}

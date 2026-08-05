@@ -1,0 +1,74 @@
+{
+  "Ksat_aggregation_sensitivity": {
+    "Ksat_geometric_over_arithmetic": {
+      "maximum": 0.9999167295898888,
+      "mean": 0.9981178975406192,
+      "minimum": 0.9751933620731411
+    },
+    "Ksat_harmonic_over_arithmetic": {
+      "maximum": 0.9998335266815624,
+      "mean": 0.9962409644639133,
+      "minimum": 0.9509634845011424
+    }
+  },
+  "Ksat_valid_fraction": {
+    "maximum": 1.0,
+    "mean": 0.9999651041666666,
+    "minimum": 0.82375
+  },
+  "complete_for_tile": true,
+  "completeness_status": "complete_for_tile",
+  "dimensions": {
+    "depth": 3,
+    "lat": 120,
+    "lon": 120
+  },
+  "physical_violations": {
+    "field_capacity_not_above_wilting_point": 0,
+    "nonpositive_ksat": 0,
+    "porosity_not_above_field_capacity": 0
+  },
+  "schema_version": 1,
+  "scientific_ok": true,
+  "structural_ok": true,
+  "summaries": {
+    "Ksat": {
+      "maximum": 829.3033182574308,
+      "mean": 423.05461422377317,
+      "minimum": 194.60887509910526,
+      "missing_count": 0,
+      "valid_count": 43200
+    },
+    "clay_percent": {
+      "maximum": 42.178225622443684,
+      "mean": 25.027695044246535,
+      "minimum": 12.924455753953065,
+      "missing_count": 0,
+      "valid_count": 43200
+    },
+    "porosity": {
+      "maximum": 0.45285293137363875,
+      "mean": 0.4297038080973687,
+      "minimum": 0.4069086601356135,
+      "missing_count": 0,
+      "valid_count": 43200
+    },
+    "sand_percent": {
+      "maximum": 65.26662408387358,
+      "mean": 46.50418643398599,
+      "minimum": 27.07835916486815,
+      "missing_count": 0,
+      "valid_count": 43200
+    },
+    "silt_percent": {
+      "maximum": 43.27724370788885,
+      "mean": 28.46811852176748,
+      "minimum": 17.085929276495673,
+      "missing_count": 0,
+      "valid_count": 43200
+    }
+  },
+  "target_value_count": 43200,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_10deg_cosby_5min_benchmark_v1.nc",
+  "valid_value_fraction": 1.0
+}

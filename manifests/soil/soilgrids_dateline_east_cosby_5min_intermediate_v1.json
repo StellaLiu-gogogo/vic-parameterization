@@ -1,0 +1,69 @@
+{
+  "Ksat_aggregation_sensitivity": {
+    "Ksat_geometric_over_arithmetic": {
+      "maximum": null,
+      "mean": null,
+      "minimum": null
+    },
+    "Ksat_harmonic_over_arithmetic": {
+      "maximum": null,
+      "mean": null,
+      "minimum": null
+    }
+  },
+  "Ksat_valid_fraction": {
+    "maximum": 0.0,
+    "mean": 0.0,
+    "minimum": 0.0
+  },
+  "dimensions": {
+    "depth": 3,
+    "lat": 12,
+    "lon": 12
+  },
+  "physical_violations": {
+    "field_capacity_not_above_wilting_point": 0,
+    "nonpositive_ksat": 0,
+    "porosity_not_above_field_capacity": 0
+  },
+  "schema_version": 1,
+  "structural_ok": true,
+  "summaries": {
+    "Ksat": {
+      "maximum": null,
+      "mean": null,
+      "minimum": null,
+      "missing_count": 432,
+      "valid_count": 0
+    },
+    "clay_percent": {
+      "maximum": null,
+      "mean": null,
+      "minimum": null,
+      "missing_count": 432,
+      "valid_count": 0
+    },
+    "porosity": {
+      "maximum": null,
+      "mean": null,
+      "minimum": null,
+      "missing_count": 432,
+      "valid_count": 0
+    },
+    "sand_percent": {
+      "maximum": null,
+      "mean": null,
+      "minimum": null,
+      "missing_count": 432,
+      "valid_count": 0
+    },
+    "silt_percent": {
+      "maximum": null,
+      "mean": null,
+      "minimum": null,
+      "missing_count": 432,
+      "valid_count": 0
+    }
+  },
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/dateline_east_1deg_cosby_5min_intermediate_v1.nc"
+}

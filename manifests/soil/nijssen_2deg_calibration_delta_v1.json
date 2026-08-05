@@ -1,0 +1,837 @@
+{
+  "absolute_tolerance": 0.0051,
+  "after": "/tmp/vic_soil_audit_20260805/vic_global_2001/config/vicsoil/soil_cal_tran.merged.txt",
+  "before": "/tmp/vic_soil_audit_20260805/vic_global_2001/config/vicsoil/soil_uncal.txt",
+  "compact_header": "/tmp/vic_soil_audit_20260805/vic_global_2001/config/vicsoil/world.soil.parameter.hdr",
+  "fields": {
+    "Ksat[1]": {
+      "absolute_delta_quantiles": [
+        211.371,
+        451.903,
+        2013.7950999999998
+      ],
+      "after_range": [
+        42.074,
+        2432.62
+      ],
+      "before_range": [
+        84.1482,
+        4027.5901
+      ],
+      "changed_count": 2768,
+      "changed_fraction": 0.7995378393991912
+    },
+    "Ksat[2]": {
+      "absolute_delta_quantiles": [
+        211.371,
+        451.903,
+        2621.95
+      ],
+      "after_range": [
+        21.037,
+        5243.9
+      ],
+      "before_range": [
+        84.1482,
+        2621.95
+      ],
+      "changed_count": 2902,
+      "changed_fraction": 0.8382437897169266
+    },
+    "Ksat[3]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0002000000000066393,
+        0.0002000000000066393
+      ],
+      "after_range": [
+        84.148,
+        2621.95
+      ],
+      "before_range": [
+        84.1482,
+        2621.95
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "N[1]": {
+      "absolute_delta_quantiles": [
+        6.75,
+        37.44,
+        58.019999999999996
+      ],
+      "after_range": [
+        3.38,
+        77.36
+      ],
+      "before_range": [
+        8.58,
+        26.1
+      ],
+      "changed_count": 2307,
+      "changed_fraction": 0.6663778162911612
+    },
+    "N[2]": {
+      "absolute_delta_quantiles": [
+        6.75,
+        40.5,
+        78.30000000000001
+      ],
+      "after_range": [
+        3.38,
+        104.4
+      ],
+      "before_range": [
+        10.05,
+        26.1
+      ],
+      "changed_count": 2669,
+      "changed_fraction": 0.7709416522241479
+    },
+    "N[3]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        10.05,
+        26.1
+      ],
+      "before_range": [
+        10.05,
+        26.1
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "Wcr[1]": {
+      "absolute_delta_quantiles": [
+        2.4000000000024002e-05,
+        3.2000000000032e-05,
+        4.700000000001925e-05
+      ],
+      "after_range": [
+        0.2002,
+        0.6755
+      ],
+      "before_range": [
+        0.200203,
+        0.6755
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "Wcr[2]": {
+      "absolute_delta_quantiles": [
+        2.4000000000024002e-05,
+        3.2000000000032e-05,
+        4.900000000002125e-05
+      ],
+      "after_range": [
+        0.2431,
+        0.6755
+      ],
+      "before_range": [
+        0.243051,
+        0.6755
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "Wcr[3]": {
+      "absolute_delta_quantiles": [
+        2.4000000000024002e-05,
+        3.2000000000032e-05,
+        4.900000000002125e-05
+      ],
+      "after_range": [
+        0.2431,
+        0.6755
+      ],
+      "before_range": [
+        0.243051,
+        0.6755
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "Wp[1]": {
+      "absolute_delta_quantiles": [
+        2.2999999999995246e-05,
+        3.599999999998049e-05,
+        3.900000000001125e-05
+      ],
+      "after_range": [
+        0.0637,
+        0.6068
+      ],
+      "before_range": [
+        0.0637198,
+        0.606767
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "Wp[2]": {
+      "absolute_delta_quantiles": [
+        2.2999999999995246e-05,
+        3.599999999998049e-05,
+        4.399999999993298e-05
+      ],
+      "after_range": [
+        0.1069,
+        0.6068
+      ],
+      "before_range": [
+        0.106876,
+        0.606767
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "Wp[3]": {
+      "absolute_delta_quantiles": [
+        2.2999999999995246e-05,
+        3.599999999998049e-05,
+        4.399999999993298e-05
+      ],
+      "after_range": [
+        0.1069,
+        0.6068
+      ],
+      "before_range": [
+        0.106876,
+        0.606767
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "annual_prec": {
+      "absolute_delta_quantiles": [
+        0.0,
+        9.999999974752427e-05,
+        0.00010000000020227162
+      ],
+      "after_range": [
+        1.08,
+        3507.15
+      ],
+      "before_range": [
+        1.08,
+        3507.1499
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "avg_T": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -999.0,
+        -999.0
+      ],
+      "before_range": [
+        -999.0,
+        -999.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "bi": {
+      "absolute_delta_quantiles": [
+        0.15,
+        0.24999999999999997,
+        0.24999999999999997
+      ],
+      "after_range": [
+        0.01,
+        0.35
+      ],
+      "before_range": [
+        0.1,
+        0.1
+      ],
+      "changed_count": 3462,
+      "changed_fraction": 1.0
+    },
+    "bubble": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -999.0,
+        -999.0
+      ],
+      "before_range": [
+        -999.0,
+        -999.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "bulk_density[1]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        100.0,
+        1657.0
+      ],
+      "before_range": [
+        100.0,
+        1657.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "bulk_density[2]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        100.0,
+        1704.4
+      ],
+      "before_range": [
+        100.0,
+        1704.4
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "bulk_density[3]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        100.0,
+        1704.4
+      ],
+      "before_range": [
+        100.0,
+        1704.4
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "d1": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        0.0099,
+        0.5
+      ],
+      "before_range": [
+        0.0099,
+        0.5
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "d2": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        0.0002,
+        0.8339
+      ],
+      "before_range": [
+        0.0002,
+        0.8339
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "d3": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        10.0,
+        99.6
+      ],
+      "before_range": [
+        10.0,
+        99.6
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "d4": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        1.0,
+        2.996
+      ],
+      "before_range": [
+        1.0,
+        2.996
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "depth[1]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        0.3,
+        0.3
+      ],
+      "before_range": [
+        0.3,
+        0.3
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "depth[2]": {
+      "absolute_delta_quantiles": [
+        1.0,
+        3.3,
+        3.3
+      ],
+      "after_range": [
+        0.5,
+        4.0
+      ],
+      "before_range": [
+        0.7,
+        0.7
+      ],
+      "changed_count": 3462,
+      "changed_fraction": 1.0
+    },
+    "depth[3]": {
+      "absolute_delta_quantiles": [
+        0.00021000000000001573,
+        0.0004750000000000032,
+        0.0004830000000000112
+      ],
+      "after_range": [
+        0.21,
+        0.263
+      ],
+      "before_range": [
+        0.210084,
+        0.263158
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "dp": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -999.0,
+        -999.0
+      ],
+      "before_range": [
+        -999.0,
+        -999.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "elevation": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -4.0,
+        5422.0
+      ],
+      "before_range": [
+        -4.0,
+        5422.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "gridcell": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        1.0,
+        3462.0
+      ],
+      "before_range": [
+        1.0,
+        3462.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "init_moist[1]": {
+      "absolute_delta_quantiles": [
+        0.0002999999999957481,
+        0.0005000000000023874,
+        0.0005000000000023874
+      ],
+      "after_range": [
+        20.361,
+        94.84
+      ],
+      "before_range": [
+        20.3606,
+        94.8402
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "init_moist[2]": {
+      "absolute_delta_quantiles": [
+        229.631,
+        665.14,
+        1043.245
+      ],
+      "after_range": [
+        46.189,
+        1264.539
+      ],
+      "before_range": [
+        64.6516,
+        221.294
+      ],
+      "changed_count": 3462,
+      "changed_fraction": 1.0
+    },
+    "init_moist[3]": {
+      "absolute_delta_quantiles": [
+        0.00039999999999906777,
+        0.0005000000000023874,
+        0.0005000000000023874
+      ],
+      "after_range": [
+        24.305,
+        67.55
+      ],
+      "before_range": [
+        24.3051,
+        67.5499
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "lat": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -53.0,
+        79.0
+      ],
+      "before_range": [
+        -53.0,
+        79.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "lon": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -179.0,
+        179.0
+      ],
+      "before_range": [
+        -179.0,
+        179.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "off_gmt": {
+      "absolute_delta_quantiles": [
+        0.00032999999999994145,
+        0.0003329999999999722,
+        0.0003333000000000086
+      ],
+      "after_range": [
+        -11.933,
+        11.933
+      ],
+      "before_range": [
+        -11.9333,
+        11.9333
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "phi_s[1]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -999.0,
+        -999.0
+      ],
+      "before_range": [
+        -999.0,
+        -999.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "phi_s[2]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -999.0,
+        -999.0
+      ],
+      "before_range": [
+        -999.0,
+        -999.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "phi_s[3]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -999.0,
+        -999.0
+      ],
+      "before_range": [
+        -999.0,
+        -999.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "quartz": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        -999.0,
+        -999.0
+      ],
+      "before_range": [
+        -999.0,
+        -999.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "residual[1]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        0.0,
+        0.0
+      ],
+      "before_range": [
+        0.0,
+        0.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "residual[2]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        0.0,
+        0.0
+      ],
+      "before_range": [
+        0.0,
+        0.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "residual[3]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        0.0,
+        0.0
+      ],
+      "before_range": [
+        0.0,
+        0.0
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "runflag": {
+      "absolute_delta_quantiles": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "after_range": [
+        0.0,
+        1.0
+      ],
+      "before_range": [
+        1.0,
+        1.0
+      ],
+      "changed_count": 1327,
+      "changed_fraction": 0.3833044482957828
+    },
+    "snow_roughness": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        0.01,
+        0.01
+      ],
+      "before_range": [
+        0.01,
+        0.01
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "soil_density[1]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0049999999999954525
+      ],
+      "after_range": [
+        178.25,
+        3087.1
+      ],
+      "before_range": [
+        178.253,
+        3087.1
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "soil_density[2]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.002999999999985903
+      ],
+      "after_range": [
+        178.25,
+        3203.76
+      ],
+      "before_range": [
+        178.253,
+        3203.76
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "soil_density[3]": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.002999999999985903
+      ],
+      "after_range": [
+        178.25,
+        3203.76
+      ],
+      "before_range": [
+        178.253,
+        3203.76
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    },
+    "surface_roughness": {
+      "absolute_delta_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after_range": [
+        0.005,
+        0.005
+      ],
+      "before_range": [
+        0.005,
+        0.005
+      ],
+      "changed_count": 0,
+      "changed_fraction": 0.0
+    }
+  },
+  "meaningfully_changed_fields": [
+    "runflag",
+    "bi",
+    "N[1]",
+    "N[2]",
+    "Ksat[1]",
+    "Ksat[2]",
+    "init_moist[2]",
+    "depth[2]"
+  ],
+  "relative_tolerance": 1e-06,
+  "row_count": 3462,
+  "schema_version": 1
+}

@@ -1,0 +1,36 @@
+{
+  "compact_header": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/2deg/world.soil.parameter.hdr",
+  "depth_ranges_m": {
+    "layer_1": [
+      0.3,
+      0.3
+    ],
+    "layer_2": [
+      0.5,
+      4.0
+    ],
+    "layer_3": [
+      0.181818,
+      0.274725
+    ]
+  },
+  "layer2_layer3_exact_equality_fraction": {
+    "Ksat": 1.0,
+    "N": 1.0,
+    "Wcr": 1.0,
+    "Wp": 1.0,
+    "bulk_density": 1.0,
+    "phi_s": 1.0,
+    "residual": 1.0,
+    "soil_density": 1.0
+  },
+  "layer3_saturated_storage_mm": {
+    "fraction_within_0p1_mm_of_100": 1.0,
+    "maximum": 100.00326999234218,
+    "median": 99.99999537212653,
+    "minimum": 99.99780284733697
+  },
+  "row_count": 61345,
+  "schema_version": 1,
+  "soil_table": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/0.5deg/global_soil_param_new"
+}

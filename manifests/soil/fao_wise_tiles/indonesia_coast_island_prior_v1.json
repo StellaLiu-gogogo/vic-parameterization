@@ -1,0 +1,37 @@
+{
+  "active_cell_count": 1477,
+  "active_missing_value_count": {
+    "Ksat": 7137,
+    "Wcr_FRACT": 7137,
+    "Wpwp_FRACT": 7137,
+    "bulk_density": 7137,
+    "clay": 7137,
+    "depth": 7137,
+    "init_moist": 7137,
+    "porosity": 7137,
+    "sand": 7137,
+    "silt": 7137,
+    "soil_density": 7137
+  },
+  "active_silt_memberships": 0,
+  "active_source_invalid_cells": {
+    "layer_1": 256,
+    "layer_2": 256
+  },
+  "completeness_status": "needs_gapfill",
+  "product_id": "vic_soil_fao_wise_cosby_5m_v1",
+  "product_stage": "prior_only_tile_intermediate",
+  "schema_version": 1,
+  "shape": {
+    "lat": 60,
+    "lon": 60,
+    "nlayer": 3,
+    "source_layer": 2
+  },
+  "structural_errors": [],
+  "structural_ok": true,
+  "texture_closure_max_abs_percent": 1.2820000000000107,
+  "third_layer_storage_max_abs_error_mm": 1.4210854715202004e-14,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_fao_wise_cosby_5m_v1/tiles/indonesia_coast_island_prior_v1.nc",
+  "water_fraction_ordering_violation_count": 0
+}

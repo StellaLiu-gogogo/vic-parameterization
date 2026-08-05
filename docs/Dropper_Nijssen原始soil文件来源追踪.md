@@ -83,12 +83,83 @@ temperature、roughness、precipitation等非soil字段组装为53列
 
 ## 5. 对5′复刻路线的影响
 
-- `dropper_legacy_compatible_5m_v1`现在具备可靠的0.5°数值回归基准和大量原始
+- `vic_soil_fao_wise_cosby_5m_v1`现在具备可靠的0.5°数值回归基准和大量原始
   5′soil surface，可继续做严格provenance恢复。
 - 原始surface已经包含5′版本，这比从0.5°文件插值更符合用户要求。
 - 但必须核对这些5′surface与最终53列文件所采用的是同一轮Cosby路线，而不是早期
   van Genuchten试验。
 - baseflow、elevation、annual precipitation、temperature和三层depth的最终组装链
   仍需分别追踪，不能全部归因于FAO/WISE。
-- 0–30和30–100 cm原始soil属性只有两层，而最终VIC文件有三层；第三层如何复制、
-  延伸或赋值必须从最终组装代码/数值关系中反演确认。
+- 0–30和30–100 cm原始soil属性只有两层，而最终VIC文件有三层。对61,345个0.5°
+  格点的数值反演已确认：第三层的`N`、`Ksat`、`phi_s`、bulk/soil density、
+  `Wcr`、`Wp`和residual逐格复制第二层，精确一致率均为100%；第三层厚度按
+  `depth3 = 100 mm / (porosity * 1000 mm m-1)`构造，使每格第三层饱和储水量为
+  100 mm（文本舍入后范围99.9978–100.0033 mm）。这一规则现已实现为自动回归测试。
+
+## 6. Cosby查表与空间聚合顺序
+
+归档说明和`soilprogram/Scalesrf.c`共同锁定了历史水力属性的操作顺序：
+
+1. 在原始5′ FAO/WISE格点上取得sand、silt、clay并运行USDA texture多边形分类器；
+2. 对每个5′类别应用Cosby (1984)离散查表，得到`Ksat`、porosity、field capacity、
+   wilting point和Cosby `b`；
+3. 对每个派生属性面分别运行`Scalesrf.c`，按目标格内有效5′像元做算术平均。
+
+这与“先把sand/clay聚合到目标网格，再应用连续Cosby PTF”不是同一算法。后者属于
+Nauta MPR或后续区域脚本的另一条参数化路线，不能标成历史兼容复刻。
+
+`Scalesrf.c:289-323`的精确缺测语义是：`-2`为ocean，`-1`为void；两者都不参与
+均值。只有目标块全部为ocean时输出`-2`，无有效值且非全ocean时输出`-1`，否则输出
+全部有效像元的无权算术平均。Python实现位于
+`src/vic_parameter/soil/legacy_texture.py`并有独立单元测试。
+
+生产查表必须使用归档内实际的`cosby.1984.csv`，不能替换为新版VIC文档中的另一张
+12类表。归档表包含11个有水力属性的类别，`Ksat`已是mm/day，porosity、field
+capacity和wilting point以百分数保存。转换为VIC变量时：
+
+- `expt = 3 + 2b`；
+- `Wcr_FRACT = 0.8 * field_capacity / porosity`；
+- `Wpwp_FRACT = wilting_point / porosity`。
+
+USDA分类器会把边界点输出为斜杠分隔的多个类别；`texture2prop.awk`对各类别的每个
+属性取算术平均。已保存的0.5° topsoil分类中有63格为
+`sandy loam/sandy clay loam`、1格为`silty clay loam/clay loam`，没有纯`silt`格点。
+这些边界行为已纳入Python回归测试。
+
+## 7. 发布包中的装配阶段证据
+
+`vic_global_2001.tar.gz`还包含：
+
+- `config/vicsoil/soil_uncal.txt`：完整48列未校准2°参数；
+- `config/vicsoil/soil_cal_tran.merged.txt`：完整48列校准后2°参数；
+- `config/vicsoil/world.soil.parameter.hdr`：字段契约；
+- `misc/soildepth.*.nc.gz`和`misc/soilstorage.*.nc.gz`：校准前后层厚和储量诊断。
+
+逐行示例表明，校准阶段会改变`b_infilt`、前两层`expt`和`Ksat`、第二层厚度及相应
+`init_moist`，而第三层保留固定100 mm饱和储量构造。baseflow四参数在该示例中保持
+Nijssen2001语义。由此可区分“FAO/WISE先验soil属性”和“水文校准后VIC参数”，二者
+不得混合成一套未经标识的5′产品。
+
+仍未发现生成0.5° `global_soil_param_new`的单一完整装配脚本。因此legacy-compatible
+5′路线可以严格复刻已锁定的soil texture/hydraulic和第三层规则，但校准字段不能由
+2°或0.5°值直接空间细化后宣称为5′原生参数。最终生产前必须为这些字段选择明确策略：
+保持未校准先验、进行新的5′校准，或作为带显式来源标记的历史兼容常数/映射。
+
+使用`0.0051`绝对容差和`1e-6`相对容差排除文本舍入后，3462个2°格点中只有以下
+字段发生有意义变化：
+
+| 字段 | 变化格点比例 | 判读 |
+|---|---:|---|
+| `runflag` | 38.33% | 校准/模拟选择掩膜，不是raw soil属性 |
+| `bi` | 100% | variable infiltration校准参数 |
+| `N[1]` | 66.64% | 第一层`expt`校准 |
+| `N[2]` | 77.09% | 第二层`expt`校准 |
+| `Ksat[1]` | 79.95% | 第一层conductivity校准 |
+| `Ksat[2]` | 83.82% | 第二层conductivity校准 |
+| `depth[2]` | 100% | 第二层储量/层厚校准 |
+| `init_moist[2]` | 100% | 随第二层厚度联动重算 |
+
+其余字段在当前容差下没有实质变化。机器可读证据为
+`manifests/soil/nijssen_2deg_calibration_delta_v1.json`，生成命令为
+`vic-soil compare-historical`。因此最终53列装配的raw-soil部分已经足以开展tile复刻，
+但上述校准字段在选择显式校准策略前必须强制失败，不能自动继承粗分辨率值。

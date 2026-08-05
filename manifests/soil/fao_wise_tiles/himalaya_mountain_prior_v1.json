@@ -1,0 +1,37 @@
+{
+  "active_cell_count": 3600,
+  "active_missing_value_count": {
+    "Ksat": 1044,
+    "Wcr_FRACT": 1044,
+    "Wpwp_FRACT": 1044,
+    "bulk_density": 1044,
+    "clay": 1044,
+    "depth": 1044,
+    "init_moist": 1044,
+    "porosity": 1044,
+    "sand": 1044,
+    "silt": 1044,
+    "soil_density": 1044
+  },
+  "active_silt_memberships": 0,
+  "active_source_invalid_cells": {
+    "layer_1": 348,
+    "layer_2": 348
+  },
+  "completeness_status": "needs_gapfill",
+  "product_id": "vic_soil_fao_wise_cosby_5m_v1",
+  "product_stage": "prior_only_tile_intermediate",
+  "schema_version": 1,
+  "shape": {
+    "lat": 60,
+    "lon": 60,
+    "nlayer": 3,
+    "source_layer": 2
+  },
+  "structural_errors": [],
+  "structural_ok": true,
+  "texture_closure_max_abs_percent": 4.313999999999993,
+  "third_layer_storage_max_abs_error_mm": 1.4210854715202004e-14,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_fao_wise_cosby_5m_v1/tiles/himalaya_mountain_prior_v1.nc",
+  "water_fraction_ordering_violation_count": 0
+}

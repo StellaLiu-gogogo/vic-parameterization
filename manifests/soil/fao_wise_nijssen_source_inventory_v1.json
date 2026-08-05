@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "mtime_ns": 1636620171000000000,
+      "path": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/0.5deg/global_soil_param_new",
+      "sha256": "bed8c89b46410f33e01d59b3e4deb03de9b6b873aae9864cd7b5cacee814a2fd",
+      "size_bytes": 20212962
+    },
+    {
+      "mtime_ns": 1636620173000000000,
+      "path": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/2deg/world.soil.parameter.hdr",
+      "sha256": "feebc0a82091b9f13f88d7f3af318dbdb089fb47a4c5bbeeb9eff073ffb19c5f",
+      "size_bytes": 432
+    },
+    {
+      "mtime_ns": 1636620167000000000,
+      "path": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/vicsoil_global.tar.gz",
+      "sha256": "8c13ba0866deeff9677ed2cf2f08b88a213b08467ab3667eea577663ee685292",
+      "size_bytes": 43094199
+    },
+    {
+      "mtime_ns": 1636620164000000000,
+      "path": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/vic_global_2001.tar.gz",
+      "sha256": "53694fac06b797ba820ca3eca23ec40b0fb4a8d1b11afec06f2b25fd32b5dd8b",
+      "size_bytes": 1045052351
+    }
+  ],
+  "schema_version": 1
+}

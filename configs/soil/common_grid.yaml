@@ -1,0 +1,22 @@
+product_grid: vic_global_5min_nogl
+resolution_degrees: 0.08333333333333333
+longitude_edges: [-180.0, 180.0]
+latitude_edges: [-56.0, 84.0]
+shape: [1680, 4320]
+storage_order: [nlayer, lat, lon]
+soil_layer_bounds_m: [0.0, 0.30, 1.00, 2.00]
+baseflow:
+  option: NIJSSEN2001
+  semantics: "Ds:D1; Dsmax:D2; Ws:D3; c:D4"
+  vic_driver: image
+  vic_source_commit: c0350feb08831cc68c0a4c3a38ae806ebd95f4bf
+netcdf:
+  format: NETCDF4
+  compression: zlib
+  compression_level: 4
+  shuffle: true
+  fletcher32: true
+  chunks_3d: [1, 120, 240]
+  chunks_2d: [120, 240]
+  atomic_write: true
+  overwrite: false

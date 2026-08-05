@@ -1,0 +1,6 @@
+# tile_id west south east north
+sahara_arid 12 22 13 23
+himalaya_mountain 87 29 88 30
+siberia_high_latitude 102 67 103 68
+indonesia_coast_island 120 -1 121 0
+dateline_east 179 52 180 53

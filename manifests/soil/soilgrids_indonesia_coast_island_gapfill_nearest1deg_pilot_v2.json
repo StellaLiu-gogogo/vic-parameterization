@@ -1,0 +1,16 @@
+{
+  "active_missing_after_gapfill": 0,
+  "active_value_count": 75,
+  "complete_for_active_tile": true,
+  "maximum_gapfill_distance_degrees": 0.11785113019774117,
+  "schema_version": 1,
+  "source_counts": {
+    "fao_wise_texture_direct": 6,
+    "fao_wise_texture_nearest": 24,
+    "inactive": 357,
+    "soilgrids": 45,
+    "unresolved_active": 0
+  },
+  "third_layer_fallback_count": 10,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_gapfill_nearest1deg_pilot_v2.nc"
+}

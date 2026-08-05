@@ -1,0 +1,74 @@
+{
+  "Ksat_aggregation_sensitivity": {
+    "Ksat_geometric_over_arithmetic": {
+      "maximum": 0.9991715415568447,
+      "mean": 0.9960466086745342,
+      "minimum": 0.9834776945013136
+    },
+    "Ksat_harmonic_over_arithmetic": {
+      "maximum": 0.9983424429918382,
+      "mean": 0.9921343480873404,
+      "minimum": 0.9690998010715842
+    }
+  },
+  "Ksat_valid_fraction": {
+    "maximum": 1.0,
+    "mean": 0.9674782986111111,
+    "minimum": 0.624375
+  },
+  "complete_for_tile": true,
+  "completeness_status": "complete_for_tile",
+  "dimensions": {
+    "depth": 3,
+    "lat": 12,
+    "lon": 12
+  },
+  "physical_violations": {
+    "field_capacity_not_above_wilting_point": 0,
+    "nonpositive_ksat": 0,
+    "porosity_not_above_field_capacity": 0
+  },
+  "schema_version": 1,
+  "scientific_ok": true,
+  "structural_ok": true,
+  "summaries": {
+    "Ksat": {
+      "maximum": 294.4551925650815,
+      "mean": 180.75688960314469,
+      "minimum": 117.41771418300887,
+      "missing_count": 0,
+      "valid_count": 432
+    },
+    "clay_percent": {
+      "maximum": 46.998444648563364,
+      "mean": 37.82475316309477,
+      "minimum": 29.16661268188763,
+      "missing_count": 0,
+      "valid_count": 432
+    },
+    "porosity": {
+      "maximum": 0.4694597913311468,
+      "mean": 0.4568016422386322,
+      "minimum": 0.4417183835772235,
+      "missing_count": 0,
+      "valid_count": 432
+    },
+    "sand_percent": {
+      "maximum": 36.947612542053534,
+      "mean": 24.08675992325547,
+      "minimum": 13.51070428379233,
+      "missing_count": 0,
+      "valid_count": 432
+    },
+    "silt_percent": {
+      "maximum": 49.50919249445385,
+      "mean": 38.08848691364977,
+      "minimum": 29.1249988949727,
+      "missing_count": 0,
+      "valid_count": 432
+    }
+  },
+  "target_value_count": 432,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/amazon_1deg_cosby_5min_intermediate_v1.nc",
+  "valid_value_fraction": 1.0
+}

@@ -14,8 +14,8 @@
 |---|---|---|---|
 | `nauta_mpr_extracted_v1` | 保留 Nauta 已生成 MPR 数值 | 从已存在的 5′ final/stage 文件提取，经受控 schema 修复，不改变有效格点数值 | 完整审计、active-mask 对齐、语义检查和 image-driver smoke test 通过 |
 | `nauta_mpr_reproduced_v1` | 复刻 Nauta 实际执行的 MPR 流程 | 锁定原输入、MPR executable、运行配置和常数后重新计算 | 与 stage1、stage2 和提取产品达到预先定义的数值回归阈值 |
-| `dropper_legacy_compatible_5m_v1` | 最大限度保持 Dropper/Nijssen 历史可比性 | 使用当年原始 predictor/公式，在高分辨率计算并聚合到 5′ | 找回并校验原始输入版本；聚合回 0.5°后与 Dropper 产品回归通过 |
-| `dropper_method_updated_inputs_5m_v1` | 评估输入数据库更新的影响 | 冻结 Dropper 方法，只替换为明确版本的现代输入 | 与 legacy 版逐变量归因比较完成，不把输入变化和算法变化混合 |
+| `vic_soil_fao_wise_cosby_5m_v1` | 最大限度保持历史 FAO/WISE/Cosby 路线的可比性 | 使用当年原始 predictor/公式，在高分辨率计算并聚合到 5′ | 找回并校验原始输入版本；聚合回 0.5°后与历史产品回归通过 |
+| `vic_soil_soilgrids2_cosby_5m_v1` | 评估输入数据库更新的影响 | 冻结 Cosby 参数传递方法，只替换为 SoilGrids 2.0 等明确版本的现代输入 | 与 historical-input 版逐变量归因比较完成，不把输入变化和算法变化混合 |
 
 所有产品固定使用目标网格 `lon=4320`、`lat=1680`、中心点经度
 `-179.958333333333 ... 179.958333333333`、纬度
@@ -32,13 +32,13 @@ vic_parameter/
     common_grid.yaml
     nauta_mpr_extracted.yaml
     nauta_mpr_reproduced.yaml
-    dropper_legacy_compatible.yaml
-    dropper_method_updated_inputs.yaml
+    fao_wise_cosby.yaml
+    soilgrids2_cosby.yaml
   src/soil/
     inventory_inputs.py
     extract_nauta_soil.py
     reproduce_mpr.py
-    build_dropper_5m.py
+    build_texture_cosby_5m.py
     validate_soil.py
     compare_soil_routes.py
     check_baseflow_semantics.py
@@ -207,7 +207,7 @@ R 代码只作为行为规范，不继续用于生产。先移植并测试：
 Python port 必须在 0.5°旧输入上与原 R 输出达到 bitwise 或明确浮点容差回归，
 否则不能用于 5′迁移。
 
-### 5.3 B2：`dropper_legacy_compatible_5m_v1`
+### 5.3 B2：`vic_soil_fao_wise_cosby_5m_v1`
 
 目标是保持旧方法，不保持旧的 0.5°空间平滑。实施顺序：
 
@@ -222,7 +222,19 @@ Python port 必须在 0.5°旧输入上与原 R 输出达到 bitwise 或明确�
 回聚合比较不是要求二者完全相等，而是区分：分辨率效应、非线性次序效应、mask
 效应和缺测填补效应。每一类都要单独报告。
 
-### 5.4 B3：`dropper_method_updated_inputs_5m_v1`
+历史发布包的校准前后全表审计进一步确认，`bi`、前两层`expt/Ksat`、第二层
+`depth`及其`init_moist`是校准量，不是由FAO/WISE唯一决定的静态soil属性。因此
+本路线的首个tile候选只构建**未校准先验参数**；校准字段写出前必须选择以下互斥
+策略之一：
+
+1. `prior_only`：采用可追溯的未校准公式，作为参数化路线科学比较基线；
+2. `new_5m_calibration`：在独立阶段使用5′forcing和流量目标重新校准；
+3. `historical_calibration_mapping`：仅作为历史兼容敏感性试验，显式标记粗网格校准
+   映射来源，不得称为raw-data 5′复刻。
+
+默认实现采用fail-closed：在未明确选择上述策略时拒绝生成完整VIC候选文件。
+
+### 5.4 B3：`vic_soil_soilgrids2_cosby_5m_v1`
 
 这一版本冻结 B2 的公式、层映射、聚合、常数和 gap-fill policy，仅替换 raw inputs。
 当前优先评估 SoilGrids 2.0/250 m；soil depth 可另设 Pelletier/SoilGrids 候选，

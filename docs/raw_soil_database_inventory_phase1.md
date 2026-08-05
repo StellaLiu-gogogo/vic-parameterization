@@ -54,3 +54,41 @@ The next audit step should collect, for each candidate source:
 - whether the source is raw predictor data or already a derived VIC-style parameter product
 
 Only after that can the soil route comparison be turned into a final implementation plan.
+
+## 5. SoilGrids 2.0 official-source verification update
+
+> Query date: 2026-08-05. Documentation pages were last updated on 2025-12-04
+> (WebDAV access) and 2026-02-24 (layers/FAQ).
+
+| Item | Verified value |
+|---|---|
+| Product | SoilGrids250m version 2.0, rolling release |
+| Resolution | 250 m |
+| Standard depths | 0–5, 5–15, 15–30, 30–60, 60–100, 100–200 cm |
+| Prediction summaries | mean, Q0.05, Q0.50, Q0.95 |
+| Required VIC predictors | sand, silt, clay, bdod |
+| QA/uncertainty predictors | cfvo, soc, wv003, wv1500 and predictor quantiles |
+| Access | anonymous WebDAV master VRT, OVR and GeoTIFF tiles under `https://files.isric.org/soilgrids/latest/data/` |
+| License | CC BY 4.0 |
+| Primary citation | Poggio et al. (2021), *SOIL* 7, 217–240 |
+
+Mapped integer units require explicit decoding: texture is g/kg divided by10 to percent;
+`bdod` is cg/cm3 divided by100 to kg/dm3, equivalently multiplied by10 to kg/m3;
+`cfvo` is volume per mille divided by10 to volume percent; water-content layers are
+`10^-3 cm3/cm3` and divide by10 to volume percent.
+
+The official soil mask is based on ESA 2015 land cover and excludes urban, inland water,
+glacier and bare-surface classes. Consequently, disagreement with the VIC active mask is
+expected, especially in deserts, coasts, islands and high latitudes. Gap filling must retain
+a source flag and cannot silently treat all missing cells as ocean.
+
+Because `latest` is mutable, reproducible production requires a download-time snapshot
+manifest containing every resolved layer/tile URL, HTTP modification metadata and SHA-256.
+The deterministic expected-layer catalog is implemented in
+`src/vic_parameter/soil/soilgrids_catalog.py`; it does not itself download global data.
+
+Official evidence:
+
+- https://docs.isric.org/globaldata/soilgrids/WebDav.html
+- https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_01.html
+- https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_04.html

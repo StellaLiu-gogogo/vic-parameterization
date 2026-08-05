@@ -1,0 +1,16 @@
+{
+  "active_missing_after_gapfill": 0,
+  "active_value_count": 9,
+  "complete_for_active_tile": true,
+  "maximum_gapfill_distance_degrees": 0.08333333333334281,
+  "schema_version": 1,
+  "source_counts": {
+    "fao_wise_texture_direct": 0,
+    "fao_wise_texture_nearest": 9,
+    "inactive": 423,
+    "soilgrids": 0,
+    "unresolved_active": 0
+  },
+  "third_layer_fallback_count": 3,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/dateline_east_1deg_gapfill_nearest1deg_pilot_v2.nc"
+}

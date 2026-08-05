@@ -28,6 +28,7 @@ vic-modis-annual = "vic_parameter.modis.annual_cli:main"
 vic-modis-continuous = "vic_parameter.modis.continuous_cli:main"
 vic-modis-by-class = "vic_parameter.modis.class_conditioned_cli:main"
 vic-modis-qa-matrix = "vic_parameter.modis.qa_matrix_cli:main"
+vic-soil = "vic_parameter.soil.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

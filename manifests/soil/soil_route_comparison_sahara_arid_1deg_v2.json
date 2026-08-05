@@ -1,0 +1,528 @@
+{
+  "Wcr_FRACT_semantic_control": {
+    "common_multiplier_0.7": {
+      "bias": -0.0517151412822621,
+      "correlation": -2.186149873568494e-15,
+      "count": 432,
+      "mae": 0.0517151412822621,
+      "rmse": 0.053113719261720226
+    },
+    "common_multiplier_0.8": {
+      "bias": -0.05910301860829958,
+      "correlation": null,
+      "count": 432,
+      "mae": 0.05910301860829958,
+      "rmse": 0.060701393441966005
+    },
+    "raw_semantics_not_directly_comparable": {
+      "fao_wise_multiplier": 0.8,
+      "soilgrids_multiplier": 0.7
+    }
+  },
+  "active_cell_count_2d": 144,
+  "comparison_scope": "common VIC-active 5-minute cells; no interpolation",
+  "coordinate_tolerance_degrees": 1e-06,
+  "fao_wise_tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_fao_wise_cosby_5m_v1/tiles/sahara_arid_prior_v1.nc",
+  "layer_semantics": {
+    "fao_wise_layer_thickness_m": [
+      {
+        "layer_index": 0,
+        "maximum_m": 0.3,
+        "mean_m": 0.3,
+        "minimum_m": 0.3
+      },
+      {
+        "layer_index": 1,
+        "maximum_m": 0.7,
+        "mean_m": 0.7000000000000001,
+        "minimum_m": 0.7
+      },
+      {
+        "layer_index": 2,
+        "maximum_m": 0.22779043280182232,
+        "mean_m": 0.22779043280182235,
+        "minimum_m": 0.22779043280182232
+      }
+    ],
+    "layer_0": "depth-comparable: both represent 0-0.3 m",
+    "layer_1": "depth-comparable: both represent 0.3-1.0 m",
+    "layer_2": "not depth-comparable: FAO/WISE copies layer-1 hydraulic properties and derives variable thickness from 100 mm storage; SoilGrids represents 1-2 m",
+    "soilgrids_layer_bounds_m": [
+      [
+        0.0,
+        0.3
+      ],
+      [
+        0.3,
+        1.0
+      ],
+      [
+        1.0,
+        2.0
+      ]
+    ]
+  },
+  "maximum_coordinate_mismatch_degrees": {
+    "lat": 3.552713678800501e-15,
+    "lon": 2.842170943040401e-14
+  },
+  "schema_version": 1,
+  "soilgrids_tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_cosby_5min_intermediate_v1.nc",
+  "variables": {
+    "Ksat": {
+      "all_layers": {
+        "bias": 289.1958481780958,
+        "correlation": 8.511364712235495e-16,
+        "count": 432,
+        "mae": 289.1958481780958,
+        "rmse": 293.90615664354203
+      },
+      "by_layer": [
+        {
+          "bias": 326.1675421386794,
+          "correlation": 1.4969744877577084e-15,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 326.1675421386794,
+          "rmse": 328.3704519769589
+        },
+        {
+          "bias": 310.48662410736495,
+          "correlation": -4.036439460521036e-15,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 310.48662410736495,
+          "rmse": 311.77920744159843
+        },
+        {
+          "bias": 230.93337828824303,
+          "correlation": -1.4286200169252438e-15,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 230.93337828824303,
+          "rmse": 232.61353961984096
+        }
+      ]
+    },
+    "Wpwp_FRACT": {
+      "all_layers": {
+        "bias": -0.026495044497739286,
+        "correlation": -2.098049864553647e-15,
+        "count": 432,
+        "mae": 0.027617373457890424,
+        "rmse": 0.030693534287302798
+      },
+      "by_layer": [
+        {
+          "bias": -0.03820298081418926,
+          "correlation": -5.536759680628103e-16,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.03841454885118978,
+          "rmse": 0.04020608198185805
+        },
+        {
+          "bias": -0.027949337041207816,
+          "correlation": -1.944799610694325e-15,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.028008730828785466,
+          "rmse": 0.029399044142952496
+        },
+        {
+          "bias": -0.013332815637820775,
+          "correlation": -1.3396353170346623e-15,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.016428840693696024,
+          "rmse": 0.01858618616839766
+        }
+      ]
+    },
+    "bubble": {
+      "all_layers": {
+        "bias": 0.2162626803719652,
+        "correlation": 1.7523261500095248e-15,
+        "count": 432,
+        "mae": 0.21871391863000347,
+        "rmse": 0.25428261153834864
+      },
+      "by_layer": [
+        {
+          "bias": 0.12747617284173185,
+          "correlation": 1.294064538041898e-14,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.13482988761584677,
+          "rmse": 0.18113902970324275
+        },
+        {
+          "bias": 0.22899141624534536,
+          "correlation": 1.0643040279247387e-14,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.22899141624534536,
+          "rmse": 0.2474895743882964
+        },
+        {
+          "bias": 0.2923204520288183,
+          "correlation": -1.5384944232368675e-15,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.2923204520288183,
+          "rmse": 0.31609571664221553
+        }
+      ]
+    },
+    "bulk_density": {
+      "all_layers": {
+        "bias": -116.84917385047889,
+        "correlation": 0.314823439656452,
+        "count": 432,
+        "mae": 116.84917385047889,
+        "rmse": 120.19292681915626
+      },
+      "by_layer": [
+        {
+          "bias": -106.15569879765741,
+          "correlation": -0.15971775447166695,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 106.15569879765741,
+          "rmse": 113.1312266614132
+        },
+        {
+          "bias": -120.3473105707817,
+          "correlation": 0.7085876713293797,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 120.3473105707817,
+          "rmse": 121.8370859571243
+        },
+        {
+          "bias": -124.04451218299755,
+          "correlation": 0.6476189701457594,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 124.04451218299755,
+          "rmse": 125.2839535280772
+        }
+      ]
+    },
+    "clay_percent": {
+      "all_layers": {
+        "bias": -0.2934486529416149,
+        "correlation": 0.48332600824631766,
+        "count": 432,
+        "mae": 0.9501292201504254,
+        "rmse": 1.191740067388196
+      },
+      "by_layer": [
+        {
+          "bias": -0.04317513148852722,
+          "correlation": 0.5366106946462696,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.9474399639755384,
+          "rmse": 1.1919433389694742
+        },
+        {
+          "bias": -0.6896222399724882,
+          "correlation": -0.4576164802592278,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.9891873876562884,
+          "rmse": 1.1778454664338893
+        },
+        {
+          "bias": -0.14754858736382934,
+          "correlation": -0.41588835232828847,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.9137603088194495,
+          "rmse": 1.205273536813407
+        }
+      ]
+    },
+    "cosby_b": {
+      "all_layers": {
+        "bias": 0.3379104380811967,
+        "correlation": null,
+        "count": 432,
+        "mae": 0.3417404978593815,
+        "rmse": 0.39731658052867097
+      },
+      "by_layer": [
+        {
+          "bias": 0.19918152006520706,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.21067169939976144,
+          "rmse": 0.2830297339113179
+        },
+        {
+          "bias": 0.35779908788335346,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.35779908788335346,
+          "rmse": 0.3867024599817146
+        },
+        {
+          "bias": 0.4567507062950296,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.4567507062950296,
+          "rmse": 0.49389955725346296
+        }
+      ]
+    },
+    "expt": {
+      "all_layers": {
+        "bias": 0.6758208761623935,
+        "correlation": null,
+        "count": 432,
+        "mae": 0.6834809957187631,
+        "rmse": 0.794633161057342
+      },
+      "by_layer": [
+        {
+          "bias": 0.39836304013041385,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.42134339879952243,
+          "rmse": 0.5660594678226354
+        },
+        {
+          "bias": 0.7155981757667075,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.7155981757667075,
+          "rmse": 0.7734049199634299
+        },
+        {
+          "bias": 0.9135014125900595,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.9135014125900595,
+          "rmse": 0.9877991145069259
+        }
+      ]
+    },
+    "porosity": {
+      "all_layers": {
+        "bias": -0.017237035127093358,
+        "correlation": null,
+        "count": 432,
+        "mae": 0.017237035127093358,
+        "rmse": 0.017657642187828046
+      },
+      "by_layer": [
+        {
+          "bias": -0.019430586284319016,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.019430586284319016,
+          "rmse": 0.019643048462650643
+        },
+        {
+          "bias": -0.019316875594748917,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.019316875594748917,
+          "rmse": 0.01944936164673632
+        },
+        {
+          "bias": -0.012963643502212137,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.012963643502212137,
+          "rmse": 0.013086250858382434
+        }
+      ]
+    },
+    "quartz": {
+      "all_layers": {
+        "bias": 0.1308772940726156,
+        "correlation": 0.38645107477839885,
+        "count": 432,
+        "mae": 0.1310217009878587,
+        "rmse": 0.14492862551433916
+      },
+      "by_layer": [
+        {
+          "bias": 0.12067041059994378,
+          "correlation": 0.6189889067889278,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.12067041059994378,
+          "rmse": 0.12970742794566353
+        },
+        {
+          "bias": 0.15905749406247974,
+          "correlation": 0.6538296427664417,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.15905749406247974,
+          "rmse": 0.1695671160075455
+        },
+        {
+          "bias": 0.11290397755542335,
+          "correlation": 0.06373943234682082,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.11333719830115263,
+          "rmse": 0.13204505210355588
+        }
+      ]
+    },
+    "sand_percent": {
+      "all_layers": {
+        "bias": 13.087729407261564,
+        "correlation": 0.38645107477839874,
+        "count": 432,
+        "mae": 13.102170098785871,
+        "rmse": 14.492862551433918
+      },
+      "by_layer": [
+        {
+          "bias": 12.067041059994374,
+          "correlation": 0.6189889067889274,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 12.067041059994374,
+          "rmse": 12.970742794566352
+        },
+        {
+          "bias": 15.90574940624798,
+          "correlation": 0.6538296427664418,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 15.90574940624798,
+          "rmse": 16.956711600754552
+        },
+        {
+          "bias": 11.290397755542337,
+          "correlation": 0.06373943234682097,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 11.333719830115264,
+          "rmse": 13.204505210355588
+        }
+      ]
+    },
+    "silt_percent": {
+      "all_layers": {
+        "bias": -12.912382606171795,
+        "correlation": 0.5425676811075477,
+        "count": 432,
+        "mae": 12.912382606171795,
+        "rmse": 14.097581626862233
+      },
+      "by_layer": [
+        {
+          "bias": -12.031615928505845,
+          "correlation": 0.8061760632392186,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 12.031615928505845,
+          "rmse": 12.751420910921027
+        },
+        {
+          "bias": -15.389404944053256,
+          "correlation": 0.7927459041468502,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 15.389404944053256,
+          "rmse": 16.321940409031708
+        },
+        {
+          "bias": -11.31612694595628,
+          "correlation": 0.5525602699835958,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 11.31612694595628,
+          "rmse": 12.931393939350649
+        }
+      ]
+    },
+    "theta_fc": {
+      "all_layers": {
+        "bias": -0.042377581557911145,
+        "correlation": -1.8358722379354528e-15,
+        "count": 432,
+        "mae": 0.042377581557911145,
+        "rmse": 0.04336558858821733
+      },
+      "by_layer": [
+        {
+          "bias": -0.049317809602562615,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.049317809602562615,
+          "rmse": 0.04968864374254687
+        },
+        {
+          "bias": -0.045414033330494576,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.045414033330494576,
+          "rmse": 0.04565020204366721
+        },
+        {
+          "bias": -0.03240090174067625,
+          "correlation": null,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.03240090174067625,
+          "rmse": 0.03299728105778103
+        }
+      ]
+    },
+    "theta_wp": {
+      "all_layers": {
+        "bias": -0.016579858038490523,
+        "correlation": -4.2216764362771635e-16,
+        "count": 432,
+        "mae": 0.016845063444957075,
+        "rmse": 0.018117818515366715
+      },
+      "by_layer": [
+        {
+          "bias": -0.02216017283582216,
+          "correlation": 1.0820542446301088e-15,
+          "count": 144,
+          "layer_index": 0,
+          "mae": 0.02216017283582216,
+          "rmse": 0.022816454423902264
+        },
+        {
+          "bias": -0.017825636013122752,
+          "correlation": -1.9934813511262937e-15,
+          "count": 144,
+          "layer_index": 1,
+          "mae": 0.017825636013122752,
+          "rmse": 0.01827167465478014
+        },
+        {
+          "bias": -0.009753765266526652,
+          "correlation": 1.0723099141395122e-15,
+          "count": 144,
+          "layer_index": 2,
+          "mae": 0.010549381485926311,
+          "rmse": 0.011415837949933888
+        }
+      ]
+    }
+  }
+}

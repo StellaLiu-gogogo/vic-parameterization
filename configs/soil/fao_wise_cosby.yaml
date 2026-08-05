@@ -1,0 +1,39 @@
+product_id: vic_soil_fao_wise_cosby_5m_v1
+status: prior_only_tile_development
+input_generation: historical_fao_wise
+parameter_transfer: usda_texture_class_cosby_1984_lookup
+source_root: /lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001
+regression_reference: /lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/0.5deg/global_soil_param_new
+compact_header: /lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/2deg/world.soil.parameter.hdr
+source_archive: /lustre/backup/WUR/ESG/dropp001/Data/Primary/Nijssen2001/vicsoil_global.tar.gz
+production_allowed: false
+blocking_evidence:
+  - select_5min_calibration_policy_for_bi_expt_ksat_and_layer2_depth
+locked_evidence:
+  texture_classifier: archived_USDA_12_polygon_fortran
+  texture_lookup: archived_11_row_cosby_1984_csv
+  operation_order: texture_class_at_5min_then_property_lookup_then_valid_pixel_mean
+  aggregation_missing_values:
+    ocean: -2
+    void: -1
+  aggregation_source: vicsoil_global/soilprogram/Scalesrf.c
+  calibration_delta_report: manifests/soil/nijssen_2deg_calibration_delta_v1.json
+  meaningfully_calibrated_fields:
+    - runflag
+    - bi
+    - N[1]
+    - N[2]
+    - Ksat[1]
+    - Ksat[2]
+    - init_moist[2]
+    - depth[2]
+candidate_policy:
+  raw_soil_fields: reproduce_at_native_5min
+  calibrated_fields: fail_until_explicit_policy_selected
+  tile_development_mode: prior_only
+  forbidden_shortcut: spatial_disaggregation_of_historical_calibrated_fields_as_raw_soil
+silt_policy:
+  audit_default: strict_missing
+  conditional_primary: continuous_cosby_local
+  activate_only_if_active_silt_cell_count_is_positive: true
+  alternatives_document: docs/Cosby11类缺失silt处理方案.md

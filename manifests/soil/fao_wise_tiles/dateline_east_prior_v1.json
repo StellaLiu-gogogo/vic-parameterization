@@ -1,0 +1,37 @@
+{
+  "active_cell_count": 46,
+  "active_missing_value_count": {
+    "Ksat": 4275,
+    "Wcr_FRACT": 4275,
+    "Wpwp_FRACT": 4275,
+    "bulk_density": 4275,
+    "clay": 4275,
+    "depth": 4275,
+    "init_moist": 4275,
+    "porosity": 4275,
+    "sand": 4275,
+    "silt": 4275,
+    "soil_density": 4275
+  },
+  "active_silt_memberships": 0,
+  "active_source_invalid_cells": {
+    "layer_1": 31,
+    "layer_2": 31
+  },
+  "completeness_status": "needs_gapfill",
+  "product_id": "vic_soil_fao_wise_cosby_5m_v1",
+  "product_stage": "prior_only_tile_intermediate",
+  "schema_version": 1,
+  "shape": {
+    "lat": 60,
+    "lon": 24,
+    "nlayer": 3,
+    "source_layer": 2
+  },
+  "structural_errors": [],
+  "structural_ok": true,
+  "texture_closure_max_abs_percent": 0.055999999999997385,
+  "third_layer_storage_max_abs_error_mm": 1.4210854715202004e-14,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_fao_wise_cosby_5m_v1/tiles/dateline_east_prior_v1.nc",
+  "water_fraction_ordering_violation_count": 0
+}

@@ -1,0 +1,25 @@
+grid_shape: [1680, 4320]
+index_convention: python_half_open
+tiles:
+  amazon_humid:
+    bounds_degrees: [-70.0, -65.0, -5.0, 0.0]
+    purpose: humid_tropical
+  sahara_arid:
+    bounds_degrees: [10.0, 15.0, 20.0, 25.0]
+    purpose: arid_and_soilgrids_mask_gap
+  himalaya_mountain:
+    bounds_degrees: [85.0, 90.0, 27.0, 32.0]
+    purpose: mountain_and_depth
+  siberia_high_latitude:
+    bounds_degrees: [100.0, 105.0, 65.0, 70.0]
+    purpose: high_latitude
+  indonesia_coast_island:
+    bounds_degrees: [118.0, 123.0, -3.0, 2.0]
+    purpose: coast_island_and_water_mask
+  dateline_boundary:
+    bounds_degrees: [178.0, -178.0, 50.0, 55.0]
+    purpose: periodic_longitude_boundary
+smoke_tile:
+  name: amazon_1deg_smoke
+  bounds_degrees: [-68.0, -67.0, -4.0, -3.0]
+  expected_shape: [12, 12]

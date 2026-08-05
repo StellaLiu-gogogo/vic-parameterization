@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "mtime_ns": 1785944077000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/bdod_0-5cm_mean.tif",
+      "sha256": "a6f6235e4697866fba6746876d115c18c4d382ca36a229aba3a76f9e951e4edd",
+      "size_bytes": 76581
+    },
+    {
+      "mtime_ns": 1785944055000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/bdod_100-200cm_mean.tif",
+      "sha256": "17366d13efcb305be7ce23b2fb3b21ae1deae5f60f05de7eac95f7945528bb21",
+      "size_bytes": 76493
+    },
+    {
+      "mtime_ns": 1785944046000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/bdod_15-30cm_mean.tif",
+      "sha256": "c8a1d446f1ae58f4adc404e00e909b3eac8e82a2d64e43d3f71a4df5d65f6573",
+      "size_bytes": 77498
+    },
+    {
+      "mtime_ns": 1785944062000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/bdod_30-60cm_mean.tif",
+      "sha256": "ee28a10a6abd2110cef91c3ff0d5c03bf63c51f32722ff1497b9e5eefe80f927",
+      "size_bytes": 77193
+    },
+    {
+      "mtime_ns": 1785944051000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/bdod_5-15cm_mean.tif",
+      "sha256": "10570bee320f573270bb0cf88344a7904e90dc6e551179e4b5a959625487cbff",
+      "size_bytes": 77127
+    },
+    {
+      "mtime_ns": 1785944063000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/bdod_60-100cm_mean.tif",
+      "sha256": "eea844533b2b5b9e118dd4ac190b5759b3758ad765be08cef0732aa40e1395f5",
+      "size_bytes": 76591
+    },
+    {
+      "mtime_ns": 1785943993000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/clay_0-5cm_mean.tif",
+      "sha256": "21ee215807a73fe13a9c2b41fe45c04a8348d9fac7ddc9fb32c32d9b1fe2e678",
+      "size_bytes": 77833
+    },
+    {
+      "mtime_ns": 1785944040000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/clay_100-200cm_mean.tif",
+      "sha256": "b61aa062f4fb9dd7636e4c8a07d5fc429e56e1cf41495b7fa5fbd6bb84389462",
+      "size_bytes": 78097
+    },
+    {
+      "mtime_ns": 1785944028000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/clay_15-30cm_mean.tif",
+      "sha256": "1bd57525fa628a5c969616ae239a36641b4afec0d7b04fd2cddcdacfc7ceffdf",
+      "size_bytes": 77911
+    },
+    {
+      "mtime_ns": 1785944033000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/clay_30-60cm_mean.tif",
+      "sha256": "663fb314528223978b6c9dfc051b8dc2fb9f3597afc7bfeefc85547eeb482391",
+      "size_bytes": 78306
+    },
+    {
+      "mtime_ns": 1785944017000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/clay_5-15cm_mean.tif",
+      "sha256": "1754df426f6e66945f5c542726a74ba40e783d22e4bca36e0027568eafb2cdfa",
+      "size_bytes": 77845
+    },
+    {
+      "mtime_ns": 1785944045000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/clay_60-100cm_mean.tif",
+      "sha256": "de1bdd3f4a9ee3c1fae72d964c4a7bffb6cab6c6d38b505f77d69c92645c7bcf",
+      "size_bytes": 78180
+    },
+    {
+      "mtime_ns": 1785943960000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/sand_0-5cm_mean.tif",
+      "sha256": "cc993c9d4dc8a117d9830e614aa4d664717aae60e55ff5f80a3f0bb8cf820966",
+      "size_bytes": 77111
+    },
+    {
+      "mtime_ns": 1785943968000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/sand_100-200cm_mean.tif",
+      "sha256": "a4800023f25619a57951aa0f73beecb0b1bdf10249cbb75c5d05e38c32fb1fac",
+      "size_bytes": 77875
+    },
+    {
+      "mtime_ns": 1785943985000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/sand_15-30cm_mean.tif",
+      "sha256": "12ff128f7605206d2110897c9a57357bbc9b2a72767590a96703a5c25f2c4e34",
+      "size_bytes": 77166
+    },
+    {
+      "mtime_ns": 1785943968000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/sand_30-60cm_mean.tif",
+      "sha256": "af424013a8aa21aae76750af846c47317ddeb884a9f51bcb0e916510cd4fcee7",
+      "size_bytes": 77652
+    },
+    {
+      "mtime_ns": 1785943963000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/sand_5-15cm_mean.tif",
+      "sha256": "3a9ee899c1f400f81e52238937723acd1a9bfe32870d1671982b7a787b7fdb8a",
+      "size_bytes": 77104
+    },
+    {
+      "mtime_ns": 1785943968000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/sand_60-100cm_mean.tif",
+      "sha256": "861bd7708168744fa6346fb8fcdaabea04549f13ddd1e2db62ff39d71c264956",
+      "size_bytes": 77735
+    },
+    {
+      "mtime_ns": 1785943970000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/silt_0-5cm_mean.tif",
+      "sha256": "45d85e466240df419e3d6b2049ccead65d5266b4ba4fe1d380fd0b2e762a4cb1",
+      "size_bytes": 77804
+    },
+    {
+      "mtime_ns": 1785944011000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/silt_100-200cm_mean.tif",
+      "sha256": "ca10996e216ad1504a5e6dfdc940d6617c3e41dfa347d491b4ac0a6b75d3fba1",
+      "size_bytes": 77728
+    },
+    {
+      "mtime_ns": 1785944027000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/silt_15-30cm_mean.tif",
+      "sha256": "00e30009ffcff21dd736ab459b48f2b42007e5ebeca4b80fe33eb5f236a61917",
+      "size_bytes": 77824
+    },
+    {
+      "mtime_ns": 1785944027000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/silt_30-60cm_mean.tif",
+      "sha256": "ca9497f232898d49f6f83e0bb366ab1a14cb49846c4b1173861748b3f70086f7",
+      "size_bytes": 77845
+    },
+    {
+      "mtime_ns": 1785944041000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/silt_5-15cm_mean.tif",
+      "sha256": "d15cef7c1726d1eed370e28c7928d65e44fe0841ff03a32fc35e16dd0279ccbe",
+      "size_bytes": 77795
+    },
+    {
+      "mtime_ns": 1785943986000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/indonesia_coast_island_1deg_predictors_v1/silt_60-100cm_mean.tif",
+      "sha256": "ba5af894891e29c0a349bc0e4e46ccb9ad1bf8a5334c250b7006ee18fc71841a",
+      "size_bytes": 77686
+    }
+  ],
+  "schema_version": 1
+}

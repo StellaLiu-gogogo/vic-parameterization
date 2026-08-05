@@ -1,0 +1,34 @@
+product_id: vic_soil_soilgrids2_cosby_5m_v1
+status: tile_implementation
+priority: active
+input_generation: soilgrids_2_0_250m
+parameter_transfer: continuous_cosby_1984_candidate
+vertical_transfer_policy:
+  texture_and_density: valid_thickness_weighted_arithmetic_mean
+  nonlinear_hydraulic_parameters: calculate_at_native_depth_then_aggregate
+  Ksat: unresolved_do_not_publish
+soilgrids_depth_bounds_m: [0.0, 0.05, 0.15, 0.30, 0.60, 1.00, 2.00]
+required_predictors:
+  - sand
+  - silt
+  - clay
+  - bdod
+qa_only_predictors:
+  - wv003
+  - wv1500
+  - cfvo
+  - soc
+production_allowed: false
+fail_closed_fields:
+  - Ksat
+  - depth
+  - Ds
+  - Dsmax
+  - Ws
+  - c
+scientific_gates:
+  - representative_tile_texture_closure
+  - cosby_parameter_ranges
+  - ksat_aggregation_decision
+  - soil_depth_source_decision
+  - baseflow_parameterization_decision

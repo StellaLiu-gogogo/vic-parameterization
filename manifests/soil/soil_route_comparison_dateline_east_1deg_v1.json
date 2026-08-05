@@ -1,0 +1,489 @@
+{
+  "Wcr_FRACT_semantic_control": {
+    "common_multiplier_0.7": {
+      "bias": null,
+      "correlation": null,
+      "count": 0,
+      "mae": null,
+      "rmse": null
+    },
+    "common_multiplier_0.8": {
+      "bias": null,
+      "correlation": null,
+      "count": 0,
+      "mae": null,
+      "rmse": null
+    },
+    "raw_semantics_not_directly_comparable": {
+      "fao_wise_multiplier": 0.8,
+      "soilgrids_multiplier": 0.7
+    }
+  },
+  "active_cell_count_2d": 3,
+  "comparison_scope": "common VIC-active 5-minute cells; no interpolation",
+  "coordinate_tolerance_degrees": 1e-06,
+  "fao_wise_tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_fao_wise_cosby_5m_v1/tiles/dateline_east_prior_v1.nc",
+  "maximum_coordinate_mismatch_degrees": {
+    "lat": 1.4210854715202004e-14,
+    "lon": 5.684341886080802e-14
+  },
+  "schema_version": 1,
+  "soilgrids_tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_soilgrids2_cosby_5m_v1/dateline_east_1deg_cosby_5min_intermediate_v1.nc",
+  "variables": {
+    "Ksat": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "Wpwp_FRACT": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "bubble": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "bulk_density": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "clay_percent": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "cosby_b": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "expt": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "porosity": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "quartz": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "sand_percent": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "silt_percent": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "theta_fc": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    },
+    "theta_wp": {
+      "all_layers": {
+        "bias": null,
+        "correlation": null,
+        "count": 0,
+        "mae": null,
+        "rmse": null
+      },
+      "by_layer": [
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 1,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "bias": null,
+          "correlation": null,
+          "count": 0,
+          "layer_index": 2,
+          "mae": null,
+          "rmse": null
+        }
+      ]
+    }
+  }
+}

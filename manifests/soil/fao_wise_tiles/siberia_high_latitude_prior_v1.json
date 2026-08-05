@@ -1,0 +1,37 @@
+{
+  "active_cell_count": 3600,
+  "active_missing_value_count": {
+    "Ksat": 0,
+    "Wcr_FRACT": 0,
+    "Wpwp_FRACT": 0,
+    "bulk_density": 0,
+    "clay": 0,
+    "depth": 0,
+    "init_moist": 0,
+    "porosity": 0,
+    "sand": 0,
+    "silt": 0,
+    "soil_density": 0
+  },
+  "active_silt_memberships": 0,
+  "active_source_invalid_cells": {
+    "layer_1": 0,
+    "layer_2": 0
+  },
+  "completeness_status": "complete",
+  "product_id": "vic_soil_fao_wise_cosby_5m_v1",
+  "product_stage": "prior_only_tile_intermediate",
+  "schema_version": 1,
+  "shape": {
+    "lat": 60,
+    "lon": 60,
+    "nlayer": 3,
+    "source_layer": 2
+  },
+  "structural_errors": [],
+  "structural_ok": true,
+  "texture_closure_max_abs_percent": 0.8140000000000072,
+  "third_layer_storage_max_abs_error_mm": 1.4210854715202004e-14,
+  "tile": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/vic_soil_fao_wise_cosby_5m_v1/tiles/siberia_high_latitude_prior_v1.nc",
+  "water_fraction_ordering_violation_count": 0
+}

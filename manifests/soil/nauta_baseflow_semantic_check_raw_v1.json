@@ -1,0 +1,13 @@
+{
+  "configured_option": "NIJSSEN2001",
+  "declared_semantics": "",
+  "errors": [
+    "vic_baseflow_option=None, expected 'NIJSSEN2001'",
+    "baseflow_parameter_semantics='', expected 'Ds:D1; Dsmax:D2; Ws:D3; c:D4'"
+  ],
+  "global_parameter": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workflow/04_priori/043_sim/vic_global_params_tmpl.txt",
+  "ok": false,
+  "schema_version": 1,
+  "soil_netcdf": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vic/vic_params_priori_5m_global.nc",
+  "valid_cell_count": 2288857
+}

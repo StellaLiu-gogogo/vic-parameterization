@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "mtime_ns": 1785943788000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/bdod_0-5cm_mean.tif",
+      "sha256": "816608946db157d9b6a1fe484b868c0216858b0cdd3d813a0a53349fad9db8bb",
+      "size_bytes": 459252
+    },
+    {
+      "mtime_ns": 1785943785000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/bdod_100-200cm_mean.tif",
+      "sha256": "a1da09ce396a199003d9f574056a984d592f836308cb17c1dd40ae768c5b41f1",
+      "size_bytes": 465251
+    },
+    {
+      "mtime_ns": 1785943950000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/bdod_15-30cm_mean.tif",
+      "sha256": "fc8cfec2b2e986945abbd2eefecc73cb74e8ecab1d5406c0cf67f1cbd09b25d7",
+      "size_bytes": 447800
+    },
+    {
+      "mtime_ns": 1785943786000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/bdod_30-60cm_mean.tif",
+      "sha256": "2f7af85047e3166a995037ea6ce0e9797077b17bf7e6369556c4b55a9f2e1899",
+      "size_bytes": 453502
+    },
+    {
+      "mtime_ns": 1785943788000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/bdod_5-15cm_mean.tif",
+      "sha256": "0bdacd60eb868badd733c61f8d36c9efd1ac6a18c7080858ad56781a9639082c",
+      "size_bytes": 461668
+    },
+    {
+      "mtime_ns": 1785943842000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/bdod_60-100cm_mean.tif",
+      "sha256": "5986265633da534a29245898c9c736425d8373dd1a5a989f9ae19a45c03769d5",
+      "size_bytes": 459000
+    },
+    {
+      "mtime_ns": 1785943758000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/clay_0-5cm_mean.tif",
+      "sha256": "a81927382d3e44a331b551669207fe0ee113e41347eecc13009dac0ac5364b1c",
+      "size_bytes": 630346
+    },
+    {
+      "mtime_ns": 1785943775000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/clay_100-200cm_mean.tif",
+      "sha256": "05fad6487f0fc97fe4dcc14c02a794201cde00a589e2d013acd7128469c64a74",
+      "size_bytes": 626043
+    },
+    {
+      "mtime_ns": 1785943758000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/clay_15-30cm_mean.tif",
+      "sha256": "af60508f95d321f14c884264dd6e8b0a48289733a89ecadf160ef01ab770f89b",
+      "size_bytes": 630278
+    },
+    {
+      "mtime_ns": 1785943776000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/clay_30-60cm_mean.tif",
+      "sha256": "d4d52c228d26e7c49d38f3780991df2082e157d6ede2dedb21ab62a38dcdd56e",
+      "size_bytes": 627939
+    },
+    {
+      "mtime_ns": 1785943758000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/clay_5-15cm_mean.tif",
+      "sha256": "e4486511d0a1cfe7e9ba9f6d32ba5c8dea62297b73ef8e8817cef6ac9e0ac608",
+      "size_bytes": 630310
+    },
+    {
+      "mtime_ns": 1785943776000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/clay_60-100cm_mean.tif",
+      "sha256": "d9a8c7874a3374ca353a727a1ca43f036b3209d5d1749afd0d9ae4faf4c305fa",
+      "size_bytes": 626139
+    },
+    {
+      "mtime_ns": 1785943774000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/sand_0-5cm_mean.tif",
+      "sha256": "805664fe088e64f408a61216ed5c018d49121cde795eba01f410f7c7365fa993",
+      "size_bytes": 579807
+    },
+    {
+      "mtime_ns": 1785943706000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/sand_100-200cm_mean.tif",
+      "sha256": "590cb60a40b3ec3ae2ed7cebb4ed306f05a6a22da224599d320e005177ba4180",
+      "size_bytes": 622915
+    },
+    {
+      "mtime_ns": 1785943707000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/sand_15-30cm_mean.tif",
+      "sha256": "bb89b699d63d9d52338165a75b767f78c10d4427ad4531c69f13538ef75098db",
+      "size_bytes": 584919
+    },
+    {
+      "mtime_ns": 1785943724000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/sand_30-60cm_mean.tif",
+      "sha256": "df6901a638534f90b571197ef2b296ae2e9933ed3fa0a6ce5ba730254dc2d62c",
+      "size_bytes": 582245
+    },
+    {
+      "mtime_ns": 1785943706000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/sand_5-15cm_mean.tif",
+      "sha256": "e188953109ddbc811b8da0675e3857862df34421cb3c29fdc05ee53cd384dec1",
+      "size_bytes": 582797
+    },
+    {
+      "mtime_ns": 1785943707000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/sand_60-100cm_mean.tif",
+      "sha256": "c3ae1c3b9bffbfcb43817b25eb58a93d4e5bb4a7c6f859354cac3151fdf2ecb0",
+      "size_bytes": 582319
+    },
+    {
+      "mtime_ns": 1785943723000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/silt_0-5cm_mean.tif",
+      "sha256": "b5df055e34575f63d84cc5adf69c8729d49a9d44f09d6ed13c1e8696a1bacc46",
+      "size_bytes": 620906
+    },
+    {
+      "mtime_ns": 1785943758000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/silt_100-200cm_mean.tif",
+      "sha256": "674bf733921df4b2e2a49fd23300507ff5e96e83dfdad2d85aa57c4c2b75dc1c",
+      "size_bytes": 613172
+    },
+    {
+      "mtime_ns": 1785943723000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/silt_15-30cm_mean.tif",
+      "sha256": "c8e6e576f00b481de607d45e263d51250e88ba0cb089d4f207c8e96776caeb52",
+      "size_bytes": 623888
+    },
+    {
+      "mtime_ns": 1785943723000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/silt_30-60cm_mean.tif",
+      "sha256": "ed196e3d16d840bf2c2743b39b8e895d06f0fe4d1c816b96aa5098770e7f5dd2",
+      "size_bytes": 621159
+    },
+    {
+      "mtime_ns": 1785943724000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/silt_5-15cm_mean.tif",
+      "sha256": "a7e650d3364a5f58cd35f886ffaa39d0c60eeb3f8079d49f7b699639cd4eb10f",
+      "size_bytes": 623567
+    },
+    {
+      "mtime_ns": 1785943758000000000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/intermediate/soil/vic_soil_soilgrids2_cosby_5m_v1/sahara_arid_1deg_predictors_v1/silt_60-100cm_mean.tif",
+      "sha256": "7e34e76e83962756c9ed35b0b905613ae8316aedbb8c9b291330011b61e8f8f2",
+      "size_bytes": 623919
+    }
+  ],
+  "schema_version": 1
+}
