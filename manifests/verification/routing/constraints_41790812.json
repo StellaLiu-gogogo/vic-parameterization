@@ -1,0 +1,364 @@
+{
+  "created_utc": "2026-07-30T13:27:48.656271+00:00",
+  "archives_preserved": true,
+  "archives": [
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_af_lev01-12_v1c.zip",
+      "bytes": 549296874,
+      "sha256": "6b331a6e89d56c3a542dcee39a7e6e8700d0cf7c94083c5946c7db0d262a48d6"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_ar_lev01-12_v1c.zip",
+      "bytes": 144269656,
+      "sha256": "03412d62c4e77d81bc71802d30ab122122830e622b664fb75bb0ae6dc0de59ee"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_as_lev01-12_v1c.zip",
+      "bytes": 376386706,
+      "sha256": "5f2a9c384829b59a22b2857c79bc294602aaa29c8794abd1e7bd7cf01057cc4a"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_au_lev01-12_v1c.zip",
+      "bytes": 194799278,
+      "sha256": "0d92e803d5b18837c811d133be87ea1fc4a1b7362c974a694e423c9bbcb479b8"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_eu_lev01-12_v1c.zip",
+      "bytes": 360873795,
+      "sha256": "26e11e89c5b2dc5088bffff0bfaa5d8ff51e94143b1b576c9eba8b5ccbff7be8"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_gr_lev01-12_v1c.zip",
+      "bytes": 47908359,
+      "sha256": "86905f5d029f191f0446dd3010fb484af38e5223a354ebe8aff3fea163e07d0d"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_na_lev01-12_v1c.zip",
+      "bytes": 316655770,
+      "sha256": "c33bc1e2201e2643ca991479658a422c0283fd35a8642db6dab498287ba9889d"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_sa_lev01-12_v1c.zip",
+      "bytes": 334160720,
+      "sha256": "fb012e48419bda0a7f4d0ebc56efcd906ad0e3bde324b9c70fac9693e2d21a72"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_si_lev01-12_v1c.zip",
+      "bytes": 291137752,
+      "sha256": "e18f7b66b25ef49d63a0698f57614045f55d4fb8533f636ab655b6405db02f6a"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/HydroLAKES_polys_v10_shp.zip",
+      "bytes": 820295132,
+      "sha256": "9ef63498569dd7ccd0b8d8852da026e009a75f42d293f00e483f3b9fcfe8e1f9"
+    }
+  ],
+  "output_dir": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812",
+  "audit": {
+    "hydrobasins": {
+      "regions": [
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/af/hybas_af_lev12_v1c.shp",
+          "records": 230028,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 4018,
+            "nonterminal": 142091,
+            "endorheic": 83919
+          }
+        },
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/ar/hybas_ar_lev12_v1c.shp",
+          "records": 46882,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 5911,
+            "nonterminal": 40971
+          }
+        },
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/as/hybas_as_lev12_v1c.shp",
+          "records": 160508,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 5020,
+            "nonterminal": 103732,
+            "endorheic": 51756
+          }
+        },
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/au/hybas_au_lev12_v1c.shp",
+          "records": 83929,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 8752,
+            "nonterminal": 42566,
+            "endorheic": 32611
+          }
+        },
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/eu/hybas_eu_lev12_v1c.shp",
+          "records": 137658,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 8549,
+            "nonterminal": 91165,
+            "endorheic": 37944
+          }
+        },
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/gr/hybas_gr_lev12_v1c.shp",
+          "records": 16990,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 1845,
+            "nonterminal": 15145
+          }
+        },
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/na/hybas_na_lev12_v1c.shp",
+          "records": 122251,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 7361,
+            "nonterminal": 104108,
+            "endorheic": 10782
+          }
+        },
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/sa/hybas_sa_lev12_v1c.shp",
+          "records": 136157,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 4045,
+            "nonterminal": 120902,
+            "endorheic": 11210
+          }
+        },
+        {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrobasins/si/hybas_si_lev12_v1c.shp",
+          "records": 99680,
+          "fields": [
+            "HYBAS_ID",
+            "NEXT_DOWN",
+            "NEXT_SINK",
+            "MAIN_BAS",
+            "DIST_SINK",
+            "DIST_MAIN",
+            "SUB_AREA",
+            "UP_AREA",
+            "PFAF_ID",
+            "ENDO",
+            "COAST",
+            "ORDER",
+            "SORT"
+          ],
+          "crs": {
+            "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+            "epsg": 4326,
+            "is_geographic": true
+          },
+          "terminal_classes": {
+            "coast_or_terminal": 2430,
+            "nonterminal": 89764,
+            "endorheic": 7486
+          }
+        }
+      ],
+      "records": 1034083,
+      "unique_ids": 1034083,
+      "next_down_missing_global": 0,
+      "terminal_classes": {
+        "coast_or_terminal": 47931,
+        "nonterminal": 750444,
+        "endorheic": 235708
+      }
+    },
+    "hydrolakes": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/extracted_41790812/hydrolakes/HydroLAKES_polys_v10.shp",
+      "records": 1427688,
+      "unique_ids": 1427688,
+      "id_field": "Hylak_id",
+      "fields": [
+        "Hylak_id",
+        "Lake_name",
+        "Country",
+        "Continent",
+        "Poly_src",
+        "Lake_type",
+        "Grand_id",
+        "Lake_area",
+        "Shore_len",
+        "Shore_dev",
+        "Vol_total",
+        "Vol_res",
+        "Vol_src",
+        "Depth_avg",
+        "Dis_avg",
+        "Res_time",
+        "Elevation",
+        "Slope_100",
+        "Wshd_area",
+        "Pour_long",
+        "Pour_lat"
+      ],
+      "crs": {
+        "wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"Degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"Degree\",0.0174532925199433]]]",
+        "epsg": 4326,
+        "is_geographic": true
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "created_utc": "2026-08-02T22:51:46.539642+00:00",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/routing/basin_constrained_topology_41819187.nc",
+  "scope": "topology_only",
+  "lake_rasterization_semantics": "center",
+  "constraint_manifest": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/verification/routing/constraints_rasterized_41796093.json",
+  "active_cells": 2188551,
+  "reason_counts": {
+    "basin_native_d8": 2015670,
+    "lake_internal_native_d8": 56718,
+    "lake_external_outlet_native_d8": 26074,
+    "endorheic_lake_terminal": 2474,
+    "endorheic_land_terminal": 6678,
+    "coastal_terminal": 50211,
+    "unresolved_external_lake_no_outlet": 7792,
+    "unresolved_no_legal_native_d8": 14597,
+    "unresolved_cycle_no_acyclic_native_d8": 8337
+  },
+  "downstream_id_not_found": 0,
+  "explicit_self_links": 90089,
+  "nonself_cycle_nodes": 0,
+  "nonself_cycle_id_sample": [],
+  "initial_nonself_cycles": 14880,
+  "initial_nonself_cycle_nodes": 30831,
+  "initial_cycle_length_counts": {
+    "2": 14280,
+    "3": 224,
+    "4": 349,
+    "5": 8,
+    "6": 12,
+    "7": 1,
+    "8": 4,
+    "10": 1,
+    "42": 1
+  },
+  "initial_cycle_maximum_length": 42,
+  "initial_cycle_lake_nodes": 685,
+  "initial_cycles_spanning_multiple_basins": 962,
+  "cycle_repaired_with_legal_native_d8": 6537,
+  "unresolved_cycles_without_acyclic_native_d8": 8343,
+  "external_lake_cells_unresolved_after_cycle_repair": 7,
+  "unresolved_cells": 30726
+}

@@ -1,0 +1,224 @@
+{
+  "created_utc": "2026-07-30T15:57:03.534606+00:00",
+  "grid_contract": {
+    "shape": [
+      16800,
+      43200
+    ],
+    "transform": [
+      0.00833333333333333,
+      0.0,
+      -180.0,
+      0.0,
+      -0.00833333333333333,
+      83.99999999999994
+    ],
+    "crs": "EPSG:4326",
+    "bounds": [
+      -180.0,
+      -56.0,
+      179.99999999999983,
+      83.99999999999994
+    ],
+    "direction_nodata": 255.0,
+    "accumulation_nodata": 4294967295.0
+  },
+  "lake_rasterization_semantics": "center",
+  "basin_overlap_resolution": {
+    "policy": "mask_ambiguous",
+    "coverage_gt1_pixels": 169,
+    "single_unique_id_self_overlap_pixels": 154,
+    "ambiguous_multiple_id_pixels": 15,
+    "ambiguous_masked_to_zero": 15,
+    "ambiguous_records": [
+      {
+        "row": 2638,
+        "col": 25198,
+        "lon": 29.987499999999898,
+        "lat": 62.01249999999995,
+        "candidate_hybas_ids": [
+          2120203620,
+          2121044880
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 3341,
+        "col": 24963,
+        "lon": 28.029166666666583,
+        "lat": 56.154166666666626,
+        "candidate_hybas_ids": [
+          2121080040,
+          2121080520
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 3470,
+        "col": 12280,
+        "lon": -77.66250000000004,
+        "lat": 55.07916666666662,
+        "candidate_hybas_ids": [
+          7120025820,
+          7120152660
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 4412,
+        "col": 22808,
+        "lon": 10.07083333333324,
+        "lat": 47.22916666666663,
+        "candidate_hybas_ids": [
+          2121162870,
+          2121163980
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 4412,
+        "col": 22809,
+        "lon": 10.079166666666595,
+        "lat": 47.22916666666663,
+        "candidate_hybas_ids": [
+          2121162870,
+          2121163980
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 4412,
+        "col": 22810,
+        "lon": 10.08749999999992,
+        "lat": 47.22916666666663,
+        "candidate_hybas_ids": [
+          2121162870,
+          2121163980
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 4412,
+        "col": 22811,
+        "lon": 10.095833333333246,
+        "lat": 47.22916666666663,
+        "candidate_hybas_ids": [
+          2121162870,
+          2121163980
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 6678,
+        "col": 30506,
+        "lon": 74.22083333333322,
+        "lat": 28.345833333333303,
+        "candidate_hybas_ids": [
+          4120815040,
+          4120819570
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 8501,
+        "col": 34579,
+        "lon": 108.16249999999985,
+        "lat": 13.15416666666664,
+        "candidate_hybas_ids": [
+          4121130620,
+          4121590340
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 9569,
+        "col": 23522,
+        "lon": 16.020833333333258,
+        "lat": 4.254166666666649,
+        "candidate_hybas_ids": [
+          1121037450,
+          1121043950
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 10548,
+        "col": 23231,
+        "lon": 13.595833333333246,
+        "lat": -3.9041666666666828,
+        "candidate_hybas_ids": [
+          1121230450,
+          1122114720
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 11278,
+        "col": 23446,
+        "lon": 15.387499999999903,
+        "lat": -9.987500000000011,
+        "candidate_hybas_ids": [
+          1121332500,
+          1121334370
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 12474,
+        "col": 27399,
+        "lon": 48.329166666666566,
+        "lat": -19.95416666666668,
+        "candidate_hybas_ids": [
+          1122239120,
+          1122239190
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 13439,
+        "col": 14574,
+        "lon": -58.54583333333339,
+        "lat": -27.995833333333337,
+        "candidate_hybas_ids": [
+          6120823430,
+          6120823620
+        ],
+        "masked_to_zero": true
+      },
+      {
+        "row": 16317,
+        "col": 13212,
+        "lon": -69.89583333333339,
+        "lat": -51.97916666666666,
+        "candidate_hybas_ids": [
+          6120973880,
+          6121360730
+        ],
+        "masked_to_zero": true
+      }
+    ]
+  },
+  "outputs": [
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/rasterized_41796093/hydrobasins_level12_id_30s.tif",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/rasterized_41796093/hydrobasins_level12_coverage_count_30s.tif",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/rasterized_41796093/hydrolakes_id_30s.tif"
+  ],
+  "qa": {
+    "counts": {
+      "pixels": 725760000,
+      "basin_covered": 222080580,
+      "basin_overlap": 169,
+      "hydrosheds_land": 222419936,
+      "hydrosheds_land_without_basin": 340424,
+      "lake_pixels": 5639352,
+      "vic_active_fine_pixels": 218855100,
+      "vic_active_without_basin": 6310161
+    },
+    "dateline_edge_columns": {
+      "west_covered": 541,
+      "east_covered": 574,
+      "west_overlap": 0,
+      "east_overlap": 0
+    }
+  }
+}

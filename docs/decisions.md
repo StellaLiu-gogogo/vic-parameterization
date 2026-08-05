@@ -4,6 +4,31 @@
 
 ## 2026-08-04
 
+- Publish the reviewed routing candidate as the immutable, versioned product
+  `outputs/routing/v1.0.0_20260804/vic_global_5min_routing_v1.0.0_20260804.nc`.
+  Both production gates passed: the three-day VIC initialization/smoke test
+  (Slurm 41827745) completed with exit code 0, and the 31-day January 2010 run
+  without external routing forcing (Slurm 41827875; QA 41827877) passed all
+  declared water-balance and numerical gates. The monthly maximum absolute
+  routing error is 8.37e-11 mm, absolute land water error/runoff is 7.42e-5,
+  and the negative-discharge value fraction is 1.60e-4. Publication is additive:
+  all earlier routing products and sensitivity candidates remain unchanged.
+- Lock the production routing definition to HydroSHEDS 30 arc-second native D8
+  mainstem upscaling, HydroBASINS/HydroLAKES center semantics with sink-only
+  fallback, six verified periodic dateline links, the confirmed unique Murray
+  mouth connection, and a 1e-5 m/m slope floor. The product has 2,188,551 active
+  cells, 79,461 self outlets, no downstream IDs outside the active set and no
+  multi-cell cycles. Retain the documented low-impact terminal uncertainty as a
+  known limitation rather than altering the globally runnable topology.
+- Archive the complete, dependency-free workflow explanation as
+  `outputs/routing/v1.0.0_20260804/routing_parameters_from_raw_to_final_v1.0.0_20260804.html`.
+  It embeds all ten figures as base64 and requires no network connection.
+- Retain the first offline report for provenance, but designate
+  `routing_parameters_complete_production_process_v1.0.0_20260804_revision2.html`
+  as the recommended report. This Chinese-first revision expands the workflow
+  into 18 auditable production steps, traces every final NetCDF variable, embeds
+  16 evidence figures, and records rejected alternatives and known limitations.
+
 - Treat Lake Alexandrina as an external-draining lake and connect the Murray
   system to the coastal outlet near 35.54 S, 138.96 E. The reviewed
   implementation routes all 16 connected 5 arc-minute lake cells through an
@@ -47,6 +72,21 @@
   direct-observation/subset labels (33 figures each, 99 total), and remove the
   superseded misleading figure suites and inventories only after successful
   replacement.
+
+## 2026-08-05
+
+- Pause all further Nauta MPR reproduction and production preparation. Retain
+  its existing read-only audit evidence and extraction code, but do not spend
+  additional work on its unresolved transfer-function inversion until the user
+  resumes that route.
+- Prioritize two soil products: `vic_soil_fao_wise_cosby_5m_v1` and
+  `vic_soil_soilgrids2_cosby_5m_v1`. Develop their common VIC image-driver
+  schema and QA together, while keeping texture transfer, vertical aggregation,
+  missing-data provenance, and calibration policies route-specific.
+- Use `prior_only` as the implementation stage for FAO/WISE-Cosby tiles. This
+  permits scientific and numerical validation without silently disaggregating
+  historical coarse-grid calibration fields. Full publication remains blocked
+  until the calibration policy is explicitly accepted.
 
 ## 2026-07-31
 

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "completed_utc": "2026-07-30T13:20:17.407762+00:00",
+  "config": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/configs/routing_constraints.yaml",
+  "archives": [
+    {
+      "dataset": "HydroBASINS",
+      "region": "af",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_af_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_af_lev01-12_v1c.zip",
+      "size_bytes": 549296874,
+      "sha1": "70d84cdb9ae631b4ef18f813a6529049b79aed77"
+    },
+    {
+      "dataset": "HydroBASINS",
+      "region": "ar",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_ar_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_ar_lev01-12_v1c.zip",
+      "size_bytes": 144269656,
+      "sha1": "c33cd5337cd8196f8374d5674c33bd4f3f8f6323"
+    },
+    {
+      "dataset": "HydroBASINS",
+      "region": "as",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_as_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_as_lev01-12_v1c.zip",
+      "size_bytes": 376386706,
+      "sha1": "42328e9f68b835b04addff2048cc9900de73d09e"
+    },
+    {
+      "dataset": "HydroBASINS",
+      "region": "au",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_au_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_au_lev01-12_v1c.zip",
+      "size_bytes": 194799278,
+      "sha1": "0d59f14c8a49f1b79339287176128f0d7ac9066d"
+    },
+    {
+      "dataset": "HydroBASINS",
+      "region": "eu",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_eu_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_eu_lev01-12_v1c.zip",
+      "size_bytes": 360873795,
+      "sha1": "00790f0b1fc123f412b022de5647514e9dad695e"
+    },
+    {
+      "dataset": "HydroBASINS",
+      "region": "gr",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_gr_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_gr_lev01-12_v1c.zip",
+      "size_bytes": 47908359,
+      "sha1": "9e1e6b0296077dce1eaa60013c3d763a029f18e2"
+    },
+    {
+      "dataset": "HydroBASINS",
+      "region": "na",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_na_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_na_lev01-12_v1c.zip",
+      "size_bytes": 316655770,
+      "sha1": "a6fb4d9dfbb999acdf0946280aa9f4d2b0899d9b"
+    },
+    {
+      "dataset": "HydroBASINS",
+      "region": "sa",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_sa_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_sa_lev01-12_v1c.zip",
+      "size_bytes": 334160720,
+      "sha1": "986c291630125056bbed65d415cb37fed567197b"
+    },
+    {
+      "dataset": "HydroBASINS",
+      "region": "si",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_si_lev01-12_v1c.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/hybas_si_lev01-12_v1c.zip",
+      "size_bytes": 291137752,
+      "sha1": "0c479fc279468f333c12f29be9fc35ee8fe0a384"
+    },
+    {
+      "dataset": "HydroLAKES",
+      "region": "lakes",
+      "url": "https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10_shp.zip",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/archives/HydroLAKES_polys_v10_shp.zip",
+      "size_bytes": 820295132,
+      "sha1": "dbf3aa92732903c9fb4481e456d17383f10caabd"
+    }
+  ],
+  "total_bytes": 3435784042
+}

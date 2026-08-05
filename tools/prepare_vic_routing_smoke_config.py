@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -40,6 +41,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--run-directory", type=Path, required=True)
     parser.add_argument("--label", required=True)
     parser.add_argument("--end-day", type=int, default=3)
+    parser.add_argument("--routing-force", choices=("TRUE", "FALSE"), default="TRUE")
+    parser.add_argument("--extra-output-variable", action="append", default=[])
     parser.add_argument(
         "--allowed-output-root",
         type=Path,
@@ -55,8 +58,6 @@ def main() -> None:
         raise FileExistsError(f"refusing to overwrite {args.output_config}")
     if not args.template.is_file() or not args.routing.is_file():
         raise FileNotFoundError("template and routing candidate must exist")
-    if not 1 <= args.end_day <= 28:
-        raise ValueError("--end-day must be between 1 and 28")
     run_directory = args.run_directory.resolve()
     allowed_output_root = args.allowed_output_root.resolve()
     if not run_directory.is_relative_to(allowed_output_root):
@@ -66,9 +67,20 @@ def main() -> None:
     result_directory = run_directory / "results"
     state_prefix = run_directory / "state" / f"{args.label}_state_"
     lines = args.template.read_text(encoding="utf-8").splitlines(keepends=True)
+    start_year = int(setting_value(lines, "STARTYEAR"))
+    start_month = int(setting_value(lines, "STARTMONTH"))
+    try:
+        end_date = date(start_year, start_month, args.end_day)
+    except ValueError as error:
+        raise ValueError(f"invalid end date for template month: {error}") from error
+    state_date = end_date + timedelta(days=1)
     replacements = {
+        "ENDYEAR": str(end_date.year),
+        "ENDMONTH": str(end_date.month),
         "ENDDAY": str(args.end_day),
-        "STATEDAY": str(args.end_day + 1),
+        "STATEYEAR": str(state_date.year),
+        "STATEMONTH": str(state_date.month),
+        "STATEDAY": str(state_date.day),
         # A three-day smoke never reaches the monthly aggregation boundary.
         # Daily output is required for a routing comparison to produce data.
         "AGGFREQ": "NDAYS 1",
@@ -76,6 +88,7 @@ def main() -> None:
         "ROUTING_PARAMETERS": str(args.routing.resolve()),
         "RESULT_DIR": str(result_directory),
         "OUTFILE": args.label,
+        "ROUTING_FORCE": args.routing_force,
     }
     for key, value in replacements.items():
         replace_setting(lines, key, value)
@@ -91,6 +104,19 @@ def main() -> None:
         f"# template={args.template.resolve()}\n"
         f"# routing_candidate={args.routing.resolve()}\n"
     )
+    active_output_variables = {
+        tokens[1]
+        for line in lines
+        if line.strip()
+        and not line.lstrip().startswith("#")
+        and (tokens := line.split())
+        and tokens[0] == "OUTVAR"
+        and len(tokens) > 1
+    }
+    for variable in args.extra_output_variable:
+        if variable not in active_output_variables:
+            lines.append(f"OUTVAR                  {variable}\n")
+            active_output_variables.add(variable)
     args.output_config.parent.mkdir(parents=True, exist_ok=True)
     args.output_config.write_text(header + "".join(lines), encoding="utf-8")
     print(f"prepared {args.output_config}; run directory={run_directory}")

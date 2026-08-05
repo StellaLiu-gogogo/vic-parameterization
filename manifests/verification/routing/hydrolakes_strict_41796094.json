@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-07-30T16:09:10.218892+00:00",
+  "routing": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/03Routing/strict_generation/save/routing_param/vic_global_5min_routing_param_strict_domain_nogl_python.nc",
+  "lake_raster": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/cache/routing/constraints/rasterized_41796093/hydrolakes_id_30s.tif",
+  "raster_manifest": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/verification/routing/constraints_rasterized_41796093.json",
+  "lake_semantics": "center",
+  "strict_contract": {
+    "shape": [
+      1680,
+      4320
+    ],
+    "lat_order": "south_to_north",
+    "active_cells": 2188551,
+    "explicit_self_links": 20369
+  },
+  "pair_summary": {
+    "lake_cell_pairs": 982231,
+    "self_link_pairs": 2955,
+    "missing_downstream_pairs": 0,
+    "internal_link_pairs": 106846,
+    "external_outlet_pairs": 872430
+  },
+  "lakes_with_active_vic_cells": 781173,
+  "lakes_with_external_outlet": 778608,
+  "lakes_without_external_outlet": 2565,
+  "lakes_endo_any": 23931,
+  "lakes_endo_all": 23913,
+  "lakes_endo_mixed": 18,
+  "per_lake_csv": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/tables/hydrolakes_strict_41796094.csv"
+}
