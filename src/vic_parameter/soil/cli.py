@@ -7,9 +7,16 @@ import json
 from pathlib import Path
 import sys
 
+import numpy as np
 import xarray as xr
 
-from .baseflow import read_image_global_baseflow, validate_baseflow_semantics
+from .baseflow import (
+    attach_nijssen_baseflow_nearest,
+    read_image_global_baseflow,
+    validate_baseflow_semantics,
+)
+from .assembly import assemble_image_soil_candidate
+from .effective_depth import attach_nijssen_effective_depth, audit_nijssen_effective_depth
 from .fao_wise import audit_prior_tile, build_prior_tile, extract_required_surfaces
 from .inventory import inventory_paths
 from .soilgrids_tiles import audit_5min_tile, build_5min_tile
@@ -17,7 +24,7 @@ from .route_compare import compare_tiles
 from .ptf_factorial import build_lookup_5min_tile, compare_ptfs
 from .gapfill import audit_gapfill, fill_soilgrids_from_fao_wise
 from .soilgrids_catalog import rewrite_master_vrt_for_remote_tiles
-from .production_tiles import active_tile_manifest
+from .production_tiles import active_tile_manifest, authorize_candidate_manifest
 from .legacy_nijssen import (
     audit_layer_construction,
     compare_parameter_tables,
@@ -144,10 +151,92 @@ def _build_soilgrids_tile(args: argparse.Namespace) -> int:
 
 def _qa_soilgrids_tile(args: argparse.Namespace) -> int:
     with xr.open_dataset(args.tile, engine="netcdf4") as dataset:
-        payload = audit_5min_tile(dataset)
+        active_mask = None
+        if args.domain is not None:
+            bounds = (args.row_start, args.row_stop, args.column_start, args.column_stop)
+            if any(value is None for value in bounds):
+                raise ValueError("Domain QA requires all row/column slice bounds")
+            with xr.open_dataset(args.domain, engine="netcdf4") as domain:
+                subset = domain.isel(
+                    lat=slice(args.row_start, args.row_stop),
+                    lon=slice(args.column_start, args.column_stop),
+                )
+                if not np.allclose(subset.lat, dataset.lat) or not np.allclose(
+                    subset.lon, dataset.lon
+                ):
+                    raise ValueError("Domain slice coordinates do not match soil tile")
+                active_mask = np.asarray(subset["mask"]) > 0
+        payload = audit_5min_tile(dataset, active_mask=active_mask)
     payload["tile"] = str(args.tile.resolve())
     _write_json_no_overwrite(payload, args.output)
     return 0 if payload["scientific_ok"] else 2
+
+
+def _build_effective_depth(args: argparse.Namespace) -> int:
+    rows = read_rows(args.soil_table, args.compact_header)
+    with xr.open_dataset(args.tile, engine="netcdf4") as tile:
+        output = attach_nijssen_effective_depth(
+            tile.load(),
+            rows,
+            maximum_nearest_distance_km=args.maximum_nearest_distance_km,
+            prior_layer_1_m=args.prior_layer_1_m,
+            prior_layer_2_m=args.prior_layer_2_m,
+        )
+    output.attrs["soil_depth_historical_table"] = str(args.soil_table.resolve())
+    write_netcdf_atomic(output, args.output)
+    return 0
+
+
+def _qa_effective_depth(args: argparse.Namespace) -> int:
+    with xr.open_dataset(args.tile, engine="netcdf4") as tile:
+        payload = audit_nijssen_effective_depth(tile)
+    payload["tile"] = str(args.tile.resolve())
+    _write_json_no_overwrite(payload, args.output)
+    return 0 if payload["ok"] else 2
+
+
+def _build_baseflow_mapping(args: argparse.Namespace) -> int:
+    rows = read_rows(args.soil_table, args.compact_header)
+    with xr.open_dataset(args.tile, engine="netcdf4") as tile:
+        output = attach_nijssen_baseflow_nearest(tile.load(), rows)
+    output.attrs["baseflow_historical_table"] = str(args.soil_table.resolve())
+    write_netcdf_atomic(output, args.output)
+    return 0
+
+
+def _build_depth_baseflow(args: argparse.Namespace) -> int:
+    rows = read_rows(args.soil_table, args.compact_header)
+    with xr.open_dataset(args.tile, engine="netcdf4") as tile_source:
+        output = attach_nijssen_effective_depth(
+            tile_source.load(),
+            rows,
+            maximum_nearest_distance_km=args.maximum_nearest_distance_km,
+            prior_layer_1_m=args.prior_layer_1_m,
+            prior_layer_2_m=args.prior_layer_2_m,
+        )
+    output = attach_nijssen_baseflow_nearest(output, rows)
+    output.attrs.update(
+        {
+            "soil_depth_historical_table": str(args.soil_table.resolve()),
+            "baseflow_historical_table": str(args.soil_table.resolve()),
+        }
+    )
+    write_netcdf_atomic(output, args.output)
+    return 0
+
+
+def _assemble_soil_candidate(args: argparse.Namespace) -> int:
+    with xr.open_dataset(args.tile, engine="netcdf4") as tile_source:
+        tile = tile_source.load()
+    with xr.open_dataset(args.template, engine="netcdf4") as template_source:
+        template = template_source.sel(
+            lat=tile.lat, lon=tile.lon, method="nearest", tolerance=1e-8
+        ).load()
+        template = template.assign_coords(lat=tile.lat, lon=tile.lon)
+    output = assemble_image_soil_candidate(tile, template)
+    output.attrs["explicit_template_file"] = str(args.template.resolve())
+    write_netcdf_atomic(output, args.output)
+    return 0
 
 
 def _compare_soil_routes(args: argparse.Namespace) -> int:
@@ -205,6 +294,12 @@ def _build_active_tile_manifest(args: argparse.Namespace) -> int:
     with xr.open_dataset(args.domain, engine="netcdf4") as domain:
         payload = active_tile_manifest(domain, tile_degrees=args.tile_degrees)
     payload["domain"] = str(args.domain.resolve())
+    _write_json_no_overwrite(payload, args.output)
+    return 0
+
+
+def _authorize_candidate_manifest(args: argparse.Namespace) -> int:
+    payload = authorize_candidate_manifest(args.source)
     _write_json_no_overwrite(payload, args.output)
     return 0
 
@@ -285,7 +380,64 @@ def parser() -> argparse.ArgumentParser:
     )
     soilgrids_qa.add_argument("tile", type=Path)
     soilgrids_qa.add_argument("--output", type=Path, required=True)
+    soilgrids_qa.add_argument("--domain", type=Path)
+    soilgrids_qa.add_argument("--row-start", type=int)
+    soilgrids_qa.add_argument("--row-stop", type=int)
+    soilgrids_qa.add_argument("--column-start", type=int)
+    soilgrids_qa.add_argument("--column-stop", type=int)
     soilgrids_qa.set_defaults(func=_qa_soilgrids_tile)
+
+    effective_depth = subparsers.add_parser(
+        "build-effective-depth",
+        help="attach non-observational Nijssen effective depth to a soil tile",
+    )
+    effective_depth.add_argument("tile", type=Path)
+    effective_depth.add_argument("soil_table", type=Path)
+    effective_depth.add_argument("compact_header", type=Path)
+    effective_depth.add_argument("output", type=Path)
+    effective_depth.add_argument("--maximum-nearest-distance-km", type=float, default=150.0)
+    effective_depth.add_argument("--prior-layer-1-m", type=float, default=0.3)
+    effective_depth.add_argument("--prior-layer-2-m", type=float, default=0.7)
+    effective_depth.set_defaults(func=_build_effective_depth)
+
+    effective_depth_qa = subparsers.add_parser(
+        "qa-effective-depth", help="audit effective-depth semantics and 100-mm closure"
+    )
+    effective_depth_qa.add_argument("tile", type=Path)
+    effective_depth_qa.add_argument("--output", type=Path, required=True)
+    effective_depth_qa.set_defaults(func=_qa_effective_depth)
+
+    baseflow_mapping = subparsers.add_parser(
+        "build-baseflow-mapping",
+        help="attach historical NIJSSEN2001 baseflow by direct nearest resampling",
+    )
+    baseflow_mapping.add_argument("tile", type=Path)
+    baseflow_mapping.add_argument("soil_table", type=Path)
+    baseflow_mapping.add_argument("compact_header", type=Path)
+    baseflow_mapping.add_argument("output", type=Path)
+    baseflow_mapping.set_defaults(func=_build_baseflow_mapping)
+
+    depth_baseflow = subparsers.add_parser(
+        "build-depth-baseflow",
+        help="attach effective depth and NIJSSEN2001 baseflow to a gap-filled tile",
+    )
+    depth_baseflow.add_argument("tile", type=Path)
+    depth_baseflow.add_argument("soil_table", type=Path)
+    depth_baseflow.add_argument("compact_header", type=Path)
+    depth_baseflow.add_argument("output", type=Path)
+    depth_baseflow.add_argument("--maximum-nearest-distance-km", type=float, default=150.0)
+    depth_baseflow.add_argument("--prior-layer-1-m", type=float, default=0.3)
+    depth_baseflow.add_argument("--prior-layer-2-m", type=float, default=0.7)
+    depth_baseflow.set_defaults(func=_build_depth_baseflow)
+
+    assembly = subparsers.add_parser(
+        "assemble-soil-candidate",
+        help="assemble a representative image-driver soil candidate with an explicit template",
+    )
+    assembly.add_argument("tile", type=Path)
+    assembly.add_argument("template", type=Path)
+    assembly.add_argument("output", type=Path)
+    assembly.set_defaults(func=_assemble_soil_candidate)
 
     route_comparison = subparsers.add_parser(
         "compare-soil-routes", help="compare aligned FAO/WISE and SoilGrids tiles"
@@ -344,6 +496,14 @@ def parser() -> argparse.ArgumentParser:
     tile_manifest.add_argument("--tile-degrees", type=float, default=10.0)
     tile_manifest.add_argument("--output", type=Path, required=True)
     tile_manifest.set_defaults(func=_build_active_tile_manifest)
+
+    authorization = subparsers.add_parser(
+        "authorize-candidate-manifest",
+        help="promote a checked dry run to candidate intermediate production",
+    )
+    authorization.add_argument("source", type=Path)
+    authorization.add_argument("--output", type=Path, required=True)
+    authorization.set_defaults(func=_authorize_candidate_manifest)
     return root
 
 

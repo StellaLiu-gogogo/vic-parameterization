@@ -15,6 +15,7 @@ dependencies = [
   "pyproj",
   "pyyaml",
   "rasterio",
+  "scipy",
   "xarray",
 ]
 

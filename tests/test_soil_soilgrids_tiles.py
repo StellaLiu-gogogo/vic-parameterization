@@ -103,3 +103,27 @@ def test_audit_rejects_structurally_valid_empty_tile():
     assert audit["structural_ok"]
     assert not audit["scientific_ok"]
     assert audit["completeness_status"] == "empty_no_valid_soilgrids_support"
+
+
+def test_audit_active_mask_excludes_ocean_missing_values():
+    shape = (3, 1, 2)
+    valid = np.array([[[1.0, np.nan]], [[1.0, np.nan]], [[1.0, np.nan]]])
+    dataset = xr.Dataset(
+        {
+            "sand_percent": (("depth", "lat", "lon"), valid * 40),
+            "silt_percent": (("depth", "lat", "lon"), valid * 40),
+            "clay_percent": (("depth", "lat", "lon"), valid * 20),
+            "porosity": (("depth", "lat", "lon"), valid * 0.45),
+            "theta_fc": (("depth", "lat", "lon"), valid * 0.30),
+            "theta_wp": (("depth", "lat", "lon"), valid * 0.10),
+            "Ksat": (("depth", "lat", "lon"), valid * 10),
+            "Ksat_valid_fraction": (("depth", "lat", "lon"), valid),
+            "Ksat_geometric": (("depth", "lat", "lon"), valid * 9),
+            "Ksat_harmonic": (("depth", "lat", "lon"), valid * 8),
+        }
+    )
+    audit = audit_5min_tile(dataset, active_mask=np.array([[True, False]]))
+    assert audit["mask_scope"] == "vic_domain_active_cells"
+    assert audit["active_cell_count"] == 1
+    assert audit["target_value_count"] == 3
+    assert audit["complete_for_tile"]

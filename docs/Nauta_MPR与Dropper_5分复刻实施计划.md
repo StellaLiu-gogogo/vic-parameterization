@@ -237,8 +237,11 @@ Python port 必须在 0.5°旧输入上与原 R 输出达到 bitwise 或明确�
 ### 5.4 B3：`vic_soil_soilgrids2_cosby_5m_v1`
 
 这一版本冻结 B2 的公式、层映射、聚合、常数和 gap-fill policy，仅替换 raw inputs。
-当前优先评估 SoilGrids 2.0/250 m；soil depth 可另设 Pelletier/SoilGrids 候选，
-但不能在主产品中悄然混源。每次替换只改变一个 source family，并产生 delta manifest：
+当前优先评估 SoilGrids 2.0/250 m作为texture和hydraulic predictor。soil depth主产品
+已决定采用Nijssen有效储水层逻辑：第二层是可调的model-effective depth，第三层由
+100 mm饱和储水量与porosity反算。它们都不是observation-based depth to bedrock。
+Pelletier 2016和Shangguan 2017保留为QA/敏感性产品，不能在主产品中悄然混源。
+每次替换只改变一个 source family，并产生 delta manifest：
 
 - old/new dataset、版本、许可和下载日期；
 - predictor 的单位/深度 harmonization；

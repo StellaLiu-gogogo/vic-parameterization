@@ -6,7 +6,20 @@ parameter_transfer: continuous_cosby_1984_candidate
 vertical_transfer_policy:
   texture_and_density: valid_thickness_weighted_arithmetic_mean
   nonlinear_hydraulic_parameters: calculate_at_native_depth_then_aggregate
-  Ksat: unresolved_do_not_publish
+  Ksat: area_weighted_arithmetic_mean_parallel_vertical_columns
+  Ksat_diagnostics: retain_geometric_and_harmonic_alternatives
+soil_depth_policy:
+  method: nijssen_effective_storage_depth
+  observation_based: false
+  interpretation: model_effective_and_calibratable_not_depth_to_bedrock
+  layer_1: historical_fixed_shallow_layer
+  layer_2: historical_nijssen_effective_storage_depth_calibratable
+  layer_3: fixed_100_mm_saturated_storage_equivalent_depth
+  layer_3_formula: depth_m = 100 / (1000 * porosity)
+  physical_depth_products:
+    - pelletier_2016
+    - shangguan_2017
+  physical_depth_role: qa_and_sensitivity_only_not_primary_depth_assignment
 soilgrids_depth_bounds_m: [0.0, 0.05, 0.15, 0.30, 0.60, 1.00, 2.00]
 required_predictors:
   - sand
@@ -20,8 +33,6 @@ qa_only_predictors:
   - soc
 production_allowed: false
 fail_closed_fields:
-  - Ksat
-  - depth
   - Ds
   - Dsmax
   - Ws
@@ -29,6 +40,6 @@ fail_closed_fields:
 scientific_gates:
   - representative_tile_texture_closure
   - cosby_parameter_ranges
-  - ksat_aggregation_decision
-  - soil_depth_source_decision
+  - ksat_arithmetic_global_extreme_qa
+  - soil_depth_nijssen_effective_policy_implementation
   - baseflow_parameterization_decision

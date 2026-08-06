@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=sg_vrt_manifest
-#SBATCH --time=00:15:00
+#SBATCH --time=01:00:00
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=1G
+#SBATCH --mem=4G
 #SBATCH --output=logs/soil/soilgrids_vrt_manifest_%j.out
 #SBATCH --error=logs/soil/soilgrids_vrt_manifest_%j.err
 

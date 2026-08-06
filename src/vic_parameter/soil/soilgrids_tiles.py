@@ -139,34 +139,50 @@ def build_5min_tile(directory: str | Path) -> xr.Dataset:
     return aggregate_cosby_to_5min(native_ptf)
 
 
-def audit_5min_tile(dataset: xr.Dataset) -> dict[str, object]:
+def audit_5min_tile(
+    dataset: xr.Dataset,
+    *,
+    active_mask: np.ndarray | None = None,
+) -> dict[str, object]:
+    shape = np.asarray(dataset["Ksat"]).shape
+    if active_mask is None:
+        audit_mask = np.ones(shape, dtype=bool)
+        active_cell_count = shape[-2] * shape[-1] if len(shape) == 3 else shape[-1]
+        mask_scope = "all_tile_cells"
+    else:
+        active_2d = np.asarray(active_mask, dtype=bool)
+        if len(shape) != 3 or active_2d.shape != shape[-2:]:
+            raise ValueError("Active mask must match the tile lat/lon dimensions")
+        audit_mask = np.broadcast_to(active_2d, shape)
+        active_cell_count = int(active_2d.sum())
+        mask_scope = "vic_domain_active_cells"
     violations = {
         "porosity_not_above_field_capacity": int(
-            np.count_nonzero(dataset.porosity <= dataset.theta_fc)
+            np.count_nonzero(audit_mask & (dataset.porosity <= dataset.theta_fc))
         ),
         "field_capacity_not_above_wilting_point": int(
-            np.count_nonzero(dataset.theta_fc <= dataset.theta_wp)
+            np.count_nonzero(audit_mask & (dataset.theta_fc <= dataset.theta_wp))
         ),
-        "nonpositive_ksat": int(np.count_nonzero(dataset.Ksat <= 0)),
+        "nonpositive_ksat": int(np.count_nonzero(audit_mask & (dataset.Ksat <= 0))),
     }
     summaries = {}
     for name in ("sand_percent", "silt_percent", "clay_percent", "porosity", "Ksat"):
         values = np.asarray(dataset[name])
-        finite = values[np.isfinite(values)]
+        finite = values[audit_mask & np.isfinite(values)]
         summaries[name] = {
             "valid_count": int(finite.size),
-            "missing_count": int(values.size - finite.size),
+            "missing_count": int(audit_mask.sum() - finite.size),
             "minimum": float(np.min(finite)) if finite.size else None,
             "maximum": float(np.max(finite)) if finite.size else None,
             "mean": float(np.mean(finite)) if finite.size else None,
         }
     coverage = np.asarray(dataset["Ksat_valid_fraction"], dtype=np.float64)
-    finite_coverage = coverage[np.isfinite(coverage)]
+    finite_coverage = coverage[audit_mask & np.isfinite(coverage)]
     arithmetic = np.asarray(dataset["Ksat"], dtype=np.float64)
     aggregation_sensitivity = {}
     for name in ("Ksat_geometric", "Ksat_harmonic"):
         ratio = np.asarray(dataset[name], dtype=np.float64) / arithmetic
-        finite = ratio[np.isfinite(ratio)]
+        finite = ratio[audit_mask & np.isfinite(ratio)]
         aggregation_sensitivity[f"{name}_over_arithmetic"] = {
             "minimum": float(np.min(finite)) if finite.size else None,
             "mean": float(np.mean(finite)) if finite.size else None,
@@ -174,7 +190,7 @@ def audit_5min_tile(dataset: xr.Dataset) -> dict[str, object]:
         }
     structural_ok = dataset.sizes.get("depth") == 3
     ksat_valid_count = summaries["Ksat"]["valid_count"]
-    target_count = int(np.asarray(dataset["Ksat"]).size)
+    target_count = int(audit_mask.sum())
     valid_fraction = ksat_valid_count / target_count if target_count else 0.0
     physical_ok = not any(violations.values())
     if ksat_valid_count == 0:
@@ -187,6 +203,8 @@ def audit_5min_tile(dataset: xr.Dataset) -> dict[str, object]:
         completeness_status = "complete_for_tile"
     return {
         "schema_version": 1,
+        "mask_scope": mask_scope,
+        "active_cell_count": active_cell_count,
         "structural_ok": structural_ok,
         "scientific_ok": structural_ok and physical_ok and ksat_valid_count > 0,
         "complete_for_tile": completeness_status == "complete_for_tile",

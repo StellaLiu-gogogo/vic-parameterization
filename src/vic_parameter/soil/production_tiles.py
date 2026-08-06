@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
+from pathlib import Path
+
 import numpy as np
 import xarray as xr
 
@@ -61,3 +65,29 @@ def active_tile_manifest(
         "active_cell_count": int(active.sum()),
         "tiles": tiles,
     }
+
+
+def authorize_candidate_manifest(path: str | Path) -> dict[str, object]:
+    """Promote a validated dry run to candidate production without changing tiles."""
+    source = Path(path).resolve()
+    raw = source.read_bytes()
+    payload = json.loads(raw)
+    if payload.get("status") != "dry_run_only_not_authorized_for_global_production":
+        raise ValueError("Source is not an unauthorized dry-run manifest")
+    if payload.get("active_tile_count") != len(payload.get("tiles", [])):
+        raise ValueError("Tile count does not match manifest contents")
+    if payload.get("active_tile_count") != 303:
+        raise ValueError("Expected 303 active global 10-degree tiles")
+    promoted = dict(payload)
+    promoted.update(
+        {
+            "status": "authorized_candidate_intermediate_production",
+            "authorization_scope": (
+                "SoilGrids2 continuous-Cosby candidate intermediate tiles only; "
+                "not a complete or publishable VIC soil parameter file"
+            ),
+            "source_dry_run_manifest": str(source),
+            "source_dry_run_sha256": hashlib.sha256(raw).hexdigest(),
+        }
+    )
+    return promoted

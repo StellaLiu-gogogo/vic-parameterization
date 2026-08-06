@@ -70,7 +70,8 @@ Sahara 和 Himalaya 的偏差在前两层同时存在，不是第三层映射造
 
 当前 intermediate 同时保留 arithmetic、geometric 和 harmonic Ksat。六区有数据区域中，geometric/arithmetic 与 harmonic/arithmetic 通常接近 1，但山区局部最低分别约 0.977 和 0.954。该代表区结果不足以替代全球山区敏感性分析。
 
-正式产品尚未批准使用哪一种 Ksat 聚合。当前 `Ksat` 变量为算术平均，只是候选，不是最终科学决定。
+后续303个全球10° tile QA已完成。主产品冻结使用面积加权算术平均；
+几何和调和聚合保留为敏感性诊断，详见`docs/SoilGrids2_Ksat聚合决策.md`。
 
 ## Wcr 语义控制
 

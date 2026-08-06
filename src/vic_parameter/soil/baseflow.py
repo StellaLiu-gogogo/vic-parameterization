@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 import numpy as np
+from scipy.spatial import cKDTree
 import xarray as xr
 
 
@@ -20,6 +21,7 @@ SEMANTIC_ATTRIBUTE = "baseflow_parameter_semantics"
 OPTION_ATTRIBUTE = "vic_baseflow_option"
 EXPECTED_NIJSSEN_SEMANTICS = "Ds:D1; Dsmax:D2; Ws:D3; c:D4"
 EXPECTED_ARNO_SEMANTICS = "Ds:Ds; Dsmax:Dsmax; Ws:Ws; c:c"
+EARTH_RADIUS_KM = 6371.0088
 
 
 @dataclass(frozen=True)
@@ -32,6 +34,58 @@ class BaseflowAudit:
     @property
     def ok(self) -> bool:
         return not self.errors
+
+
+def _unit_sphere(latitude: np.ndarray, longitude: np.ndarray) -> np.ndarray:
+    lat = np.deg2rad(np.asarray(latitude, dtype=np.float64))
+    lon = np.deg2rad(np.asarray(longitude, dtype=np.float64))
+    return np.column_stack(
+        (np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat))
+    )
+
+
+def attach_nijssen_baseflow_nearest(tile: xr.Dataset, rows: np.ndarray) -> xr.Dataset:
+    """Attach historical NIJSSEN2001 values by direct nearest-cell resampling."""
+    required = {"lat", "lon", "d1", "d2", "d3", "d4"}
+    if missing := required - set(rows.dtype.names or ()):
+        raise ValueError(f"Historical rows are missing fields: {sorted(missing)}")
+    lat2d, lon2d = np.meshgrid(np.asarray(tile.lat), np.asarray(tile.lon), indexing="ij")
+    chord, source_index = cKDTree(_unit_sphere(rows["lat"], rows["lon"])).query(
+        _unit_sphere(lat2d.ravel(), lon2d.ravel())
+    )
+    distance = (
+        2.0 * EARTH_RADIUS_KM * np.arcsin(np.minimum(chord / 2.0, 1.0))
+    ).reshape(lat2d.shape)
+    output = tile.copy()
+    attributes = {
+        "Ds": ("Nijssen D1 stored in VIC variable Ds", "day-1"),
+        "Dsmax": ("Nijssen D2 stored in VIC variable Dsmax", "mm-2 day-1"),
+        "Ws": ("Nijssen D3 stored in VIC variable Ws", "mm"),
+        "c": ("Nijssen D4 stored in VIC variable c", "1"),
+    }
+    for variable, field in zip(("Ds", "Dsmax", "Ws", "c"), ("d1", "d2", "d3", "d4")):
+        output[variable] = xr.DataArray(
+            rows[field][source_index].reshape(lat2d.shape),
+            dims=("lat", "lon"),
+            coords={"lat": tile.lat, "lon": tile.lon},
+            attrs={"long_name": attributes[variable][0], "units": attributes[variable][1]},
+        )
+    output["baseflow_source_distance_km"] = xr.DataArray(
+        distance,
+        dims=("lat", "lon"),
+        coords={"lat": tile.lat, "lon": tile.lon},
+        attrs={"long_name": "distance to nearest historical Nijssen source cell", "units": "km"},
+    )
+    output.attrs.update(
+        {
+            OPTION_ATTRIBUTE: BaseflowOption.NIJSSEN2001.value,
+            SEMANTIC_ATTRIBUTE: EXPECTED_NIJSSEN_SEMANTICS,
+            "baseflow_spatial_mapping": "nearest historical 0.5-degree source cell",
+            "baseflow_runtime_used_when_GWM_true": "false",
+            "baseflow_reason_retained": "required image-driver input and initialization compatibility",
+        }
+    )
+    return output
 
 
 def read_image_global_baseflow(path: str | Path) -> BaseflowOption:

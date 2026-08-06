@@ -96,6 +96,22 @@ temperature、roughness、precipitation等非soil字段组装为53列
   `depth3 = 100 mm / (porosity * 1000 mm m-1)`构造，使每格第三层饱和储水量为
   100 mm（文本舍入后范围99.9978–100.0033 mm）。这一规则现已实现为自动回归测试。
 
+### Soil depth科学语义决策
+
+当前5′生产采用Nijssen有效储水层厚路线，但必须在NetCDF和QA中标记：
+
+- `depth[0]`保持历史浅层结构；
+- `depth[1]`是VIC水文桶的**model-effective storage depth**，是可调参数，不是
+  observation-based soil thickness或depth to bedrock；
+- `depth[2] = 100 / (1000 * porosity)` m，是100 mm饱和储水量的等效厚度，
+  同样不是观测地层厚度；
+- Pelletier 2016和Shangguan 2017只用于物理合理性QA和独立敏感性试验，不在
+  主生产中静默替换这套有效深度。
+
+因此，即使文件变量名仍为`depth`，也不得在provenance中将它描述为全球
+观测soil depth。后续若用流量或water-balance目标重新校准`depth[1]`，必须发布
+新的calibration manifest，不覆盖prior产品。
+
 ## 6. Cosby查表与空间聚合顺序
 
 归档说明和`soilprogram/Scalesrf.c`共同锁定了历史水力属性的操作顺序：
