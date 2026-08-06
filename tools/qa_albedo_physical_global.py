@@ -21,9 +21,9 @@ from vic_parameter.albedo_qa import seasonal_amplitude, summarize_values
 
 
 TIERS = ("strict", "usable")
-IGBP_NAMES = (
-    "ENF", "EBF", "DNF", "DBF", "MF", "CSH", "OSH", "WSA",
-    "SAV", "GRA", "WET", "CRO", "URB", "CNM", "SNO", "BAR",
+LC_TYPE2_NAMES = (
+    "Water", "ENF", "EBF", "DNF", "DBF", "MF", "CSH", "OSH",
+    "WSA", "SAV", "GRA", "WET", "CRO", "URB", "CNM", "NonVeg",
 )
 
 
@@ -257,7 +257,11 @@ def build(args: argparse.Namespace) -> dict:
             "seasonal_amplitude": "max minus min of supported monthly composites",
         },
         "physical_expected_range": [0.0, 1.0],
-        "class_names": {str(i + 1): name for i, name in enumerate(IGBP_NAMES)},
+        "class_axis": "intermediate slot 1..16 = LC_Type2 raw class 0..15 + 1; not VIC-ready",
+        "class_names": {
+            str(i + 1): f"LC_Type2 raw {i} {name}"
+            for i, name in enumerate(LC_TYPE2_NAMES)
+        },
         "class_statistics": stats,
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
@@ -334,16 +338,23 @@ def plot(args: argparse.Namespace, report: dict) -> None:
                 root["annual_mean_by_class_usable"],
                 (klass, slice(None, None, class_stride), slice(None, None, class_stride)),
             )
-            mesh = _map(axis, data, class_lon, class_lat,
-                        title=f"{klass + 1} {IGBP_NAMES[klass]}", vmin=0, vmax=0.6)
+            mesh = _map(
+                axis,
+                data,
+                class_lon,
+                class_lat,
+                title=f"slot {klass + 1}: raw {klass} {LC_TYPE2_NAMES[klass]}",
+                vmin=0,
+                vmax=0.6,
+            )
         fig.colorbar(mesh, ax=axes, orientation="horizontal", shrink=0.55,
                      label="annual support-weighted white-sky albedo (1)")
         fig.suptitle(
-            f"MCD43A3 {report['year']} usable annual albedo by IGBP class"
+            f"MCD43A3 {report['year']} usable annual albedo by LC_Type2 raw class"
         )
         _save(
             fig, args.figure_dir /
-            f"MCD43A3_{report['year']}_usable_physical_by_IGBP_class.png",
+            f"MCD43A3_{report['year']}_usable_physical_by_LCType2_raw_class.png",
         )
 
 

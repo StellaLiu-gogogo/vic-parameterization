@@ -100,7 +100,7 @@ def aggregate_dropper_albedo(
         },
         attrs={
             "method": "Dropper-compatible LAI-QC weights capped by MCD43 mandatory quality",
-            "class_mapping": "VIC veg_class = MODIS LC_Type2 + 1",
+            "class_mapping": "intermediate veg_class slot = MODIS LC_Type2 raw class + 1; not VIC-ready",
             "oversample": oversample,
         },
     )

@@ -36,7 +36,7 @@ def plot_classes(dataset, product: str, destination: Path) -> None:
         mesh = axis.pcolormesh(dataset.lon, dataset.lat, data, shading="nearest", cmap="viridis", vmin=vmin, vmax=vmax, transform=projection)
         axis.coastlines(resolution="110m", linewidth=0.4)
         axis.set_extent(extent, crs=projection)
-        axis.set_title(f"VIC class {veg_class} (LC_Type2 {veg_class - 1})")
+        axis.set_title(f"Intermediate slot {veg_class} (LC_Type2 raw {veg_class - 1})")
     figure.colorbar(mesh, ax=axes, shrink=0.55, label=CONTINUOUS_PRODUCTS[product].units)
     figure.suptitle(f"{product}: usable-QA class-conditioned means")
     figure.savefig(destination, dpi=170)

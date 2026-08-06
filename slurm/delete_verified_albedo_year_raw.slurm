@@ -19,12 +19,16 @@ cleanup_report="manifests/verification/global_albedo_2003_2022/cleanup/MCD43A3_$
 physical_report="manifests/verification/global_albedo_2003_2022/mosaic/MCD43A3_${ALBEDO_YEAR}_global_physical_qa.json"
 mosaic="work/modis_regrid/global_albedo_2003_2022/mosaic/MCD43A3_${ALBEDO_YEAR}_global_monthly.nc"
 deletion_report="manifests/verification/global_albedo_2003_2022/cleanup/MCD43A3_${ALBEDO_YEAR}_raw_deleted_${SLURM_JOB_ID}.json"
+candidate="manifests/verification/global_albedo_2003_2022/cleanup_candidates_v2/MCD43A3_${ALBEDO_YEAR}_raw_hdf_cleanup_candidate.json"
+dry_run="manifests/verification/global_albedo_2003_2022/cleanup_candidates_v2/MCD43A3_${ALBEDO_YEAR}_raw_hdf_cleanup_dry_run.json"
 
 test "$(realpath -e "$target")" = "$expected_target"
 test -s "$download_audit"
 test -s "$cleanup_report"
 test -s "$physical_report"
 test -s "$mosaic"
+test -s "$candidate"
+test -s "$dry_run"
 test ! -e "$deletion_report"
 
 expected_files=$(python - "$ALBEDO_YEAR" "$download_audit" "$cleanup_report" "$physical_report" <<'PY'
@@ -53,15 +57,58 @@ print(download["expected_granule_count"])
 PY
 )
 
-files_before=$(find "$target" -type f -name '*.hdf' | wc -l)
-other_files=$(find "$target" -type f ! -name '*.hdf' | wc -l)
-bytes_before=$(du -sb "$target" | awk '{print $1}')
-test "$files_before" -eq "$expected_files"
-test "$other_files" -eq 0
+read -r files_before bytes_before < <(python - "$candidate" "$dry_run" "$expected_target" "$expected_files" <<'PY'
+import json
+import sys
+from pathlib import Path
 
-find "$target" -type f -name '*.hdf' -delete
-find "$target" -depth -type d -empty -delete
-test ! -e "$target"
+candidate_path, dry_run_path, target_text, expected_text = sys.argv[1:]
+candidate = json.load(open(candidate_path))
+dry_run = json.load(open(dry_run_path))
+target = Path(target_text)
+expected = int(expected_text)
+if candidate.get("eligible_for_raw_hdf_cleanup") is not True:
+    raise SystemExit("Enhanced cleanup candidate is not eligible")
+if dry_run.get("passed") is not True:
+    raise SystemExit("Enhanced cleanup dry-run did not pass")
+files = candidate.get("raw_hdf_files", [])
+if len(files) != expected or dry_run.get("candidate_hdf_count") != expected:
+    raise SystemExit("Candidate count differs from download inventory")
+candidate_paths = {Path(item["path"]) for item in files}
+actual_paths = set(target.rglob("*.hdf"))
+other_files = [path for path in target.rglob("*") if path.is_file() and path.suffix.lower() != ".hdf"]
+if candidate_paths != actual_paths:
+    raise SystemExit("Candidate paths differ from actual HDF paths")
+if other_files:
+    raise SystemExit(f"Non-HDF files exist below target: {other_files[:3]}")
+for item in files:
+    path = Path(item["path"])
+    if not path.is_absolute() or target not in path.parents:
+        raise SystemExit(f"Candidate escapes absolute target: {path}")
+    if path.stat().st_size != item["size_bytes"]:
+        raise SystemExit(f"Candidate size changed: {path}")
+print(len(files), sum(item["size_bytes"] for item in files))
+PY
+)
+
+python - "$candidate" "$expected_target" <<'PY'
+import json
+import os
+import sys
+from pathlib import Path
+
+candidate = json.load(open(sys.argv[1]))
+target = Path(sys.argv[2])
+for item in candidate["raw_hdf_files"]:
+    path = Path(item["path"])
+    if not path.is_absolute() or target not in path.parents:
+        raise SystemExit(f"Refusing path outside target: {path}")
+    path.unlink()
+for directory, _, _ in os.walk(target, topdown=False):
+    Path(directory).rmdir()
+if target.exists():
+    raise SystemExit(f"Target still exists after cleanup: {target}")
+PY
 
 python - "$deletion_report" "$ALBEDO_YEAR" "$files_before" "$bytes_before" "$expected_target" <<'PY'
 import json

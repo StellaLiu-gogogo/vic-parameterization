@@ -36,7 +36,9 @@ def aggregate_by_vegetation_class(
 ) -> xr.Dataset:
     """Aggregate one observation to target cell and native LC_Type2 class.
 
-    MODIS LC_Type2 classes 0..15 are exposed as VIC vegetation classes 1..16.
+    MODIS LC_Type2 classes 0..15 are exposed as intermediate slots 1..16.
+    These slots are not VIC classes; raw water remains slot 1 for provenance
+    and must be excluded by the later Dropper VIC-14 remapping.
     Both class and science arrays are sampled on the same aligned geographic
     subgrid, preserving their pixel-level pairing during aggregation.
     """
@@ -133,11 +135,16 @@ def aggregate_by_vegetation_class(
             "source_file": str(Path(hdf_path).resolve()),
             "land_cover_file": str(Path(land_cover_hdf).resolve()),
             "land_cover_layer": "LC_Type2",
-            "class_mapping": "VIC veg_class = MODIS LC_Type2 + 1",
+            "class_mapping": "intermediate veg_class slot = MODIS LC_Type2 raw class + 1; not VIC-ready",
+            "vic14_mapping_required": (
+                "raw 0 excluded; raw 1-11 -> VIC 1-11; raw 12+14 -> VIC 12; "
+                "raw 13 -> VIC 13; raw 15 -> VIC 14"
+            ),
             "target_crs": "EPSG:4326",
             "aggregation": "aligned subcell sampling grouped by native-pixel vegetation class",
             "oversample": oversample,
         },
     )
     dataset["veg_class"].attrs["source_modis_class"] = "veg_class - 1"
+    dataset["veg_class"].attrs["status"] = "intermediate raw-class slot; not a VIC class"
     return dataset
