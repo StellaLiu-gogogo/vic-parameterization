@@ -1,0 +1,98 @@
+{
+  "area_warning": "max_ir + max_rf are separate non-simultaneous maxima",
+  "years": [
+    {
+      "year": 2005,
+      "total_diagnostic_area_ha": 258801955.369166,
+      "thresholds_ha": {
+        "0": {
+          "cells": 569766,
+          "diagnostic_area_ha": 258801955.369166,
+          "fraction_of_mismatch_diagnostic_area": 1.0
+        },
+        "1": {
+          "cells": 540677,
+          "diagnostic_area_ha": 258790136.51930773,
+          "fraction_of_mismatch_diagnostic_area": 0.999954332455327
+        },
+        "10": {
+          "cells": 469333,
+          "diagnostic_area_ha": 258456604.2672081,
+          "fraction_of_mismatch_diagnostic_area": 0.9986655776944758
+        },
+        "100": {
+          "cells": 309376,
+          "diagnostic_area_ha": 251500620.59337616,
+          "fraction_of_mismatch_diagnostic_area": 0.971787945862407
+        },
+        "1000": {
+          "cells": 77306,
+          "diagnostic_area_ha": 161077821.97528076,
+          "fraction_of_mismatch_diagnostic_area": 0.6223980098817746
+        }
+      }
+    },
+    {
+      "year": 2010,
+      "total_diagnostic_area_ha": 286189149.4240629,
+      "thresholds_ha": {
+        "0": {
+          "cells": 556662,
+          "diagnostic_area_ha": 286189149.4240629,
+          "fraction_of_mismatch_diagnostic_area": 1.0
+        },
+        "1": {
+          "cells": 526957,
+          "diagnostic_area_ha": 286177881.8942288,
+          "fraction_of_mismatch_diagnostic_area": 0.9999606290809531
+        },
+        "10": {
+          "cells": 460011,
+          "diagnostic_area_ha": 285864145.05876064,
+          "fraction_of_mismatch_diagnostic_area": 0.998864372161012
+        },
+        "100": {
+          "cells": 313709,
+          "diagnostic_area_ha": 279476417.71178436,
+          "fraction_of_mismatch_diagnostic_area": 0.97654442271558
+        },
+        "1000": {
+          "cells": 85997,
+          "diagnostic_area_ha": 188876088.22906494,
+          "fraction_of_mismatch_diagnostic_area": 0.6599694244494099
+        }
+      }
+    },
+    {
+      "year": 2015,
+      "total_diagnostic_area_ha": 303731448.0844662,
+      "thresholds_ha": {
+        "0": {
+          "cells": 550210,
+          "diagnostic_area_ha": 303731448.0844662,
+          "fraction_of_mismatch_diagnostic_area": 1.0
+        },
+        "1": {
+          "cells": 521417,
+          "diagnostic_area_ha": 303720771.5846453,
+          "fraction_of_mismatch_diagnostic_area": 0.999964848882497
+        },
+        "10": {
+          "cells": 457024,
+          "diagnostic_area_ha": 303423808.2423096,
+          "fraction_of_mismatch_diagnostic_area": 0.9989871320730968
+        },
+        "100": {
+          "cells": 316120,
+          "diagnostic_area_ha": 297230592.5722122,
+          "fraction_of_mismatch_diagnostic_area": 0.9785966993103521
+        },
+        "1000": {
+          "cells": 90050,
+          "diagnostic_area_ha": 207998468.05389404,
+          "fraction_of_mismatch_diagnostic_area": 0.68481044477176
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "audit_date": "2026-08-07",
+  "status": "specific_rice_duplication_fixed",
+  "source": {
+    "name": "MIRCA-OS version 2",
+    "release": "March 2026",
+    "hydroshare_resource_id": "e4582ca0042148338bb5e0148b749ed6",
+    "monthly_archive_size_bytes": 1537240142,
+    "monthly_archive_sha256": "9f353cecc6c4dc4d77b9d7a07c64d4f37a493a6a6986c8d6ed3f3ea767de6add",
+    "archive_integrity_test": "passed"
+  },
+  "comparison": {
+    "years": [2005, 2015],
+    "system": "irrigated",
+    "crops": {
+      "Rice1": {"differing_monthly_records": 12, "total_monthly_records": 12},
+      "Rice2": {"differing_monthly_records": 12, "total_monthly_records": 12},
+      "Rice3": {"differing_monthly_records": 12, "total_monthly_records": 12}
+    },
+    "tool": "cdo diffn",
+    "month_coordinate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "grid_shape_lat_lon": [2160, 4320]
+  },
+  "production_constraint": "Do not mix v2 paddy with v1 irrigated/rainfed totals. Audit the complete v2 management dataset before a full-version production decision."
+}

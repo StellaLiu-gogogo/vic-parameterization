@@ -1,0 +1,185 @@
+{
+  "interpretation": "Candidate-L increment in no-support cells can be undone; MODIS raw crop has no recoverable natural class.",
+  "records": [
+    {
+      "year": 2003,
+      "unallocated_mha": 15.405244449615905,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 12050,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2004,
+      "unallocated_mha": 14.042085540347493,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 11022,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2005,
+      "unallocated_mha": 14.64067425571748,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 11306,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2006,
+      "unallocated_mha": 13.84300861985381,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 10867,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2007,
+      "unallocated_mha": 13.65463772744438,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 10989,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2008,
+      "unallocated_mha": 13.716298302953307,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 11173,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2009,
+      "unallocated_mha": 13.44567749198329,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 10835,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2010,
+      "unallocated_mha": 19.99864530174083,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 13235,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2011,
+      "unallocated_mha": 13.822657237795747,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 11783,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2012,
+      "unallocated_mha": 13.434628917420742,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 11188,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2013,
+      "unallocated_mha": 13.196627991963313,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 10857,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2014,
+      "unallocated_mha": 13.062680085403588,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 10951,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2015,
+      "unallocated_mha": 13.717965572030895,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 11524,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2016,
+      "unallocated_mha": 8.447641816019479,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 6238,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2017,
+      "unallocated_mha": 8.378862668020837,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 5941,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2018,
+      "unallocated_mha": 8.327842415331428,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 5960,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2019,
+      "unallocated_mha": 8.36560167625913,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 5941,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2020,
+      "unallocated_mha": 9.65842502919987,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 6870,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2021,
+      "unallocated_mha": 9.767838621483671,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 6826,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    },
+    {
+      "year": 2022,
+      "unallocated_mha": 10.039551304300693,
+      "candidate_increment_on_unallocated_mha_full_cell_basis": 0.0,
+      "cells": 7102,
+      "cells_with_candidate_increment": 0,
+      "maximum_candidate_increment": 0.0,
+      "maximum_candidate_crop_fraction": 1.0
+    }
+  ]
+}

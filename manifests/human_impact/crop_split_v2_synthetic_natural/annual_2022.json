@@ -1,0 +1,10 @@
+{
+  "year": 2022,
+  "removed_crop_mha": 10.039551304300693,
+  "local_cells": 7053,
+  "nearest_cells": 49,
+  "maximum_nearest_distance_gridcells": 3.0,
+  "maximum_cv_closure_error": 1.7881393432617188e-07,
+  "maximum_urban_change": 0.0,
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2022_5min_domain_nogl.nc"
+}

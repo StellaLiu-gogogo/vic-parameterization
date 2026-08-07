@@ -1,0 +1,56 @@
+{
+  "status": "passed_supported_cells_only",
+  "definition": "MODIS LC_Type2 raw12 total area; MIRCA official MMCAG ir/rf composition",
+  "unresolved": [
+    "zero-support gap filling",
+    "snapshot temporal mapping",
+    "paddy partition"
+  ],
+  "records": [
+    {
+      "year": 2005,
+      "modis_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/modis/cropland/MODIS_LC_Type2_cropland_scenarios_2005_5min_domain_nogl_v2.nc",
+      "modis_sha256": "e1264d6fe6fe64a7a478807afdc58e5e8765b1f57a34c04c1f549210ad0a6d14",
+      "ratio_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/management_ratios/MIRCA-OS_management_ratios_2005_5min_domain_nogl.nc",
+      "ratio_sha256": "945430d2ce451da7c9ff97a2eba6d183786987533eaaf2c213b532bf4c6194a3",
+      "management_supported_active_cells": 976695,
+      "modis_crop_positive_cells": 419404,
+      "modis_crop_positive_without_mirca_support_cells": 12475,
+      "modis_crop_area_without_mirca_support_ha": 11453748.805148538,
+      "maximum_supported_partition_closure_error": 5.960464477539063e-08,
+      "supported_irrigated_crop_area_ha": 238795713.60701782,
+      "supported_rainfed_crop_area_ha": 927014659.706252,
+      "supported_modis_crop_area_ha": 1165810373.240586
+    },
+    {
+      "year": 2010,
+      "modis_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/modis/cropland/MODIS_LC_Type2_cropland_scenarios_2010_5min_domain_nogl_v2.nc",
+      "modis_sha256": "5a24f0c162eea158d563c6a7f1a666e8faa8bd703d3aa9baf080653cdcdea15f",
+      "ratio_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/management_ratios/MIRCA-OS_management_ratios_2010_5min_domain_nogl.nc",
+      "ratio_sha256": "533b49b778fe1d4a0d2a58dffd576017837753739bc9310724fc8ea1e2cd8545",
+      "management_supported_active_cells": 968078,
+      "modis_crop_positive_cells": 426311,
+      "modis_crop_positive_without_mirca_support_cells": 14895,
+      "modis_crop_area_without_mirca_support_ha": 13786566.734710468,
+      "maximum_supported_partition_closure_error": 5.960464477539063e-08,
+      "supported_irrigated_crop_area_ha": 250132621.77000728,
+      "supported_rainfed_crop_area_ha": 916483395.5831721,
+      "supported_modis_crop_area_ha": 1166616017.4007735
+    },
+    {
+      "year": 2015,
+      "modis_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/modis/cropland/MODIS_LC_Type2_cropland_scenarios_2015_5min_domain_nogl_v2.nc",
+      "modis_sha256": "89476970a3d0e29aab6465cbc3d22b90a33e970b7b315c43964b9e272c49bedd",
+      "ratio_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/management_ratios/MIRCA-OS_management_ratios_2015_5min_domain_nogl.nc",
+      "ratio_sha256": "21233f16089b80ca13331be7cb0d9a29b0f813bd4936c5b7521651c0ddaa75d5",
+      "management_supported_active_cells": 958767,
+      "modis_crop_positive_cells": 425705,
+      "modis_crop_positive_without_mirca_support_cells": 17148,
+      "modis_crop_area_without_mirca_support_ha": 18919360.90623737,
+      "maximum_supported_partition_closure_error": 5.960464477539063e-08,
+      "supported_irrigated_crop_area_ha": 253901042.5463734,
+      "supported_rainfed_crop_area_ha": 905141295.3222243,
+      "supported_modis_crop_area_ha": 1159042337.8626354
+    }
+  ]
+}

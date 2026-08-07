@@ -1,0 +1,37 @@
+{
+  "audit_date": "2026-08-06",
+  "authoritative_source": {
+    "git_root": "/lustre/nobackup/WUR/ESG/liu297/vic_coupled/VIC",
+    "source_root": "/lustre/nobackup/WUR/ESG/liu297/vic_coupled/VIC/vic",
+    "branch": "modflow_coupled",
+    "commit": "c0350feb08831cc68c0a4c3a38ae806ebd95f4bf",
+    "commit_date": "2026-07-20 14:45:28 +0200",
+    "commit_subject": "Use nonrenewable withdrawals as pumping proxy",
+    "remote": "git@github.com:wur-wsg/VIC.git",
+    "content_basis": "clean tracked content for audited plugin paths",
+    "audited_tracked_changes": []
+  },
+  "explicitly_excluded_source_roots": [
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/02vic_src"
+  ],
+  "sha256": {
+    "plugins/general/src/plugin_setup.c": "8358f74ecaed9baf5bd57c649caa57fbc8155e7308273b2cea8f449ab3582853",
+    "plugins/general/src/plugin_simulation.c": "5694fb3e4c1403bd26a01fd59f540ef12638d004d081dc82540e4e380a3cae42",
+    "plugins/irrigation/src/irr_init.c": "214b9ef9b438c5c158667fcf9a1c24a5e59befa01fc5d769019b723ad99c45a2",
+    "plugins/irrigation/src/irr_use.c": "478e241808422778087db9a1cea22e1cd05a2e8179c909639ebd6295fa8d147b",
+    "plugins/irrigation/src/irr_run.c": "3b6f031685e35d0f5931c8b906ffb8f97ae594e736de01ac4513f6ad1c1ad237",
+    "plugins/crops/src/crop_init.c": "82db334e9d1c5516b0a94e1bae51bb6995787fa28ed70bd5849448ab60b91d42",
+    "plugins/crops/src/wofost_init.c": "9b7da2dabb26bf6f953f6d6eaf318cda8e042c30836690b6ea8a640703ae7d04",
+    "plugins/crops/src/crop_update_step_vars.c": "e9f4c336f15122efd4f823f9b3d1a0d363824900848b658350abaa62c4a0db6b",
+    "plugins/crops/src/crop_run.c": "81b7351d1df115e846379f2cedb6f25463a61a2a8fd3e5e1c60fa1deaf78320b",
+    "plugins/crops/src/crop_adjust_requirement.c": "0f52f7dc1e8318f930927df9dc7116051c716ba2be75d1b05c6fd3f731a8524c"
+  },
+  "interface_frozen": false,
+  "blocking_scientific_decisions": [
+    "Version A static versus dynamic management Cv",
+    "Version B simultaneous WATERUSE and WOFOST management irrigation",
+    "MODIS mosaic crop share",
+    "MODIS-MIRCA spatial conflict fallback",
+    "Version B crop groups and season representation"
+  ]
+}

@@ -1,6 +1,25 @@
 # Confirmed design decisions
 
-> Status updated 2026-08-04. Newer dated entries supersede conflicting provisional notes.
+> Status updated 2026-08-06. Newer dated entries supersede conflicting provisional notes.
+
+## 2026-08-06
+
+- Narrow the active human-impact crop configuration matrix to two scientific
+  lines: `IRRIGATION + WATERUSE` and `IRRIGATION + WATERUSE + WOFOST`.
+  Prioritize and implement only `IRRIGATION + WATERUSE` in the current phase.
+  The WOFOST line remains planning-only: do not perform its data analysis,
+  parameter production, smoke tests, or model execution until the user resumes
+  it explicitly.
+- Do not freeze `WOFOST_DIST_SEASON` yet. The current preference is to retain
+  both `FALSE` and `TRUE` as future WOFOST candidates and compare them when the
+  WOFOST phase is activated. This preference does not authorize current WOFOST
+  analysis or execution.
+- For the active management-only line, crop calendar, `Cc`, `crop_veg_class`,
+  `plant_day`, and `harvest_day` are outside the executable interface because
+  the authoritative VIC-WUR source reads them only when WOFOST is enabled.
+  MIRCA calendar and subcrop information may be inventoried only as preserved
+  provenance needed for the deferred WOFOST plan; it must not drive the current
+  `IRRIGATION + WATERUSE` product.
 
 ## 2026-08-04
 
@@ -169,3 +188,119 @@
   download and aggregate all 288 tiles, build support-weighted mosaics, and
   validate antimeridian behavior, seams, coverage, and high-latitude missing
   observations before expanding globally through 2022.
+## 2026-08-06 Human-impact LC_Type2 and MIRCA grid decisions
+
+- Human-impact cropland extraction remains on MCD12Q1 Collection 6.1
+  `LC_Type2`, consistently with the accepted Cv and continuous-variable
+  production lines. `LC_Type1` is not introduced.
+- MCD12Q1 raw IDs and VIC vegetation IDs must never be used interchangeably.
+  Raw 0 is water and is excluded before VIC mapping. VIC has exactly 14
+  one-based vegetation classes: VIC 12 is cropland, VIC 13 is urban, VIC 14
+  is barren, and VIC class 0 does not exist.
+- Raw classes 12 and 14 remain separate in diagnostics before any merge. The
+  current 2003 `LC_Type2` observation has zero positive raw-14 cells, so all
+  25/50/75/100% raw-14 sensitivity cases are numerically identical for that
+  year. This is reported rather than replaced with another classification
+  layer or synthetic mosaic area.
+- MIRCA-OS monthly NetCDF files contain edge-shifted coordinate variables and
+  ir/rf coordinates differ through decimal truncation. The distributed
+  5-arcminute GeoTIFF geotransform is treated as spatial authority: global
+  WGS84 cell centres are reconstructed at `-179.958333...` to
+  `179.958333...` and `89.958333...` to `-89.958333...`; arrays are finally
+  written south-to-north to match the VIC domain. Array shape, monotonicity,
+  and compatibility within one source cell are checked before correction.
+- The first monthly-all-crop aggregation candidate is rejected as a source of
+  management total area. Although its labelled month axis can be reconstructed,
+  multiple crop grids overlap within the same physical 5-minute cell; direct
+  summation reaches 48,440.85 ha in a 2015 rainfed cell, while the distributed
+  official MMCAG GeoTIFF is bounded near the grid-cell area. Differences from
+  official MMCAG reach 39,909.01 ha. These generated NetCDF diagnostics are
+  retained for audit only and must not feed production parameters.
+- Distributed MIRCA-OS MMCAG `ir` and `rf` GeoTIFFs are the next candidates for
+  management total-area analysis. Monthly Rice grids may be analysed separately
+  for paddy composition, but no paddy partition rule is accepted yet.
+- The accepted Version-A area hierarchy is definition 2: annual MODIS
+  `LC_Type2` supplies the total cropland master area, while official MIRCA-OS
+  MMCAG supplies only the normalized irrigated/rainfed management composition.
+  Separate `max_ir` and `max_rf` may peak in different months, so their sum is
+  retained as a ratio denominator and diagnostic, not interpreted as
+  simultaneous physical cropland area. Final rainfed plus irrigated crop area
+  must close exactly to the MODIS master wherever a management ratio is used.
+- MIRCA snapshot-to-MODIS-year temporal mapping, zero-support gap filling, and
+  irrigated paddy/non-paddy partition remain unresolved scientific decisions.
+- After mapping the MIRCA-only/MODIS-zero mismatch, strict raw-12 area control
+  was rejected. Cropland reconciliation will use three physical-occupancy
+  candidates: L=max(MODIS, max(max_ir,max_rf)); M=max(MODIS, midpoint of the
+  MIRCA lower/upper interval); U=max(MODIS, min(cell area,max_ir+max_rf)). L is
+  the main candidate and M/U are sensitivities.
+- Added cropland first draws proportionally from the existing LC_Type2 low-
+  vegetation pool (raw 6-10: shrub, savanna, grass), then from raw 15 barren.
+  Forest, wetland, and urban are protected. Unmet increments remain explicit;
+  they are not satisfied by silently squeezing protected classes.
+- Reconciliation is performed in additive full-cell class-fraction space.
+  VIC classes remain one-based 1-14 and are normalized only after donor-conserving
+  remapping. Energy-balance attribution proceeds through Cv-only, management
+  split, paddy, and WATERUSE smoke-test stages.
+- Candidate-L unmet increments are retained in place and archived in gridded
+  NetCDF, regional/global Cartopy figures, and a 5-degree hotspot manifest.
+  They are not redistributed and do not authorize forest, wetland, or urban
+  conversion. The 2005/2010/2015 unmet totals are 7.74/9.45/11.36 Mha.
+- Annual Candidate L uses temporal Option A: linearly interpolate MIRCA lower
+  fractions through the 2000/2005/2010/2015 snapshots and hold 2015 through
+  2022. Annual MODIS raw LC_Type2 remains year-specific. M/U remain common-year
+  sensitivities until Candidate L passes annual QA and model smoke tests.
+- Version A first builds one fully parameterized parent crop canopy, then
+  splits its area into rainfed, irrigated non-paddy, and irrigated paddy tiles.
+  All three initially duplicate parent LAI, albedo, fcanopy, root, roughness,
+  displacement, height, and vegetation-library constants exactly. This keeps
+  the area-weighted canopy invariant and isolates management physics.
+- Candidate-L expansion creates crop cells outside the accepted natural crop
+  footprint. Crop LAI/fcanopy/albedo must therefore be re-gapfilled on the new
+  footprint with explicit provenance; donor vegetation parameters cannot be
+  retained. Final VIC14 crop albedo and the crop static library/root template
+  remain bundle-blocking audits.
+- The scientific data arrays in the distributed 2015 MIRCA-OS 5-minute monthly
+  irrigated Rice_1/2/3 files are identical to 2005 and are rejected as an
+  independent paddy snapshot. Rice_1/2 containers are also byte-identical;
+  Rice_3 has different container bytes but no scientific-data differences.
+- MIRCA-OS v2 (HydroShare `e4582ca0042148338bb5e0148b749ed6`, March 2026)
+  fixes this specific duplication: all 12 monthly records differ between 2005
+  and 2015 for each irrigated Rice1/2/3 season. It also restores numeric month
+  ordering and a complete 2160 by 4320 grid. Do not mix v2 paddy with v1
+  management totals; audit the complete v2 management dataset before choosing
+  whether to rebuild all MIRCA-derived products from v2.
+- The v2 management chain is now selected and rebuilt independently: five
+  2000--2020 MMCAG snapshots and annual 2003--2022 Candidate-L products pass
+  generation QA. Paddy partitioning remains decision-blocked where monthly
+  Rice exceeds official max_ir (0.056/0/0.677/0.037/0.055 Mha for the five
+  snapshots); no clipping or reverse correction is applied automatically.
+- User approved the MMCAG-constrained paddy definition: paddy is clipped to
+  max_ir and irrigated non-paddy receives the remainder. Five three-way v2
+  snapshots pass closure QA. Annual 2003--2022 audit splits retain crop with no
+  MIRCA support as an explicit fourth diagnostic, not a vegetation tile; final
+  assignment of this 8.33--20.00 Mha requires a separate fallback decision.
+- User approved the conservative fallback for the main product: all Candidate-L
+  crop with zero MIRCA support is assigned to rainfed, with the fallback field
+  retained explicitly. Provenance QA found zero Candidate-L donor conversion in
+  every such cell for every year; all fallback crop is original MODIS crop.
+  Therefore a proposed "restore original MODIS natural class" sensitivity is
+  not scientifically executable: the original MODIS class is crop and contains
+  no counterfactual grass/shrub/savanna identity.
+- A separately named synthetic-natural sensitivity was approved and generated
+  for 2003--2022. It redistributes no-support crop to local VIC natural-class
+  composition, using nearest same-year natural composition only where the cell
+  has no natural pool. It is explicitly not an observational reconstruction.
+  Human-impact bundle assembly and VIC energy-balance acceptance wait for the
+  final crop albedo product; temporary or donor-natural albedo is prohibited.
+- Version A uses a separate 16-class interface: classes 1--11 unchanged,
+  class 12 rainfed crop, class 13 urban, class 14 irrigated non-paddy crop,
+  class 15 irrigated paddy crop, and class 16 barren. Barren is last because
+  VIC defaults to Nbare=1 and source loops assume the final class is bare soil.
+  Irrigation maps veg_class 14/15 with paddy flags 0/1. Annual 2003--2022
+  Cv16/Nveg interface files pass closure QA but are explicitly not runnable
+  parameter bundles. The next blockers are the accepted parent-crop static
+  parameter source and Candidate-L-footprint LAI/fcanopy/albedo completion.
+  Direct clipping of rice/max_ir is prohibited. The distinct official 2015
+  30-minute Rice GeoTIFF may only be used through an explicitly approved,
+  mass-conserving 5-minute disaggregation; otherwise paddy holds the 2010
+  fraction after 2010.

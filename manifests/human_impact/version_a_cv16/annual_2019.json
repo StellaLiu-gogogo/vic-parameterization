@@ -1,0 +1,10 @@
+{
+  "year": 2019,
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16/HumanImpact_VersionA_Cv16_2019_5min_domain_nogl.nc",
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "maximum_nveg": 12,
+  "minimum_nveg": 0,
+  "cells_with_rainfed": 1082646,
+  "cells_with_irrigated_non_paddy": 529873,
+  "cells_with_irrigated_paddy": 248191
+}

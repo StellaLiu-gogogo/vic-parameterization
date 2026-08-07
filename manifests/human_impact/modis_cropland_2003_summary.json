@@ -1,0 +1,18 @@
+{
+  "year": 2003,
+  "source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/annual_v2/MCD12Q1_LC_Type2_2003_os40_v2.nc",
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_coupled/Data/VIC/domain/global/vic_global_5min_domain_nogl.nc",
+  "active_domain_cells": 2188551,
+  "crop_raw12_valid_cells": 2188551,
+  "crop_raw12_area_ha": 1187360761.5506964,
+  "crop_raw14_valid_cells": 2188551,
+  "crop_raw14_area_ha": 0.0,
+  "crop_raw12_plus_25pct_raw14_valid_cells": 2188551,
+  "crop_raw12_plus_25pct_raw14_area_ha": 1187360761.5506964,
+  "crop_raw12_plus_50pct_raw14_valid_cells": 2188551,
+  "crop_raw12_plus_50pct_raw14_area_ha": 1187360761.5506964,
+  "crop_raw12_plus_75pct_raw14_valid_cells": 2188551,
+  "crop_raw12_plus_75pct_raw14_area_ha": 1187360761.5506964,
+  "crop_raw12_plus_raw14_valid_cells": 2188551,
+  "crop_raw12_plus_raw14_area_ha": 1187360761.5506964
+}

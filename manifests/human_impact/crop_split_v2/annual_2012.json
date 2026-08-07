@@ -1,0 +1,12 @@
+{
+  "year": 2012,
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2012_5min_domain_nogl.nc",
+  "areas_mha": {
+    "rainfed": 1301.9459038796751,
+    "irrigated_non_paddy": 216.03414838524742,
+    "irrigated_paddy": 77.64830831812073,
+    "unallocated": 13.434628917420746
+  },
+  "unallocated_cells": 11188,
+  "maximum_crop_split_closure_error": 1.7881393432617188e-07
+}

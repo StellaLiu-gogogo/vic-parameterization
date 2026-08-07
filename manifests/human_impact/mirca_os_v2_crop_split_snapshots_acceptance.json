@@ -1,0 +1,40 @@
+{
+  "definition": "MMCAG-constrained three-way composition",
+  "years": [
+    {
+      "year": 2000,
+      "support_cells": 976854,
+      "paddy_clipped_mha": 0.056099515625,
+      "maximum_supported_fraction_closure_error": 1.1920928955078125e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/crop_split_ratios_v2/MIRCA-OS_v2_crop_split_ratios_2000_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2005,
+      "support_cells": 978334,
+      "paddy_clipped_mha": 0.0,
+      "maximum_supported_fraction_closure_error": 1.1920928955078125e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/crop_split_ratios_v2/MIRCA-OS_v2_crop_split_ratios_2005_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2010,
+      "support_cells": 970800,
+      "paddy_clipped_mha": 0.6771791875,
+      "maximum_supported_fraction_closure_error": 1.1920928955078125e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/crop_split_ratios_v2/MIRCA-OS_v2_crop_split_ratios_2010_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2015,
+      "support_cells": 973500,
+      "paddy_clipped_mha": 0.036587734375,
+      "maximum_supported_fraction_closure_error": 1.1920928955078125e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/crop_split_ratios_v2/MIRCA-OS_v2_crop_split_ratios_2015_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2020,
+      "support_cells": 1106939,
+      "paddy_clipped_mha": 0.0553880546875,
+      "maximum_supported_fraction_closure_error": 1.1920928955078125e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/crop_split_ratios_v2/MIRCA-OS_v2_crop_split_ratios_2020_5min_domain_nogl.nc"
+    }
+  ]
+}

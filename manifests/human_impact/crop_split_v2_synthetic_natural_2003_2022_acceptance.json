@@ -1,0 +1,208 @@
+{
+  "status": "passed_sensitivity_product_generation_qa",
+  "role": "synthetic sensitivity only; not observational reconstruction or main product",
+  "definition_document": "docs/HumanImpact_synthetic_natural\u654f\u611f\u6027\u7248\u8bf4\u660e.md",
+  "records": [
+    {
+      "year": 2003,
+      "removed_crop_mha": 15.405244449615905,
+      "local_cells": 12009,
+      "nearest_cells": 41,
+      "maximum_nearest_distance_gridcells": 2.0,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2003_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2004,
+      "removed_crop_mha": 14.042085540347493,
+      "local_cells": 10985,
+      "nearest_cells": 37,
+      "maximum_nearest_distance_gridcells": 2.2360680103302,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2004_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2005,
+      "removed_crop_mha": 14.64067425571748,
+      "local_cells": 11262,
+      "nearest_cells": 44,
+      "maximum_nearest_distance_gridcells": 2.2360680103302,
+      "maximum_cv_closure_error": 1.1920928955078125e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2005_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2006,
+      "removed_crop_mha": 13.84300861985381,
+      "local_cells": 10825,
+      "nearest_cells": 42,
+      "maximum_nearest_distance_gridcells": 2.2360680103302,
+      "maximum_cv_closure_error": 1.1920928955078125e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2006_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2007,
+      "removed_crop_mha": 13.65463772744438,
+      "local_cells": 10950,
+      "nearest_cells": 39,
+      "maximum_nearest_distance_gridcells": 3.605551242828369,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2007_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2008,
+      "removed_crop_mha": 13.716298302953307,
+      "local_cells": 11129,
+      "nearest_cells": 44,
+      "maximum_nearest_distance_gridcells": 2.8284270763397217,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2008_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2009,
+      "removed_crop_mha": 13.44567749198329,
+      "local_cells": 10786,
+      "nearest_cells": 49,
+      "maximum_nearest_distance_gridcells": 2.2360680103302,
+      "maximum_cv_closure_error": 1.1920928955078125e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2009_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2010,
+      "removed_crop_mha": 19.99864530174083,
+      "local_cells": 12858,
+      "nearest_cells": 377,
+      "maximum_nearest_distance_gridcells": 3.1622776985168457,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2010_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2011,
+      "removed_crop_mha": 13.822657237795747,
+      "local_cells": 11738,
+      "nearest_cells": 45,
+      "maximum_nearest_distance_gridcells": 3.0,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2011_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2012,
+      "removed_crop_mha": 13.434628917420742,
+      "local_cells": 11141,
+      "nearest_cells": 47,
+      "maximum_nearest_distance_gridcells": 2.2360680103302,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2012_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2013,
+      "removed_crop_mha": 13.196627991963313,
+      "local_cells": 10814,
+      "nearest_cells": 43,
+      "maximum_nearest_distance_gridcells": 3.1622776985168457,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2013_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2014,
+      "removed_crop_mha": 13.062680085403588,
+      "local_cells": 10913,
+      "nearest_cells": 38,
+      "maximum_nearest_distance_gridcells": 2.0,
+      "maximum_cv_closure_error": 1.1920928955078125e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2014_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2015,
+      "removed_crop_mha": 13.717965572030895,
+      "local_cells": 11476,
+      "nearest_cells": 48,
+      "maximum_nearest_distance_gridcells": 2.2360680103302,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2015_5min_domain_nogl.nc",
+      "original_summary_qa_mask_rejected": true
+    },
+    {
+      "year": 2016,
+      "removed_crop_mha": 8.447641816019479,
+      "local_cells": 6215,
+      "nearest_cells": 23,
+      "maximum_nearest_distance_gridcells": 2.0,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2016_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2017,
+      "removed_crop_mha": 8.378862668020837,
+      "local_cells": 5919,
+      "nearest_cells": 22,
+      "maximum_nearest_distance_gridcells": 2.0,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2017_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2018,
+      "removed_crop_mha": 8.327842415331428,
+      "local_cells": 5941,
+      "nearest_cells": 19,
+      "maximum_nearest_distance_gridcells": 3.0,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2018_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2019,
+      "removed_crop_mha": 8.36560167625913,
+      "local_cells": 5924,
+      "nearest_cells": 17,
+      "maximum_nearest_distance_gridcells": 3.0,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2019_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2020,
+      "removed_crop_mha": 9.65842502919987,
+      "local_cells": 6831,
+      "nearest_cells": 39,
+      "maximum_nearest_distance_gridcells": 3.0,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2020_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2021,
+      "removed_crop_mha": 9.767838621483671,
+      "local_cells": 6786,
+      "nearest_cells": 40,
+      "maximum_nearest_distance_gridcells": 3.0,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2021_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2022,
+      "removed_crop_mha": 10.039551304300693,
+      "local_cells": 7053,
+      "nearest_cells": 49,
+      "maximum_nearest_distance_gridcells": 3.0,
+      "maximum_cv_closure_error": 1.7881393432617188e-07,
+      "maximum_urban_change": 0.0,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2022_5min_domain_nogl.nc"
+    }
+  ]
+}

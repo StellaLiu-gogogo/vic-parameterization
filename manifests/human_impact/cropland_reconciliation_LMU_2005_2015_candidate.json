@@ -1,0 +1,105 @@
+{
+  "status": "candidate",
+  "main_candidate": "L",
+  "years": [
+    {
+      "year": 2005,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/cropland_reconciliation/common_years/MODIS_MIRCA_cropland_reconciliation_LMU_2005_VIC14_domain_nogl.nc",
+      "candidates": {
+        "L": {
+          "requested_increment_area_ha": 405531053.8616668,
+          "realized_increment_area_ha": 397793323.7291734,
+          "low_vegetation_donor_area_ha": 394102216.7190934,
+          "barren_donor_area_ha": 3691107.0094328877,
+          "unmet_increment_area_ha": 7737730.137044332,
+          "unmet_cells_gt_1e-7": 30397,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        },
+        "M": {
+          "requested_increment_area_ha": 425211621.9859723,
+          "realized_increment_area_ha": 417012645.2873521,
+          "low_vegetation_donor_area_ha": 413061603.4091666,
+          "barren_donor_area_ha": 3951041.876943768,
+          "unmet_increment_area_ha": 8198976.70431021,
+          "unmet_cells_gt_1e-7": 30880,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        },
+        "U": {
+          "requested_increment_area_ha": 447166562.5295364,
+          "realized_increment_area_ha": 438200893.2952151,
+          "low_vegetation_donor_area_ha": 433922893.20493364,
+          "barren_donor_area_ha": 4278000.088943208,
+          "unmet_increment_area_ha": 8965669.240174461,
+          "unmet_cells_gt_1e-7": 32113,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        }
+      }
+    },
+    {
+      "year": 2010,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/cropland_reconciliation/common_years/MODIS_MIRCA_cropland_reconciliation_LMU_2010_VIC14_domain_nogl.nc",
+      "candidates": {
+        "L": {
+          "requested_increment_area_ha": 461890730.92079103,
+          "realized_increment_area_ha": 452444831.05380285,
+          "low_vegetation_donor_area_ha": 447940435.9827876,
+          "barren_donor_area_ha": 4504395.066618089,
+          "unmet_increment_area_ha": 9445899.868617326,
+          "unmet_cells_gt_1e-7": 28522,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        },
+        "M": {
+          "requested_increment_area_ha": 482850855.3019368,
+          "realized_increment_area_ha": 472880019.610324,
+          "low_vegetation_donor_area_ha": 468086557.07854575,
+          "barren_donor_area_ha": 4793462.529074967,
+          "unmet_increment_area_ha": 9970835.693601083,
+          "unmet_cells_gt_1e-7": 29123,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        },
+        "U": {
+          "requested_increment_area_ha": 506308386.20456326,
+          "realized_increment_area_ha": 495342739.62637836,
+          "low_vegetation_donor_area_ha": 490198704.51577324,
+          "barren_donor_area_ha": 5144035.10700249,
+          "unmet_increment_area_ha": 10965646.581000065,
+          "unmet_cells_gt_1e-7": 31013,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        }
+      }
+    },
+    {
+      "year": 2015,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/cropland_reconciliation/common_years/MODIS_MIRCA_cropland_reconciliation_LMU_2015_VIC14_domain_nogl.nc",
+      "candidates": {
+        "L": {
+          "requested_increment_area_ha": 495318126.29235506,
+          "realized_increment_area_ha": 483959723.3218047,
+          "low_vegetation_donor_area_ha": 480325088.3465523,
+          "barren_donor_area_ha": 3634634.9721359843,
+          "unmet_increment_area_ha": 11358402.969635537,
+          "unmet_cells_gt_1e-7": 29043,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        },
+        "M": {
+          "requested_increment_area_ha": 517680272.8969833,
+          "realized_increment_area_ha": 505654436.80213267,
+          "low_vegetation_donor_area_ha": 501759277.5453089,
+          "barren_donor_area_ha": 3895159.2543173754,
+          "unmet_increment_area_ha": 12025836.091150157,
+          "unmet_cells_gt_1e-7": 29736,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        },
+        "U": {
+          "requested_increment_area_ha": 542803135.8754487,
+          "realized_increment_area_ha": 529525092.5473655,
+          "low_vegetation_donor_area_ha": 525315625.41278756,
+          "barren_donor_area_ha": 4209467.132099594,
+          "unmet_increment_area_ha": 13278043.327894224,
+          "unmet_cells_gt_1e-7": 31973,
+          "maximum_cv_closure_error": 1.7881393432617188e-07
+        }
+      }
+    }
+  ]
+}

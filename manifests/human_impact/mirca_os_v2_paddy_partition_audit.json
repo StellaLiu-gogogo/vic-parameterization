@@ -1,0 +1,50 @@
+{
+  "paddy_definition": "max over month of sum irrigated Rice1+Rice2+Rice3",
+  "years": [
+    {
+      "year": 2000,
+      "paddy_mha": NaN,
+      "max_ir_mha": 237.603328,
+      "cells_paddy_exceeds_max_ir": 0,
+      "cells_paddy_positive_max_ir_zero": 0,
+      "maximum_paddy_to_ir_ratio": NaN,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/paddy_partition_v2/MIRCA-OS_v2_paddy_partition_2000_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2005,
+      "paddy_mha": NaN,
+      "max_ir_mha": 249.352752,
+      "cells_paddy_exceeds_max_ir": 0,
+      "cells_paddy_positive_max_ir_zero": 0,
+      "maximum_paddy_to_ir_ratio": NaN,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/paddy_partition_v2/MIRCA-OS_v2_paddy_partition_2005_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2010,
+      "paddy_mha": NaN,
+      "max_ir_mha": 254.617824,
+      "cells_paddy_exceeds_max_ir": 0,
+      "cells_paddy_positive_max_ir_zero": 0,
+      "maximum_paddy_to_ir_ratio": NaN,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/paddy_partition_v2/MIRCA-OS_v2_paddy_partition_2010_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2015,
+      "paddy_mha": NaN,
+      "max_ir_mha": 276.074656,
+      "cells_paddy_exceeds_max_ir": 0,
+      "cells_paddy_positive_max_ir_zero": 0,
+      "maximum_paddy_to_ir_ratio": NaN,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/paddy_partition_v2/MIRCA-OS_v2_paddy_partition_2015_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2020,
+      "paddy_mha": NaN,
+      "max_ir_mha": 288.689856,
+      "cells_paddy_exceeds_max_ir": 0,
+      "cells_paddy_positive_max_ir_zero": 0,
+      "maximum_paddy_to_ir_ratio": NaN,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/paddy_partition_v2/MIRCA-OS_v2_paddy_partition_2020_5min_domain_nogl.nc"
+    }
+  ]
+}

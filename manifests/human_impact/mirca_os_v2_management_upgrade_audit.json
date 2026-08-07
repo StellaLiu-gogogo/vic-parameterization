@@ -1,0 +1,79 @@
+{
+  "definition": "official MMCAG separate annual maxima",
+  "years": [
+    {
+      "year": 2000,
+      "v2_sha256": "96a403b146d400373ec7a7595e7e2d27960bd7f6460b46b0bc82634b50b86fad",
+      "ir_mha": 237.60336,
+      "rf_mha": 861.327808,
+      "support_cells": 976854,
+      "lower_area_mha": 952.6194839781716,
+      "cells_ir_plus_rf_gt_cell_area": 5424,
+      "cells_max_ir_rf_gt_cell_area": 1560,
+      "v1_comparison": {
+        "changed_cells": 958106,
+        "delta_ir_mha": 11.702031,
+        "delta_rf_mha": 11.486992,
+        "delta_clipped_lower_area_mha": 0.36645042780134174
+      }
+    },
+    {
+      "year": 2005,
+      "v2_sha256": "52eff62196af3429a59e386342af8adcd8eb121882afa1351af54839b4e9f28a",
+      "ir_mha": 249.352736,
+      "rf_mha": 929.968448,
+      "support_cells": 978334,
+      "lower_area_mha": 1030.4931485472202,
+      "cells_ir_plus_rf_gt_cell_area": 5471,
+      "cells_max_ir_rf_gt_cell_area": 1300,
+      "v1_comparison": {
+        "changed_cells": 968433,
+        "delta_ir_mha": 25.306744,
+        "delta_rf_mha": 20.95798,
+        "delta_clipped_lower_area_mha": 5.865996168918364
+      }
+    },
+    {
+      "year": 2010,
+      "v2_sha256": "02e97095de6bc880c8cf934e2b60dc8a065d489fc9a2a8a557a111c3d5d593e4",
+      "ir_mha": 254.617872,
+      "rf_mha": 962.024448,
+      "support_cells": 970800,
+      "lower_area_mha": 1071.9385672391331,
+      "cells_ir_plus_rf_gt_cell_area": 10304,
+      "cells_max_ir_rf_gt_cell_area": 5174,
+      "v1_comparison": {
+        "changed_cells": 937890,
+        "delta_ir_mha": 5.710341,
+        "delta_rf_mha": -39.838636,
+        "delta_clipped_lower_area_mha": -62.28360998047618
+      }
+    },
+    {
+      "year": 2015,
+      "v2_sha256": "3bd8711ade0f12533d304675e17dbf95eb163ae7608c80f48c3207a1a51b812b",
+      "ir_mha": 276.07488,
+      "rf_mha": 991.913728,
+      "support_cells": 973500,
+      "lower_area_mha": 1106.773885679737,
+      "cells_ir_plus_rf_gt_cell_area": 10334,
+      "cells_max_ir_rf_gt_cell_area": 3360,
+      "v1_comparison": {
+        "changed_cells": 956216,
+        "delta_ir_mha": 21.340336,
+        "delta_rf_mha": -51.898088,
+        "delta_clipped_lower_area_mha": -69.33474944314564
+      }
+    },
+    {
+      "year": 2020,
+      "v2_sha256": "189e1aac48116af0d2be1bf0f09fe64797bdac48e1dc7826aa78290162018261",
+      "ir_mha": 288.68992,
+      "rf_mha": 1050.676608,
+      "support_cells": 1106939,
+      "lower_area_mha": 1164.6431148727793,
+      "cells_ir_plus_rf_gt_cell_area": 15530,
+      "cells_max_ir_rf_gt_cell_area": 6100
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "status": "locked_interface_not_runnable_bundle",
+  "nvegtypes": 16,
+  "nbare": 1,
+  "classes": {
+    "1-11": "unchanged natural vegetation classes",
+    "12": "rainfed crop",
+    "13": "urban",
+    "14": "irrigated non-paddy crop",
+    "15": "irrigated paddy crop",
+    "16": "barren/bare soil; must remain last"
+  },
+  "irrigation": {
+    "veg_class": [14, 15],
+    "paddy": [0, 1],
+    "rainfed_class_excluded": 12
+  },
+  "parent_crop_inheritance": {
+    "parent_vic14_class": 12,
+    "children_vic16_classes": [12, 14, 15],
+    "identical_initial_fields": [
+      "root_depth", "root_fract", "LAI", "fcanopy", "albedo",
+      "roughness", "displacement", "vegetation_library_constants"
+    ],
+    "purpose": "isolate irrigation and paddy management physics in Version A"
+  },
+  "blocked_fields": {
+    "albedo": "final crop albedo product not yet accepted",
+    "LAI_fcanopy": "accepted VIC14 products use old Cv>0.001 footprint and require Candidate-L footprint gap filling",
+    "root_and_static_library": "authoritative accepted parent-crop source not yet assembled in vic_parameter"
+  },
+  "prohibited_use": "Cv16 interface files must not be supplied as VIC PARAMETERS files"
+}

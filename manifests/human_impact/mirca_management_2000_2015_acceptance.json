@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "year": 2000,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/management/MIRCA-OS_management_diagnostics_2000_5min_domain_nogl.nc",
+      "bytes": 80066529,
+      "sha256": "6d689b5b8b634fe988624064900f71d41105c4591181fc8dce325adc65b79373",
+      "simultaneous_total_closure_error_ha": 0.0,
+      "official_mmcag_comparison": {
+        "ir": {
+          "official_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/02ForcingLandCover/MIRCAos_backup/Maximum_Monthly_Cropped_Area_Grids/2000/5-arcminute/MIRCA-OS_2000_ir.tif",
+          "maximum_absolute_difference_ha": 3340.7705078125,
+          "mean_absolute_difference_ha": 0.05540471151471138,
+          "different_cells_gt_1e-3_ha": 4460
+        },
+        "rf": {
+          "official_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/02ForcingLandCover/MIRCAos_backup/Maximum_Monthly_Cropped_Area_Grids/2000/5-arcminute/MIRCA-OS_2000_rf.tif",
+          "maximum_absolute_difference_ha": 8400.1298828125,
+          "mean_absolute_difference_ha": 45.67768096923828,
+          "different_cells_gt_1e-3_ha": 894957
+        }
+      }
+    },
+    {
+      "year": 2005,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/management/MIRCA-OS_management_diagnostics_2005_5min_domain_nogl.nc",
+      "bytes": 90583722,
+      "sha256": "fbe3feea364019a98d36ec3a2414759df193410d8e8d235e8277fc4f6b1f00a1",
+      "simultaneous_total_closure_error_ha": 0.0,
+      "official_mmcag_comparison": {
+        "ir": {
+          "official_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/02ForcingLandCover/MIRCAos_backup/Maximum_Monthly_Cropped_Area_Grids/2005/5-arcminute/MIRCA-OS_2005_ir.tif",
+          "maximum_absolute_difference_ha": 4625.720703125,
+          "mean_absolute_difference_ha": 2.6444568634033203,
+          "different_cells_gt_1e-3_ha": 411180
+        },
+        "rf": {
+          "official_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/02ForcingLandCover/MIRCAos_backup/Maximum_Monthly_Cropped_Area_Grids/2005/5-arcminute/MIRCA-OS_2005_rf.tif",
+          "maximum_absolute_difference_ha": 10413.919921875,
+          "mean_absolute_difference_ha": 3.4274039268493652,
+          "different_cells_gt_1e-3_ha": 406124
+        }
+      }
+    },
+    {
+      "year": 2010,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/management/MIRCA-OS_management_diagnostics_2010_5min_domain_nogl.nc",
+      "bytes": 89109270,
+      "sha256": "a68ca5207296bc5590a66cf85eada3ae11fa7bc2e60f7f4b5c97f64950df4f0d",
+      "simultaneous_total_closure_error_ha": 0.0,
+      "official_mmcag_comparison": {
+        "ir": {
+          "official_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/02ForcingLandCover/MIRCAos_backup/Maximum_Monthly_Cropped_Area_Grids/2010/5-arcminute/MIRCA-OS_2010_ir.tif",
+          "maximum_absolute_difference_ha": 16159.271484375,
+          "mean_absolute_difference_ha": 0.22410929203033447,
+          "different_cells_gt_1e-3_ha": 10171
+        },
+        "rf": {
+          "official_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/02ForcingLandCover/MIRCAos_backup/Maximum_Monthly_Cropped_Area_Grids/2010/5-arcminute/MIRCA-OS_2010_rf.tif",
+          "maximum_absolute_difference_ha": 13580.490234375,
+          "mean_absolute_difference_ha": 0.18337877094745636,
+          "different_cells_gt_1e-3_ha": 1470
+        }
+      }
+    },
+    {
+      "year": 2015,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/management/MIRCA-OS_management_diagnostics_2015_5min_domain_nogl.nc",
+      "bytes": 88333607,
+      "sha256": "d17754feab3c7b65df7f88a439daf58499d6cfe40574d70cff1b3d10ce21f6bd",
+      "simultaneous_total_closure_error_ha": 0.0,
+      "official_mmcag_comparison": {
+        "ir": {
+          "official_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/02ForcingLandCover/MIRCAos_backup/Maximum_Monthly_Cropped_Area_Grids/2015/5-arcminute/MIRCA-OS_2015_ir.tif",
+          "maximum_absolute_difference_ha": 8032.56005859375,
+          "mean_absolute_difference_ha": 10.358807563781738,
+          "different_cells_gt_1e-3_ha": 439661
+        },
+        "rf": {
+          "official_path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/02ForcingLandCover/MIRCAos_backup/Maximum_Monthly_Cropped_Area_Grids/2015/5-arcminute/MIRCA-OS_2015_rf.tif",
+          "maximum_absolute_difference_ha": 39909.01171875,
+          "mean_absolute_difference_ha": 14.819915771484375,
+          "different_cells_gt_1e-3_ha": 542032
+        }
+      }
+    }
+  ]
+}

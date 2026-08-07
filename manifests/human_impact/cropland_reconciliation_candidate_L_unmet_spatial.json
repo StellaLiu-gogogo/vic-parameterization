@@ -1,0 +1,406 @@
+{
+  "candidate": "L",
+  "regions": {
+    "Indus": [
+      64,
+      82,
+      22,
+      38
+    ],
+    "Ganges": [
+      73,
+      92,
+      20,
+      32
+    ],
+    "North China Plain": [
+      110,
+      122,
+      30,
+      42
+    ],
+    "Nile": [
+      22,
+      40,
+      -5,
+      32
+    ],
+    "Mississippi": [
+      -105,
+      -80,
+      27,
+      50
+    ],
+    "Murray-Darling": [
+      138,
+      153,
+      -38,
+      -24
+    ],
+    "South America agriculture": [
+      -82,
+      -45,
+      -40,
+      10
+    ],
+    "Southeast Asia": [
+      90,
+      150,
+      -12,
+      25
+    ],
+    "Sub-Saharan Africa": [
+      -20,
+      52,
+      -35,
+      15
+    ]
+  },
+  "years": [
+    {
+      "year": 2005,
+      "global_unmet_area_ha": 7737730.137044337,
+      "global_cells_gt_1ha": 26492,
+      "regional": {
+        "Indus": {
+          "unmet_area_ha": 67820.21323421758,
+          "cells_gt_1ha": 197
+        },
+        "Ganges": {
+          "unmet_area_ha": 182281.71253605568,
+          "cells_gt_1ha": 399
+        },
+        "North China Plain": {
+          "unmet_area_ha": 548371.0599695346,
+          "cells_gt_1ha": 542
+        },
+        "Nile": {
+          "unmet_area_ha": 865415.7184194737,
+          "cells_gt_1ha": 4735
+        },
+        "Mississippi": {
+          "unmet_area_ha": 13052.916503364724,
+          "cells_gt_1ha": 272
+        },
+        "Murray-Darling": {
+          "unmet_area_ha": 5.219999809469779,
+          "cells_gt_1ha": 2
+        },
+        "South America agriculture": {
+          "unmet_area_ha": 183775.1730521861,
+          "cells_gt_1ha": 3370
+        },
+        "Southeast Asia": {
+          "unmet_area_ha": 4164079.3227337217,
+          "cells_gt_1ha": 10130
+        },
+        "Sub-Saharan Africa": {
+          "unmet_area_ha": 1375849.4011356356,
+          "cells_gt_1ha": 7699
+        }
+      },
+      "top_5degree_hotspots": [
+        {
+          "west": 110,
+          "east": 115,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 564442.9581134475
+        },
+        {
+          "west": 110,
+          "east": 115,
+          "south": -5,
+          "north": 0,
+          "unmet_area_ha": 447909.8321218684
+        },
+        {
+          "west": 100,
+          "east": 105,
+          "south": -5,
+          "north": 0,
+          "unmet_area_ha": 363339.24955646775
+        },
+        {
+          "west": 115,
+          "east": 120,
+          "south": 5,
+          "north": 10,
+          "unmet_area_ha": 342665.57570234523
+        },
+        {
+          "west": 115,
+          "east": 120,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 287187.33054955
+        },
+        {
+          "west": 20,
+          "east": 25,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 282739.67870641523
+        },
+        {
+          "west": 100,
+          "east": 105,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 262420.6880829752
+        },
+        {
+          "west": 95,
+          "east": 100,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 214195.68507379026
+        },
+        {
+          "west": 115,
+          "east": 120,
+          "south": 35,
+          "north": 40,
+          "unmet_area_ha": 195086.25362204327
+        },
+        {
+          "west": 110,
+          "east": 115,
+          "south": 35,
+          "north": 40,
+          "unmet_area_ha": 177396.80211603455
+        }
+      ]
+    },
+    {
+      "year": 2010,
+      "global_unmet_area_ha": 9445899.868617328,
+      "global_cells_gt_1ha": 26053,
+      "regional": {
+        "Indus": {
+          "unmet_area_ha": 106555.0165443108,
+          "cells_gt_1ha": 360
+        },
+        "Ganges": {
+          "unmet_area_ha": 347707.87133501185,
+          "cells_gt_1ha": 730
+        },
+        "North China Plain": {
+          "unmet_area_ha": 897843.085495099,
+          "cells_gt_1ha": 954
+        },
+        "Nile": {
+          "unmet_area_ha": 1176914.9109661842,
+          "cells_gt_1ha": 4719
+        },
+        "Mississippi": {
+          "unmet_area_ha": 34998.53336680885,
+          "cells_gt_1ha": 351
+        },
+        "Murray-Darling": {
+          "unmet_area_ha": 38.17275756301483,
+          "cells_gt_1ha": 7
+        },
+        "South America agriculture": {
+          "unmet_area_ha": 182073.12350453425,
+          "cells_gt_1ha": 1392
+        },
+        "Southeast Asia": {
+          "unmet_area_ha": 4272010.25978529,
+          "cells_gt_1ha": 10357
+        },
+        "Sub-Saharan Africa": {
+          "unmet_area_ha": 2005846.2993761445,
+          "cells_gt_1ha": 7865
+        }
+      },
+      "top_5degree_hotspots": [
+        {
+          "west": 110,
+          "east": 115,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 487645.48109271616
+        },
+        {
+          "west": 110,
+          "east": 115,
+          "south": -5,
+          "north": 0,
+          "unmet_area_ha": 475971.0292758166
+        },
+        {
+          "west": 115,
+          "east": 120,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 372420.175061393
+        },
+        {
+          "west": 105,
+          "east": 110,
+          "south": 30,
+          "north": 35,
+          "unmet_area_ha": 370861.6016506199
+        },
+        {
+          "west": 20,
+          "east": 25,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 369588.1392363177
+        },
+        {
+          "west": 115,
+          "east": 120,
+          "south": 5,
+          "north": 10,
+          "unmet_area_ha": 347930.5756588831
+        },
+        {
+          "west": 10,
+          "east": 15,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 319589.6839694438
+        },
+        {
+          "west": 25,
+          "east": 30,
+          "south": -5,
+          "north": 0,
+          "unmet_area_ha": 295286.62082741025
+        },
+        {
+          "west": 25,
+          "east": 30,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 291723.0725320596
+        },
+        {
+          "west": 100,
+          "east": 105,
+          "south": -5,
+          "north": 0,
+          "unmet_area_ha": 265479.1818219898
+        }
+      ]
+    },
+    {
+      "year": 2015,
+      "global_unmet_area_ha": 11358402.969635535,
+      "global_cells_gt_1ha": 26745,
+      "regional": {
+        "Indus": {
+          "unmet_area_ha": 237305.54678470283,
+          "cells_gt_1ha": 651
+        },
+        "Ganges": {
+          "unmet_area_ha": 629082.9678247732,
+          "cells_gt_1ha": 1165
+        },
+        "North China Plain": {
+          "unmet_area_ha": 1599389.616775147,
+          "cells_gt_1ha": 1486
+        },
+        "Nile": {
+          "unmet_area_ha": 1572975.0493189322,
+          "cells_gt_1ha": 4976
+        },
+        "Mississippi": {
+          "unmet_area_ha": 345021.1312239023,
+          "cells_gt_1ha": 438
+        },
+        "Murray-Darling": {
+          "unmet_area_ha": 1.1500000206966303,
+          "cells_gt_1ha": 1
+        },
+        "South America agriculture": {
+          "unmet_area_ha": 153728.11173862292,
+          "cells_gt_1ha": 1523
+        },
+        "Southeast Asia": {
+          "unmet_area_ha": 3707197.324970448,
+          "cells_gt_1ha": 9039
+        },
+        "Sub-Saharan Africa": {
+          "unmet_area_ha": 2285590.7053434094,
+          "cells_gt_1ha": 7822
+        }
+      },
+      "top_5degree_hotspots": [
+        {
+          "west": 120,
+          "east": 125,
+          "south": 30,
+          "north": 35,
+          "unmet_area_ha": 541287.3450409933
+        },
+        {
+          "west": 20,
+          "east": 25,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 458349.3282130434
+        },
+        {
+          "west": 110,
+          "east": 115,
+          "south": -5,
+          "north": 0,
+          "unmet_area_ha": 384334.18842055945
+        },
+        {
+          "west": 25,
+          "east": 30,
+          "south": -5,
+          "north": 0,
+          "unmet_area_ha": 364252.2924168532
+        },
+        {
+          "west": 110,
+          "east": 115,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 361829.2827964699
+        },
+        {
+          "west": 25,
+          "east": 30,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 361773.33086876397
+        },
+        {
+          "west": 10,
+          "east": 15,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 322396.93609128636
+        },
+        {
+          "west": 115,
+          "east": 120,
+          "south": 0,
+          "north": 5,
+          "unmet_area_ha": 302336.638728463
+        },
+        {
+          "west": 115,
+          "east": 120,
+          "south": 35,
+          "north": 40,
+          "unmet_area_ha": 292370.4990624072
+        },
+        {
+          "west": 20,
+          "east": 25,
+          "south": -5,
+          "north": 0,
+          "unmet_area_ha": 291302.3398458662
+        }
+      ]
+    }
+  ]
+}

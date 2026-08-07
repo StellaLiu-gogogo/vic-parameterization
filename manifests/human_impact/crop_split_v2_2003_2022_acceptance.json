@@ -1,0 +1,246 @@
+{
+  "status": "passed_audit_split_with_unallocated_crop_pending_fallback_decision",
+  "paddy_policy": "min(raw monthly paddy, official MMCAG max_ir)",
+  "records": [
+    {
+      "year": 2003,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2003_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1285.0573647227932,
+        "irrigated_non_paddy": 197.38138865541913,
+        "irrigated_paddy": 75.61544616607902,
+        "unallocated": 15.405244449615905
+      },
+      "unallocated_cells": 12050,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2004,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2004_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1291.010988174705,
+        "irrigated_non_paddy": 200.50845046244137,
+        "irrigated_paddy": 76.02726316077056,
+        "unallocated": 14.042085540347488
+      },
+      "unallocated_cells": 11022,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2005,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2005_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1293.7048800307514,
+        "irrigated_non_paddy": 202.3809842650165,
+        "irrigated_paddy": 76.29624957318772,
+        "unallocated": 14.640674255717473
+      },
+      "unallocated_cells": 11306,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2006,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2006_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1292.4474279153285,
+        "irrigated_non_paddy": 205.64494651485117,
+        "irrigated_paddy": 76.79381791117828,
+        "unallocated": 13.843008619853812
+      },
+      "unallocated_cells": 10867,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2007,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2007_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1298.1213738999202,
+        "irrigated_non_paddy": 207.97735081293195,
+        "irrigated_paddy": 77.04291308708207,
+        "unallocated": 13.654637727444388
+      },
+      "unallocated_cells": 10989,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2008,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2008_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1306.1674287136095,
+        "irrigated_non_paddy": 208.93921921563512,
+        "irrigated_paddy": 76.93030669101877,
+        "unallocated": 13.716298302953312
+      },
+      "unallocated_cells": 11173,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2009,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2009_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1312.8404427470234,
+        "irrigated_non_paddy": 208.89153422192175,
+        "irrigated_paddy": 76.4250031309658,
+        "unallocated": 13.44567749198328
+      },
+      "unallocated_cells": 10835,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2010,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2010_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1329.9494202753178,
+        "irrigated_non_paddy": 203.050456403556,
+        "irrigated_paddy": 72.0012287079414,
+        "unallocated": 19.998645301740815
+      },
+      "unallocated_cells": 13235,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2011,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2011_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1311.1263245349446,
+        "irrigated_non_paddy": 213.37921825216085,
+        "irrigated_paddy": 76.96403425592305,
+        "unallocated": 13.822657237795747
+      },
+      "unallocated_cells": 11783,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2012,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2012_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1301.9459038796751,
+        "irrigated_non_paddy": 216.03414838524742,
+        "irrigated_paddy": 77.64830831812073,
+        "unallocated": 13.434628917420746
+      },
+      "unallocated_cells": 11188,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2013,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2013_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1303.06132735602,
+        "irrigated_non_paddy": 219.56137290670682,
+        "irrigated_paddy": 77.81060371234253,
+        "unallocated": 13.196627991963313
+      },
+      "unallocated_cells": 10857,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2014,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2014_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1308.1184577095023,
+        "irrigated_non_paddy": 221.6377872978114,
+        "irrigated_paddy": 78.02142434082002,
+        "unallocated": 13.06268008540359
+      },
+      "unallocated_cells": 10951,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2015,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2015_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1311.7180791803232,
+        "irrigated_non_paddy": 223.77117698143414,
+        "irrigated_paddy": 77.76533935378207,
+        "unallocated": 13.717965572030886
+      },
+      "unallocated_cells": 11524,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2016,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2016_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1329.1974405342578,
+        "irrigated_non_paddy": 225.40179790780087,
+        "irrigated_paddy": 78.51966044666007,
+        "unallocated": 8.447641816019472
+      },
+      "unallocated_cells": 6238,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2017,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2017_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1334.083124035387,
+        "irrigated_non_paddy": 225.82785247254705,
+        "irrigated_paddy": 79.37189925452125,
+        "unallocated": 8.378862668020835
+      },
+      "unallocated_cells": 5941,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2018,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2018_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1337.8217613142863,
+        "irrigated_non_paddy": 225.40546520400926,
+        "irrigated_paddy": 79.87029106689309,
+        "unallocated": 8.327842415331432
+      },
+      "unallocated_cells": 5960,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2019,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2019_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1349.1123064091519,
+        "irrigated_non_paddy": 227.22957330781279,
+        "irrigated_paddy": 80.9634108688497,
+        "unallocated": 8.365601676259132
+      },
+      "unallocated_cells": 5941,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2020,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2020_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1353.4653600428314,
+        "irrigated_non_paddy": 226.53733692110902,
+        "irrigated_paddy": 81.44030720458673,
+        "unallocated": 9.658425029199858
+      },
+      "unallocated_cells": 6870,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2021,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2021_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1350.156702237477,
+        "irrigated_non_paddy": 225.89944258223818,
+        "irrigated_paddy": 81.53124170431599,
+        "unallocated": 9.767838621483667
+      },
+      "unallocated_cells": 6826,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2022,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_split_v2/annual/MIRCA-OS_v2_candidate_L_crop_split_2022_5min_domain_nogl.nc",
+      "areas_mha": {
+        "rainfed": 1360.242033984838,
+        "irrigated_non_paddy": 226.24260379473083,
+        "irrigated_paddy": 81.66519212957206,
+        "unallocated": 10.03955130430069
+      },
+      "unallocated_cells": 7102,
+      "maximum_crop_split_closure_error": 1.7881393432617188e-07
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "year": 2006,
+  "temporal_rule": "linear_2005_2010_weight_0.2",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/cropland_reconciliation/annual_candidate_L/MODIS_MIRCA_candidate_L_2006_VIC14_domain_nogl.nc",
+  "sha256": "c825d19f351879788577897becb1585b87688ad9d68857fb37119052a5c85a20",
+  "requested_increment_area_ha": 418453651.1017246,
+  "realized_increment_area_ha": 410358410.11194813,
+  "low_vegetation_donor_area_ha": 406554705.81245905,
+  "barren_donor_area_ha": 3803704.3023107657,
+  "unmet_increment_area_ha": 8095240.994081196,
+  "unmet_cells_gt_1e-7": 32248,
+  "maximum_raw_fraction_conservation_error": 2.384185791015625e-07,
+  "maximum_protected_class_change": 0.0,
+  "maximum_cv_closure_error": 1.1920928955078125e-07
+}

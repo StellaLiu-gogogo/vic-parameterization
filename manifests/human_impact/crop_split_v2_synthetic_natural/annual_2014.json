@@ -1,0 +1,10 @@
+{
+  "year": 2014,
+  "removed_crop_mha": 13.062680085403588,
+  "local_cells": 10913,
+  "nearest_cells": 38,
+  "maximum_nearest_distance_gridcells": 2.0,
+  "maximum_cv_closure_error": 1.1920928955078125e-07,
+  "maximum_urban_change": 0.0,
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2_synthetic_natural/MIRCA-OS_v2_candidate_L_synthetic_natural_2014_5min_domain_nogl.nc"
+}

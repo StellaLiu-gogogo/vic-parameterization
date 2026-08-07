@@ -1,0 +1,11 @@
+{
+  "year": 2004,
+  "areas_mha": {
+    "rainfed": 1305.0530737150532,
+    "irrigated_non_paddy": 200.50845046244137,
+    "irrigated_paddy": 76.02726316077056
+  },
+  "rainfed_fallback_mha": 14.042085540347488,
+  "fallback_cells": 11022,
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/crop_split_v2/MIRCA-OS_v2_candidate_L_crop_split_2004_5min_domain_nogl.nc"
+}
