@@ -26,6 +26,10 @@ def main() -> None:
     parser.add_argument("--smoke-root", type=Path, required=True)
     parser.add_argument("--output-json", type=Path, required=True)
     parser.add_argument(
+        "--time-steps", type=int,
+        help="Compare only the first N timesteps from every candidate.",
+    )
+    parser.add_argument(
         "--candidate",
         action="append",
         help="Optional LABEL=RESULT_DIRECTORY; first candidate is the comparison reference.",
@@ -55,7 +59,12 @@ def main() -> None:
         with xr.open_dataset(path, decode_times=False) as ds:
             if "OUT_DISCHARGE" not in ds:
                 raise KeyError(f"OUT_DISCHARGE missing from {path}")
-            values = np.asarray(ds["OUT_DISCHARGE"].values, dtype=np.float64)
+            variable = ds["OUT_DISCHARGE"]
+            if args.time_steps is not None:
+                if args.time_steps < 1 or variable.sizes["time"] < args.time_steps:
+                    raise ValueError(f"invalid --time-steps for {path}")
+                variable = variable.isel(time=slice(0, args.time_steps))
+            values = np.asarray(variable.values, dtype=np.float64)
             finite = np.isfinite(values)
             if not finite.any():
                 raise ValueError(f"no finite discharge in {path}")
@@ -88,6 +97,7 @@ def main() -> None:
     report = {
         "files": files,
         "reference_candidate": reference,
+        "compared_time_steps": args.time_steps,
         "value_qa": value_qa,
         "comparisons_to_baseline": comparisons,
         "interpretation": (

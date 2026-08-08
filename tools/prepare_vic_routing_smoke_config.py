@@ -42,6 +42,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--label", required=True)
     parser.add_argument("--end-day", type=int, default=3)
     parser.add_argument("--routing-force", choices=("TRUE", "FALSE"), default="TRUE")
+    parser.add_argument("--decomposition", choices=("RANDOM", "BASIN", "FILE"))
+    parser.add_argument("--decomposition-parameters", type=Path)
     parser.add_argument("--extra-output-variable", action="append", default=[])
     parser.add_argument(
         "--allowed-output-root",
@@ -58,6 +60,11 @@ def main() -> None:
         raise FileExistsError(f"refusing to overwrite {args.output_config}")
     if not args.template.is_file() or not args.routing.is_file():
         raise FileNotFoundError("template and routing candidate must exist")
+    if args.decomposition == "FILE":
+        if args.decomposition_parameters is None or not args.decomposition_parameters.is_file():
+            raise FileNotFoundError("FILE decomposition requires an existing parameter file")
+    elif args.decomposition_parameters is not None:
+        raise ValueError("decomposition parameters are only valid with FILE decomposition")
     run_directory = args.run_directory.resolve()
     allowed_output_root = args.allowed_output_root.resolve()
     if not run_directory.is_relative_to(allowed_output_root):
@@ -90,9 +97,29 @@ def main() -> None:
         "OUTFILE": args.label,
         "ROUTING_FORCE": args.routing_force,
     }
+    if args.decomposition is not None:
+        replacements["DECOMPOSITION"] = args.decomposition
     for key, value in replacements.items():
         replace_setting(lines, key, value)
-    for input_key in ("INIT_STATE", "DOMAIN", "PARAMETERS", "ROUTING_PARAMETERS"):
+    if args.decomposition_parameters is not None:
+        existing = [
+            line for line in lines
+            if line.strip() and not line.lstrip().startswith("#")
+            and line.split(maxsplit=1)[0] == "DECOMPOSITION_PARAMETERS"
+        ]
+        if existing:
+            replace_setting(
+                lines, "DECOMPOSITION_PARAMETERS",
+                str(args.decomposition_parameters.resolve()),
+            )
+        else:
+            lines.append(
+                f"DECOMPOSITION_PARAMETERS {args.decomposition_parameters.resolve()}\n"
+            )
+    input_keys = ["INIT_STATE", "DOMAIN", "PARAMETERS", "ROUTING_PARAMETERS"]
+    if args.decomposition == "FILE":
+        input_keys.append("DECOMPOSITION_PARAMETERS")
+    for input_key in input_keys:
         input_path = Path(setting_value(lines, input_key))
         if not input_path.is_file():
             raise FileNotFoundError(f"{input_key} input is missing: {input_path}")

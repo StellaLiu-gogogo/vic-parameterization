@@ -48,6 +48,22 @@
   into 18 auditable production steps, traces every final NetCDF variable, embeds
   16 evidence figures, and records rejected alternatives and known limitations.
 
+## 2026-08-08
+
+- Publish a routing-aware VIC FILE decomposition for routing version
+  `v1.0.0_20260804`. Preserve all 79,461 terminal-defined scientific basins in
+  the auxiliary `routing_basin` variable, while greedily merging intact basins
+  into 256 non-empty computational groups in the VIC-readable `basin` variable.
+  No routing edge crosses a computational group. Slurm 41947010 generated the
+  file and 8-rank, three-day VIC smoke 41947012 completed initialization,
+  simulation and state output. Its first three days contain zero changed values
+  among 6,565,653 active discharge values relative to BASIN decomposition.
+- Record the current FILE implementation performance limitation: the smoke used
+  3,332.61 seconds for initialization and 4,350.35 seconds total because
+  `get_basins_decomposition()` performs nested linear searches. Use FILE when a
+  fixed reproducible partition is required; BASIN remains preferable for faster
+  initialization until the C lookup is optimized.
+
 - Treat Lake Alexandrina as an external-draining lake and connect the Murray
   system to the coastal outlet near 35.54 S, 138.96 E. The reviewed
   implementation routes all 16 connected 5 arc-minute lake cells through an

@@ -1,5 +1,7 @@
 import pytest
+from pathlib import Path
 
+import tools.prepare_vic_routing_smoke_config as module
 from tools.prepare_vic_routing_smoke_config import replace_setting, setting_value
 
 
@@ -32,3 +34,9 @@ def test_replace_setting_supports_multi_token_value():
     replace_setting(lines, "AGGFREQ", "NDAYS 1")
     assert setting_value(lines, "AGGFREQ") == "NDAYS"
     assert lines == ["AGGFREQ                 NDAYS 1\n"]
+
+
+def test_file_decomposition_options_are_declared():
+    source = Path(module.__file__).read_text(encoding="utf-8")
+    assert 'choices=("RANDOM", "BASIN", "FILE")' in source
+    assert 'DECOMPOSITION_PARAMETERS {args.decomposition_parameters.resolve()}' in source
