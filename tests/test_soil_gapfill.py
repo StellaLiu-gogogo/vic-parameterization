@@ -11,6 +11,7 @@ def test_gapfill_uses_fao_texture_but_continuous_ptf():
         "cosby_b", "expt", "Ksat", "porosity", "phi_s", "theta_fc", "theta_wp",
         "bubble", "quartz", "sand_percent", "silt_percent", "clay_percent",
         "bulk_density", "Wfc_FRACT", "Wpwp_FRACT", "Wcr_FRACT",
+        "resid_moist",
     )
     soilgrids = xr.Dataset(
         {name: (("depth", "lat", "lon"), np.full(shape, np.nan)) for name in variables},
@@ -29,6 +30,7 @@ def test_gapfill_uses_fao_texture_but_continuous_ptf():
     output = fill_soilgrids_from_fao_wise(soilgrids, fao)
     assert np.all(output.soil_parameter_source_flag == 2)
     assert np.all(output.Ksat > 0)
+    assert np.all(output.resid_moist > 0)
     np.testing.assert_allclose(output.Wcr_FRACT, 0.7 * output.theta_fc / output.porosity)
     audit = audit_gapfill(output)
     assert audit["complete_for_active_tile"]
@@ -40,6 +42,7 @@ def test_gapfill_can_use_bounded_nearest_texture():
         "cosby_b", "expt", "Ksat", "porosity", "phi_s", "theta_fc", "theta_wp",
         "bubble", "quartz", "sand_percent", "silt_percent", "clay_percent",
         "bulk_density", "Wfc_FRACT", "Wpwp_FRACT", "Wcr_FRACT",
+        "resid_moist",
     )
     soilgrids = xr.Dataset(
         {name: (("depth", "lat", "lon"), np.full(shape, np.nan)) for name in variables},

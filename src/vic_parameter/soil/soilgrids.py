@@ -125,6 +125,9 @@ def build_cosby_intermediate_tile(
             "not_a_complete_vic_parameter_file": "true",
             "source_dataset": "SoilGrids 2.0 250m",
             "transfer_function": "continuous Cosby 1984 coefficients audited from MPR",
+            "residual_moisture_transfer_function": (
+                "Nauta MPR Cosby/Campbell retention curve evaluated at 1000000 kPa"
+            ),
             "texture_closure_policy": "normalize only where absolute closure error <= 5 percentage points",
         }
     )

@@ -163,10 +163,13 @@ def audit_5min_tile(
         "field_capacity_not_above_wilting_point": int(
             np.count_nonzero(audit_mask & (dataset.theta_fc <= dataset.theta_wp))
         ),
+        "wilting_point_not_above_residual": int(
+            np.count_nonzero(audit_mask & (dataset.theta_wp <= dataset.resid_moist))
+        ),
         "nonpositive_ksat": int(np.count_nonzero(audit_mask & (dataset.Ksat <= 0))),
     }
     summaries = {}
-    for name in ("sand_percent", "silt_percent", "clay_percent", "porosity", "Ksat"):
+    for name in ("sand_percent", "silt_percent", "clay_percent", "porosity", "Ksat", "resid_moist"):
         values = np.asarray(dataset[name])
         finite = values[audit_mask & np.isfinite(values)]
         summaries[name] = {

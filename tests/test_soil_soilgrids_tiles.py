@@ -74,6 +74,7 @@ def test_audit_reports_physical_ordering():
             "porosity": ("depth", [0.45, 0.45, 0.45]),
             "theta_fc": ("depth", [0.3, 0.3, 0.3]),
             "theta_wp": ("depth", [0.1, 0.1, 0.1]),
+            "resid_moist": ("depth", [0.05, 0.05, 0.05]),
             "Ksat": ("depth", [10.0, 10.0, 10.0]),
             "Ksat_valid_fraction": ("depth", [1.0, 1.0, 1.0]),
             "Ksat_geometric": ("depth", [9.0, 9.0, 9.0]),
@@ -94,7 +95,7 @@ def test_audit_rejects_structurally_valid_empty_tile():
             name: (("depth", "lat", "lon"), np.full(shape, np.nan))
             for name in (
                 "sand_percent", "silt_percent", "clay_percent", "porosity",
-                "theta_fc", "theta_wp", "Ksat", "Ksat_valid_fraction",
+                "theta_fc", "theta_wp", "resid_moist", "Ksat", "Ksat_valid_fraction",
                 "Ksat_geometric", "Ksat_harmonic",
             )
         }
@@ -116,6 +117,7 @@ def test_audit_active_mask_excludes_ocean_missing_values():
             "porosity": (("depth", "lat", "lon"), valid * 0.45),
             "theta_fc": (("depth", "lat", "lon"), valid * 0.30),
             "theta_wp": (("depth", "lat", "lon"), valid * 0.10),
+            "resid_moist": (("depth", "lat", "lon"), valid * 0.05),
             "Ksat": (("depth", "lat", "lon"), valid * 10),
             "Ksat_valid_fraction": (("depth", "lat", "lon"), valid),
             "Ksat_geometric": (("depth", "lat", "lon"), valid * 9),

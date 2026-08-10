@@ -14,6 +14,7 @@ FILLABLE_VARIABLES = (
     "cosby_b", "expt", "Ksat", "porosity", "phi_s", "theta_fc", "theta_wp",
     "bubble", "quartz", "sand_percent", "silt_percent", "clay_percent",
     "bulk_density", "Wfc_FRACT", "Wpwp_FRACT", "Wcr_FRACT",
+    "resid_moist",
 )
 
 
@@ -91,7 +92,10 @@ def fill_soilgrids_from_fao_wise(
     active = np.broadcast_to(active_2d, np.asarray(soilgrids["Ksat"]).shape)
     fallback = _continuous_fallback(aligned)
     fallback_distance = np.asarray(aligned["fao_texture_nearest_distance_degrees"])
-    primary_valid = active & np.isfinite(np.asarray(soilgrids["Ksat"]))
+    primary_texture_names = ("sand_percent", "silt_percent", "clay_percent", "bulk_density")
+    primary_valid = active & np.logical_and.reduce(
+        [np.isfinite(np.asarray(soilgrids[name])) for name in primary_texture_names]
+    )
     fallback_valid = active & ~primary_valid & np.isfinite(fallback["Ksat"])
 
     output = soilgrids.copy(deep=True)
@@ -161,13 +165,16 @@ def fill_soilgrids_from_fao_wise(
 
 def audit_gapfill(dataset: xr.Dataset) -> dict[str, object]:
     flags = np.asarray(dataset["soil_parameter_source_flag"])
+    final_semantics = "final_gapfill_policy" in dataset.attrs
     active = np.asarray(dataset["active_mask"], dtype=bool)
     active_3d = np.broadcast_to(active, flags.shape)
     counts = {
         "soilgrids": int(np.count_nonzero(flags == 1)),
         "fao_wise_texture_direct": int(np.count_nonzero(flags == 2)),
         "fao_wise_texture_nearest": int(np.count_nonzero(flags == 3)),
-        "unresolved_active": int(np.count_nonzero(flags == 4)),
+        "historical_nijssen_same_parent": int(np.count_nonzero(flags == 4)) if final_semantics else 0,
+        "climate_band_island_coastal_default": int(np.count_nonzero(flags == 5)),
+        "unresolved_active": 0 if final_semantics else int(np.count_nonzero(flags == 4)),
         "inactive": int(np.count_nonzero(flags == 0)),
     }
     valid = np.isfinite(np.asarray(dataset["Ksat"]))
@@ -176,7 +183,7 @@ def audit_gapfill(dataset: xr.Dataset) -> dict[str, object]:
         "active_value_count": int(np.count_nonzero(active_3d)),
         "source_counts": counts,
         "active_missing_after_gapfill": int(np.count_nonzero(active_3d & ~valid)),
-        "complete_for_active_tile": counts["unresolved_active"] == 0,
+        "complete_for_active_tile": int(np.count_nonzero(active_3d & ~valid)) == 0,
         "third_layer_fallback_count": int(np.count_nonzero((flags[2] == 2) | (flags[2] == 3))),
         "maximum_gapfill_distance_degrees": (
             float(np.nanmax(dataset["gapfill_distance_degrees"]))

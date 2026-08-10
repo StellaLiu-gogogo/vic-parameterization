@@ -43,4 +43,10 @@ def test_build_soilgrids_tile_produces_three_layer_intermediate():
     assert np.all(output["Ksat"] > 0)
     assert np.all(output["porosity"] > output["theta_fc"])
     assert np.all(output["theta_fc"] > output["theta_wp"])
+    assert np.all(output["resid_moist"] > 0)
+    assert np.all(output["theta_wp"] > output["resid_moist"])
+    expected = output.porosity * (1_000_000.0 / output.phi_s) ** (
+        -1.0 / output.cosby_b
+    )
+    np.testing.assert_allclose(output.resid_moist, expected)
     np.testing.assert_allclose(output["bulk_density"], 1300.0)

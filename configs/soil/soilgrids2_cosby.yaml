@@ -20,6 +20,16 @@ soil_depth_policy:
     - pelletier_2016
     - shangguan_2017
   physical_depth_role: qa_and_sensitivity_only_not_primary_depth_assignment
+hydraulic_gapfill_policy:
+  hierarchy:
+    - soilgrids2_continuous_cosby
+    - fao_wise_same_cell_continuous_cosby
+    - fao_wise_within_0p25_degree_continuous_cosby
+    - historical_nijssen_same_parent
+    - climate_band_island_coastal_default
+  final_default_observation_based_at_target_cell: false
+  final_default_groups: [tropical, temperate, high_latitude]
+  nauta_mpr_fallback_allowed: false
 soilgrids_depth_bounds_m: [0.0, 0.05, 0.15, 0.30, 0.60, 1.00, 2.00]
 required_predictors:
   - sand

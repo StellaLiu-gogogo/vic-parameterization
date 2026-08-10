@@ -73,6 +73,142 @@ Sahara 和 Himalaya 的偏差在前两层同时存在，不是第三层映射造
 后续303个全球10° tile QA已完成。主产品冻结使用面积加权算术平均；
 几何和调和聚合保留为敏感性诊断，详见`docs/SoilGrids2_Ksat聚合决策.md`。
 
+## 全球最终缺口与默认值决策
+
+SoilGrids2原值、FAO/WISE同格continuous Cosby、FAO/WISE 0.25°内有限近邻以及
+历史Nijssen同0.5°父格点之后，仍有28,126个layer-cell（9,454个唯一5′格点）
+无法解决。其中73.1%位于少于10,000个5′格点的孤立陆块；纳97.5%位于岛屿、
+海岸、湖岸或mask边缘。不采用Nauta/MPR紧急补值，也不扩大数度到数十度的近邻外推。
+
+冻结的第五层fallback为`climate_band_island_coastal_default`：
+
+- tropical：`abs(latitude) < 23.5`；
+- temperate：`23.5 <= abs(latitude) < 60`；
+- high latitude：`abs(latitude) >= 60`；
+- 每个纬度带、每层、每个主要hydraulic/texture变量，使用同一SoilGrids2+continuous
+  Cosby候选中有效海岛/海岸参考格点的稳健中位数；
+- 参考格点定义为少于10,000格的孤立陆块，或距inactive mask不超过3个5′格点；
+- 目标格点属性必须写为`observation_based_at_target_cell=false`；
+- `soil_parameter_source_flag=5`，`flag_meaning=climate_band_island_coastal_default`。
+
+默认值必须保存独立JSON manifest，记录参考格点数、变量、层、分组边界、中位数、
+输入路径和代码版本。不得将这些默认值描述为目标格点观测。
+
+### 全球执行结果（2026-08-07）
+
+最终fallback阵列`41933140`完成303/303个tile，303/303个机器可读QA均生成：
+
+- 全球active mask共有2,188,551个格点；三层未解析值为0；
+- 同0.5°父格点Nijssen回退共31,855个layer-cell，涉及10,680个唯一格点；
+- 气候带海岛/海岸默认共28,126个layer-cell，涉及9,454个唯一格点；
+- 默认值的逐层数量为9,218、9,454、9,454，与此前未解析缺口严格闭合；
+- 未引入Nauta/MPR值。
+
+机器可读汇总为`figures/soil/final_fallback_candidate_v1/soil_final_fallback_global_summary.json`。
+验收图包括全球来源、fallback重点区和纬向分布。该候选已满足进入depth/baseflow组装的
+参数完整性前置条件，但仍不是最终发布版VIC soil NetCDF。
+
+### 已知限制：fallback与active水体格点重叠
+
+使用独立的2003年MCD12Q1 `LC_Type2`原始class 0水体比例交叉检查后确认，最终
+fallback主要发生在当前VIC domain保留、但SoilGrids2陆地mask排除的水体主导格点：
+
+- `historical_nijssen_same_parent`涉及10,680个唯一格点，其中4,662个水体比例不低于
+  0.5，3,755个不低于0.9；水体比例中位数为0.128；
+- `climate_band_island_coastal_default`涉及9,454个唯一格点，其中7,906个水体比例
+  不低于0.5，5,504个不低于0.9；水体比例中位数为0.945；
+- 两类合计20,134个格点，其中12,568个水体比例不低于0.5。
+
+因此，尤其是`climate_band_island_coastal_default`，其数值主要是为了满足当前VIC
+image-driver active mask内参数完整性和初始化要求，不能解释为目标格点的观测土壤。
+MCD12Q1不能识别所有次像元狭窄河道，也不能区分湖泊与海洋，因此上述统计是水体重叠
+诊断而非完整河湖分类。当前阶段不据此修改domain、fallback规则或候选产品；该问题作为
+已知mask语义限制保留，在最终schema中继续通过source flag和
+`observation_based_at_target_cell=false`显式标记。
+
+对应机器可读证据和地图为：
+
+- `figures/soil/final_fallback_candidate_v1/soil_fallback_modis_water_overlap.json`；
+- `figures/soil/final_fallback_candidate_v1/soil_fallback_modis_water_overlap.png`。
+
+## Depth/baseflow v4全球验收（2026-08-07）
+
+`soilgrids_depth_baseflow_candidate_v4_final_fallback`的Slurm阵列`41934689`已完成
+303/303个tile；303个NetCDF和303个tile QA齐全，所有tile QA均为`ok=true`。
+独立全球重算得到：
+
+- canonical active mask内2,188,551个格点的三层`soil_depth`及`Ds/Dsmax/Ws/c`
+  均无缺测；
+- 第1层固定为0.3 m；第2层范围0.5--4.0 m，中位数1.7 m；
+- 第3层范围0.1818--0.2710 m，中位数0.2304 m；
+- 总模型有效深度范围0.9818--4.5662 m，中位数2.2359 m；
+- 第3层`depth * porosity * 1000 = 100 mm`的全局最大绝对闭合误差为
+  `7.63e-6 mm`（float32独立重算口径）；
+- canonical active内没有未赋值格点；`Ds/Dsmax/Ws/c`均为历史NIJSSEN2001兼容字段，
+  在`GWM=TRUE`时不参与运行时baseflow计算。
+
+发现一个格式/mask问题：v4候选自带`active_mask`本身与canonical no-Greenland domain
+一致，但`soil_depth_source_class`及相关depth/baseflow数据变量在4,492个inactive格点
+仍有赋值，主要位于Greenland边缘；canonical active内没有漏格点。这些mask外数值不影响上述
+canonical统计，但v4 tile不能未经处理直接作为最终文件发布。最终image-driver schema组装
+必须重新应用canonical domain mask，并对所有soil/depth/baseflow变量将mask外值统一写为
+约定fill value，同时QA强制要求candidate active mask与canonical mask完全一致。
+
+因此v4验收结论为：**canonical active内科学与结构QA通过；需做确定性的canonical mask
+修复后方可进入最终产品**。不修改或覆盖v4候选，修复应写入新的组装产品目录。
+
+机器可读QA及地图位于
+`figures/soil/depth_baseflow_candidate_v4_final_fallback/`。
+
+## residual moisture 修正（v8）
+
+VIC 初始化试验证明，从无关模板继承 `resid_moist` 在科学和参数语义上均不成立。
+也不能为了通过初始化而把它设为零，因为 residual moisture 是 VIC 土壤水迁移中的
+含水量下界。
+
+批准的 v8 路线采用 Dropper `DeriveSoilProperties.R` 中归档的 Saxton 持水曲线，
+在 1,000,000 kPa 处求 residual。SoilGrids 和 FAO/WISE 格点均先由纹理计算这一
+非线性公式，再进行空间聚合；同一 0.5 度父格点的历史回填直接保留 Nijssen
+`residual[1:3]`。纬度带岛屿/沿海默认值另行取中位数，并明确标记为目标格点非
+观测值。若体积 wilting moisture 低于 residual，仅把 `Wpwp_FRACT` 提升到
+`(resid_moist + 1e-6) / porosity`，修改数量写入 QA 元数据。soil depth 继续采用
+已批准的 Nijssen-compatible 第三层 100 mm 储水量构造，并明确记录为可调参数而
+非观测土层深度。
+
+### v10 Cosby-consistent residual 决定
+
+v8 Saxton residual 保留为方法敏感性对照，不再作为主产品。主路线改用 Nauta MPR
+实际执行的 Cosby/Campbell transfer function：
+`resid_moist = theta_s * (1000000 kPa / phi_s) ** (-1 / cosby_b)`。
+其中 `theta_s`、`phi_s` 和 `cosby_b` 与 field capacity、wilting point 使用完全相同
+的 Cosby 参数化。该公式在 SoilGrids 1/480 度工作网格上先计算，再进行深度映射和
+5 分聚合；FAO/WISE fallback 同样使用该公式。历史 Nijssen 固定 residual 不进入
+主产品。这个决定避免在同一套 hydraulic parameters 中混用 Cosby 与 Saxton 两套
+持水曲线。
+
+## Canonical-masked v5最终验收（2026-08-07）
+
+在不覆盖v4的前提下，阵列`41935248`生成
+`vic_soil_soilgrids2_cosby_5m_canonical_masked_candidate_v5`：
+
+- 303/303个NetCDF完成；
+- 每个tile分别执行canonical-mask QA和effective-depth QA，共606/606个JSON，
+  `ok=false`为0；
+- 输出`active_mask`与canonical no-Greenland domain完全一致；
+- canonical active格点数和候选赋值格点数均为2,188,551；
+- canonical active内关键hydraulic、depth和baseflow变量缺测为0；
+- mask外`soil_depth_source_class`和其他整型来源标志均为0；所有空间浮点变量均为fill；
+- v4中的4,492个inactive赋值已全部清除，mask外来源计数为0；
+- 第三层100 mm储水闭合、depth来源统计和baseflow范围与v4 canonical口径结果一致。
+
+v5 tile及QA的SHA-256清单位于
+`manifests/soil/soilgrids_canonical_masked_candidate_v5/sha256sums.txt`；最终独立全球QA和
+地图位于`figures/soil/canonical_masked_candidate_v5_final_acceptance/`。
+
+当前结论：**v5通过本阶段soil hydraulic + effective depth + baseflow compatibility +
+canonical mask验收**。它仍是soil候选分块产品；“最终”仅指本阶段科学和mask验收，不表示
+已经完成完整image-driver参数文件schema组装或VIC初始化smoke test。
+
 ## Wcr 语义控制
 
 - FAO/WISE historical：`Wcr_FRACT = 0.8 * theta_fc / porosity`。
@@ -85,8 +221,8 @@ Sahara 和 Himalaya 的偏差在前两层同时存在，不是第三层映射造
 1. SoilGrids 250 m raw data 可以用于构建 VIC soil 参数候选，但不能仅依赖它完成当前全球 active mask。
 2. FAO/WISE 与 SoilGrids 路线的差异不是简单分辨率效应；texture 来源和 PTF 类型均改变结果。
 3. SoilGrids 垂向 remap 索引和方向通过六个原始深度序列验证，没有发现纬度翻转或 depth reversal。
-4. 当前 SoilGrids intermediate 不是完整 VIC soil 文件，缺少最终 soil depth、baseflow、Dsmax/Ds/Ds/Ws 语义绑定及 gap-fill。
-5. 现在不具备启动全球正式生产的科学条件，但已具备扩大代表区诊断和开发 gap-fill policy 的工程条件。
+4. 当前 hydraulic候选已完成gap-fill，但仍不是完整VIC soil文件；depth/baseflow和最终image-driver schema尚需组装QA。
+5. 当前已具备执行全球depth/baseflow候选组装的条件；正式发布仍需最终schema、初始化smoke test和地图验收。
 
 ## 全球生产前必须决定
 

@@ -17,6 +17,8 @@ from .baseflow import (
 )
 from .assembly import assemble_image_soil_candidate
 from .effective_depth import attach_nijssen_effective_depth, audit_nijssen_effective_depth
+from .final_fallback import apply_historical_and_band_defaults
+from .canonical_mask import apply_canonical_mask, audit_canonical_mask
 from .fao_wise import audit_prior_tile, build_prior_tile, extract_required_surfaces
 from .inventory import inventory_paths
 from .soilgrids_tiles import audit_5min_tile, build_5min_tile
@@ -267,13 +269,27 @@ def _compare_ptfs(args: argparse.Namespace) -> int:
 
 def _build_gapfill_pilot(args: argparse.Namespace) -> int:
     with xr.open_dataset(args.soilgrids_tile, engine="netcdf4") as soilgrids:
-        with xr.open_dataset(args.fao_wise_tile, engine="netcdf4") as fao_wise:
+        paths = [args.fao_wise_tile, *args.fao_wise_neighbor]
+        opened = [xr.open_dataset(path, engine="netcdf4") for path in paths]
+        try:
+            target_center = float(soilgrids.lon.mean())
+            aligned_longitudes = []
+            for dataset in opened:
+                source_center = float(dataset.lon.mean())
+                shift = 360.0 * round((target_center - source_center) / 360.0)
+                aligned_longitudes.append(dataset.assign_coords(lon=dataset.lon + shift))
+            fao_wise = xr.combine_by_coords(
+                aligned_longitudes, combine_attrs="drop_conflicts"
+            ).load()
             output = fill_soilgrids_from_fao_wise(
                 soilgrids,
                 fao_wise,
                 maximum_nearest_distance_degrees=args.maximum_nearest_distance_degrees,
             )
             write_netcdf_atomic(output, args.output)
+        finally:
+            for dataset in opened:
+                dataset.close()
     return 0
 
 
@@ -283,6 +299,42 @@ def _qa_gapfill_pilot(args: argparse.Namespace) -> int:
     payload["tile"] = str(args.tile.resolve())
     _write_json_no_overwrite(payload, args.output)
     return 0 if payload["complete_for_active_tile"] else 2
+
+
+def _apply_final_fallback(args: argparse.Namespace) -> int:
+    rows = read_rows(args.soil_table, args.compact_header)
+    defaults = json.loads(args.defaults.read_text())
+    with xr.open_dataset(args.tile, engine="netcdf4") as dataset:
+        output = apply_historical_and_band_defaults(dataset.load(), rows, defaults)
+    output.attrs["final_default_manifest"] = str(args.defaults.resolve())
+    write_netcdf_atomic(output, args.output)
+    return 0
+
+
+def _apply_canonical_mask(args: argparse.Namespace) -> int:
+    with xr.open_dataset(args.tile, engine="netcdf4") as tile_source, xr.open_dataset(args.domain, engine="netcdf4") as domain:
+        tile = tile_source.load()
+        mask = domain["mask"].sel(
+            lat=tile.lat, lon=tile.lon, method="nearest", tolerance=1e-6
+        ).load() > 0
+        mask = mask.assign_coords(lat=tile.lat, lon=tile.lon)
+    output = apply_canonical_mask(tile, mask)
+    output.attrs["canonical_domain"] = str(args.domain.resolve())
+    write_netcdf_atomic(output, args.output)
+    return 0
+
+
+def _qa_canonical_mask(args: argparse.Namespace) -> int:
+    with xr.open_dataset(args.tile, engine="netcdf4") as tile, xr.open_dataset(args.domain, engine="netcdf4") as domain:
+        mask = domain["mask"].sel(
+            lat=tile.lat, lon=tile.lon, method="nearest", tolerance=1e-6
+        ).load() > 0
+        mask = mask.assign_coords(lat=tile.lat, lon=tile.lon)
+        payload = audit_canonical_mask(tile, mask)
+    payload["tile"] = str(args.tile.resolve())
+    payload["domain"] = str(args.domain.resolve())
+    _write_json_no_overwrite(payload, args.output)
+    return 0 if payload["ok"] else 2
 
 
 def _rewrite_soilgrids_vrt(args: argparse.Namespace) -> int:
@@ -470,6 +522,7 @@ def parser() -> argparse.ArgumentParser:
     gapfill.add_argument("soilgrids_tile", type=Path)
     gapfill.add_argument("fao_wise_tile", type=Path)
     gapfill.add_argument("output", type=Path)
+    gapfill.add_argument("--fao-wise-neighbor", type=Path, action="append", default=[])
     gapfill.add_argument("--maximum-nearest-distance-degrees", type=float, default=0.0)
     gapfill.set_defaults(func=_build_gapfill_pilot)
 
@@ -479,6 +532,32 @@ def parser() -> argparse.ArgumentParser:
     gapfill_qa.add_argument("tile", type=Path)
     gapfill_qa.add_argument("--output", type=Path, required=True)
     gapfill_qa.set_defaults(func=_qa_gapfill_pilot)
+
+    final_fallback = subparsers.add_parser(
+        "apply-final-fallback", help="resolve remaining gaps without MPR inputs"
+    )
+    final_fallback.add_argument("tile", type=Path)
+    final_fallback.add_argument("soil_table", type=Path)
+    final_fallback.add_argument("compact_header", type=Path)
+    final_fallback.add_argument("defaults", type=Path)
+    final_fallback.add_argument("output", type=Path)
+    final_fallback.set_defaults(func=_apply_final_fallback)
+
+    canonical_mask = subparsers.add_parser(
+        "apply-canonical-mask", help="strictly mask a soil tile to the canonical VIC domain"
+    )
+    canonical_mask.add_argument("tile", type=Path)
+    canonical_mask.add_argument("domain", type=Path)
+    canonical_mask.add_argument("output", type=Path)
+    canonical_mask.set_defaults(func=_apply_canonical_mask)
+
+    canonical_mask_qa = subparsers.add_parser(
+        "qa-canonical-mask", help="audit soil tile identity with the canonical VIC domain mask"
+    )
+    canonical_mask_qa.add_argument("tile", type=Path)
+    canonical_mask_qa.add_argument("domain", type=Path)
+    canonical_mask_qa.add_argument("--output", type=Path, required=True)
+    canonical_mask_qa.set_defaults(func=_qa_canonical_mask)
 
     vrt_rewrite = subparsers.add_parser(
         "rewrite-soilgrids-vrt",

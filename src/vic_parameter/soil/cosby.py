@@ -27,6 +27,7 @@ class CosbyParameters:
     cm_water_to_kpa: float = 0.0980665
     field_capacity_kpa: float = 33.0
     wilting_point_kpa: float = 1600.0
+    residual_pressure_kpa: float = 1_000_000.0
     bubble_intercept: float = 4.3
     bubble_expt: float = 0.32
 
@@ -75,6 +76,7 @@ def continuous_cosby_1984(
     # Campbell/Cosby retention decreases with increasing suction.
     theta_fc = theta_s * (p.field_capacity_kpa / phi_s) ** (-1.0 / b)
     theta_wp = theta_s * (p.wilting_point_kpa / phi_s) ** (-1.0 / b)
+    resid_moist = theta_s * (p.residual_pressure_kpa / phi_s) ** (-1.0 / b)
     expt = 2.0 * b + 3.0
     bubble = p.bubble_intercept + p.bubble_expt * expt
 
@@ -87,6 +89,7 @@ def continuous_cosby_1984(
         "phi_s": phi_s,
         "theta_fc": theta_fc,
         "theta_wp": theta_wp,
+        "resid_moist": resid_moist,
         "bubble": bubble,
         "quartz": sand / 100.0,
     }
