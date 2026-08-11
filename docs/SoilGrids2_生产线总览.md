@@ -62,7 +62,7 @@ SoilGrids2 路线的主输入是 250 m SoilGrids predictor，当前使用的属�
 |---|---|---|---|
 | `soil_depth` | Nijssen effective depth | 3 层模型有效深度 | 不是 bedrock depth |
 | `soil_density` | `bulk_density`, `porosity` | `bulk_density / (1 - porosity)` | 派生量 |
-| `max_moist` | `porosity`, `soil_depth` | `porosity * depth * 1000` | 仅在组装时写入 |
+| `max_moist` | `porosity`, `soil_depth` | `porosity * depth * 1000` | 诊断冗余量；image driver 不读取 |
 | `init_moist` | `Wcr_FRACT`, `porosity`, `soil_depth` | `Wcr_FRACT * porosity * depth * 1000` | 初始含水量 |
 
 ### 3.3 baseflow 参数
@@ -206,6 +206,9 @@ gapfill 仍然输出同一套 VIC 参数，而不是另起一套 schema。
 3. `Ds/Dsmax/Ws/c` 的物理意义依赖 VIC `BASEFLOW` 选项，文件变量名本身不够。
 4. `Ksat` 在 5′ 聚合阶段保留了多种诊断口径，但主值仍是算术平均。
 5. gapfill/default 值是为了完成 VIC 参数完整性，不应误读为目标格点观测。
+6. 当前 image driver 不从 NetCDF 读取 `max_moist`。它在初始化时由
+   `depth * (1 - bulk_density / soil_density) * 1000` 计算；文件中的同名变量仅用于
+   QA，不控制模拟。
 
 ## 7. 当前可直接用于验收的阅读顺序
 
@@ -230,7 +233,27 @@ gapfill 仍然输出同一套 VIC 参数，而不是另起一套 schema。
 - VIC baseflow 语义映射
 - image driver 完整组装
 
-如果后面要做全球生产，真正需要再确认的不是“有没有参数”，而是：
+## 9. 正式验收结论（2026-08-11）
+
+SoilGrids2-Cosby-residual v10 已通过全局 schema、mask、缺测、物理约束、checksum、
+Cartopy 空间图和 VIC image-driver 一日 cold-start smoke test，批准作为本工程已验收
+soil 生产线。该结论是参数完整性、物理结构和可初始化性验收，不等同于流量或水量平衡
+性能优于其他路线。
+
+验收对照文件
+`/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc`
+是 2025 年 4 月组装的 Nauta VIC-MPR 5′ prior，不是 Dropper 0.5° 参数的直接
+重采样。其 `max_moist` 标注和存储为 `m3/m3`，与 VIC 内部的 mm 储水量不同，因此
+旧图包中该变量的直接差异面板不作为验收证据。后续绘图代码改为从对照文件的
+`depth`、`bulk_density` 和 `soil_density` 重建可比的 runtime `max_moist`。
+
+当前源码证据为
+`/lustre/nobackup/WUR/ESG/liu297/vic_coupled/VIC` 的 `modflow_coupled` 分支、commit
+`c0350feb08831cc68c0a4c3a38ae806ebd95f4bf`：`vic_init.c` 不读取 NetCDF
+`max_moist`，而在初始化中计算 porosity 和每层最大储水量。故候选文件保留
+`max_moist` 只作为可复算的诊断变量。
+
+产品若重新生成或科学配置发生变化，必须重新检查：
 
 - canonical mask 是否完全一致
 - `BASEFLOW` 语义是否与文件变量一致
