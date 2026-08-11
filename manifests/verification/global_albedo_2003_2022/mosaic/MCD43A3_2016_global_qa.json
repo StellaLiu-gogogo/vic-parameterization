@@ -1,0 +1,56 @@
+{
+  "coverage": {
+    "strict": {
+      "cells_with_all_12_months": 843553,
+      "cells_with_any_month": 2637041,
+      "cells_with_overlapping_tile_contributions": 31049,
+      "maximum_tile_contributions": 2
+    },
+    "usable": {
+      "cells_with_all_12_months": 1793896,
+      "cells_with_any_month": 2737639,
+      "cells_with_overlapping_tile_contributions": 32905,
+      "maximum_tile_contributions": 2
+    }
+  },
+  "diagnostic_output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_albedo_2003_2022/qa/MCD43A3_2016_global_qa.nc",
+  "input": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_albedo_2003_2022/mosaic/MCD43A3_2016_global_monthly.nc",
+  "month_supported_cells": {
+    "strict": [
+      1403082,
+      1725871,
+      2140142,
+      2358184,
+      2396369,
+      2366858,
+      2307981,
+      2322090,
+      2251821,
+      1924005,
+      1492766,
+      1255117
+    ],
+    "usable": [
+      2080099,
+      2462138,
+      2706851,
+      2725344,
+      2730540,
+      2722963,
+      2705969,
+      2713514,
+      2721436,
+      2613882,
+      2209585,
+      1861413
+    ]
+  },
+  "product": "MCD43A3",
+  "schema_version": 1,
+  "usable_gain": {
+    "cells": 1740709,
+    "maximum_additional_months": 12,
+    "negative_cells": 0
+  },
+  "year": 2016
+}

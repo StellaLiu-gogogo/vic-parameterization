@@ -1,0 +1,26 @@
+{
+  "status": "candidate_direct_observations_no_gapfill",
+  "years": "2003-2022",
+  "class_mapping": "Dropper VIC-14; raw 12+14 merged by weighted_subcell_days",
+  "activity_rule": "annual thresholded dynamic Cv > 0",
+  "stats": {
+    "strict": {
+      "direct": 1080603106,
+      "active": 1466839740
+    },
+    "usable": {
+      "direct": 1377794692,
+      "active": 1466839740
+    }
+  },
+  "outputs": {
+    "dynamic": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/albedo_candidates/albedo_wsa_VIC14_dynamic_direct_2003_2022_domain_nogl_cv_gt_0p001.nc",
+      "sha256": "97c6b817c6403095ddb270afb112c58ec1e2e5fda3be65584b3e4fe527ddaaad"
+    },
+    "static": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/albedo_candidates/albedo_wsa_VIC14_static_support_weighted_direct_2003_2022_domain_nogl_cv_gt_0p001.nc",
+      "sha256": "b5041c68f56da2bf2f1b4a339f1d95b7917bb595e570e11deab0293c1a689378"
+    }
+  }
+}

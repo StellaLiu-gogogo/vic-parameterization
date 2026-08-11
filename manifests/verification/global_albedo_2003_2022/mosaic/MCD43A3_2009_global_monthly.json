@@ -1,0 +1,39 @@
+{
+  "grid": {
+    "lat_cells": 1680,
+    "lat_edges": [
+      -56.0,
+      84.0
+    ],
+    "lon_cells": 4320,
+    "lon_edges": [
+      -180.0,
+      180.0
+    ],
+    "resolution_degrees": 0.08333333333333333
+  },
+  "mosaic_weighting": "sum(mean * weighted_subcell_days) / sum(weighted_subcell_days)",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_albedo_2003_2022/mosaic/MCD43A3_2009_global_monthly.nc",
+  "product": "MCD43A3",
+  "schema_version": 1,
+  "stats": {
+    "strict": {
+      "maximum": 0.8740000128746033,
+      "maximum_tile_contributions": 2,
+      "minimum": 0.0,
+      "overlap_class_cells": 436005,
+      "supported_class_cells": 58981932
+    },
+    "usable": {
+      "maximum": 0.9930000305175781,
+      "maximum_tile_contributions": 2,
+      "minimum": 0.0,
+      "overlap_class_cells": 610672,
+      "supported_class_cells": 77590065
+    }
+  },
+  "tile_count": 288,
+  "tiles_file": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/production/global_2003/tiles.txt",
+  "variable": "albedo_wsa",
+  "year": 2009
+}
