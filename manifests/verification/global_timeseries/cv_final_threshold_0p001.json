@@ -1,0 +1,133 @@
+{
+  "status": "final_cv_candidate",
+  "threshold": 0.001,
+  "comparison": "strictly greater than",
+  "annual_normalization": true,
+  "static_normalization": true,
+  "years": [
+    {
+      "year_index": 0,
+      "active_cells": 5348710,
+      "removed_positive_class_fractions": 37104,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year_index": 1,
+      "active_cells": 5348719,
+      "removed_positive_class_fractions": 36596,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 2,
+      "active_cells": 5348722,
+      "removed_positive_class_fractions": 36559,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year_index": 3,
+      "active_cells": 5348721,
+      "removed_positive_class_fractions": 36645,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year_index": 4,
+      "active_cells": 5348719,
+      "removed_positive_class_fractions": 37079,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 5,
+      "active_cells": 5348719,
+      "removed_positive_class_fractions": 36746,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 6,
+      "active_cells": 5348716,
+      "removed_positive_class_fractions": 36457,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 7,
+      "active_cells": 5348726,
+      "removed_positive_class_fractions": 36565,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 8,
+      "active_cells": 5348723,
+      "removed_positive_class_fractions": 36400,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year_index": 9,
+      "active_cells": 5348727,
+      "removed_positive_class_fractions": 36393,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 10,
+      "active_cells": 5348727,
+      "removed_positive_class_fractions": 36491,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 11,
+      "active_cells": 5348730,
+      "removed_positive_class_fractions": 36626,
+      "maximum_closure_error": 2.384185791015625e-07
+    },
+    {
+      "year_index": 12,
+      "active_cells": 5348730,
+      "removed_positive_class_fractions": 36787,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 13,
+      "active_cells": 5348725,
+      "removed_positive_class_fractions": 36807,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year_index": 14,
+      "active_cells": 5348719,
+      "removed_positive_class_fractions": 36727,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year_index": 15,
+      "active_cells": 5348724,
+      "removed_positive_class_fractions": 36698,
+      "maximum_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year_index": 16,
+      "active_cells": 5348726,
+      "removed_positive_class_fractions": 36681,
+      "maximum_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year_index": 17,
+      "active_cells": 5348728,
+      "removed_positive_class_fractions": 36642,
+      "maximum_closure_error": 2.384185791015625e-07
+    },
+    {
+      "year_index": 18,
+      "active_cells": 5348723,
+      "removed_positive_class_fractions": 36053,
+      "maximum_closure_error": 2.384185791015625e-07
+    },
+    {
+      "year_index": 19,
+      "active_cells": 5348715,
+      "removed_positive_class_fractions": 35358,
+      "maximum_closure_error": 1.1920928955078125e-07
+    }
+  ],
+  "static_active_cells": 5348735,
+  "static_maximum_closure_error": 1.7881393432617188e-07,
+  "dynamic_output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/cv/MCD12Q1_Cv_dynamic_annual_2003_2022_cv_gt_0p001.nc",
+  "static_output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/cv/MCD12Q1_Cv_static_2003_2022_cv_gt_0p001.nc"
+}

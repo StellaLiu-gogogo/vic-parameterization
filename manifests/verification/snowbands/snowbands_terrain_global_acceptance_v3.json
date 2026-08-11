@@ -1,0 +1,306 @@
+{
+  "status": "pass",
+  "candidate": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/snowbands/snowbands_hydrosheds_5min_nogl.nc",
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+  "dem": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/05Elevation/input/hyd_glo_dem_30s.tif",
+  "active_cells": 2188551,
+  "dem_support": {
+    "complete_fine_pixels_per_cell": 100,
+    "partial_active_cells": 115627,
+    "partial_fraction_of_active": 0.052832673307590276,
+    "partial_touching_mask_boundary": 83215,
+    "partial_not_touching_mask_boundary": 32412,
+    "partial_with_10_or_fewer_pixels": 21444,
+    "minimum_valid_pixels": 1,
+    "partial_elevation_range_m": [
+      -32.674698795180724,
+      1320.79797979798
+    ],
+    "partial_elevation_mean_m": 65.18349060716885,
+    "partial_nelev_histogram": {
+      "1": 114058,
+      "2": 1558,
+      "3": 11,
+      "4": 0,
+      "5": 0
+    },
+    "regional_counts": {
+      "Himalaya": {
+        "active_cells": 73440,
+        "partial_cells": 1,
+        "partial_with_10_or_fewer_pixels": 0
+      },
+      "Andes": {
+        "active_cells": 68966,
+        "partial_cells": 815,
+        "partial_with_10_or_fewer_pixels": 169
+      },
+      "Alps": {
+        "active_cells": 9991,
+        "partial_cells": 472,
+        "partial_with_10_or_fewer_pixels": 81
+      },
+      "Netherlands coast": {
+        "active_cells": 2228,
+        "partial_cells": 234,
+        "partial_with_10_or_fewer_pixels": 37
+      },
+      "Ganges delta": {
+        "active_cells": 3010,
+        "partial_cells": 371,
+        "partial_with_10_or_fewer_pixels": 38
+      },
+      "Dead Sea": {
+        "active_cells": 1880,
+        "partial_cells": 72,
+        "partial_with_10_or_fewer_pixels": 13
+      }
+    },
+    "valid_pixel_quantiles": {
+      "p00": 1.0,
+      "p01": 1.0,
+      "p05": 2.0,
+      "p25": 17.0,
+      "p50": 48.0,
+      "p75": 80.0,
+      "p95": 97.0,
+      "p99": 99.0,
+      "p100": 99.0
+    },
+    "unresolved_follow_up": "The partial active cells not touching a land-mask boundary require later classification (for example inland water, DEM void, or mask mismatch). This does not block the present numerical-consistency acceptance because the candidate exactly reproduces the established uncompressed reference."
+  },
+  "references": {
+    "vic_global_5min_params_nogl.nc": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc",
+      "source_grid_shape": [
+        1680,
+        4320
+      ],
+      "lat_subset_indices": [
+        0,
+        1679
+      ],
+      "variables": {
+        "Nelev": {
+          "shared_cells": 2188551,
+          "different_cells_exact": 0,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": 0.0,
+          "rmse": 0.0,
+          "max_absolute_difference": 0.0,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "elev": {
+          "shared_cells": 2188551,
+          "different_cells_exact": 25,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": -1.0145735919566477e-22,
+          "rmse": 4.550434534116769e-19,
+          "max_absolute_difference": 4.440892098500626e-16,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "elevation": {
+          "shared_cells": 2277144,
+          "different_cells_exact": 25,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": -9.751012888294782e-23,
+          "rmse": 4.4610383722193785e-19,
+          "max_absolute_difference": 4.440892098500626e-16,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "AreaFract": {
+          "shared_cells": 10942755,
+          "different_cells_exact": 0,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": 0.0,
+          "rmse": 0.0,
+          "max_absolute_difference": 0.0,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "Pfactor": {
+          "shared_cells": 10942755,
+          "different_cells_exact": 0,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": 0.0,
+          "rmse": 0.0,
+          "max_absolute_difference": 0.0,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "inactive_elevation_slots": {
+          "slots": 8665611,
+          "candidate_policy": "elevation=elev",
+          "reference_zero_slots": 8665611,
+          "note": "inactive slots have AreaFract=Pfactor=0 and are physically ignored; their elevation representation is not a physical discrepancy"
+        }
+      }
+    },
+    "elevation_params_5min_global.nc": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/05Elevation/elevation_params_5min_global.nc",
+      "source_grid_shape": [
+        2160,
+        4320
+      ],
+      "lat_subset_indices": [
+        408,
+        2087
+      ],
+      "variables": {
+        "Nelev": {
+          "shared_cells": 2188551,
+          "different_cells_exact": 0,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": 0.0,
+          "rmse": 0.0,
+          "max_absolute_difference": 0.0,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "elev": {
+          "shared_cells": 2188551,
+          "different_cells_exact": 25,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": -1.0145735919566477e-22,
+          "rmse": 4.550434534116769e-19,
+          "max_absolute_difference": 4.440892098500626e-16,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "elevation": {
+          "shared_cells": 2277144,
+          "different_cells_exact": 25,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": -9.751012888294782e-23,
+          "rmse": 4.4610383722193785e-19,
+          "max_absolute_difference": 4.440892098500626e-16,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "AreaFract": {
+          "shared_cells": 10942755,
+          "different_cells_exact": 0,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": 0.0,
+          "rmse": 0.0,
+          "max_absolute_difference": 0.0,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "Pfactor": {
+          "shared_cells": 10942755,
+          "different_cells_exact": 0,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": 0.0,
+          "rmse": 0.0,
+          "max_absolute_difference": 0.0,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "inactive_elevation_slots": {
+          "slots": 8665611,
+          "candidate_policy": "elevation=elev",
+          "reference_zero_slots": 8665611,
+          "note": "inactive slots have AreaFract=Pfactor=0 and are physically ignored; their elevation representation is not a physical discrepancy"
+        }
+      }
+    },
+    "elevation_params_5min_global_bk_compressed.nc": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/05Elevation/elevation_params_5min_global_bk_compressed.nc",
+      "source_grid_shape": [
+        2160,
+        4320
+      ],
+      "lat_subset_indices": [
+        408,
+        2087
+      ],
+      "variables": {
+        "Nelev": {
+          "shared_cells": 2188551,
+          "different_cells_exact": 0,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": 0.0,
+          "rmse": 0.0,
+          "max_absolute_difference": 0.0,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 0.0
+        },
+        "elev": {
+          "shared_cells": 2188551,
+          "different_cells_exact": 2074950,
+          "different_cells_gt_1e-5": 734220,
+          "mean_difference": -6.6097112566649465e-09,
+          "rmse": 2.6290373663975095e-05,
+          "max_absolute_difference": 0.00023437500021827873,
+          "absolute_difference_p50": 5.493164053405053e-06,
+          "absolute_difference_p95": 4.8828125045474735e-05,
+          "absolute_difference_p99": 0.00011718750010913936
+        },
+        "elevation": {
+          "shared_cells": 2277144,
+          "different_cells_exact": 2127533,
+          "different_cells_gt_1e-5": 786363,
+          "mean_difference": -4.1944189098135615e-08,
+          "rmse": 2.8582183654097184e-05,
+          "max_absolute_difference": 0.00024167455831047846,
+          "absolute_difference_p50": 5.493164053405053e-06,
+          "absolute_difference_p95": 5.371093743633537e-05,
+          "absolute_difference_p99": 0.00011776194833146292
+        },
+        "AreaFract": {
+          "shared_cells": 10942755,
+          "different_cells_exact": 168431,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": -1.800795880267598e-11,
+          "rmse": 1.5691684651030627e-09,
+          "max_absolute_difference": 2.9501288856259578e-08,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 2.682209010451686e-09
+        },
+        "Pfactor": {
+          "shared_cells": 10942755,
+          "different_cells_exact": 168431,
+          "different_cells_gt_1e-5": 0,
+          "mean_difference": -1.800795880267598e-11,
+          "rmse": 1.5691684651030627e-09,
+          "max_absolute_difference": 2.9501288856259578e-08,
+          "absolute_difference_p50": 0.0,
+          "absolute_difference_p95": 0.0,
+          "absolute_difference_p99": 2.682209010451686e-09
+        },
+        "inactive_elevation_slots": {
+          "slots": 8665611,
+          "candidate_policy": "elevation=elev",
+          "reference_zero_slots": 8665611,
+          "note": "inactive slots have AreaFract=Pfactor=0 and are physically ignored; their elevation representation is not a physical discrepancy"
+        }
+      }
+    }
+  },
+  "terrain_interface": {
+    "authoritative_elev_variable": "candidate:elev",
+    "required_identity": "elev == sum(elevation * AreaFract, snow_band)",
+    "bundle_rule": "copy elev from the accepted snow-band candidate; terrain/soil assembly must not independently overwrite it"
+  },
+  "acceptance_decision": {
+    "numerical_consistency": "pass",
+    "partial_coverage_risk": "accepted_with_follow_up",
+    "bundle_readiness": "snow-band/terrain fields may proceed to bundle integration; retain the non-boundary partial-cell classification as an explicit QA follow-up"
+  }
+}

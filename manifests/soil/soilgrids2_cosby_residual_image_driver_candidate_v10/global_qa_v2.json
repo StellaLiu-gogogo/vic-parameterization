@@ -1,0 +1,332 @@
+{
+  "active_cell_count": 2188551,
+  "candidate": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/candidates/soil/vic_soil_soilgrids2_cosby_residual_5m_image_driver_candidate_v10/vic_global_5min_soilgrids2_cosby_residual_image_driver_candidate_v10.nc",
+  "compression": {
+    "Ds": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "Dsmax": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "Ksat": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "Wcr_FRACT": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "Wfc_FRACT": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "Wpwp_FRACT": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "Ws": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "bubble": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "bulk_density": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "c": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "depth": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "expt": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "init_moist": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "max_moist": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "phi_s": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "quartz": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "resid_moist": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    },
+    "soil_density": {
+      "blosc": false,
+      "bzip2": false,
+      "complevel": 5,
+      "fletcher32": false,
+      "shuffle": true,
+      "szip": false,
+      "zlib": true,
+      "zstd": false
+    }
+  },
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+  "expected_count_mismatches": {},
+  "expected_counts": {
+    "isolated_bulk_density_gapfill_count": 0,
+    "phi_s_historical_unused_zero_count": 32572,
+    "vic_critical_moisture_raised_above_wilting_count": 0,
+    "vic_moisture_invalid_default_count": 38,
+    "vic_wilting_raised_above_residual_count": 6999
+  },
+  "isolated_bulk_density_gapfill_count": 0,
+  "maximum_closure_error_mm": {
+    "init_moist": 6.103496707510203e-05,
+    "max_moist": 0.000315699141992809
+  },
+  "missing_schema_variables": [],
+  "non_soil_template_difference_count": 0,
+  "non_soil_template_differences": [],
+  "ok": true,
+  "phi_s_compatibility_flag_2_count": 32572,
+  "phi_s_historical_unused_zero_count": 32572,
+  "schema_version": 1,
+  "template": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc",
+  "variables": {
+    "Ds": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.5,
+      "minimum": 0.00989999994635582
+    },
+    "Dsmax": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.800000011920929,
+      "minimum": 0.0
+    },
+    "Ksat": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 6328.0,
+      "minimum": 56.48417663574219
+    },
+    "Wcr_FRACT": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.8121302723884583,
+      "minimum": 0.17747889459133148
+    },
+    "Wfc_FRACT": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.9087499976158142,
+      "minimum": 0.2287372201681137
+    },
+    "Wpwp_FRACT": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.6637558341026306,
+      "minimum": 0.05787613242864609
+    },
+    "Ws": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 99.5999984741211,
+      "minimum": 10.0
+    },
+    "bubble": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 89.29000091552734,
+      "minimum": 5.760000228881836
+    },
+    "bulk_density": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 1924.3228759765625,
+      "minimum": 100.0
+    },
+    "c": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 2.996000051498413,
+      "minimum": 1.0
+    },
+    "depth": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 4.0,
+      "minimum": 0.18181760609149933
+    },
+    "expt": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 32.38146209716797,
+      "minimum": 7.119999885559082
+    },
+    "init_moist": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 1519.330810546875,
+      "minimum": 17.747888565063477
+    },
+    "max_moist": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 2155.998291015625,
+      "minimum": 99.99999237060547
+    },
+    "phi_s": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 9.644523620605469,
+      "minimum": 0.0
+    },
+    "quartz": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.962257981300354,
+      "minimum": 0.0
+    },
+    "resid_moist": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.20045576989650726,
+      "minimum": 0.002217959612607956
+    },
+    "soil_density": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 3627.892822265625,
+      "minimum": 180.52169799804688
+    }
+  },
+  "vic_critical_moisture_raised_above_wilting_count": 0,
+  "vic_moisture_invalid_default_count": 38,
+  "vic_wilting_raised_above_residual_count": 6999,
+  "violations": {
+    "density_order": 0,
+    "depth_minimum": 0,
+    "init_moist_closure_gt_1e-3_mm": 0,
+    "max_moist_closure_gt_1e-3_mm": 0,
+    "moisture_fraction_order": 0,
+    "phi_s_compatibility_semantics": 0,
+    "run_cell_domain_mismatch": 0,
+    "top_layer_thicker_than_second": 0,
+    "wilting_below_residual": 0
+  }
+}

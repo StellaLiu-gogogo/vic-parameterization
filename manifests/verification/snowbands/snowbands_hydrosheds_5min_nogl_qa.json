@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "input": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/snowbands/snowbands_hydrosheds_5min_nogl.nc",
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+  "vic_tolerance": 1e-05,
+  "active_cells": 2188551,
+  "failures": {
+    "missing_active_cells": 0,
+    "nonfill_inactive_Nelev_cells": 0,
+    "nonfill_inactive_elev_cells": 0,
+    "area_sum_failures": 0,
+    "precipitation_sum_failures": 0,
+    "mean_elevation_failures": 0,
+    "negative_area_cells": 0,
+    "negative_precipitation_cells": 0,
+    "active_band_nonpositive_area": 0,
+    "inactive_band_nonzero_area": 0,
+    "inactive_band_nonzero_precipitation": 0,
+    "inactive_band_nonzero_tfactor_elevation_offset": 0
+  },
+  "Nelev_histogram": {
+    "1": 2105504,
+    "2": 77630,
+    "3": 5289,
+    "4": 127,
+    "5": 1
+  },
+  "active_elevation_range_m": [
+    -413.92,
+    6489.47
+  ],
+  "active_cells_below_sea_level": 8413
+}

@@ -55,12 +55,31 @@ figures/*
 # source audits, schemas, and decision manifests visible to Git.
 manifests/production/global_2004_2022/
 manifests/production/global_albedo_2003_2022/by_tile/
+manifests/production/global_albedo_2003_2022/by_year/
 manifests/verification/global_2003/aggregation/
 manifests/verification/global_2004_2022/
+manifests/verification/continuous_multiyear_h18v03/
+manifests/verification/global_albedo_2003_2022/aggregation/
+manifests/verification/global_albedo_2003_2022/cleanup/
+manifests/verification/global_albedo_2003_2022/cleanup_candidates_v2/
+manifests/verification/global_albedo_2003_2022/downloads/
+manifests/verification/global_albedo_2003_2022/figures/
+manifests/verification/global_albedo_2003_2022/inventory/
+manifests/verification/global_albedo_2003_2022/mosaic_v3_lctype2_labels/
 manifests/verification/global_albedo_2003_2022/raw_hdf_audit/
+manifests/verification/global_timeseries/final_lai_*.json
+manifests/verification/global_timeseries/final_ndvi_*.json
+manifests/verification/global_timeseries/final_fcanopy_*.json
+manifests/verification/snowbands/snowbands_terrain_global_acceptance.json
+manifests/verification/snowbands/snowbands_terrain_global_acceptance_v2.json
 manifests/soil/**/tile_qa/
 manifests/soil/**/tile_qa_active_mask_v2/
 manifests/soil/**/predictor_inventory/
+manifests/soil/amazon_image_soil_candidate_v1_baseflow_qa.json
+manifests/soil/soilgrids_image_driver_smoke_candidate_v2/
+manifests/soil/soilgrids_image_driver_smoke_candidate_v3/
+manifests/soil/soilgrids_image_driver_smoke_candidate_v4/
+manifests/soil/soilgrids2_cosby_residual_image_driver_candidate_v10/global_qa.json
 
 *.tmp.nc
 *.partial

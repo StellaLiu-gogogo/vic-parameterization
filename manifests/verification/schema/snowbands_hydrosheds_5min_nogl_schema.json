@@ -1,0 +1,263 @@
+{
+  "audited_utc": "2026-07-30T13:00:06.844015+00:00",
+  "dimensions": {
+    "lat": {
+      "size": 1680,
+      "unlimited": false
+    },
+    "lon": {
+      "size": 4320,
+      "unlimited": false
+    },
+    "snow_band": {
+      "size": 5,
+      "unlimited": false
+    }
+  },
+  "global_attributes": {
+    "band_definition": "minimum-elevation-anchored, right-closed intervals",
+    "band_width_m": 1000.0,
+    "configured_max_bands": 8,
+    "elev_definition": "arithmetic mean of valid fine-resolution DEM pixels",
+    "inactive_band_policy": "AreaFract=Pfactor=0 and elevation=elev, giving Tfactor=0",
+    "inactive_cell_policy": "_FillValue for all data variables",
+    "note": "Pfactor stores precipitation fractions. VIC converts these to band multipliers by dividing by AreaFract.",
+    "observed_max_bands": 5,
+    "source_dem": "/lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/05Elevation/input/hyd_glo_dem_30s.tif",
+    "source_dem_sha256": "3e122d1d981e3e24edb485e98a5969d13ddd8aecfb5615009b17ea481a0dd581",
+    "source_domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc"
+  },
+  "schema_version": 1,
+  "source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/snowbands/snowbands_hydrosheds_5min_nogl.nc",
+  "source_size_bytes": 85738302,
+  "variables": {
+    "AreaFract": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Fraction of grid-cell area in each snow band",
+        "units": "fraction"
+      },
+      "chunking": [
+        1,
+        60,
+        720
+      ],
+      "dimensions": [
+        "snow_band",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 4,
+        "fletcher32": true,
+        "shuffle": true,
+        "szip": false,
+        "zlib": true,
+        "zstd": false
+      },
+      "shape": [
+        5,
+        1680,
+        4320
+      ]
+    },
+    "Nelev": {
+      "attributes": {
+        "_FillValue": -1,
+        "long_name": "Number of active snow bands",
+        "units": "index"
+      },
+      "chunking": [
+        1680,
+        4320
+      ],
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "int16",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 4,
+        "fletcher32": true,
+        "shuffle": true,
+        "szip": false,
+        "zlib": true,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "Pfactor": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Fraction of cell precipitation assigned to each snow band",
+        "units": "fraction"
+      },
+      "chunking": [
+        1,
+        60,
+        720
+      ],
+      "dimensions": [
+        "snow_band",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 4,
+        "fletcher32": true,
+        "shuffle": true,
+        "szip": false,
+        "zlib": true,
+        "zstd": false
+      },
+      "shape": [
+        5,
+        1680,
+        4320
+      ]
+    },
+    "elev": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Mean grid-cell elevation",
+        "units": "m"
+      },
+      "chunking": [
+        840,
+        2160
+      ],
+      "dimensions": [
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 4,
+        "fletcher32": true,
+        "shuffle": true,
+        "szip": false,
+        "zlib": true,
+        "zstd": false
+      },
+      "shape": [
+        1680,
+        4320
+      ]
+    },
+    "elevation": {
+      "attributes": {
+        "_FillValue": -9999.0,
+        "long_name": "Snow-band elevation",
+        "units": "m"
+      },
+      "chunking": [
+        1,
+        60,
+        720
+      ],
+      "dimensions": [
+        "snow_band",
+        "lat",
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 4,
+        "fletcher32": true,
+        "shuffle": true,
+        "szip": false,
+        "zlib": true,
+        "zstd": false
+      },
+      "shape": [
+        5,
+        1680,
+        4320
+      ]
+    },
+    "lat": {
+      "attributes": {
+        "units": "degrees_north"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lat"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        1680
+      ]
+    },
+    "lon": {
+      "attributes": {
+        "units": "degrees_east"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "lon"
+      ],
+      "dtype": "float64",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        4320
+      ]
+    },
+    "snow_band": {
+      "attributes": {
+        "units": "band"
+      },
+      "chunking": "contiguous",
+      "dimensions": [
+        "snow_band"
+      ],
+      "dtype": "int32",
+      "filters": {
+        "blosc": false,
+        "bzip2": false,
+        "complevel": 0,
+        "fletcher32": false,
+        "shuffle": false,
+        "szip": false,
+        "zlib": false,
+        "zstd": false
+      },
+      "shape": [
+        5
+      ]
+    }
+  }
+}
