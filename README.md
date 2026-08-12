@@ -1,6 +1,6 @@
 # VIC-WUR global 5 arc-minute parameterization
 
-> 状态更新：2026-08-11
+> 状态更新：2026-08-12
 > 当前阶段：natural bundle 的主要空间参数已接近齐备，但最终参数文件尚未组装发布；human-impact crop 路线已有候选产品，其余人类影响模块仍待建设。
 
 本仓库用于以可复现、可审计的 Python 工作流生成 VIC-WUR 全球 5 arc-minute
@@ -37,7 +37,7 @@ natural 与 human-impact 参数。原有 `vic_global` 文件和外部参考目�
 | Domain / mask | 固定输入 | no-Greenland，−56° 至 84°；最终 bundle 继续沿用该 canonical mask。 |
 | Cv / land cover | 已验收 | MCD12Q1 `LC_Type2` → VIC-14；去除水体，`Cv > 0.001` 后逐格归一化。 |
 | LAI / NDVI / fcanopy | 已验收 | static 与 dynamic 两套均完成；采用 strict-first / usable-fallback 和显式 provenance，active 范围 unresolved=0。 |
-| Albedo | 最终候选阶段 | 2003–2022 全球年度 mosaic 与物理 QA 完成；VIC-14 direct 产品已审计。gap-fill 与裸地 `MODIS`/固定 `0.2` 两套候选尚未正式验收。 |
+| Albedo | 已正式验收 | 2003–2022 static/dynamic VIC-14产品已冻结；主方案采用MODIS-observed barren，固定`0.2`保留为Dropper兼容敏感性候选。 |
 | Soil | v10 已验收 | SoilGrids 2.0 + continuous Cosby + audited fallback；全球 VIC image-driver smoke test 通过。尚未证明水文性能优于 MPR。 |
 | Snow bands | 已验收 | HydroSHEDS 30 arcsec DEM；1000 m 间隔、最多 8 bands，全球实际最大 5；保留负高程。 |
 | Routing | v1.0.0 已发布 | 最终 5′ routing 参数、manifest、checksum 和科学评估均已生成。 |
@@ -77,6 +77,19 @@ NDVI 是生成和审计 fcanopy 的上游变量，VIC 不直接读取 NDVI。fca
 - [LAI / NDVI / fcanopy VIC-14 正式验收](docs/LAI_NDVI_VIC14正式验收.md)
 - [LAI / NDVI 缺测填补契约](docs/LAI_NDVI_fcanopy缺测填补契约.md)
 - [裸地 Albedo 与 Nveg 源码追踪](docs/裸地Albedo与Nveg源码追踪.md)
+- [MODIS albedo VIC-14 gap-fill与裸地方案契约](docs/MODIS_albedo_VIC14_gapfill与裸地方案契约.md)
+- [MODIS albedo VIC-14 2003–2022正式验收](docs/MODIS_albedo_VIC14_2003_2022正式验收.md)
+
+Albedo正式产品为：
+
+- `outputs/vegetation/final_vic14/albedo_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc`；
+- `outputs/vegetation/final_vic14/albedo_VIC14_static_climatology_2003_2022_domain_nogl.nc`。
+
+Albedo使用独立于LAI/NDVI的MCD43A3 QA与gap-fill证据。互斥顺序为strict、usable
+新增、同格同类同月气候态、最大500 km球面最近同类月气候态、5度有符号纬度带、
+全球同类同月支持度加权统计。500 km是最近邻接受上限，不是500 km窗口平均。
+正式checksum和验收证据见
+`manifests/verification/global_albedo_2003_2022/vic14/albedo_wsa_VIC14_formal_acceptance_2003_2022.json`。
 
 ## Soil v10 契约
 
@@ -148,16 +161,14 @@ Slurm job ID 当作唯一 provenance。
 
 ## 距离可运行 natural bundle 的剩余步骤
 
-1. 完成 VIC-14 Albedo gap-fill，并在 MODIS barren 与固定 `0.2` 两套候选间完成
-   energy-balance 导向的验收。
-2. 锁定 root 参数接口，以及 static/dynamic vegetation 对 `Nveg` 和 vegetation
+1. 锁定 root 参数接口，以及 static/dynamic vegetation 对 `Nveg` 和 vegetation
    history 的装配规则。
-3. 编写并运行 natural bundle assembler，按变量契约合并 domain、soil、terrain/
+2. 编写并运行 natural bundle assembler，按变量契约合并 domain、soil、terrain/
    snowband、vegetation、routing-compatible metadata 和必要模板字段。
-4. 对最终 NetCDF 执行 schema、mask、维度、fill value、压缩、物理范围和 checksum QA。
-5. 使用 VIC image driver 分别执行 static/dynamic vegetation 的 cold-start、短期
+3. 对最终 NetCDF 执行 schema、mask、维度、fill value、压缩、物理范围和 checksum QA。
+4. 使用 VIC image driver 分别执行 static/dynamic vegetation 的 cold-start、短期
    water-balance 和 energy-balance smoke tests。
-6. 只有上述检查全部通过后才发布版本化 natural parameter bundle；不得覆盖旧产品。
+5. 只有上述检查全部通过后才发布版本化 natural parameter bundle；不得覆盖旧产品。
 
 项目的详细历史和科学理由保存在 `docs/`。README 只描述当前稳定状态，不再作为
 Slurm 实时监控日志。

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "diagnostic figures; no gap-fill decision",
+  "source_report": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/verification/global_albedo_2003_2022/vic14/albedo_wsa_VIC14_gapfill_diagnosis_2003_2022.json",
+  "source_map": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/modis_regrid/global_albedo_2003_2022/qa/albedo_wsa_VIC14_gapfill_diagnosis_2003_2022.nc",
+  "figures": [
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/modis_global_albedo/vic14_gapfill_diagnosis_2003_2022/albedo_wsa_VIC14_dynamic_direct_2003_2022_strict_usable_samecell_cv_gt_0p001_noglobal_global_monthly_exclusive_coverage.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/modis_global_albedo/vic14_gapfill_diagnosis_2003_2022/albedo_wsa_VIC14_dynamic_direct_2003_2022_strict_usable_samecell_cv_gt_0p001_noglobal_global_VIC14_class_exclusive_coverage.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/modis_global_albedo/vic14_gapfill_diagnosis_2003_2022/albedo_wsa_VIC14_dynamic_direct_2003_2022_strict_usable_samecell_cv_gt_0p001_noglobal_global_spatial_exclusive_coverage.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/modis_global_albedo/vic14_gapfill_diagnosis_2003_2022/albedo_wsa_VIC14_dynamic_direct_2003_2022_strict_usable_samecell_cv_gt_0p001_noglobal_global_latitude_fallback_demand.png"
+  ]
+}

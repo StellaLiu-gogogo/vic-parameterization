@@ -1,0 +1,33 @@
+{
+  "status": "formally_accepted_final_vic14",
+  "product": "MCD43A3 Collection 6.1 shortwave white-sky albedo",
+  "period": "2003-01 through 2022-12",
+  "domain": "global 5 arc-minute, latitude -56 to 84, VIC no-Greenland mask",
+  "class_definition": "Dropper VIC-14; water excluded; raw 12+14 merged into VIC 12; class 11 empty; raw 15 mapped to VIC 14",
+  "scientific_decision": "MODIS-observed VIC class 14 barren selected; fixed 0.2 retained as sensitivity candidate",
+  "dynamic": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/albedo_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+    "dimensions": [240, 14, 1680, 4320],
+    "sha256": "6373e3528ce956059181d3127b486cc36e61d230129675c9f65c337615247c64"
+  },
+  "static": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/albedo_VIC14_static_climatology_2003_2022_domain_nogl.nc",
+    "dimensions": [12, 14, 1680, 4320],
+    "sha256": "fc1afd95bd4ecfaad0ac10847832330ace65f9bab9c17a559a4de96099fdd536"
+  },
+  "netcdf_encoding": {
+    "format": "NETCDF4",
+    "deflate_level": 4,
+    "shuffle": true,
+    "fletcher32": true,
+    "chunks": [1, 1, 120, 240]
+  },
+  "evidence": {
+    "numerical_audit": "albedo_wsa_VIC14_gapfilled_candidates_full_audit.json",
+    "original_freeze_report": "albedo_wsa_VIC14_final_2003_2022.json",
+    "metadata_replacement_record": "albedo_wsa_VIC14_final_metadata_replacement_2003_2022.json",
+    "acceptance_figure_inventory": "albedo_wsa_VIC14_MODIS_barren_acceptance_figure_inventory.json",
+    "supplemental_figure_inventory": "albedo_wsa_VIC14_MODIS_barren_supplemental_figure_inventory.json"
+  },
+  "remaining_operational_recommendation": "Run representative VIC energy-balance smoke tests before large-scale simulation; this does not invalidate parameter-product acceptance."
+}

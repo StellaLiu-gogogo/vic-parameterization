@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "candidate_gapfilled_scientific_acceptance_pending",
+  "neighbor_limit_km": 500.0,
+  "latitude_band_degrees": 5.0,
+  "provenance_codes": {
+    "0": "inactive",
+    "1": "strict_direct",
+    "2": "usable_increment",
+    "3": "same_cell_climatology",
+    "4": "same_class_month_neighbor_500km",
+    "5": "same_class_month_5degree_latitude_band",
+    "6": "global_same_class_month",
+    "7": "fixed_barren_0p2"
+  },
+  "counts_including_static_and_dynamic": {
+    "modis_observed_barren": [
+      0,
+      1167923107,
+      299928857,
+      37253288,
+      30309801,
+      140022,
+      22791853,
+      0
+    ],
+    "fixed_0p2_barren": [
+      0,
+      1060034269,
+      284032938,
+      33940959,
+      26825649,
+      44564,
+      17546049,
+      135922500
+    ]
+  },
+  "outputs": {
+    "albedo_wsa_VIC14_dynamic_gapfilled_MODIS_barren_2003_2022_domain_nogl_cv_gt_0p001.nc": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/albedo_candidates/albedo_wsa_VIC14_dynamic_gapfilled_MODIS_barren_2003_2022_domain_nogl_cv_gt_0p001.nc",
+      "sha256": "9e27d6009bc62e592a7ce46d442d6fa86eb1c3570e1c681935ccc6820cac12ac"
+    },
+    "albedo_wsa_VIC14_static_gapfilled_MODIS_barren_2003_2022_domain_nogl_cv_gt_0p001.nc": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/albedo_candidates/albedo_wsa_VIC14_static_gapfilled_MODIS_barren_2003_2022_domain_nogl_cv_gt_0p001.nc",
+      "sha256": "4ac17ad0bdbd28892e5e7638483e7577798e3c3473f0e425cd497e7a8adce46c"
+    },
+    "albedo_wsa_VIC14_dynamic_gapfilled_barren_fixed_0p2_2003_2022_domain_nogl_cv_gt_0p001.nc": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/albedo_candidates/albedo_wsa_VIC14_dynamic_gapfilled_barren_fixed_0p2_2003_2022_domain_nogl_cv_gt_0p001.nc",
+      "sha256": "115e533ce3d099673ca3c5cde33a9f741b4387e70f3bd72324d707a6e901de4f"
+    },
+    "albedo_wsa_VIC14_static_gapfilled_barren_fixed_0p2_2003_2022_domain_nogl_cv_gt_0p001.nc": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/albedo_candidates/albedo_wsa_VIC14_static_gapfilled_barren_fixed_0p2_2003_2022_domain_nogl_cv_gt_0p001.nc",
+      "sha256": "1ed2ecd214cba20b3562146c59a43648c31fecb62171df87ffd06a65356a0e6d"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "final_vic14_frozen_MODIS_observed_barren",
+  "scientific_decision": "MODIS-observed class 14 selected; fixed 0.2 retained as sensitivity candidate",
+  "dynamic": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/albedo_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+    "sha256": "9e27d6009bc62e592a7ce46d442d6fa86eb1c3570e1c681935ccc6820cac12ac"
+  },
+  "static": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/albedo_VIC14_static_climatology_2003_2022_domain_nogl.nc",
+    "sha256": "4ac17ad0bdbd28892e5e7638483e7577798e3c3473f0e425cd497e7a8adce46c"
+  },
+  "numerical_audit": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/verification/global_albedo_2003_2022/vic14/albedo_wsa_VIC14_gapfilled_candidates_full_audit.json",
+  "figure_inventory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/verification/global_albedo_2003_2022/vic14/albedo_wsa_VIC14_MODIS_barren_acceptance_figure_inventory.json",
+  "supplemental_figure_inventory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/verification/global_albedo_2003_2022/vic14/albedo_wsa_VIC14_MODIS_barren_supplemental_figure_inventory.json"
+}

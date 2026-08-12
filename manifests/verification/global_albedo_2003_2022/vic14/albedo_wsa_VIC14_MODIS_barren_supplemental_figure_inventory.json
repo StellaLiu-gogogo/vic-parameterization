@@ -1,0 +1,9 @@
+{
+  "status": "supplemental_acceptance_figures",
+  "figure_count": 3,
+  "figures": [
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/modis_global_albedo/final_acceptance_MODIS_barren_candidate_2003_2022/supplemental/albedo-wsa_VIC14_MODIS-barren_static_2003-2022_polar-high-latitude_months-01-04-12.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/modis_global_albedo/final_acceptance_MODIS_barren_candidate_2003_2022/supplemental/albedo-wsa_VIC14_MODIS-barren_static_2003-2022_dateline-continuity_months-01-07.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/modis_global_albedo/final_acceptance_MODIS_barren_candidate_2003_2022/supplemental/albedo-wsa_VIC14_MODIS-barren_dynamic-mean_2003-2022_dryland-extremes_months-01-07.png"
+  ]
+}

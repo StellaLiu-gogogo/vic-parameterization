@@ -1,0 +1,22 @@
+{
+  "status": "completed_atomic_metadata_revision",
+  "reason": "align internal NetCDF status with approved frozen final product",
+  "revisions": {
+    "dynamic": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/albedo_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+      "old_sha256": "9e27d6009bc62e592a7ce46d442d6fa86eb1c3570e1c681935ccc6820cac12ac",
+      "new_sha256": "6373e3528ce956059181d3127b486cc36e61d230129675c9f65c337615247c64",
+      "old_product_status": "candidate_gapfilled_not_final",
+      "new_product_status": "final_vic14_frozen"
+    },
+    "static": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/albedo_VIC14_static_climatology_2003_2022_domain_nogl.nc",
+      "old_sha256": "4ac17ad0bdbd28892e5e7638483e7577798e3c3473f0e425cd497e7a8adce46c",
+      "new_sha256": "fc1afd95bd4ecfaad0ac10847832330ace65f9bab9c17a559a4de96099fdd536",
+      "old_product_status": "candidate_gapfilled_not_final",
+      "new_product_status": "final_vic14_frozen"
+    }
+  },
+  "unchanged_scientific_data": true,
+  "original_final_report": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/verification/global_albedo_2003_2022/vic14/albedo_wsa_VIC14_final_2003_2022.json"
+}
