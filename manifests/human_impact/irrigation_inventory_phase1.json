@@ -1,0 +1,1394 @@
+{
+  "config": "/lustre/nobackup/WUR/ESG/liu297/vic_global/02oc_humanimpact/00Test/03config/vic_config.txt",
+  "config_options": {
+    "IRRIGATION": "TRUE",
+    "OFFSET_IRRIGATION": "FALSE",
+    "PBARE": "16",
+    "POTENTIAL_IRRIGATION": "FALSE",
+    "WATERUSE": "TRUE"
+  },
+  "config_references": [
+    "WATERUSE_PARAMETERS             /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/03Routing/ForWaterUse/saves/wu_receiving_5min_global_major10_Nadj_layout_Cadj_debad.nc",
+    "IRRIGATION_PARAMETERS           /lustre/backup/WUR/ESG/marin052/irrigationParameters/output/irrigationParameters.nc"
+  ],
+  "entries": [
+    {
+      "exists": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/02oc_humanimpact/00Test/03config/vic_config.txt",
+      "references_in_current_config": false,
+      "role": "current_humanimpact_run_config",
+      "sha256": "825a87a4a072485b272502b45fe988fc35ea12a851641a80f892cfc2b82b3ccd",
+      "size_bytes": 11224
+    },
+    {
+      "exists": true,
+      "netcdf": {
+        "dimensions": {
+          "irr_class": 2,
+          "lat": 1680,
+          "lon": 4320
+        },
+        "global_attributes": {},
+        "irrigation_contract_checks": {
+          "actual_paddy_values": [
+            0,
+            1
+          ],
+          "actual_veg_class_values": [
+            12,
+            14
+          ],
+          "eligible_as_16class_source": false,
+          "has_irrigation_offset": false,
+          "malformed_fillvalue_attributes": [
+            "groundwater_fraction",
+            "paddy",
+            "veg_class"
+          ],
+          "missing_required_variables": [],
+          "paddy_mapping_matches_contract": true,
+          "required_variables_present": true,
+          "target_paddy_values": [
+            0,
+            1
+          ],
+          "target_veg_class_values": [
+            14,
+            15
+          ],
+          "veg_class_matches_16class_contract": false
+        },
+        "metadata_backend": "ncks --json",
+        "variables": {
+          "groundwater_fraction": {
+            "attributes": {
+              "eulaVlliF_": -1,
+              "long_name": "irrigation Groundwater Fraction",
+              "missing_value": -9999,
+              "units": "fraction"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "irr_class": {
+            "attributes": {
+              "axis": "X",
+              "long_name": "Irrigation class",
+              "units": "class"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "double"
+          },
+          "irrigation_efficiency": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Fraction of water withdrawn per water required",
+              "missing_value": -1,
+              "units": "mm mm-1"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "lat": {
+            "attributes": {
+              "axis": "Y",
+              "long_name": "latitude of grid cell center",
+              "standard_name": "latitude",
+              "units": "degrees_north"
+            },
+            "shape": [
+              "lat"
+            ],
+            "type": "double"
+          },
+          "lon": {
+            "attributes": {
+              "axis": "X",
+              "long_name": "longitude of grid cell center",
+              "standard_name": "longitude",
+              "units": "degrees_east"
+            },
+            "shape": [
+              "lon"
+            ],
+            "type": "double"
+          },
+          "paddy": {
+            "attributes": {
+              "eulaVlliF_": -1,
+              "long_name": "Paddy indicator",
+              "missing_value": -1,
+              "units": "0 = not paddy irrigation, 1 = paddy irrigation"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "int"
+          },
+          "veg_class": {
+            "attributes": {
+              "eulaVlliF_": -1,
+              "long_name": "Vegetation class of irrigation class",
+              "missing_value": -1,
+              "units": "class"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "int"
+          }
+        }
+      },
+      "path": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/output/irrigationParameters.nc",
+      "references_in_current_config": true,
+      "role": "legacy_irrigation_parameter",
+      "sha256": "7a4630cc6dfcdd7bf3b60a4d1c73d2a4a1a9f723785acae52fee5ca7fb0886b0",
+      "size_bytes": 116196696
+    },
+    {
+      "exists": true,
+      "netcdf": {
+        "dimensions": {
+          "irr_class": 2,
+          "lat": 360,
+          "lon": 720
+        },
+        "global_attributes": {},
+        "irrigation_contract_checks": {
+          "actual_paddy_values": [
+            0,
+            1
+          ],
+          "actual_veg_class_values": [
+            12,
+            13
+          ],
+          "eligible_as_16class_source": false,
+          "has_irrigation_offset": false,
+          "malformed_fillvalue_attributes": [],
+          "missing_required_variables": [],
+          "paddy_mapping_matches_contract": true,
+          "required_variables_present": true,
+          "target_paddy_values": [
+            0,
+            1
+          ],
+          "target_veg_class_values": [
+            14,
+            15
+          ],
+          "veg_class_matches_16class_contract": false
+        },
+        "metadata_backend": "ncks --json",
+        "variables": {
+          "groundwater_fraction": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Fraction of irrigation comming from groundwater",
+              "units": "-"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "irr_class": {
+            "attributes": {
+              "long_name": "Irrigation class",
+              "units": "class"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "int"
+          },
+          "irrigation_efficiency": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Fraction of water withdrawn per water required",
+              "units": "mm mm-1"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "lat": {
+            "attributes": {
+              "long_name": "lat",
+              "units": "degrees_north"
+            },
+            "shape": [
+              "lat"
+            ],
+            "type": "double"
+          },
+          "lon": {
+            "attributes": {
+              "long_name": "lon",
+              "units": "degrees_east"
+            },
+            "shape": [
+              "lon"
+            ],
+            "type": "double"
+          },
+          "paddy": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Paddy indicator",
+              "units": "0 = not paddy irrigation, 1 = paddy irrigation"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "int"
+          },
+          "veg_class": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Vegetation class of irrigation class",
+              "units": "class"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "int"
+          }
+        }
+      },
+      "path": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/input/irrigationParameters.nc",
+      "references_in_current_config": false,
+      "role": "legacy_irrigation_parameter_30min_source",
+      "sha256": "4df63b9bcd8e79fbacf21a4c94b887947c6706f67f9946d173eabed450b22a3e",
+      "size_bytes": 4157432
+    },
+    {
+      "exists": true,
+      "path": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/scripts/updateIrrigationParameters.sh",
+      "references_in_current_config": false,
+      "role": "legacy_irrigation_parameter_build_script",
+      "sha256": "08684f1dedbe92712ecbe47278088062579c129d0bbdb90365fcb53163d8803b",
+      "size_bytes": 993
+    },
+    {
+      "exists": false,
+      "path": "/lustre/backup/WUR/ESG/marin052/bram_waterUseForcing/irrigation/output/gwfrac/irrigationGroundwaterFraction_5min_global_2015.nc",
+      "references_in_current_config": false,
+      "role": "legacy_irrigation_groundwater_source_2015_declared_missing"
+    },
+    {
+      "exists": true,
+      "netcdf": {
+        "dimensions": {
+          "lat": 1680,
+          "lon": 4320,
+          "time": 1
+        },
+        "global_attributes": {},
+        "metadata_backend": "ncks --json",
+        "variables": {
+          "groundwater_fraction": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "irrigation groundwater fraction",
+              "missing_value": -9999,
+              "units": "fraction"
+            },
+            "shape": [
+              "time",
+              "lat",
+              "lon"
+            ],
+            "type": "float"
+          },
+          "lat": {
+            "attributes": {
+              "axis": "Y",
+              "long_name": "latitude of grid cell center",
+              "standard_name": "latitude",
+              "units": "degrees_north"
+            },
+            "shape": [
+              "lat"
+            ],
+            "type": "double"
+          },
+          "lon": {
+            "attributes": {
+              "axis": "X",
+              "long_name": "longitude of grid cell center",
+              "standard_name": "longitude",
+              "units": "degrees_east"
+            },
+            "shape": [
+              "lon"
+            ],
+            "type": "double"
+          },
+          "time": {
+            "attributes": {
+              "axis": "T",
+              "calendar": "standard",
+              "standard_name": "time",
+              "units": "days since 1900-1-1 00:00:00"
+            },
+            "shape": [
+              "time"
+            ],
+            "type": "double"
+          }
+        }
+      },
+      "path": "/lustre/backup/WUR/ESG/marin052/waterUseForcing/irrigation/output/gwfrac/irrigationGroundwaterFraction_5min_global_2015.nc",
+      "references_in_current_config": false,
+      "role": "legacy_irrigation_groundwater_source_2015_surviving_candidate",
+      "sha256": "66b02336a2be48dcfe6e22ec08922c8fa272a5687d70ae023665fd1cf9d1eaf6",
+      "size_bytes": 29105732
+    },
+    {
+      "checksum_skipped_reason": "file larger than 500000000 bytes",
+      "exists": true,
+      "netcdf": {
+        "dimensions": {
+          "lat": 1680,
+          "lon": 4320,
+          "month": 12,
+          "nlayer": 3,
+          "root_zone": 3,
+          "snow_band": 5,
+          "veg_class": 16
+        },
+        "global_attributes": {},
+        "metadata_backend": "ncks --json",
+        "variables": {
+          "AreaFract": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "Fraction of grid cell area in each snow band",
+              "units": "fraction"
+            },
+            "shape": [
+              "snow_band",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Cv": {
+            "attributes": {
+              "eulaVlliF_": -9999,
+              "missing_value": -9999
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Ds": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Linear reservoir coefficient for Nijssen baseflow.",
+              "long_name": "D1",
+              "missing_value": -9999,
+              "standard_name": "Ds",
+              "units": "day-1"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Dsmax": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Nonlinear reservoir coefficient for Nijssen baseflow.",
+              "long_name": "D2",
+              "missing_value": -9999,
+              "standard_name": "Dsmax",
+              "units": "mm-2 day-1"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Ksat": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Saturated hydrologic conductivity",
+              "long_name": "Ksat_out",
+              "missing_value": -9999,
+              "standard_name": "Ksat",
+              "units": "mm day-1"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "LAI": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "leaf area index",
+              "units": "m^2/m^2"
+            },
+            "shape": [
+              "veg_class",
+              "month",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Nelev": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Number of active snow bands",
+              "units": "index"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "int"
+          },
+          "Nlayer": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "Number of soil layers",
+              "units": "unitless"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "int"
+          },
+          "Nveg": {
+            "attributes": {
+              "cell_methods": "time: mean",
+              "eulaVlliF_": -9999,
+              "long_name": "Total number of vegetation classes present at any time in 2015 (minus bare soil)",
+              "missing_value": -9999,
+              "units": "#"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "int"
+          },
+          "Pfactor": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "Fraction of cell precipitation that falls on each elevation band",
+              "units": "fraction"
+            },
+            "shape": [
+              "snow_band",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "RGL": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "minimum incoming shortwave radiation",
+              "units": "W/m^2"
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Wcr_FRACT": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Fractional soil moisture content at the critical point (~70% of field capacity) (fraction of maximum moisture)",
+              "long_name": "Wcr_FRACT",
+              "missing_value": -9999,
+              "units": "-"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Wfc_FRACT": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Field capacity as fraction of critical moisture content.",
+              "long_name": "Wfc_FRACT",
+              "missing_value": -9999,
+              "units": "-"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Wpwp_FRACT": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Fractional soil moisture content at the wilting point (fraction of maximum moisture)",
+              "long_name": "Wpwp_FRACT",
+              "missing_value": -9999,
+              "units": "-"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "Ws": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Soil moisture depth at which baseflow transitions from linear to nonlinear.",
+              "long_name": "D3",
+              "missing_value": -9999,
+              "standard_name": "Ws",
+              "units": ",mm"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "albedo": {
+            "attributes": {
+              "_FillValue": -9999,
+              "units": "#"
+            },
+            "shape": [
+              "veg_class",
+              "month",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "annual_prec": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "annual precipitation",
+              "units": "mm/year"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "avg_T": {
+            "attributes": {
+              "_FillValue": null,
+              "description": "Average soil temperature, used as the bottom boundary for soil heat flux solutions",
+              "long_name": "average temperature",
+              "missing_value": -9999,
+              "standard_name": "avg_T",
+              "units": "C"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "bubble": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Bubbling pressure of soil. Values should be >0.",
+              "long_name": "bubble",
+              "missing_value": -9999,
+              "standard_name": "bubble",
+              "units": "cm"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "bulk_density": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Bulk density of soil layer.",
+              "long_name": "bulk_density",
+              "missing_value": -9999,
+              "standard_name": "bulk_density",
+              "units": "kg m-3"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "c": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Exponent used in baseflow curve, normally set to 2",
+              "missing_value": -9999,
+              "standard_name": "c",
+              "units": "-"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "depth": {
+            "attributes": {
+              "_FillValue": null,
+              "missing_value": -9e+33,
+              "standard_name": "depth",
+              "units": "m"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "displacement": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "vegetation displacement",
+              "units": "meters"
+            },
+            "shape": [
+              "veg_class",
+              "month",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "dp": {
+            "attributes": {
+              "eulaVlliF_": null,
+              "long_name": "Depth of soil column",
+              "units": "m"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "elev": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "Elevation of grid cell center",
+              "units": "m"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "elevation": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "Elevation of snow bands",
+              "units": "m"
+            },
+            "shape": [
+              "snow_band",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "expt": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Exponent n (=3+2/lambda) in Campbell's eqn for hydraulic conductivity, HBH 5.6 (where lambda = soil pore size distribution parameter). Values should be > 3.0.",
+              "long_name": "expt",
+              "missing_value": -9999,
+              "standard_name": "expt",
+              "units": "-"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "fcanopy": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "canopy coverage",
+              "units": "#"
+            },
+            "shape": [
+              "veg_class",
+              "month",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "fs_active": {
+            "attributes": {
+              "_FillValue": null,
+              "long_name": "Active soil fraction",
+              "units": "unitless"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "infilt": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Variable infiltration curve parameter (binfilt) for Nijssen baseflow.",
+              "long_name": "infilt_nijssen",
+              "missing_value": -9999,
+              "standard_name": "infilt",
+              "units": "-"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "init_moist": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "Initial soil moisture content",
+              "units": "m3/m3"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "lat": {
+            "attributes": {
+              "_FillValue": null,
+              "axis": "Y",
+              "long_name": "latitude of grid cell center",
+              "standard_name": "latitude",
+              "units": "degrees_north"
+            },
+            "shape": [
+              "lat"
+            ],
+            "type": "double"
+          },
+          "lon": {
+            "attributes": {
+              "_FillValue": null,
+              "axis": "X",
+              "long_name": "longitude of grid cell center",
+              "standard_name": "longitude",
+              "units": "degrees_east"
+            },
+            "shape": [
+              "lon"
+            ],
+            "type": "double"
+          },
+          "max_moist": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "Maximum soil moisture content",
+              "units": "m3/m3"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "month": {
+            "attributes": {
+              "long_name": "month of year",
+              "units": "month"
+            },
+            "shape": [
+              "month"
+            ],
+            "type": "int"
+          },
+          "nlayer": {
+            "attributes": {
+              "long_name": "Soil layer index",
+              "units": "index"
+            },
+            "shape": [
+              "nlayer"
+            ],
+            "type": "int"
+          },
+          "overstory": {
+            "attributes": {
+              "_FillValue": -9999,
+              "units": "#"
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "phi_s": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Soil moisture diffusion parameter)",
+              "missing_value": -9999,
+              "standard_name": "depth",
+              "units": "m"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "quartz": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Quartz content of soil.",
+              "long_name": "quartz",
+              "missing_value": -9999,
+              "standard_name": "quartz",
+              "units": "-"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "rad_atten": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "radiation attenuation factor",
+              "units": "#"
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "rarc": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "architectural resistance",
+              "units": "m^2/m^2"
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "resid_moist": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Soil moisture layer residual moisture content in units of residual moisture content volume / total layer volume [mm/mm].",
+              "long_name": "resid_moist",
+              "missing_value": -9999,
+              "units": "-"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "rmin": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "minimum stomatal resistance",
+              "units": "s/m"
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "root_depth": {
+            "attributes": {
+              "_FillValue": null,
+              "long_name": "root depth",
+              "units": "meters"
+            },
+            "shape": [
+              "veg_class",
+              "root_zone",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "root_fract": {
+            "attributes": {
+              "_FillValue": null,
+              "long_name": "root zone fraction",
+              "units": "fraction"
+            },
+            "shape": [
+              "veg_class",
+              "root_zone",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "root_zone": {
+            "attributes": {
+              "long_name": "root zone",
+              "units": "zone"
+            },
+            "shape": [
+              "root_zone"
+            ],
+            "type": "int"
+          },
+          "rough": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Surface roughness of bare soil",
+              "missing_value": -9999,
+              "standard_name": "rough",
+              "units": "m"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "run_cell": {
+            "attributes": {
+              "_FillValue": 0
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "int"
+          },
+          "snow_band": {
+            "attributes": {
+              "long_name": "snow band",
+              "units": "band"
+            },
+            "shape": [
+              "snow_band"
+            ],
+            "type": "int"
+          },
+          "snow_rough": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Surface roughness of snowpack",
+              "missing_value": -9999,
+              "standard_name": "snow_rough",
+              "units": "m"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "soil_density": {
+            "attributes": {
+              "_FillValue": -9999,
+              "description": "Soil particle density, normally 2685 kg/m3",
+              "long_name": "soil_density",
+              "missing_value": -9999,
+              "standard_name": "soil_density",
+              "units": "kg m-3"
+            },
+            "shape": [
+              "nlayer",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "trunk_ratio": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "trunk ratio",
+              "units": "#"
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "veg_class": {
+            "attributes": {
+              "axis": "Z",
+              "long-name": "01 = Evergreen needleleaf forests   02 = Evergreen broadleaf forests   03 = Deciduous needleleaf forests   04 = Deciduous broadleaf forests   05 = Mixed forests   06 = Closed shrublands   07 = Open shrublands   08 = Woody savannahs   09 = Savannahs   10 = Grassland   11 = Urban and built-up lands   12 = Non-rice irrigated   13 = Non-rice rain-fed   14 = Rice irrigated   15 = Rice rain-fed   16 = Barren",
+              "long_name": "vegetation class [ 1 = Evergreen needleleaf forests 2 = Evergreen broadleaf forests 3 = Deciduous needleleaf forests 4 = Deciduous broadleaf forests 5 = Mixed forests 6 = Closed shrublands 7 = Open shrublands 8 = Woody savannas 9 = Savannas 10 = Grassland",
+              "units": "class"
+            },
+            "shape": [
+              "veg_class"
+            ],
+            "type": "int"
+          },
+          "veg_rough": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "vegetation roughness length",
+              "units": "meters"
+            },
+            "shape": [
+              "veg_class",
+              "month",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "wind_atten": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "wind speed attenuation",
+              "units": "#"
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "wind_h": {
+            "attributes": {
+              "_FillValue": -9999,
+              "long_name": "measurement wind height",
+              "units": "meters"
+            },
+            "shape": [
+              "veg_class",
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          }
+        }
+      },
+      "path": "/lustre/backup/WUR/ESG/marin052/parameters/vic_global_5min_params_nogl_MIRCA_NNfilled_nvegUpdated_rootreset2_dpfixed_Jan2015Cv_v2.nc",
+      "references_in_current_config": false,
+      "role": "legacy_main_parameters",
+      "sha256": null,
+      "size_bytes": 73770396258
+    },
+    {
+      "checksum_skipped_reason": "file larger than 500000000 bytes",
+      "exists": true,
+      "netcdf": {
+        "dimensions": {
+          "lat": 1680,
+          "lon": 4320,
+          "wu_receiving": 67
+        },
+        "global_attributes": {},
+        "metadata_backend": "ncks --json",
+        "variables": {
+          "Nreceiving": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Number of receiving cells",
+              "missing_value": -1,
+              "units": "#"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "float"
+          },
+          "lat": {
+            "attributes": {
+              "axis": "Y",
+              "long_name": "latitude of grid cell center",
+              "standard_name": "latitude",
+              "units": "degrees_north"
+            },
+            "shape": [
+              "lat"
+            ],
+            "type": "double"
+          },
+          "lon": {
+            "attributes": {
+              "axis": "X",
+              "long_name": "longitude of grid cell center",
+              "standard_name": "longitude",
+              "units": "degrees_east"
+            },
+            "shape": [
+              "lon"
+            ],
+            "type": "double"
+          },
+          "pumping_capacity": {
+            "attributes": {
+              "_FillValue": -1,
+              "cell_methods": "time: mean",
+              "long_name": "Pumping capacity",
+              "missing_value": -1,
+              "standard_name": "regional_pumping_limit",
+              "units": "mm day-1"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "float"
+          },
+          "receiving": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Receiving cell ID",
+              "missing_value": -1,
+              "units": "-"
+            },
+            "shape": [
+              "wu_receiving",
+              "lat",
+              "lon"
+            ],
+            "type": "float"
+          },
+          "receiving_id": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "ID used to identify receiving cell (downstream_id)",
+              "missing_value": -1,
+              "units": "years AD"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "float"
+          },
+          "wu_receiving": {
+            "attributes": {
+              "axis": "Z",
+              "long_name": "Dam class",
+              "units": "#"
+            },
+            "shape": [
+              "wu_receiving"
+            ],
+            "type": "int"
+          }
+        }
+      },
+      "path": "/lustre/backup/WUR/ESG/marin052/waterUseParameters/output/waterUseParameters_future.nc",
+      "references_in_current_config": false,
+      "role": "legacy_wateruse_parameters",
+      "sha256": null,
+      "size_bytes": 2032217232
+    },
+    {
+      "exists": true,
+      "netcdf": {
+        "dimensions": {
+          "irr_class": 2,
+          "lat": 1680,
+          "lon": 4320
+        },
+        "global_attributes": {},
+        "irrigation_contract_checks": {
+          "actual_paddy_values": [
+            0,
+            1
+          ],
+          "actual_veg_class_values": [
+            14,
+            15
+          ],
+          "eligible_as_16class_source": true,
+          "has_irrigation_offset": false,
+          "malformed_fillvalue_attributes": [],
+          "missing_required_variables": [],
+          "paddy_mapping_matches_contract": true,
+          "required_variables_present": true,
+          "target_paddy_values": [
+            0,
+            1
+          ],
+          "target_veg_class_values": [
+            14,
+            15
+          ],
+          "veg_class_matches_16class_contract": true
+        },
+        "metadata_backend": "ncks --json",
+        "variables": {
+          "groundwater_fraction": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Fraction of irrigation supplied by groundwater",
+              "missing_value": -1,
+              "units": "fraction"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "float"
+          },
+          "irr_class": {
+            "attributes": {
+              "axis": "X",
+              "long_name": "Irrigation class",
+              "units": "class"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "double"
+          },
+          "irrigation_efficiency": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Water withdrawal per unit irrigation requirement",
+              "missing_value": -1,
+              "units": "mm mm-1"
+            },
+            "shape": [
+              "lat",
+              "lon"
+            ],
+            "type": "double"
+          },
+          "lat": {
+            "attributes": {
+              "axis": "Y",
+              "long_name": "latitude of grid cell center",
+              "standard_name": "latitude",
+              "units": "degrees_north"
+            },
+            "shape": [
+              "lat"
+            ],
+            "type": "double"
+          },
+          "lon": {
+            "attributes": {
+              "axis": "X",
+              "long_name": "longitude of grid cell center",
+              "standard_name": "longitude",
+              "units": "degrees_east"
+            },
+            "shape": [
+              "lon"
+            ],
+            "type": "double"
+          },
+          "paddy": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Paddy indicator",
+              "missing_value": -1,
+              "units": "0 = not paddy irrigation, 1 = paddy irrigation"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "int"
+          },
+          "veg_class": {
+            "attributes": {
+              "_FillValue": -1,
+              "long_name": "Vegetation class of irrigation class",
+              "missing_value": -1,
+              "units": "class"
+            },
+            "shape": [
+              "irr_class"
+            ],
+            "type": "int"
+          }
+        }
+      },
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/irrigation_parameter_candidate_v1/irrigationParameters_5min_candidate_v1.nc",
+      "references_in_current_config": false,
+      "role": "candidate_irrigation_parameter_v1",
+      "sha256": "a95918d3f089eff86330505195801b2d053283ef74f60b626e57b297143ac5fd",
+      "size_bytes": 2246073
+    },
+    {
+      "exists": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/irrigation_parameter_candidate_v1_qa.json",
+      "references_in_current_config": false,
+      "role": "candidate_irrigation_parameter_v1_qa",
+      "sha256": "f4529487072f67c07d2e81531ca795f0596613c869b0726b12f7558f23c3e23b",
+      "size_bytes": 1393
+    },
+    {
+      "exists": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/irrigation_component_status_v1.json",
+      "references_in_current_config": false,
+      "role": "irrigation_component_status_v1",
+      "sha256": "e6437c9102c3113532fa9adbb2c11151bc2cbaa5f99a37d6e3a3d2702285858d",
+      "size_bytes": 966
+    }
+  ],
+  "generated_utc": "2026-08-14T11:47:15.738815+00:00",
+  "schema_version": 1
+}

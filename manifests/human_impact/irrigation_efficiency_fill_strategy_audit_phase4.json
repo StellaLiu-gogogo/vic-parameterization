@@ -1,0 +1,42 @@
+{
+  "generated_utc": "2026-08-14T11:01:31.623078+00:00",
+  "inputs": {
+    "legacy_irrigation": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/output/irrigationParameters.nc",
+    "source_30min": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/input/irrigationParameters.nc",
+    "target_grid": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/input/lonlat_grid_fullextent.txt",
+    "target_mask": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/input/landmask.nc"
+  },
+  "interpretation": [
+    "Both strategies fill source cells without changing already finite source values.",
+    "Nearest-neighbor target remapping preserves the regional piecewise-constant interpretation.",
+    "A scientific choice between fill strategies remains required before production."
+  ],
+  "nearest_minus_distance_gap_statistics": {
+    "arithmetic_mean": -0.0034144145185527686,
+    "gridcell_area_weighted_mean": -0.00429945,
+    "maximum": 0.777174,
+    "minimum": -1.16443
+  },
+  "schema_version": 1,
+  "status": "diagnostic_only_not_approved_for_production",
+  "strategies": {
+    "distance_weighted_4": {
+      "cdo_operator": "setmisstodis,4",
+      "gap_cell_statistics": {
+        "arithmetic_mean": 1.9912611258814013,
+        "gridcell_area_weighted_mean": 2.08091,
+        "maximum": 4.34783,
+        "minimum": 1.38889
+      }
+    },
+    "nearest_valid": {
+      "cdo_operator": "setmisstonn",
+      "gap_cell_statistics": {
+        "arithmetic_mean": 1.9878395561206796,
+        "gridcell_area_weighted_mean": 2.07661,
+        "maximum": 4.34783,
+        "minimum": 1.38889
+      }
+    }
+  }
+}

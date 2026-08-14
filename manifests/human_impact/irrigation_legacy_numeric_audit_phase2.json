@@ -1,0 +1,132 @@
+{
+  "conclusions": {
+    "groundwater_grid_exact_match": true,
+    "groundwater_has_no_reported_numeric_differences": true,
+    "legacy_efficiency_contains_active_grid_nan": true,
+    "legacy_efficiency_contains_nan": true,
+    "legacy_mask_matches_target_run_cell": true,
+    "target_grid_exact_match": true
+  },
+  "coordinate_comparison": {
+    "all_exactly_equal": true,
+    "lat": {
+      "exactly_equal": true,
+      "left_count": 1680,
+      "left_first_last": [
+        -55.9583333333333,
+        83.9583333333333
+      ],
+      "max_abs_difference": 0.0,
+      "right_count": 1680,
+      "right_first_last": [
+        -55.9583333333333,
+        83.9583333333333
+      ],
+      "same_length": true
+    },
+    "lon": {
+      "exactly_equal": true,
+      "left_count": 4320,
+      "left_first_last": [
+        -179.958333333333,
+        179.958333333333
+      ],
+      "max_abs_difference": 0.0,
+      "right_count": 4320,
+      "right_first_last": [
+        -179.958333333333,
+        179.958333333333
+      ],
+      "same_length": true
+    }
+  },
+  "generated_utc": "2026-08-14T10:44:40.059166+00:00",
+  "groundwater_coordinate_comparison": {
+    "all_exactly_equal": true,
+    "lat": {
+      "exactly_equal": true,
+      "left_count": 1680,
+      "left_first_last": [
+        -55.9583333333333,
+        83.9583333333333
+      ],
+      "max_abs_difference": 0.0,
+      "right_count": 1680,
+      "right_first_last": [
+        -55.9583333333333,
+        83.9583333333333
+      ],
+      "same_length": true
+    },
+    "lon": {
+      "exactly_equal": true,
+      "left_count": 4320,
+      "left_first_last": [
+        -179.958333333333,
+        179.958333333333
+      ],
+      "max_abs_difference": 0.0,
+      "right_count": 4320,
+      "right_first_last": [
+        -179.958333333333,
+        179.958333333333
+      ],
+      "same_length": true
+    }
+  },
+  "groundwater_value_comparison": {
+    "command": [
+      "cdo",
+      "-s",
+      "diffn",
+      "-selname,groundwater_fraction",
+      "/lustre/backup/WUR/ESG/marin052/irrigationParameters/output/irrigationParameters.nc",
+      "-selname,groundwater_fraction",
+      "/lustre/backup/WUR/ESG/marin052/waterUseForcing/irrigation/output/gwfrac/irrigationGroundwaterFraction_5min_global_2015.nc"
+    ],
+    "difference_report": "",
+    "no_reported_numeric_differences": true,
+    "warnings": []
+  },
+  "inputs": {
+    "legacy_irrigation_parameter": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/output/irrigationParameters.nc",
+    "legacy_landmask": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/input/landmask.nc",
+    "surviving_groundwater_candidate_2015": "/lustre/backup/WUR/ESG/marin052/waterUseForcing/irrigation/output/gwfrac/irrigationGroundwaterFraction_5min_global_2015.nc",
+    "target_parameters": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc"
+  },
+  "mask_comparison": {
+    "command": [
+      "cdo",
+      "-s",
+      "diffn",
+      "-selname,mask",
+      "/lustre/backup/WUR/ESG/marin052/irrigationParameters/input/landmask.nc",
+      "-selname,run_cell",
+      "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc"
+    ],
+    "difference_report": "",
+    "no_reported_numeric_differences": true,
+    "warnings": [
+      "cdi  warning (cdfScanVarAttr): Time must be the first dimension! Unsupported array structure, skipped variable LAI!",
+      "cdi  warning (cdfScanVarAttr): Time must be the first dimension! Unsupported array structure, skipped variable albedo!",
+      "cdi  warning (cdfScanVarAttr): Time must be the first dimension! Unsupported array structure, skipped variable displacement!",
+      "cdi  warning (cdfScanVarAttr): Time must be the first dimension! Unsupported array structure, skipped variable fcanopy!",
+      "cdi  warning (cdfScanVarAttr): Time must be the first dimension! Unsupported array structure, skipped variable veg_rough!"
+    ]
+  },
+  "nan_counts": {
+    "legacy_groundwater_fraction": {
+      "active_grid": 0,
+      "total": 0
+    },
+    "legacy_irrigation_efficiency": {
+      "active_grid": 8651,
+      "total": 8651
+    },
+    "surviving_groundwater_fraction": {
+      "active_grid": null,
+      "total": 0
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "component": "irrigation_parameters",
+  "product_id": "human_impact_irrigation_parameter_5min_candidate_v1",
+  "status": "component_qa_passed_integration_smoke_deferred",
+  "candidate": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/irrigation_parameter_candidate_v1/irrigationParameters_5min_candidate_v1.nc",
+  "qa_manifest": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/irrigation_parameter_candidate_v1_qa.json",
+  "qa_passed": true,
+  "integration_smoke": {
+    "status": "deferred",
+    "reason": "Run broader smoke tests after most human-impact parameters have completed production.",
+    "is_current_component_blocker": false,
+    "required_before_run_config_switch": true,
+    "required_before_bundle_production_acceptance": true
+  },
+  "promotion": {
+    "status": "not_promoted",
+    "official_run_config_updated": false
+  },
+  "decision_date": "2026-08-14"
+}

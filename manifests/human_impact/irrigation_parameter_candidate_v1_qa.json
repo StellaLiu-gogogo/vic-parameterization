@@ -1,0 +1,45 @@
+{
+  "all_checks_pass": true,
+  "candidate": "vic_parameter/outputs/human_impact/irrigation_parameter_candidate_v1/irrigationParameters_5min_candidate_v1.nc",
+  "checks": {
+    "candidate_status_present": true,
+    "coordinates_exact": true,
+    "dimensions_exact": true,
+    "efficiency_matches_legacy_where_legacy_is_finite": true,
+    "efficiency_range_valid": true,
+    "groundwater_matches_2015_source": true,
+    "groundwater_range_valid": true,
+    "missing_counts_match_inactive_domain": true,
+    "no_malformed_fillvalue_attributes": true,
+    "no_nan": true,
+    "paddy_exact": true,
+    "spatial_variable_dimensions_exact": true,
+    "veg_class_exact": true
+  },
+  "generated_utc": "2026-08-14T11:42:19.580774+00:00",
+  "promotion_status": "candidate_not_promoted",
+  "schema_version": 1,
+  "sha256": "a95918d3f089eff86330505195801b2d053283ef74f60b626e57b297143ac5fd",
+  "size_bytes": 2246073,
+  "statistics": {
+    "groundwater_fraction": {
+      "grid_size": 7257600,
+      "maximum": 1.0,
+      "mean": 0.25556,
+      "minimum": 0.0,
+      "missing_count": 5069049
+    },
+    "irrigation_efficiency": {
+      "grid_size": 7257600,
+      "maximum": 4.3478,
+      "mean": 2.0585,
+      "minimum": 1.3889,
+      "missing_count": 5069049
+    },
+    "malformed_fillvalue_variables": [],
+    "nan_counts": {
+      "groundwater_fraction": 0,
+      "irrigation_efficiency": 0
+    }
+  }
+}

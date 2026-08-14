@@ -1,0 +1,41 @@
+schema_version: 1
+product_id: human_impact_irrigation_parameter_5min_candidate_v1
+status: component_qa_passed_integration_smoke_deferred
+grid: vic_global_5min_nogl
+dimensions:
+  irr_class: 2
+  lat: 1680
+  lon: 4320
+class_mapping:
+  veg_class: [14, 15]
+  paddy: [0, 1]
+sources:
+  legacy_interface_template: /lustre/backup/WUR/ESG/marin052/irrigationParameters/output/irrigationParameters.nc
+  efficiency_30min: /lustre/backup/WUR/ESG/marin052/irrigationParameters/input/irrigationParameters.nc
+  groundwater_2015: /lustre/backup/WUR/ESG/marin052/waterUseForcing/irrigation/output/gwfrac/irrigationGroundwaterFraction_5min_global_2015.nc
+  target_grid: /lustre/backup/WUR/ESG/marin052/irrigationParameters/input/lonlat_grid_fullextent.txt
+  target_mask: /lustre/backup/WUR/ESG/marin052/irrigationParameters/input/landmask.nc
+efficiency_processing:
+  definition: withdrawal_over_requirement
+  valid_range_expected: [1.0, 10.0]
+  source_nan_handling: nearest_valid_30min
+  target_remapping: nearest_neighbor
+  rationale: preserve_piecewise_constant_fao_subregion_semantics
+groundwater_processing:
+  timestep: 2015
+  target_remapping: none_coordinates_exact
+masking:
+  active: target_mask_equals_1
+  inactive: netcdf_fill_value
+metadata:
+  fill_value: -1.0
+qa:
+  require_no_active_nan: true
+  require_groundwater_range: [0.0, 1.0]
+  require_efficiency_range: [1.0, 10.0]
+  require_target_coordinates_exact: true
+  require_class_mapping_exact: true
+promotion:
+  approved: false
+  integration_smoke: deferred_until_most_human_impact_parameters_are_produced
+  note: Component QA passed; production promotion and run-config switching remain separate.

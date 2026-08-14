@@ -100,11 +100,16 @@ forcing。
 
 ## 4. 当前建议执行顺序
 
-1. `IRRIGATION + WATERUSE` 最小合成 smoke；
+根据 2026-08-14 用户决策，先推进 human-impact 各组件参数生产；在大部分参数完成后再集中进行更多 smoke test：
+
+1. 完成 irrigation parameter candidate 及组件级 QA；
 2. MODIS raw 12/14 inventory；
 3. MIRCA management inventory；
 4. 正式逐格点面积比较；
 5. cropland master fallback 敏感性；
-6. WATERUSE 数据契约与耦合 smoke；
-7. 冻结 Version A static/dynamic 表达；
-8. 生成候选产品、QA、地图和最终验收。
+6. WATERUSE 数据契约及参数生产；
+7. 冻结 Version A static/dynamic 表达并组装 human-impact bundle；
+8. 运行 `IRRIGATION + WATERUSE` 最小合成、耦合和更完整的 smoke matrix；
+9. 根据集成 QA 决定各 candidate 的 production promotion。
+
+irrigation parameter candidate v1 已完成组件级 schema、坐标、范围、缺测、来源重叠域和 class mapping QA。当前未运行 image-driver smoke 属计划延期，不是组件生产阻塞；但在集成 smoke 通过前不得切换正式运行配置或声明完整 human-impact bundle 可用于生产模拟。

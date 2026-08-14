@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-08-14 10:57:01 UTC",
+  "inputs": {
+    "irrigation_parameter": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/output/irrigationParameters.nc",
+    "landmask": "/lustre/backup/WUR/ESG/marin052/irrigationParameters/input/landmask.nc",
+    "efficiency_source_rds": "/lustre/backup/WUR/ESG/dropp001/Data/Transformed/Irrigation/irrigationEfficiency_30min_global.RDS",
+    "subregion_source_rds": "/lustre/backup/WUR/ESG/dropp001/Data/Transformed/Country/subregion_6min_global.RDS",
+    "efficiency_source_xlsx": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/FAO/Frenken2012/irrigationEfficiencySubregion.xlsx"
+  },
+  "source_rds": {
+    "dimensions": [720, 360],
+    "missing_count": 166818,
+    "finite_count": 92382,
+    "finite_min": 1.388888888888889,
+    "finite_mean": 1.97240419095567,
+    "finite_max": 4.347826086956522
+  },
+  "active_grid_gaps": {
+    "count": 8651,
+    "fraction_of_active_cells": 0.003952843685159724,
+    "longitude_min": -179.45833333333334,
+    "longitude_max": 179.95833333333329,
+    "latitude_min": -55.875,
+    "latitude_max": 83.208333333333329,
+    "unique_parent_30min_cells": 2429,
+    "parent_source_missing_count": 8651,
+    "parent_source_finite_count": 0,
+    "parent_cells_with_no_valid_6min_subregion": 2429,
+    "parent_cells_with_partial_6min_subregion": 0,
+    "parent_cells_with_complete_6min_subregion": 0
+  },
+  "subregion_contract": {
+    "grid_unique_ids": [0, 5, 11, 13, 14, 15, 17, 18, 21, 29, 30, 34, 35, 39, 53, 54, 57, 61, 143, 145, 151, 154, 155],
+    "table_unique_ids": [0, 5, 11, 13, 14, 15, 17, 18, 21, 29, 30, 34, 35, 39, 53, 54, 57, 61, 143, 145, 151, 154, 155],
+    "grid_ids_missing_from_table": [],
+    "table_covers_all_grid_ids": true
+  },
+  "latitude_bands_10deg": [
+    {
+      "lat_min": -60,
+      "gap_count": 97
+    },
+    {
+      "lat_min": -50,
+      "gap_count": 123
+    },
+    {
+      "lat_min": -40,
+      "gap_count": 235
+    },
+    {
+      "lat_min": -30,
+      "gap_count": 276
+    },
+    {
+      "lat_min": -20,
+      "gap_count": 452
+    },
+    {
+      "lat_min": -10,
+      "gap_count": 1144
+    },
+    {
+      "lat_min": 0,
+      "gap_count": 968
+    },
+    {
+      "lat_min": 10,
+      "gap_count": 808
+    },
+    {
+      "lat_min": 20,
+      "gap_count": 694
+    },
+    {
+      "lat_min": 30,
+      "gap_count": 588
+    },
+    {
+      "lat_min": 40,
+      "gap_count": 546
+    },
+    {
+      "lat_min": 50,
+      "gap_count": 906
+    },
+    {
+      "lat_min": 60,
+      "gap_count": 649
+    },
+    {
+      "lat_min": 70,
+      "gap_count": 883
+    },
+    {
+      "lat_min": 80,
+      "gap_count": 282
+    }
+  ],
+  "top_tiles_20x10deg": [
+    {
+      "lon_min": 120,
+      "lat_min": -10,
+      "gap_count": 351
+    },
+    {
+      "lon_min": 140,
+      "lat_min": -10,
+      "gap_count": 350
+    },
+    {
+      "lon_min": 120,
+      "lat_min": 30,
+      "gap_count": 306
+    },
+    {
+      "lon_min": 100,
+      "lat_min": -10,
+      "gap_count": 261
+    },
+    {
+      "lon_min": 160,
+      "lat_min": 0,
+      "gap_count": 244
+    },
+    {
+      "lon_min": -80,
+      "lat_min": 20,
+      "gap_count": 239
+    },
+    {
+      "lon_min": 100,
+      "lat_min": 0,
+      "gap_count": 216
+    },
+    {
+      "lon_min": 120,
+      "lat_min": 0,
+      "gap_count": 203
+    },
+    {
+      "lon_min": 40,
+      "lat_min": 40,
+      "gap_count": 201
+    },
+    {
+      "lon_min": -100,
+      "lat_min": 70,
+      "gap_count": 193
+    },
+    {
+      "lon_min": 80,
+      "lat_min": 70,
+      "gap_count": 181
+    },
+    {
+      "lon_min": -80,
+      "lat_min": 50,
+      "gap_count": 172
+    },
+    {
+      "lon_min": -80,
+      "lat_min": 10,
+      "gap_count": 163
+    },
+    {
+      "lon_min": 20,
+      "lat_min": 50,
+      "gap_count": 148
+    },
+    {
+      "lon_min": -80,
+      "lat_min": 80,
+      "gap_count": 140
+    },
+    {
+      "lon_min": 40,
+      "lat_min": 10,
+      "gap_count": 137
+    },
+    {
+      "lon_min": 140,
+      "lat_min": -20,
+      "gap_count": 135
+    },
+    {
+      "lon_min": -120,
+      "lat_min": 70,
+      "gap_count": 134
+    },
+    {
+      "lon_min": 20,
+      "lat_min": 60,
+      "gap_count": 133
+    },
+    {
+      "lon_min": 0,
+      "lat_min": 50,
+      "gap_count": 120
+    }
+  ]
+}

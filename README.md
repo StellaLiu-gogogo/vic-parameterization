@@ -45,7 +45,7 @@ natural 与 human-impact 参数。原有 `vic_global` 文件和外部参考目�
 | Root parameters | 暂用基础路线 | 计划先采用植被类型特异的原始 root 参数；后续再细化，尚需纳入最终 assembler。 |
 | Natural bundle | 尚未组装 | 等待 Albedo 最终验收、root 接口锁定和 assembler 变量级契约检查；之后执行 water/energy-balance smoke tests。 |
 | Human-impact crop | 候选产品完成 | MIRCA-OS v2 与 MODIS cropland reconciliation、rainfed/irrigated、paddy/non-paddy 管理分类已有代码和 2003–2022 candidate-L 产品。 |
-| 其他 human impacts | 待实施 | Dam/reservoir、irrigation parameters、water use、land-use forcing、pumping capacity 和最终 human bundle 尚未完成。Climate forcing 暂不在本工程范围内。 |
+| 其他 human impacts | 部分实施 | Irrigation parameter candidate v1 已完成组件级 QA，集成 smoke 按计划延后；dam/reservoir、water use、land-use forcing、pumping capacity 和最终 human bundle 尚未完成。Climate forcing 暂不在本工程范围内。 |
 
 ## 已验收 vegetation 契约
 
