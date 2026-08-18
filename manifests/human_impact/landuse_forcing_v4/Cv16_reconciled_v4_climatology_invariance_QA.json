@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "persistent_fallback_cells": 13529,
+  "normalized_natural_composition_comparisons": 270580,
+  "full_crop_persistent_cell_years": 0,
+  "maximum_normalized_natural_composition_change": 1.1920928955078125e-07,
+  "maximum_donor_distance_change_km": 0.0,
+  "maximum_independent_cv_closure_error": 2.384185791015625e-07,
+  "annual": [
+    {
+      "year": 2003,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2004,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2005,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2006,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2007,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2008,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2009,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2010,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2011,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2012,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2013,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2014,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2015,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2016,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2017,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2018,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2019,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2020,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2021,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    },
+    {
+      "year": 2022,
+      "closure_error": 2.384185791015625e-07,
+      "full_crop_persistent_cells": 0
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "status": "interface_locked_not_runnable_bundle",
+  "nvegtypes": 16,
+  "nbare": 1,
+  "veg_class_axis": "1-based semantic vegetation class ids",
+  "Nveg_semantics": "number of non-bare active vegetation tiles in a cell",
+  "classes": [
+    {
+      "id": 1,
+      "kind": "natural",
+      "name": "evergreen needleleaf forest",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 2,
+      "kind": "natural",
+      "name": "evergreen broadleaf forest",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 3,
+      "kind": "natural",
+      "name": "deciduous needleleaf forest",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 4,
+      "kind": "natural",
+      "name": "deciduous broadleaf forest",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 5,
+      "kind": "natural",
+      "name": "mixed forest",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 6,
+      "kind": "natural",
+      "name": "closed shrubland",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 7,
+      "kind": "natural",
+      "name": "open shrubland",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 8,
+      "kind": "natural",
+      "name": "woody savanna",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 9,
+      "kind": "natural",
+      "name": "savanna",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 10,
+      "kind": "natural",
+      "name": "grassland",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 11,
+      "kind": "reserved_empty",
+      "name": "permanent wetland slot",
+      "irrigation_mapped": false,
+      "crop_mapped": false,
+      "current_coverage": 0
+    },
+    {
+      "id": 12,
+      "kind": "human_crop",
+      "name": "rainfed crop",
+      "irrigation_mapped": false,
+      "crop_mapped": true
+    },
+    {
+      "id": 13,
+      "kind": "human_non_crop",
+      "name": "urban",
+      "irrigation_mapped": false,
+      "crop_mapped": false
+    },
+    {
+      "id": 14,
+      "kind": "human_crop",
+      "name": "irrigated non-paddy crop",
+      "irrigation_mapped": true,
+      "crop_mapped": true
+    },
+    {
+      "id": 15,
+      "kind": "human_crop",
+      "name": "irrigated paddy crop",
+      "irrigation_mapped": true,
+      "crop_mapped": true,
+      "paddy": true
+    },
+    {
+      "id": 16,
+      "kind": "bare",
+      "name": "barren / bare soil",
+      "irrigation_mapped": false,
+      "crop_mapped": false,
+      "must_be_last": true
+    }
+  ],
+  "constraints": {
+    "barren_must_be_last": true,
+    "active_tiles_closure": true,
+    "landuse_forcing_updates_Cv": true,
+    "union_preallocation_required": true,
+    "Cv_threshold_source": "Cv > 0 at initialization; no hard 0.001 threshold in the VIC initialization path"
+  },
+  "source_refs": {
+    "contract": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/docs/HumanImpact_VersionA_16class接口契约.md",
+    "source_audit": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/docs/HumanImpact_VersionA源码接口审计_阶段1.md",
+    "dynamic_landuse_audit": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/docs/HumanImpact_VersionA_dynamic_landuse源码接口审计.md"
+  }
+}

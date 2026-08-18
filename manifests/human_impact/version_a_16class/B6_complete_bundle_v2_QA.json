@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "checks": {
+    "variable_count_75": true,
+    "dimensions": true,
+    "class_axis": true,
+    "exact_variable_lineage": true
+  },
+  "failed_checks": [],
+  "mismatched_variables": [],
+  "bundle": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/v1/vic_global_5min_HumanImpact_VersionA_16class_soil-v10_root-b_v2.nc",
+  "mother": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v1/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v1.nc",
+  "vegetation": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/HumanImpact_VersionA_B4_static_vegetation_16class_v4.nc"
+}

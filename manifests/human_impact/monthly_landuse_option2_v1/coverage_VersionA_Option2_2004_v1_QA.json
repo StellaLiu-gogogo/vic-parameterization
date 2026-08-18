@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "checks": {
+    "dimensions": true,
+    "class_axis": true,
+    "coordinate_identity": true,
+    "all_active_finite": true,
+    "all_inactive_fill": true,
+    "nonnegative": true,
+    "closure": true,
+    "unchanged_classes_exact": true,
+    "crop_fallow_envelope": true,
+    "barren_increment_equals_fallow": true
+  },
+  "metrics": {
+    "maximum_closure_error": 2.1478626877069473e-07,
+    "maximum_unchanged_class_difference": 0.0,
+    "maximum_crop_fallow_envelope_error": 4.866160452365875e-08,
+    "maximum_barren_increment_fallow_error": 5.8673322200775146e-08
+  },
+  "counts": {
+    "active_missing": 0,
+    "inactive_finite": 0,
+    "negative": 0,
+    "fallow_negative": 0
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "product_status": "file-level QA complete; pending regional multiyear VIC conservation test",
+  "years": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "counts": {
+    "bundle": 1,
+    "monthly_cv": 20,
+    "monthly_veghist": 20
+  },
+  "bytes": {
+    "bundle": 2253705025,
+    "monthly_cv": 9197223827,
+    "monthly_veghist": 23829037976
+  },
+  "cross_year_maximums": {
+    "maximum_closure_error": 2.1886080503463745e-07,
+    "maximum_unchanged_class_difference": 0.0,
+    "maximum_crop_fallow_envelope_error": 5.960464477539063e-08,
+    "maximum_barren_increment_fallow_error": 5.9371814131736755e-08
+  },
+  "veghist_active_missing_total": 0,
+  "files": {
+    "bundle": [
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/v1/vic_global_5min_HumanImpact_VersionA_Option2_16class_soil-v10_root-b_v1.nc",
+        "bytes": 2253705025
+      }
+    ],
+    "monthly_cv": [
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2003.nc",
+        "bytes": 459135894
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2004.nc",
+        "bytes": 456513089
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2005.nc",
+        "bytes": 453591881
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2006.nc",
+        "bytes": 454584559
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2007.nc",
+        "bytes": 455941235
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2008.nc",
+        "bytes": 455612648
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2009.nc",
+        "bytes": 455291515
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2010.nc",
+        "bytes": 451188845
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2011.nc",
+        "bytes": 457994426
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2012.nc",
+        "bytes": 458097847
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2013.nc",
+        "bytes": 458116146
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2014.nc",
+        "bytes": 459262330
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2015.nc",
+        "bytes": 456842246
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2016.nc",
+        "bytes": 472710513
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2017.nc",
+        "bytes": 471907840
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2018.nc",
+        "bytes": 471221941
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2019.nc",
+        "bytes": 470377689
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2020.nc",
+        "bytes": 462462701
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2021.nc",
+        "bytes": 460356995
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2022.nc",
+        "bytes": 456013487
+      }
+    ],
+    "monthly_veghist": [
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2003.nc",
+        "bytes": 1193556370
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2004.nc",
+        "bytes": 1193069937
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2005.nc",
+        "bytes": 1192728882
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2006.nc",
+        "bytes": 1192646225
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2007.nc",
+        "bytes": 1192577719
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2008.nc",
+        "bytes": 1193253074
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2009.nc",
+        "bytes": 1192715639
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2010.nc",
+        "bytes": 1192542249
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2011.nc",
+        "bytes": 1191146704
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2012.nc",
+        "bytes": 1191872923
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2013.nc",
+        "bytes": 1190524505
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2014.nc",
+        "bytes": 1191350172
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2015.nc",
+        "bytes": 1190660795
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2016.nc",
+        "bytes": 1190219628
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2017.nc",
+        "bytes": 1189583796
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2018.nc",
+        "bytes": 1190224189
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2019.nc",
+        "bytes": 1190546845
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2020.nc",
+        "bytes": 1189358953
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2021.nc",
+        "bytes": 1189519362
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2022.nc",
+        "bytes": 1190940009
+      }
+    ]
+  },
+  "qa_reports": {
+    "monthly_cv": [
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2003_v1_QA.json",
+        "bytes": 733
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2004_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2005_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2006_v1_QA.json",
+        "bytes": 733
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2007_v1_QA.json",
+        "bytes": 734
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2008_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2009_v1_QA.json",
+        "bytes": 734
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2010_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2011_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2012_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2013_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2014_v1_QA.json",
+        "bytes": 734
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2015_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2016_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2017_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2018_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2019_v1_QA.json",
+        "bytes": 734
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2020_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2021_v1_QA.json",
+        "bytes": 735
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/coverage_VersionA_Option2_2022_v1_QA.json",
+        "bytes": 733
+      }
+    ],
+    "monthly_veghist": [
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2003_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2004_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2005_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2006_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2007_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2008_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2009_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2010_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2011_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2012_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2013_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2014_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2015_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2016_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2017_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2018_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2019_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2020_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2021_v1_QA.json",
+        "bytes": 1073
+      },
+      {
+        "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/monthly_landuse_option2_v1/B7_Option2_monthly_veghist_2022_v1_QA.json",
+        "bytes": 1073
+      }
+    ]
+  }
+}

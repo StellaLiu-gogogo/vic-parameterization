@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "region": "North_China_Plain",
+  "bounds": {
+    "lon": [
+      110.0,
+      122.0
+    ],
+    "lat": [
+      30.0,
+      42.0
+    ]
+  },
+  "shape": {
+    "time": 12,
+    "veg_class": 16,
+    "lat": 144,
+    "lon": 144
+  },
+  "active_cells": 18493,
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "paddy_gt_ir_records": 0,
+  "monthly_fallow_fraction_sum": [
+    4118.6787109375,
+    4066.064208984375,
+    4012.870849609375,
+    3759.615234375,
+    1283.672119140625,
+    495.769775390625,
+    1019.4322509765625,
+    1024.111328125,
+    1167.326171875,
+    4779.06005859375,
+    4761.7587890625,
+    4761.765625
+  ],
+  "maximum_absolute_o2_minus_o1_cv": 0.9994955062866211,
+  "o1": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_pilot/north_china_plain/landuse_O1_2020.nc",
+    "sha256": "6b97ddf5881a17b314b6506a682f54d61768f925c81be6013de8bf9695a44e4c"
+  },
+  "o2": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_pilot/north_china_plain/landuse_O2_2020.nc",
+    "sha256": "b80c53f3e78a96ae6d71b7cc952cbea119d0bd096b9fc79347d7a61a6ef48b3e"
+  },
+  "forcing_config": "PLUGIN_FORCE_TYPE CV coverage MONTH <prefix>",
+  "runtime_status": "not_run_parameter_bundle_and_irrigation_mapping_not_accepted"
+}

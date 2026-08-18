@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "coordinate_tolerance": 1e-10,
+  "coordinate_maximum_difference": 2.842170943040401e-14,
+  "missing_allocated_values": {
+    "LAI": 411504,
+    "fcanopy": 411504,
+    "albedo": 411504,
+    "displacement": 0,
+    "veg_rough": 0,
+    "root_depth": 0,
+    "root_fract": 0,
+    "overstory": 0,
+    "rarc": 0,
+    "rmin": 0,
+    "RGL": 0,
+    "rad_atten": 0,
+    "wind_atten": 0,
+    "trunk_ratio": 0,
+    "wind_h": 0
+  },
+  "failures": {
+    "LAI": 411504,
+    "fcanopy": 411504,
+    "albedo": 411504
+  },
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/HumanImpact_VersionA_B4_static_vegetation_16class_v3.nc",
+    "sha256": "b612fa5c3bf09df9dff0107a58b501ca98355719f5552824ad2eb9dfba3fd300"
+  },
+  "sources": {
+    "natural_bundle": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v1/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v1.nc",
+      "sha256": "9d1d1dd09d517a2e29c72a58aac4c8430a9891cc14c4c0d9b13c5483dfe16316"
+    },
+    "allocation": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/B4_union_allocation_v2.nc",
+      "sha256": "9668c01151ce63623c85d33b4e742af5b4219ca6d4b38fd36b02dd1f43c80915"
+    },
+    "crop_dynamic": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_canopy/HumanImpact_VersionA_B2_crop_tiles_union_dynamic_2003_2022.nc",
+      "sha256": "9b7215e563eb51ab2e454004711ab076106c6d476f22715aacd9316dbd15586f"
+    },
+    "crop_parent": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_canopy/CandidateL_v5_union_parent_crop_canopy_B1_dynamic_2003_2022.nc",
+      "sha256": "bca2f2d913928fdf91e19ff160c219be5ef114cc2b58e1b41c22c14354d1e499"
+    },
+    "crop_static": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_static/HumanImpact_VersionA_B2_crop_static_union_v5.nc",
+      "sha256": "72b7e6b745219933639de5ba9738af0fe494d77817819ee019885c4f78119138"
+    }
+  }
+}

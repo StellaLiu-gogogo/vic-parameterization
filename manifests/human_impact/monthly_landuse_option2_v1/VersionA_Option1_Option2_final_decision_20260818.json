@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-18",
+  "status": "decision_recorded",
+  "recommended_production_option": "Option 1",
+  "option1_semantics": "annual crop-envelope Cv with monthly MIRCA canopy and management forcing",
+  "option2_status": "sensitivity_experimental_only",
+  "option2_file_level_qa": "pass",
+  "option2_runtime_gate_r04": "fail",
+  "multiyear_test": {
+    "period": "2018-2022",
+    "region": "Ganges 4x4 high-seasonality window",
+    "controlled_difference": "monthly Cv only",
+    "option1_maximum_absolute_water_residual_mm": 1.0076071703224443e-05,
+    "option2_maximum_absolute_water_residual_mm": 0.007952442392706871,
+    "option1_maximum_absolute_energy_residual_w_m2": 3.045467110496247e-06,
+    "option2_maximum_absolute_energy_residual_w_m2": 2.0148670500930166e-06,
+    "option2_maximum_absolute_cumulative_water_residual_per_cell_mm": 0.007957689849059275,
+    "water_tolerance_mm": 0.001,
+    "energy_tolerance_w_m2": 0.001,
+    "failure_signature": "all residuals above 0.001 mm occur on monthly crop/barren Cv transitions"
+  },
+  "evidence": {
+    "file_inventory": "manifests/human_impact/monthly_landuse_option2_v1/HumanImpact_VersionA_Option2_product_inventory_v1.json",
+    "multiyear_qa": "manifests/human_impact/monthly_landuse_option2_v1/regional_vic_o1_o2_2018_2022_QA_v2.json",
+    "option1_output": "work/human_impact/option2_regional_smoke_2018_2022/results_union/o1/option1.2018-01-01.nc",
+    "option2_output": "work/human_impact/option2_regional_smoke_2018_2022/results_union/o2/option2.2018-01-01.nc"
+  }
+}

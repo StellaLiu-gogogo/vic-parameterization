@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-08-14",
+  "status": "pass_inventory_and_semantics_confirmed",
+  "purpose": "Option 2 monthly crop-to-class16 land-use sensitivity input gate",
+  "official_resource": {
+    "name": "MIRCA-OS version 2",
+    "release": "March 2026",
+    "hydroshare_resource_id": "e4582ca0042148338bb5e0148b749ed6",
+    "expected_monthly_archive_size_bytes": 1537240142,
+    "expected_monthly_archive_sha256": "9f353cecc6c4dc4d77b9d7a07c64d4f37a493a6a6986c8d6ed3f3ea767de6add",
+    "complete_archive_or_extracted_root_in_current_inventory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area",
+    "downloaded_archive": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/Monthly Growing Area Grids.rar",
+    "downloaded_archive_size_bytes": 1537240142,
+    "downloaded_archive_sha256": "9f353cecc6c4dc4d77b9d7a07c64d4f37a493a6a6986c8d6ed3f3ea767de6add",
+    "archive_integrity": "pass"
+  },
+  "local_monthly_subset": {
+    "root": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/v2_rice_all_years",
+    "file_count": 15,
+    "snapshot_years": [2000, 2005, 2010, 2015, 2020],
+    "systems": ["irrigated"],
+    "crops": ["Rice1", "Rice2", "Rice3"],
+    "has_complete_rainfed_inventory": false,
+    "has_complete_irrigated_nonpaddy_inventory": false,
+    "eligible_for_option2_full_crop_pilot": false,
+    "historical_subset_superseded_for_inventory": true
+  },
+  "sample_metadata": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/mirca/v2_rice_all_years/2020/MIRCA-OS_Rice1_2020_ir.nc",
+    "dimensions": {"month": 12, "latitude": 2160, "longitude": 4320},
+    "month_coordinate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "data_variable": "harvested_area",
+    "data_variable_long_name": "harvested area",
+    "monthly_land_occupancy_semantics_confirmed": true,
+    "semantic_evidence": [
+      "official MIRCA-OS v2 README describes corrected monthly growing grids",
+      "associated methodology distinguishes harvested area from growing area and constructs monthly growing grids using crop calendars from planting through harvest"
+    ],
+    "provenance_requirement": "retain both source variable name harvested_area and official monthly-growing-area methodology definition"
+  },
+  "prohibited_shortcut": "do not mix the v2 irrigated-rice subset with older full-crop monthly diagnostics",
+  "complete_inventory": {
+    "status": "pass",
+    "manifest": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/mirca_v2_monthly_inventory_20260814.json",
+    "file_count": 285,
+    "snapshot_years": [2000, 2005, 2010, 2015, 2020],
+    "files_per_year": 57,
+    "irrigated_files_per_year": 29,
+    "rainfed_files_per_year": 28
+  },
+  "remaining_requirements": [
+    "aggregate monthly rainfed, irrigated and paddy growing area for every snapshot",
+    "verify paddy is a subset of irrigated area",
+    "quantify monthly total growing area against grid area and reconciled annual crop envelope",
+    "generate and accept a bounded Option 2 spatial pilot"
+  ],
+  "implementation_status": {
+    "pure_transformation_function": "implemented_and_function_assertions_pass",
+    "spatial_pilot": "2020_global_numeric_transform_QA_pass_bounded_vic_pilot_pending",
+    "global_production": "not_authorized"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "static_parameter_bundle_technical_acceptance_pass",
+  "runtime_status": "pending_vic_smoke",
+  "product": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/v1/vic_global_5min_HumanImpact_VersionA_16class_soil-v10_root-b_v2.nc",
+    "sha256": "0b5d17b51d95247f4166202e83c776c47da40dae3720746c303e1eecdbd661e0",
+    "variables": 75,
+    "veg_classes": 16
+  },
+  "gates": {
+    "B4_static_component": "pass",
+    "B5_static_hard_QA": "pass",
+    "B6_exact_bundle_lineage": "pass",
+    "VIC_static_smoke": "pending",
+    "VIC_annual_dynamic_Cv_smoke": "pending",
+    "VIC_irrigation_wateruse_smoke": "pending",
+    "VIC_monthly_option2_sensitivity": "pending"
+  },
+  "evidence": [
+    "manifests/human_impact/version_a_16class/B4_static_vegetation_16class_v4.json",
+    "manifests/human_impact/version_a_16class/B5_static_vegetation_16class_v4_QA.json",
+    "manifests/human_impact/version_a_16class/B6_complete_bundle_v2.json",
+    "manifests/human_impact/version_a_16class/B6_complete_bundle_v2_QA.json"
+  ],
+  "notes": [
+    "Class 16 is the final VIC bare tile.",
+    "Union allocation uses Cv=1e-12 placeholders; first annual forcing restores exact start-year Cv.",
+    "This acceptance does not authorize production simulations before staged VIC smoke tests pass."
+  ]
+}

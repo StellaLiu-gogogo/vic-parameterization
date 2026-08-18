@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "epsilon": 1e-12,
+  "placeholder_cells": 1013368,
+  "placeholder_tiles": 1567938,
+  "maximum_cell_adjustment": 9e-12,
+  "maximum_closure_error": 1.6875856090337038e-07,
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/B4_union_allocation_v1.nc",
+    "sha256": "8cc689d91b4cb11f599b7ee106072c6466babee29d55aea897203813fd340c39"
+  },
+  "start_cv": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2003_5min_domain_nogl.nc",
+    "sha256": "50555828259324e52a2bcfae1a522bd21f726a2295d63261a1ae05325392eb1d"
+  },
+  "activity_mask": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_activity_masks_v5/HumanImpact_VersionA_activity_masks_v5_2003_2022_5min_domain_nogl.nc",
+    "sha256": "e3b147d99556a757955e35727e9a8009b8c7ee04bd06800cfc665a295aba7c17"
+  }
+}

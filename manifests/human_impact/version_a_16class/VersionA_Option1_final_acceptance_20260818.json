@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-18",
+  "status": "accepted",
+  "product": "HumanImpact Version A Option 1 16-class vegetation/land-use",
+  "designation": "recommended_production_baseline",
+  "definition": "annual dynamic 16-class Cv with monthly dynamic LAI, fcanopy and albedo",
+  "period": [2003, 2022],
+  "crop_cv_semantics": {
+    "class_12": "rainfed crop; constant within each year",
+    "class_14": "irrigated non-paddy crop; constant within each year",
+    "class_15": "irrigated paddy crop; constant within each year",
+    "interannual_change": true,
+    "monthly_crop_to_barren_transfer": false
+  },
+  "products": {
+    "parameter_bundle": "outputs/human_impact/version_a/v1/vic_global_5min_HumanImpact_VersionA_16class_soil-v10_root-b_v3.nc",
+    "annual_cv_pattern": "work/human_impact/landuse_forcing_v5/coverage_VersionA_v5_YYYY.nc",
+    "monthly_veghist_pattern": "outputs/human_impact/version_a/monthly_veghist/v1/HumanImpact_VersionA_16class_monthly_veghist_YYYY.nc"
+  },
+  "qa": {
+    "static_parameter": "manifests/human_impact/version_a_16class/B5_static_vegetation_16class_v4_QA.json",
+    "bundle": "manifests/human_impact/version_a_16class/B6_complete_bundle_v3_QA.json",
+    "monthly_veghist_pattern": "manifests/human_impact/version_a_16class/B7_monthly_veghist_YYYY_v1_QA.json",
+    "annual_cv": "manifests/human_impact/landuse_forcing_v5/VersionA_v5_landuse_forcing_2003_2022_acceptance.json",
+    "runtime": "manifests/human_impact/monthly_landuse_option2_v1/bounded_vic_o1_o2_2020_QA.json"
+  },
+  "runtime_metrics": {
+    "bounded_2020_maximum_absolute_water_residual_mm": 1.980387196454103e-06,
+    "bounded_2020_maximum_absolute_energy_residual_w_m2": 3.0561589028366143e-06,
+    "continuous_2018_2022_maximum_absolute_water_residual_mm": 1.0076071703224443e-05,
+    "continuous_2018_2022_maximum_absolute_energy_residual_w_m2": 3.045467110496247e-06
+  },
+  "excluded_scope": [
+    "Option 2 monthly crop-to-barren baseline use",
+    "WATERUSE end-to-end acceptance",
+    "irrigation withdrawal end-to-end acceptance",
+    "WOFOST Version B",
+    "post-2022 extrapolation"
+  ],
+  "report": "docs/HumanImpact_VersionA_Option1_最终验收报告_20260818.md"
+}

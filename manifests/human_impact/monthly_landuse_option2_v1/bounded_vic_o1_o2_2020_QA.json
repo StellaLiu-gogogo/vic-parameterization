@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "status": "diagnostic_pass",
+  "year": 2020,
+  "residuals": {
+    "OUT_WATER_ERROR": {
+      "option1_maximum_absolute": 1.980387196454103e-06,
+      "option2_maximum_absolute": 2.12968370760791e-05,
+      "option1_mean_absolute": 1.293036341975424e-09,
+      "option2_mean_absolute": 4.8607830247239335e-08
+    },
+    "OUT_ENERGY_ERROR": {
+      "option1_maximum_absolute": 3.0561589028366143e-06,
+      "option2_maximum_absolute": 1.9539920685929246e-06,
+      "option1_mean_absolute": 2.0257744822011897e-07,
+      "option2_mean_absolute": 1.5442784631252917e-07
+    }
+  },
+  "differences": {
+    "OUT_RUNOFF": {
+      "maximum_absolute": 17.842012524604797,
+      "mean_absolute": 0.03655626037356098,
+      "maximum_absolute_annual_sum": 33.21185786326532
+    },
+    "OUT_BASEFLOW": {
+      "maximum_absolute": 1.5754574537277222,
+      "mean_absolute": 0.11225959619036363,
+      "maximum_absolute_annual_sum": 60.460704311029986
+    },
+    "OUT_EVAP": {
+      "maximum_absolute": 2.83634877204895,
+      "mean_absolute": 0.20161989829966004,
+      "maximum_absolute_annual_sum": 94.93615444377065
+    },
+    "OUT_SWNET": {
+      "maximum_absolute": 23.73468017578125,
+      "mean_absolute": 4.575361196460619
+    },
+    "OUT_LWNET": {
+      "maximum_absolute": 19.802352905273438,
+      "mean_absolute": 3.343809160628945
+    },
+    "OUT_LATENT": {
+      "maximum_absolute": 79.80644226074219,
+      "mean_absolute": 5.675489660387805
+    },
+    "OUT_SENSIBLE": {
+      "maximum_absolute": 40.92234230041504,
+      "mean_absolute": 5.75966453328576
+    },
+    "OUT_GRND_FLUX": {
+      "maximum_absolute": 14.870365142822266,
+      "mean_absolute": 2.66670395812777
+    },
+    "OUT_SOIL_MOIST": {
+      "maximum_absolute": 69.18780517578125,
+      "mean_absolute": 9.933092608342188,
+      "maximum_absolute_end_of_year": 19.83740234375
+    },
+    "OUT_SWE": {
+      "maximum_absolute": 0.0,
+      "mean_absolute": 0.0
+    },
+    "OUT_SURF_TEMP": {
+      "maximum_absolute": 3.003406524658203,
+      "mean_absolute": 0.5330510022210293
+    }
+  },
+  "month_boundary": {
+    "OUT_RUNOFF": {
+      "maximum_boundary_change": 0.0,
+      "nonboundary_change_p99": 1.4521166801446581,
+      "boundary_to_nonboundary_p99_ratio": 0.0
+    },
+    "OUT_BASEFLOW": {
+      "maximum_boundary_change": 0.04870939254760742,
+      "nonboundary_change_p99": 0.21604107588529411,
+      "boundary_to_nonboundary_p99_ratio": 0.22546357144355927
+    },
+    "OUT_EVAP": {
+      "maximum_boundary_change": 0.7083697319030762,
+      "nonboundary_change_p99": 1.3145544940233216,
+      "boundary_to_nonboundary_p99_ratio": 0.5388667682653778
+    },
+    "OUT_SWNET": {
+      "maximum_boundary_change": 17.98847198486328,
+      "nonboundary_change_p99": 9.248390998840298,
+      "boundary_to_nonboundary_p99_ratio": 1.9450380057589418
+    },
+    "OUT_LWNET": {
+      "maximum_boundary_change": 5.707344055175781,
+      "nonboundary_change_p99": 8.148702545166008,
+      "boundary_to_nonboundary_p99_ratio": 0.7003991155084566
+    },
+    "OUT_LATENT": {
+      "maximum_boundary_change": 19.927833557128906,
+      "nonboundary_change_p99": 37.00105195999141,
+      "boundary_to_nonboundary_p99_ratio": 0.5385747837298389
+    },
+    "OUT_SENSIBLE": {
+      "maximum_boundary_change": 19.101947784423828,
+      "nonboundary_change_p99": 20.65804755330079,
+      "boundary_to_nonboundary_p99_ratio": 0.9246734346572687
+    },
+    "OUT_GRND_FLUX": {
+      "maximum_boundary_change": 5.174286842346191,
+      "nonboundary_change_p99": 5.156836895346639,
+      "boundary_to_nonboundary_p99_ratio": 1.0033838469887033
+    },
+    "OUT_SOIL_MOIST": {
+      "maximum_boundary_change": 1.89117431640625,
+      "nonboundary_change_p99": 3.4429547119140564,
+      "boundary_to_nonboundary_p99_ratio": 0.549288176769215
+    },
+    "OUT_SWE": {
+      "maximum_boundary_change": 0.0,
+      "nonboundary_change_p99": 0.0,
+      "boundary_to_nonboundary_p99_ratio": null
+    },
+    "OUT_SURF_TEMP": {
+      "maximum_boundary_change": 0.9621429443359375,
+      "nonboundary_change_p99": 1.2599241828918435,
+      "boundary_to_nonboundary_p99_ratio": 0.7636514620487536
+    }
+  }
+}

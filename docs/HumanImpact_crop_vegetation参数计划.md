@@ -42,13 +42,27 @@ LAI相同的crop-class空间支持策略扩展。NDVI保留为上游和QA变量�
 
 ### 2.3 albedo
 
-必须使用MCD43A3 shortwave white-sky albedo、产品自身mandatory-quality flag和
-class-conditioned crop聚合。当前尚未发现与LAI/fcanopy同等级、已正式验收的最终
-VIC14 albedo文件，因此albedo是human-impact bundle组装前的阻断门禁。
+使用2026-08-12已正式验收的MCD43A3 shortwave white-sky albedo、
+产品自身mandatory-quality flag和class-conditioned crop聚合。正式方案为
+MODIS-observed barren，固定`0.2` barren仅作敏感性候选。
 
-禁止用固定crop albedo、barren albedo或donor land-type albedo静默填补。正式
-crop albedo也需在Candidate-L新增footprint上执行同格同月气候态、邻域同类和全球
-crop同月回退，并保留provenance。
+dynamic输入为：
+
+`outputs/vegetation/final_vic14/albedo_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc`
+
+static输入为：
+
+`outputs/vegetation/final_vic14/albedo_VIC14_static_climatology_2003_2022_domain_nogl.nc`
+
+正式验收记录为：
+
+`manifests/verification/global_albedo_2003_2022/vic14/albedo_wsa_VIC14_formal_acceptance_2003_2022.json`
+
+正式验收只保证原VIC14 active class-cell完整，不自动覆盖Candidate-L
+新增cropland。禁止用固定crop albedo、barren albedo或donor land-type albedo静默填补。
+正式crop albedo需在Candidate-L新增footprint上执行同格同月气候态、同类同月
+邻域和纬度带/全球同类同月回退，并保留独立provenance。首个候选沿用
+正式albedo生产线的`500 km`同类最近邻，是否最终接受由新footprint距离QA决定。
 
 ### 2.4 roughness、displacement、height和植被库常数
 
@@ -132,6 +146,31 @@ tile，不因MIRCA名称数量复制vegetation tiles。
 
 - 正式crop vegetation-library template及其root/roughness来源；
 - Candidate-L新增footprint的最大邻域搜索距离和区域化回退；
-- 最终VIC14 albedo验收产品；
 - paddy是否需要独立canopy/root敏感性；
 - static smoke采用哪一时期的crop climatology。
+
+## 9. v5 numerical-barren baseline后的修订计划（2026-08-13）
+
+v5采用已批准natural `barren_fallback_v1`作为canonical-domain baseline，并允许
+有Candidate-L证据的crop占用numerical barren。该更新发生在A2 dynamic crop canopy
+和A3 crop static生产之后，因此旧A2/A3不能直接宣布与v5兼容。
+
+正式补齐任务分为两个互不混淆的footprint：
+
+1. `crop_from_numerical_barren>0`：必须使用parent-crop参数扩展，随后复制给
+   rainfed、irrigated non-paddy和irrigated paddy；
+2. residual numerical barren：必须使用明确批准的class-16 barren参数定义，不得
+   从crop或最近邻自然植被静默继承。
+
+每个footprint同时生产：
+
+- dynamic 2003-01至2022-12 LAI、fcanopy和albedo；
+- static 12-month LAI、fcanopy和albedo climatology；
+- root depth/fraction；
+- roughness、displacement及VIC image driver要求的全部vegetation-library字段；
+- provenance、checksum、全球图和重点区域图。
+
+最终验收以v5逐年`Cv16>0`为期望mask，而不是旧A2/A3自身的finite mask。任意活动
+class-cell缺少一个required vegetation field都必须使bundle组装失败。最终输出必须
+是独立16-class dynamic/static产品；现有natural VIC14、A2、A3和v4/v5诊断产品
+全部保留，不覆盖或删除。

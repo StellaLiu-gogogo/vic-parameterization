@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "status": "A0_candidate_l_canopy_coverage_complete",
+  "crop_class": 12,
+  "coverage_categories": {
+    "0": "inactive",
+    "1": "formal dynamic complete",
+    "2": "formal static same cell",
+    "3": "spatial extension required"
+  },
+  "inputs": {
+    "outputs/vegetation/final_vic14/lai_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc": "30ddc5253f8bd9b8528e338149e9d8454da8a3d5a08abc38a54e6f70977d92fb",
+    "outputs/vegetation/final_vic14/fcanopy_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc": "03fd24f11dd671d52b24b7ba6517d8c83c05da202b82947ea4d9ab0c22fcfe89",
+    "outputs/vegetation/final_vic14/albedo_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc": "6373e3528ce956059181d3127b486cc36e61d230129675c9f65c337615247c64",
+    "outputs/vegetation/final_vic14/lai_VIC14_static_climatology_2003_2022_domain_nogl.nc": "4e57329ea68f20f542f5fb9a2655a90162cdd7b62206d1a9d75b602813e153fd",
+    "outputs/vegetation/final_vic14/fcanopy_VIC14_static_climatology_2003_2022_domain_nogl.nc": "e38407982b791d487a871da8c9dd67ac78e9ec968695731ac9aa6a2135a273ed",
+    "outputs/vegetation/final_vic14/albedo_VIC14_static_climatology_2003_2022_domain_nogl.nc": "fc1afd95bd4ecfaad0ac10847832330ace65f9bab9c17a559a4de96099fdd536"
+  },
+  "candidate_pattern": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/cropland_reconciliation/annual_candidate_L_v2/MODIS_MIRCA_v2_candidate_L_{year}_VIC14_domain_nogl.nc",
+  "annual_summary": [
+    {
+      "year": 2003,
+      "active_cells": 984425,
+      "candidate_crop_area_mha": 1574.0336254173894,
+      "formal_dynamic_complete_cells": 431994,
+      "formal_dynamic_complete_crop_area_mha": 1360.5496986366388,
+      "formal_static_same_cell_cells": 83779,
+      "formal_static_same_cell_crop_area_mha": 66.42353793164845,
+      "spatial_extension_cells": 468652,
+      "spatial_extension_crop_area_mha": 147.0603888491028
+    },
+    {
+      "year": 2004,
+      "active_cells": 983698,
+      "candidate_crop_area_mha": 1582.1731741913347,
+      "formal_dynamic_complete_cells": 422382,
+      "formal_dynamic_complete_crop_area_mha": 1354.8401895905363,
+      "formal_static_same_cell_cells": 92390,
+      "formal_static_same_cell_crop_area_mha": 76.14993626766207,
+      "spatial_extension_cells": 468926,
+      "spatial_extension_crop_area_mha": 151.18304833313636
+    },
+    {
+      "year": 2005,
+      "active_cells": 972524,
+      "candidate_crop_area_mha": 1587.6380026793458,
+      "formal_dynamic_complete_cells": 417578,
+      "formal_dynamic_complete_crop_area_mha": 1349.9510953865329,
+      "formal_static_same_cell_cells": 96253,
+      "formal_static_same_cell_crop_area_mha": 82.59716959119885,
+      "spatial_extension_cells": 458693,
+      "spatial_extension_crop_area_mha": 155.08973770161478
+    },
+    {
+      "year": 2006,
+      "active_cells": 978563,
+      "candidate_crop_area_mha": 1589.3684412254302,
+      "formal_dynamic_complete_cells": 417099,
+      "formal_dynamic_complete_crop_area_mha": 1346.8374966916524,
+      "formal_static_same_cell_cells": 96830,
+      "formal_static_same_cell_crop_area_mha": 83.61114833435137,
+      "spatial_extension_cells": 464634,
+      "spatial_extension_crop_area_mha": 158.91979619942677
+    },
+    {
+      "year": 2007,
+      "active_cells": 979155,
+      "candidate_crop_area_mha": 1597.4755167038259,
+      "formal_dynamic_complete_cells": 419853,
+      "formal_dynamic_complete_crop_area_mha": 1353.225963963118,
+      "formal_static_same_cell_cells": 94207,
+      "formal_static_same_cell_crop_area_mha": 81.53217770917584,
+      "spatial_extension_cells": 465095,
+      "spatial_extension_crop_area_mha": 162.7173750315322
+    },
+    {
+      "year": 2008,
+      "active_cells": 979961,
+      "candidate_crop_area_mha": 1606.4575925060285,
+      "formal_dynamic_complete_cells": 423034,
+      "formal_dynamic_complete_crop_area_mha": 1359.995468554042,
+      "formal_static_same_cell_cells": 91217,
+      "formal_static_same_cell_crop_area_mha": 79.98708336307507,
+      "spatial_extension_cells": 465710,
+      "spatial_extension_crop_area_mha": 166.47504058891064
+    },
+    {
+      "year": 2009,
+      "active_cells": 980334,
+      "candidate_crop_area_mha": 1612.3327029473455,
+      "formal_dynamic_complete_cells": 421666,
+      "formal_dynamic_complete_crop_area_mha": 1360.6787015762427,
+      "formal_static_same_cell_cells": 92246,
+      "formal_static_same_cell_crop_area_mha": 81.57059399708183,
+      "spatial_extension_cells": 466422,
+      "spatial_extension_crop_area_mha": 170.08340737402105
+    },
+    {
+      "year": 2010,
+      "active_cells": 968962,
+      "candidate_crop_area_mha": 1625.775694194065,
+      "formal_dynamic_complete_cells": 424477,
+      "formal_dynamic_complete_crop_area_mha": 1371.4747660201958,
+      "formal_static_same_cell_cells": 89216,
+      "formal_static_same_cell_crop_area_mha": 81.11940434256788,
+      "spatial_extension_cells": 455269,
+      "spatial_extension_crop_area_mha": 173.18152383130024
+    },
+    {
+      "year": 2011,
+      "active_cells": 972376,
+      "candidate_crop_area_mha": 1616.05160117848,
+      "formal_dynamic_complete_cells": 421866,
+      "formal_dynamic_complete_crop_area_mha": 1358.3767508607702,
+      "formal_static_same_cell_cells": 91724,
+      "formal_static_same_cell_crop_area_mha": 83.93171346177782,
+      "spatial_extension_cells": 458786,
+      "spatial_extension_crop_area_mha": 173.7431368559319
+    },
+    {
+      "year": 2012,
+      "active_cells": 971879,
+      "candidate_crop_area_mha": 1609.8281993109401,
+      "formal_dynamic_complete_cells": 415426,
+      "formal_dynamic_complete_crop_area_mha": 1346.9178738838357,
+      "formal_static_same_cell_cells": 97586,
+      "formal_static_same_cell_crop_area_mha": 88.80255704335711,
+      "spatial_extension_cells": 458867,
+      "spatial_extension_crop_area_mha": 174.10776838374693
+    },
+    {
+      "year": 2013,
+      "active_cells": 971684,
+      "candidate_crop_area_mha": 1614.3932107726143,
+      "formal_dynamic_complete_cells": 413967,
+      "formal_dynamic_complete_crop_area_mha": 1350.4971151428902,
+      "formal_static_same_cell_cells": 98715,
+      "formal_static_same_cell_crop_area_mha": 89.63307060159623,
+      "spatial_extension_cells": 459002,
+      "spatial_extension_crop_area_mha": 174.2630250281289
+    },
+    {
+      "year": 2014,
+      "active_cells": 971906,
+      "candidate_crop_area_mha": 1621.5947291869184,
+      "formal_dynamic_complete_cells": 418670,
+      "formal_dynamic_complete_crop_area_mha": 1361.0245250408764,
+      "formal_static_same_cell_cells": 94100,
+      "formal_static_same_cell_crop_area_mha": 86.44002289633343,
+      "spatial_extension_cells": 459136,
+      "spatial_extension_crop_area_mha": 174.13018124970978
+    },
+    {
+      "year": 2015,
+      "active_cells": 970327,
+      "candidate_crop_area_mha": 1627.7203203806632,
+      "formal_dynamic_complete_cells": 423844,
+      "formal_dynamic_complete_crop_area_mha": 1372.8370931682118,
+      "formal_static_same_cell_cells": 89338,
+      "formal_static_same_cell_crop_area_mha": 81.34699245984328,
+      "spatial_extension_cells": 457145,
+      "spatial_extension_crop_area_mha": 173.53623475260758
+    },
+    {
+      "year": 2016,
+      "active_cells": 1099612,
+      "candidate_crop_area_mha": 1642.3578014450948,
+      "formal_dynamic_complete_cells": 429798,
+      "formal_dynamic_complete_crop_area_mha": 1388.9236595386778,
+      "formal_static_same_cell_cells": 88673,
+      "formal_static_same_cell_crop_area_mha": 76.20870224884925,
+      "spatial_extension_cells": 581141,
+      "spatial_extension_crop_area_mha": 177.2254396575671
+    },
+    {
+      "year": 2017,
+      "active_cells": 1099014,
+      "candidate_crop_area_mha": 1648.4952827547556,
+      "formal_dynamic_complete_cells": 427617,
+      "formal_dynamic_complete_crop_area_mha": 1389.2516117885104,
+      "formal_static_same_cell_cells": 90562,
+      "formal_static_same_cell_crop_area_mha": 78.94120963716378,
+      "spatial_extension_cells": 580835,
+      "spatial_extension_crop_area_mha": 180.3024613290811
+    },
+    {
+      "year": 2018,
+      "active_cells": 1099098,
+      "candidate_crop_area_mha": 1652.282317074578,
+      "formal_dynamic_complete_cells": 426070,
+      "formal_dynamic_complete_crop_area_mha": 1386.4370061627872,
+      "formal_static_same_cell_cells": 92129,
+      "formal_static_same_cell_crop_area_mha": 82.62225954864644,
+      "spatial_extension_cells": 580899,
+      "spatial_extension_crop_area_mha": 183.22305136314472
+    },
+    {
+      "year": 2019,
+      "active_cells": 1099200,
+      "candidate_crop_area_mha": 1666.5643222374129,
+      "formal_dynamic_complete_cells": 424660,
+      "formal_dynamic_complete_crop_area_mha": 1395.452407311435,
+      "formal_static_same_cell_cells": 93511,
+      "formal_static_same_cell_crop_area_mha": 85.23940914688558,
+      "spatial_extension_cells": 581029,
+      "spatial_extension_crop_area_mha": 185.87250577909197
+    },
+    {
+      "year": 2020,
+      "active_cells": 1078519,
+      "candidate_crop_area_mha": 1672.0435857744392,
+      "formal_dynamic_complete_cells": 424187,
+      "formal_dynamic_complete_crop_area_mha": 1397.1323074546976,
+      "formal_static_same_cell_cells": 93177,
+      "formal_static_same_cell_crop_area_mha": 86.85346153609709,
+      "spatial_extension_cells": 561155,
+      "spatial_extension_crop_area_mha": 188.05781678364517
+    },
+    {
+      "year": 2021,
+      "active_cells": 1078375,
+      "candidate_crop_area_mha": 1668.3265856868236,
+      "formal_dynamic_complete_cells": 418969,
+      "formal_dynamic_complete_crop_area_mha": 1388.43147149652,
+      "formal_static_same_cell_cells": 98342,
+      "formal_static_same_cell_crop_area_mha": 91.82194662552324,
+      "spatial_extension_cells": 561064,
+      "spatial_extension_crop_area_mha": 188.0731675647797
+    },
+    {
+      "year": 2022,
+      "active_cells": 1078057,
+      "candidate_crop_area_mha": 1679.155870366628,
+      "formal_dynamic_complete_cells": 420069,
+      "formal_dynamic_complete_crop_area_mha": 1400.701403893357,
+      "formal_static_same_cell_cells": 97522,
+      "formal_static_same_cell_crop_area_mha": 90.69773824107055,
+      "spatial_extension_cells": 560466,
+      "spatial_extension_crop_area_mha": 187.7567282322003
+    }
+  ],
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_canopy/CandidateL_v2_crop_canopy_A0_coverage_2003_2022.nc",
+    "sha256": "e8d55c56d982472541a41b1a12d0e8fa0815e75b16beca17b27ddb1b5e956917"
+  }
+}

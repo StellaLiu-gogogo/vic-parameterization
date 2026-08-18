@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "status": "diagnostic_not_accepted",
+  "canonical_active_cells": 2188551,
+  "annual_missing_active_cells": [
+    {
+      "year": 2003,
+      "count": 14167
+    },
+    {
+      "year": 2004,
+      "count": 14203
+    },
+    {
+      "year": 2005,
+      "count": 14198
+    },
+    {
+      "year": 2006,
+      "count": 14210
+    },
+    {
+      "year": 2007,
+      "count": 14207
+    },
+    {
+      "year": 2008,
+      "count": 14161
+    },
+    {
+      "year": 2009,
+      "count": 14200
+    },
+    {
+      "year": 2010,
+      "count": 14115
+    },
+    {
+      "year": 2011,
+      "count": 14048
+    },
+    {
+      "year": 2012,
+      "count": 14050
+    },
+    {
+      "year": 2013,
+      "count": 14155
+    },
+    {
+      "year": 2014,
+      "count": 14135
+    },
+    {
+      "year": 2015,
+      "count": 14139
+    },
+    {
+      "year": 2016,
+      "count": 14159
+    },
+    {
+      "year": 2017,
+      "count": 14115
+    },
+    {
+      "year": 2018,
+      "count": 14124
+    },
+    {
+      "year": 2019,
+      "count": 14110
+    },
+    {
+      "year": 2020,
+      "count": 14113
+    },
+    {
+      "year": 2021,
+      "count": 14124
+    },
+    {
+      "year": 2022,
+      "count": 14087
+    }
+  ],
+  "ever_missing_active_cells": 14934,
+  "always_missing_active_cells": 13529,
+  "ever_missing_domain_fraction": {
+    "min": 1.0,
+    "median": 1.0,
+    "max": 1.0
+  },
+  "ever_missing_mean_excluded_water_fraction": {
+    "min": 0.0,
+    "median": 1.0,
+    "max": 1.0
+  },
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/human_impact/version_a_cv_domain_gaps_2003_2022.nc",
+  "figure": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/version_a_cv_domain_gaps_2003_2022.png"
+}

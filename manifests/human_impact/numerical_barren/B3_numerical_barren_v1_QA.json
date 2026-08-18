@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "mask_union_cells": 15308,
+  "tolerance": 1e-06,
+  "checks": {
+    "LAI": {
+      "minimum_finite_count": 15308,
+      "maximum_finite_count": 15308,
+      "maximum_absolute_error": 0.0,
+      "status": "pass"
+    },
+    "fcanopy": {
+      "minimum_finite_count": 15308,
+      "maximum_finite_count": 15308,
+      "maximum_absolute_error": 0.0,
+      "status": "pass"
+    },
+    "albedo": {
+      "minimum_finite_count": 15308,
+      "maximum_finite_count": 15308,
+      "maximum_absolute_error": 2.980232227667301e-09,
+      "status": "pass"
+    },
+    "static_counts": {
+      "root_each_zone": 15308,
+      "monthly_each_record": 15308,
+      "library_each_field": 15308,
+      "status": "pass"
+    }
+  }
+}

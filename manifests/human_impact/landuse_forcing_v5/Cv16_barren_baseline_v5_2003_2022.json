@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scientific_definition": "approved natural barren fallback baseline; evidence-based crop may occupy numerical barren",
+  "years": [
+    {
+      "year": 2003,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14528,
+      "replaced_cells": 14528,
+      "crop_from_numerical_barren_cells": 18,
+      "crop_from_numerical_barren_fraction_sum": 0.0783123800388239,
+      "crop_from_numerical_barren_mha": 0.00040341998857080597,
+      "maximum_cv_closure_error": 1.6875856090337038e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2003_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2004,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14566,
+      "replaced_cells": 14566,
+      "crop_from_numerical_barren_cells": 18,
+      "crop_from_numerical_barren_fraction_sum": 0.09119135372202436,
+      "crop_from_numerical_barren_mha": 0.00045309398943259966,
+      "maximum_cv_closure_error": 1.8381979316473007e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2004_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2005,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14561,
+      "replaced_cells": 14561,
+      "crop_from_numerical_barren_cells": 18,
+      "crop_from_numerical_barren_fraction_sum": 0.1053151857577177,
+      "crop_from_numerical_barren_mha": 0.0005138099795973399,
+      "maximum_cv_closure_error": 1.778826117515564e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2005_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2006,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14573,
+      "replaced_cells": 14573,
+      "crop_from_numerical_barren_cells": 26,
+      "crop_from_numerical_barren_fraction_sum": 0.3695023498609089,
+      "crop_from_numerical_barren_mha": 0.0026829319386961928,
+      "maximum_cv_closure_error": 1.6810372471809387e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2006_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2007,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14569,
+      "replaced_cells": 14569,
+      "crop_from_numerical_barren_cells": 24,
+      "crop_from_numerical_barren_fraction_sum": 0.2727524782301316,
+      "crop_from_numerical_barren_mha": 0.001988592074114067,
+      "maximum_cv_closure_error": 1.6787089407444e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2007_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2008,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14533,
+      "replaced_cells": 14533,
+      "crop_from_numerical_barren_cells": 22,
+      "crop_from_numerical_barren_fraction_sum": 0.3547525404469525,
+      "crop_from_numerical_barren_mha": 0.002715645965372224,
+      "maximum_cv_closure_error": 1.812586560845375e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2008_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2009,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14568,
+      "replaced_cells": 14568,
+      "crop_from_numerical_barren_cells": 21,
+      "crop_from_numerical_barren_fraction_sum": 0.43835498783391813,
+      "crop_from_numerical_barren_mha": 0.003452420158231611,
+      "maximum_cv_closure_error": 1.6047852113842964e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2009_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2010,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14480,
+      "replaced_cells": 14480,
+      "crop_from_numerical_barren_cells": 13,
+      "crop_from_numerical_barren_fraction_sum": 1.0930960924006285,
+      "crop_from_numerical_barren_mha": 0.008792079288452442,
+      "maximum_cv_closure_error": 1.7974525690078735e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2010_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2011,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14401,
+      "replaced_cells": 14401,
+      "crop_from_numerical_barren_cells": 17,
+      "crop_from_numerical_barren_fraction_sum": 0.43265719764866617,
+      "crop_from_numerical_barren_mha": 0.0034679206189014004,
+      "maximum_cv_closure_error": 1.854787115007639e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2011_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2012,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14403,
+      "replaced_cells": 14403,
+      "crop_from_numerical_barren_cells": 18,
+      "crop_from_numerical_barren_fraction_sum": 0.20755205948978528,
+      "crop_from_numerical_barren_mha": 0.0016638188594541134,
+      "maximum_cv_closure_error": 1.88418198376894e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2012_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2013,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14520,
+      "replaced_cells": 14520,
+      "crop_from_numerical_barren_cells": 17,
+      "crop_from_numerical_barren_fraction_sum": 0.22453934689565358,
+      "crop_from_numerical_barren_mha": 0.0017985712498301922,
+      "maximum_cv_closure_error": 1.6577541828155518e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2013_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2014,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14490,
+      "replaced_cells": 14490,
+      "crop_from_numerical_barren_cells": 16,
+      "crop_from_numerical_barren_fraction_sum": 0.12343177684795137,
+      "crop_from_numerical_barren_mha": 0.0009862944421808095,
+      "maximum_cv_closure_error": 1.8949504010379314e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2014_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2015,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14497,
+      "replaced_cells": 14497,
+      "crop_from_numerical_barren_cells": 9,
+      "crop_from_numerical_barren_fraction_sum": 0.058955569299428134,
+      "crop_from_numerical_barren_mha": 0.00034990199878663885,
+      "maximum_cv_closure_error": 1.6577541828155518e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2015_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2016,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14527,
+      "replaced_cells": 14527,
+      "crop_from_numerical_barren_cells": 1196,
+      "crop_from_numerical_barren_fraction_sum": 0.7600173827681498,
+      "crop_from_numerical_barren_mha": 0.005052128473712626,
+      "maximum_cv_closure_error": 1.6632839106023312e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2016_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2017,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14484,
+      "replaced_cells": 14484,
+      "crop_from_numerical_barren_cells": 1190,
+      "crop_from_numerical_barren_fraction_sum": 1.4767532950387534,
+      "crop_from_numerical_barren_mha": 0.009808452834426197,
+      "maximum_cv_closure_error": 1.771841198205948e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2017_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2018,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14488,
+      "replaced_cells": 14488,
+      "crop_from_numerical_barren_cells": 1198,
+      "crop_from_numerical_barren_fraction_sum": 2.116772064947229,
+      "crop_from_numerical_barren_mha": 0.014166495483305945,
+      "maximum_cv_closure_error": 1.7927959561347961e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2018_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2019,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14471,
+      "replaced_cells": 14471,
+      "crop_from_numerical_barren_cells": 1196,
+      "crop_from_numerical_barren_fraction_sum": 2.600033131004974,
+      "crop_from_numerical_barren_mha": 0.01771769566192846,
+      "maximum_cv_closure_error": 1.7427373677492142e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2019_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2020,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14475,
+      "replaced_cells": 14475,
+      "crop_from_numerical_barren_cells": 1204,
+      "crop_from_numerical_barren_fraction_sum": 3.272973116077705,
+      "crop_from_numerical_barren_mha": 0.022254276610792954,
+      "maximum_cv_closure_error": 1.6356352716684341e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2020_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2021,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14486,
+      "replaced_cells": 14486,
+      "crop_from_numerical_barren_cells": 1210,
+      "crop_from_numerical_barren_fraction_sum": 2.9538070883020544,
+      "crop_from_numerical_barren_mha": 0.02057061973096616,
+      "maximum_cv_closure_error": 1.6356352716684341e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2021_5min_domain_nogl.nc"
+    },
+    {
+      "year": 2022,
+      "active_cells": 2188551,
+      "natural_barren_fallback_cells": 14449,
+      "replaced_cells": 14449,
+      "crop_from_numerical_barren_cells": 1211,
+      "crop_from_numerical_barren_fraction_sum": 3.0183132064492955,
+      "crop_from_numerical_barren_mha": 0.02091876342415448,
+      "maximum_cv_closure_error": 1.7025740817189217e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2022_5min_domain_nogl.nc"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "years": [
+    2003,
+    2022
+  ],
+  "yearly_fallow_support_cells": {
+    "2003": 967458,
+    "2004": 967762,
+    "2005": 955345,
+    "2006": 962656,
+    "2007": 963116,
+    "2008": 963732,
+    "2009": 964445,
+    "2010": 948363,
+    "2011": 954986,
+    "2012": 955085,
+    "2013": 955222,
+    "2014": 955347,
+    "2015": 953278,
+    "2016": 1050649,
+    "2017": 1050402,
+    "2018": 1050464,
+    "2019": 1050533,
+    "2020": 1014425,
+    "2021": 1014357,
+    "2022": 1013845
+  },
+  "option2_union_cells": 1072784,
+  "existing_class16_cells_in_option2_union": 165631,
+  "newly_allocated_class16_cells": 907153,
+  "base_mask": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_activity_masks_v5/HumanImpact_VersionA_activity_masks_v5_2003_2022_5min_domain_nogl.nc",
+    "sha256": "e3b147d99556a757955e35727e9a8009b8c7ee04bd06800cfc665a295aba7c17"
+  },
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_v1/HumanImpact_VersionA_Option2_activity_union_2003_2022_v2.nc",
+    "sha256": "58ba821454c7ea0465ae8c68b116e7a6f14fe291eaa9e1dba6e642cdfc60c24e"
+  }
+}

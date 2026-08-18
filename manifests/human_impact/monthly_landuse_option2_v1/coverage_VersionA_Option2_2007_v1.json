@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "pilot_built_pending_bounded_vic_smoke",
+  "year": 2007,
+  "temporal_mapping": "linear_2005_2010_weight_0.40",
+  "counts": {
+    "valid_cells": 2188551,
+    "support_cells": 986542,
+    "fallow_positive_records": 9542708
+  },
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "maximum_seasonal_fallow_fraction": 1.0,
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2007.nc",
+    "sha256": "a1cab5d1e25fca809717d237350d181299caee5693bb868d2ea45dc9f6991e7d"
+  }
+}

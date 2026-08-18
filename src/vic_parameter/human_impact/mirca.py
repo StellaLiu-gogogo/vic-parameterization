@@ -11,6 +11,7 @@ from netCDF4 import Dataset
 
 
 MIRCA_NAME = re.compile(r"^MIRCA-OS_(?P<crop>.+)_(?P<year>\d{4})_(?P<system>ir|rf)\.nc$")
+RICE_NAME = re.compile(r"^Rice_?[123]$")
 GRID_STEP = 1.0 / 12.0
 
 
@@ -36,7 +37,7 @@ def inventory_year(directory: Path, year: int) -> list[MircaFile]:
         )
     counts = {system: sum(r.system == system for r in records) for system in ("ir", "rf")}
     rice = {
-        system: sum(r.system == system and r.crop.startswith("Rice_") for r in records)
+        system: sum(r.system == system and RICE_NAME.match(r.crop) is not None for r in records)
         for system in ("ir", "rf")
     }
     if counts != {"ir": 29, "rf": 28} or rice != {"ir": 3, "rf": 3}:
@@ -105,7 +106,7 @@ def aggregate_arrays(records: list[MircaFile]) -> dict[str, np.ndarray]:
             target = monthly_ir if record.system == "ir" else monthly_rf
             assert target is not None
             target += area
-            if record.system == "ir" and record.crop.startswith("Rice_"):
+            if record.system == "ir" and RICE_NAME.match(record.crop) is not None:
                 assert monthly_paddy is not None
                 monthly_paddy += area
 

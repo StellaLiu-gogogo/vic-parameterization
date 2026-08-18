@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "checks": {
+    "class_axis": true,
+    "cv_closure": true,
+    "positive_mask_equals_union": true,
+    "nveg_union_count": true,
+    "allocated_fields_complete": true,
+    "physical_ranges": true,
+    "nonbare_root_closure": true,
+    "bare_roots_zero": true,
+    "crop_identity_on_common_union": true
+  },
+  "failed_checks": [],
+  "metrics": {
+    "missing": {
+      "LAI": 0,
+      "fcanopy": 0,
+      "albedo": 0,
+      "displacement": 0,
+      "veg_rough": 0,
+      "root_depth": 0,
+      "root_fract": 0,
+      "overstory": 0,
+      "rarc": 0,
+      "rmin": 0,
+      "RGL": 0,
+      "rad_atten": 0,
+      "wind_atten": 0,
+      "trunk_ratio": 0,
+      "wind_h": 0
+    },
+    "out_of_range": {
+      "LAI": 0,
+      "fcanopy": 0,
+      "albedo": 0,
+      "displacement": 0,
+      "veg_rough": 0
+    }
+  },
+  "cv_closure_maximum_error": 4.440892098500626e-16,
+  "positive_union_mismatch": 0,
+  "nveg_mismatch": 0,
+  "root_closure_maximum_error": 4.470348358154297e-08,
+  "bare_root_nonzero": 0,
+  "crop_identity": {
+    "LAI": true,
+    "fcanopy": true,
+    "albedo": true,
+    "displacement": true,
+    "veg_rough": true,
+    "root_depth": true,
+    "root_fract": true,
+    "overstory": true,
+    "rarc": true,
+    "rmin": true,
+    "RGL": true,
+    "rad_atten": true,
+    "wind_atten": true,
+    "trunk_ratio": true,
+    "wind_h": true
+  },
+  "input": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/HumanImpact_VersionA_B4_static_vegetation_16class_v4.nc"
+}

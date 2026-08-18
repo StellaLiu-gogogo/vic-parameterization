@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "status": "technical_QA_pass_scientific_review_required_for_four_remote_island_cells",
+  "annual": [
+    {
+      "year": 2003,
+      "same_cell_multiyear_cells": 638,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2004,
+      "same_cell_multiyear_cells": 674,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2005,
+      "same_cell_multiyear_cells": 669,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2006,
+      "same_cell_multiyear_cells": 681,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2007,
+      "same_cell_multiyear_cells": 678,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2008,
+      "same_cell_multiyear_cells": 632,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2009,
+      "same_cell_multiyear_cells": 671,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2010,
+      "same_cell_multiyear_cells": 586,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2011,
+      "same_cell_multiyear_cells": 519,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2012,
+      "same_cell_multiyear_cells": 521,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2013,
+      "same_cell_multiyear_cells": 626,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2014,
+      "same_cell_multiyear_cells": 606,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2015,
+      "same_cell_multiyear_cells": 610,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2016,
+      "same_cell_multiyear_cells": 630,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2017,
+      "same_cell_multiyear_cells": 586,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2018,
+      "same_cell_multiyear_cells": 595,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2019,
+      "same_cell_multiyear_cells": 581,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2020,
+      "same_cell_multiyear_cells": 584,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2021,
+      "same_cell_multiyear_cells": 595,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    },
+    {
+      "year": 2022,
+      "same_cell_multiyear_cells": 558,
+      "nearest_le_500km_cells": 13525,
+      "nearest_gt_500km_cells": 4,
+      "maximum_distance_km": 1013.3569946289062
+    }
+  ],
+  "nearest_gt_500km_union_cells": 4,
+  "nearest_gt_500km_cells": [
+    {
+      "lat": 20.375,
+      "lon": 136.12499999999997,
+      "distance_km_2003": 679.2631225585938,
+      "dominant_class_2003": 10,
+      "dominant_fraction_2003": 0.6892157196998596
+    },
+    {
+      "lat": 20.45833333333333,
+      "lon": 136.04166666666666,
+      "distance_km_2003": 666.595458984375,
+      "dominant_class_2003": 10,
+      "dominant_fraction_2003": 0.6892157196998596
+    },
+    {
+      "lat": 20.45833333333333,
+      "lon": 136.12499999999997,
+      "distance_km_2003": 672.9953002929688,
+      "dominant_class_2003": 10,
+      "dominant_fraction_2003": 0.6892157196998596
+    },
+    {
+      "lat": 24.29166666666667,
+      "lon": 153.9583333333333,
+      "distance_km_2003": 1013.3569946289062,
+      "dominant_class_2003": 10,
+      "dominant_fraction_2003": 0.4026552438735962
+    }
+  ],
+  "figure": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/version_a_cv16_reconciled_v4_provenance.png"
+}

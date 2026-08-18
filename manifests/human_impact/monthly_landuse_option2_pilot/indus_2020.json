@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "region": "Indus",
+  "bounds": {
+    "lon": [
+      64.0,
+      82.0
+    ],
+    "lat": [
+      22.0,
+      38.0
+    ]
+  },
+  "shape": {
+    "time": 12,
+    "veg_class": 16,
+    "lat": 192,
+    "lon": 216
+  },
+  "active_cells": 39557,
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "paddy_gt_ir_records": 0,
+  "monthly_fallow_fraction_sum": [
+    4597.150390625,
+    4624.86328125,
+    6678.45947265625,
+    8090.78759765625,
+    7837.95947265625,
+    4570.89599609375,
+    2880.98193359375,
+    3153.872314453125,
+    3141.463134765625,
+    1279.3856201171875,
+    3181.561279296875,
+    4633.935546875
+  ],
+  "maximum_absolute_o2_minus_o1_cv": 0.9993250966072083,
+  "o1": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_pilot/indus/landuse_O1_2020.nc",
+    "sha256": "8b4dd364e35fa59605bf5fac1334a351974fe52c2d7b0ea882c99fbb338d2946"
+  },
+  "o2": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_pilot/indus/landuse_O2_2020.nc",
+    "sha256": "f48e0473a6a5f156fdd0890aca9c8df85bc3932a9352635dbba0e61840290566"
+  },
+  "forcing_config": "PLUGIN_FORCE_TYPE CV coverage MONTH <prefix>",
+  "runtime_status": "not_run_parameter_bundle_and_irrigation_mapping_not_accepted"
+}

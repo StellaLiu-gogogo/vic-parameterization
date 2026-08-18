@@ -1,0 +1,7771 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "union_cells": 1273,
+  "maximum_provenance_error": 0.0,
+  "maximum_barren_residual_error": 0.0,
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "annual": [
+    {
+      "year": 2003,
+      "cells": 18,
+      "area_mha": 0.00040341998857080597,
+      "maximum_fraction": 0.052207931876182556
+    },
+    {
+      "year": 2004,
+      "cells": 18,
+      "area_mha": 0.00045309398943259966,
+      "maximum_fraction": 0.06952425092458725
+    },
+    {
+      "year": 2005,
+      "cells": 18,
+      "area_mha": 0.0005138099795973399,
+      "maximum_fraction": 0.08684056997299194
+    },
+    {
+      "year": 2006,
+      "cells": 26,
+      "area_mha": 0.0026829319386961928,
+      "maximum_fraction": 0.11424915492534637
+    },
+    {
+      "year": 2007,
+      "cells": 24,
+      "area_mha": 0.001988592074114067,
+      "maximum_fraction": 0.09235846251249313
+    },
+    {
+      "year": 2008,
+      "cells": 22,
+      "area_mha": 0.002715645965372224,
+      "maximum_fraction": 0.1385376751422882
+    },
+    {
+      "year": 2009,
+      "cells": 21,
+      "area_mha": 0.003452420158231611,
+      "maximum_fraction": 0.18471692502498627
+    },
+    {
+      "year": 2010,
+      "cells": 13,
+      "area_mha": 0.008792079288452442,
+      "maximum_fraction": 0.5710521936416626
+    },
+    {
+      "year": 2011,
+      "cells": 17,
+      "area_mha": 0.0034679206189014004,
+      "maximum_fraction": 0.18588198721408844
+    },
+    {
+      "year": 2012,
+      "cells": 18,
+      "area_mha": 0.0016638188594541134,
+      "maximum_fraction": 0.08192567527294159
+    },
+    {
+      "year": 2013,
+      "cells": 17,
+      "area_mha": 0.0017985712498301922,
+      "maximum_fraction": 0.09585363417863846
+    },
+    {
+      "year": 2014,
+      "cells": 16,
+      "area_mha": 0.0009862944421808095,
+      "maximum_fraction": 0.050839461386203766
+    },
+    {
+      "year": 2015,
+      "cells": 9,
+      "area_mha": 0.00034990199878663885,
+      "maximum_fraction": 0.04339020326733589
+    },
+    {
+      "year": 2016,
+      "cells": 1196,
+      "area_mha": 0.005052128473712626,
+      "maximum_fraction": 0.0948055312037468
+    },
+    {
+      "year": 2017,
+      "cells": 1190,
+      "area_mha": 0.009808452834426197,
+      "maximum_fraction": 0.146220862865448
+    },
+    {
+      "year": 2018,
+      "cells": 1198,
+      "area_mha": 0.014166495483305945,
+      "maximum_fraction": 0.1976361870765686
+    },
+    {
+      "year": 2019,
+      "cells": 1196,
+      "area_mha": 0.01771769566192846,
+      "maximum_fraction": 0.2490515112876892
+    },
+    {
+      "year": 2020,
+      "cells": 1204,
+      "area_mha": 0.022254276610792954,
+      "maximum_fraction": 0.3004668354988098
+    },
+    {
+      "year": 2021,
+      "cells": 1210,
+      "area_mha": 0.02057061973096616,
+      "maximum_fraction": 0.2461158186197281
+    },
+    {
+      "year": 2022,
+      "cells": 1211,
+      "area_mha": 0.02091876342415448,
+      "maximum_fraction": 0.2461158186197281
+    }
+  ],
+  "union_coordinates": [
+    {
+      "lat": -50.708333333333336,
+      "lon": -73.20833333333334,
+      "active_years": 4,
+      "maximum_fraction": 3.188665505149402e-05
+    },
+    {
+      "lat": -49.291666666666664,
+      "lon": -73.20833333333334,
+      "active_years": 6,
+      "maximum_fraction": 8.650461677461863e-05
+    },
+    {
+      "lat": -32.875,
+      "lon": -53.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 3.6214905207998527e-07
+    },
+    {
+      "lat": -32.79166666666667,
+      "lon": -60.04166666666667,
+      "active_years": 1,
+      "maximum_fraction": 0.0015059374272823334
+    },
+    {
+      "lat": -32.54166666666667,
+      "lon": -52.875,
+      "active_years": 7,
+      "maximum_fraction": 4.572311862460765e-09
+    },
+    {
+      "lat": -27.458333333333336,
+      "lon": -56.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 3.0423970634463338e-12
+    },
+    {
+      "lat": -27.458333333333336,
+      "lon": -56.375,
+      "active_years": 10,
+      "maximum_fraction": 0.0019233182538300753
+    },
+    {
+      "lat": -27.375,
+      "lon": -56.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.6723478211133624e-06
+    },
+    {
+      "lat": -25.875,
+      "lon": 32.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 6.755826689186506e-06
+    },
+    {
+      "lat": -25.625,
+      "lon": 45.375,
+      "active_years": 7,
+      "maximum_fraction": 1.021632215270074e-05
+    },
+    {
+      "lat": -25.291666666666668,
+      "lon": 44.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 9.52459666692107e-10
+    },
+    {
+      "lat": -25.041666666666668,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 4.328350769355893e-06
+    },
+    {
+      "lat": -24.958333333333336,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 5.520566446648445e-06
+    },
+    {
+      "lat": -22.458333333333336,
+      "lon": 47.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00556966383010149
+    },
+    {
+      "lat": -22.29166666666667,
+      "lon": -41.541666666666686,
+      "active_years": 7,
+      "maximum_fraction": 2.0730401502078166e-06
+    },
+    {
+      "lat": -22.29166666666667,
+      "lon": 166.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.760934189605102e-11
+    },
+    {
+      "lat": -22.208333333333336,
+      "lon": 166.20833333333331,
+      "active_years": 1,
+      "maximum_fraction": 7.3910260134368855e-09
+    },
+    {
+      "lat": -21.625,
+      "lon": 43.375,
+      "active_years": 7,
+      "maximum_fraction": 2.6090440314874286e-06
+    },
+    {
+      "lat": -21.125,
+      "lon": 167.125,
+      "active_years": 2,
+      "maximum_fraction": 4.482686791207335e-12
+    },
+    {
+      "lat": -20.79166666666667,
+      "lon": 43.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.4618993873227737e-06
+    },
+    {
+      "lat": -20.79166666666667,
+      "lon": 43.875,
+      "active_years": 7,
+      "maximum_fraction": 0.001362381037324667
+    },
+    {
+      "lat": -20.79166666666667,
+      "lon": 164.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.257367708897618e-08
+    },
+    {
+      "lat": -20.54166666666667,
+      "lon": 164.125,
+      "active_years": 7,
+      "maximum_fraction": 1.9918853411127202e-07
+    },
+    {
+      "lat": -20.458333333333336,
+      "lon": 164.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.2368303714538342e-08
+    },
+    {
+      "lat": -20.375,
+      "lon": 163.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.499651428708674e-11
+    },
+    {
+      "lat": -20.375,
+      "lon": 164.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 9.564465131006727e-08
+    },
+    {
+      "lat": -19.79166666666667,
+      "lon": -39.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 3.3571171798030264e-07
+    },
+    {
+      "lat": -19.375,
+      "lon": 35.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.00040749236359260976
+    },
+    {
+      "lat": -19.29166666666667,
+      "lon": 35.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0006966994260437787
+    },
+    {
+      "lat": -19.208333333333336,
+      "lon": 178.125,
+      "active_years": 7,
+      "maximum_fraction": 3.641669010789883e-08
+    },
+    {
+      "lat": -18.54166666666667,
+      "lon": 43.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.681054988076028e-10
+    },
+    {
+      "lat": -18.458333333333336,
+      "lon": 49.375,
+      "active_years": 7,
+      "maximum_fraction": 0.001379016786813736
+    },
+    {
+      "lat": -18.375,
+      "lon": 43.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00042739545460790396
+    },
+    {
+      "lat": -18.29166666666667,
+      "lon": 177.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.221552091758895e-08
+    },
+    {
+      "lat": -18.208333333333336,
+      "lon": 178.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.4609652509989246e-07
+    },
+    {
+      "lat": -18.04166666666667,
+      "lon": 37.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0009195699822157621
+    },
+    {
+      "lat": -17.875,
+      "lon": 177.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0007000425248406827
+    },
+    {
+      "lat": -17.708333333333336,
+      "lon": 177.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.6937442524067592e-06
+    },
+    {
+      "lat": -17.625,
+      "lon": 177.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.3809026313538197e-06
+    },
+    {
+      "lat": -17.29166666666667,
+      "lon": -71.625,
+      "active_years": 7,
+      "maximum_fraction": 1.7330047119568093e-11
+    },
+    {
+      "lat": -17.208333333333336,
+      "lon": 44.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0014411505544558167
+    },
+    {
+      "lat": -17.04166666666667,
+      "lon": 27.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0004950668080709875
+    },
+    {
+      "lat": -17.04166666666667,
+      "lon": 27.875,
+      "active_years": 1,
+      "maximum_fraction": 0.0001180870967800729
+    },
+    {
+      "lat": -17.04166666666667,
+      "lon": 179.875,
+      "active_years": 7,
+      "maximum_fraction": 6.498364513163324e-08
+    },
+    {
+      "lat": -16.958333333333336,
+      "lon": 27.875,
+      "active_years": 7,
+      "maximum_fraction": 6.058943472453393e-05
+    },
+    {
+      "lat": -16.958333333333336,
+      "lon": 27.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.135409471928142e-05
+    },
+    {
+      "lat": -16.875,
+      "lon": 179.125,
+      "active_years": 7,
+      "maximum_fraction": 3.4230256407141724e-09
+    },
+    {
+      "lat": -16.79166666666667,
+      "lon": 44.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0008813173626549542
+    },
+    {
+      "lat": -16.708333333333336,
+      "lon": 28.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.00018586964870337397
+    },
+    {
+      "lat": -16.708333333333336,
+      "lon": 28.375,
+      "active_years": 7,
+      "maximum_fraction": 4.417295826897316e-07
+    },
+    {
+      "lat": -16.708333333333336,
+      "lon": 28.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.5452418412896805e-06
+    },
+    {
+      "lat": -16.708333333333336,
+      "lon": 28.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.00020802515791729093
+    },
+    {
+      "lat": -16.625,
+      "lon": 28.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.2051891644659918e-06
+    },
+    {
+      "lat": -16.625,
+      "lon": 28.625,
+      "active_years": 7,
+      "maximum_fraction": 6.994015393502195e-07
+    },
+    {
+      "lat": -16.625,
+      "lon": 39.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.3162749585026177e-06
+    },
+    {
+      "lat": -16.625,
+      "lon": 44.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0003221540537197143
+    },
+    {
+      "lat": -16.625,
+      "lon": 49.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0040486957877874374
+    },
+    {
+      "lat": -16.375,
+      "lon": -68.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 2.59163954297037e-07
+    },
+    {
+      "lat": -16.375,
+      "lon": 49.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0038548619486391544
+    },
+    {
+      "lat": -16.208333333333336,
+      "lon": -69.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.8244922728172241e-07
+    },
+    {
+      "lat": -16.125,
+      "lon": -69.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 2.9800506680388583e-12
+    },
+    {
+      "lat": -16.125,
+      "lon": -69.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 5.6148037330672196e-09
+    },
+    {
+      "lat": -16.04166666666667,
+      "lon": -69.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 8.397556428008102e-09
+    },
+    {
+      "lat": -16.04166666666667,
+      "lon": -68.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 4.750940618691857e-08
+    },
+    {
+      "lat": -16.04166666666667,
+      "lon": 50.125,
+      "active_years": 7,
+      "maximum_fraction": 1.658002815929649e-06
+    },
+    {
+      "lat": -15.958333333333336,
+      "lon": -69.125,
+      "active_years": 7,
+      "maximum_fraction": 3.678561795450452e-12
+    },
+    {
+      "lat": -15.958333333333336,
+      "lon": -69.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 6.955243936346278e-09
+    },
+    {
+      "lat": -15.875,
+      "lon": -69.125,
+      "active_years": 7,
+      "maximum_fraction": 1.04403943268494e-08
+    },
+    {
+      "lat": -15.791666666666671,
+      "lon": -69.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 3.770289636051416e-11
+    },
+    {
+      "lat": -15.791666666666671,
+      "lon": -69.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 7.120409861727239e-08
+    },
+    {
+      "lat": -15.708333333333336,
+      "lon": 32.04166666666666,
+      "active_years": 4,
+      "maximum_fraction": 3.48698705465722e-07
+    },
+    {
+      "lat": -15.625,
+      "lon": -69.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 7.655059919287055e-11
+    },
+    {
+      "lat": -15.625,
+      "lon": -69.375,
+      "active_years": 7,
+      "maximum_fraction": 1.648590597369548e-07
+    },
+    {
+      "lat": -15.625,
+      "lon": 32.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 2.102475264109671e-06
+    },
+    {
+      "lat": -15.458333333333336,
+      "lon": -69.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 3.642637835810092e-08
+    },
+    {
+      "lat": -15.458333333333336,
+      "lon": -69.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 4.4560733575282896e-11
+    },
+    {
+      "lat": -15.458333333333336,
+      "lon": -69.625,
+      "active_years": 7,
+      "maximum_fraction": 8.431624110016855e-08
+    },
+    {
+      "lat": -15.458333333333336,
+      "lon": -69.54166666666667,
+      "active_years": 6,
+      "maximum_fraction": 5.055588303548575e-07
+    },
+    {
+      "lat": -15.375,
+      "lon": -69.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 2.421970464183687e-07
+    },
+    {
+      "lat": -15.375,
+      "lon": 35.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.001110721379518509
+    },
+    {
+      "lat": -15.291666666666671,
+      "lon": 35.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0010423795320093632
+    },
+    {
+      "lat": -15.125,
+      "lon": 40.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 8.411066687585844e-07
+    },
+    {
+      "lat": -15.041666666666671,
+      "lon": 47.125,
+      "active_years": 7,
+      "maximum_fraction": 0.001261067227460444
+    },
+    {
+      "lat": -14.708333333333336,
+      "lon": 47.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.161459507187828e-05
+    },
+    {
+      "lat": -14.125,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00012071082892362028
+    },
+    {
+      "lat": -14.125,
+      "lon": 35.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0043705119751393795
+    },
+    {
+      "lat": -14.041666666666671,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.005144127644598484
+    },
+    {
+      "lat": -14.041666666666671,
+      "lon": 35.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 3.732359800778795e-06
+    },
+    {
+      "lat": -14.041666666666671,
+      "lon": 47.875,
+      "active_years": 7,
+      "maximum_fraction": 7.976871246873074e-11
+    },
+    {
+      "lat": -13.958333333333336,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.004517683759331703
+    },
+    {
+      "lat": -13.958333333333336,
+      "lon": 34.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.3387442524835933e-06
+    },
+    {
+      "lat": -13.958333333333336,
+      "lon": 35.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0022711220663040876
+    },
+    {
+      "lat": -13.875,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 9.989322506953613e-07
+    },
+    {
+      "lat": -13.875,
+      "lon": 34.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.472431333444547e-06
+    },
+    {
+      "lat": -13.875,
+      "lon": 35.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0024006343446671963
+    },
+    {
+      "lat": -13.791666666666671,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0027325639966875315
+    },
+    {
+      "lat": -13.791666666666671,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.70037765201414e-06
+    },
+    {
+      "lat": -13.791666666666671,
+      "lon": 34.875,
+      "active_years": 7,
+      "maximum_fraction": 5.777344085799996e-06
+    },
+    {
+      "lat": -13.791666666666671,
+      "lon": 34.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.0534459761402104e-05
+    },
+    {
+      "lat": -13.708333333333336,
+      "lon": -76.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 3.863238362100674e-06
+    },
+    {
+      "lat": -13.708333333333336,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0019510432612150908
+    },
+    {
+      "lat": -13.708333333333336,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.004646540619432926
+    },
+    {
+      "lat": -13.625,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.140983492106898e-06
+    },
+    {
+      "lat": -13.625,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.004026792477816343
+    },
+    {
+      "lat": -13.541666666666671,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.195675733673852e-06
+    },
+    {
+      "lat": -13.541666666666671,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.002133546397089958
+    },
+    {
+      "lat": -13.458333333333336,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 8.985517191417713e-12
+    },
+    {
+      "lat": -13.458333333333336,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 6.918469921401993e-07
+    },
+    {
+      "lat": -13.458333333333336,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0006635672762058675
+    },
+    {
+      "lat": -13.458333333333336,
+      "lon": 48.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.939859197998885e-06
+    },
+    {
+      "lat": -13.375,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.005674554500728846
+    },
+    {
+      "lat": -13.375,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 6.103765031184594e-07
+    },
+    {
+      "lat": -13.375,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 2.4446260127319874e-08
+    },
+    {
+      "lat": -13.375,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.4195747755584307e-05
+    },
+    {
+      "lat": -13.291666666666671,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0016590142622590065
+    },
+    {
+      "lat": -13.291666666666671,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 1.7627826309762895e-08
+    },
+    {
+      "lat": -13.291666666666671,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.7246889910893515e-05
+    },
+    {
+      "lat": -13.208333333333336,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0017629193607717752
+    },
+    {
+      "lat": -13.208333333333336,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 8.207803360582577e-12
+    },
+    {
+      "lat": -13.208333333333336,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.5294903949202308e-08
+    },
+    {
+      "lat": -13.125,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0004989762092009187
+    },
+    {
+      "lat": -13.125,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 2.2258404897002038e-08
+    },
+    {
+      "lat": -13.125,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.1628504327964038e-05
+    },
+    {
+      "lat": -13.041666666666671,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 1.7720680034472025e-08
+    },
+    {
+      "lat": -13.041666666666671,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.8136384824174456e-05
+    },
+    {
+      "lat": -12.958333333333336,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.007802364882081747
+    },
+    {
+      "lat": -12.958333333333336,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 2.9905510245953337e-07
+    },
+    {
+      "lat": -12.958333333333336,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0002942905412055552
+    },
+    {
+      "lat": -12.958333333333336,
+      "lon": 48.79166666666666,
+      "active_years": 2,
+      "maximum_fraction": 1.555504809402919e-06
+    },
+    {
+      "lat": -12.875,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.005096955690532923
+    },
+    {
+      "lat": -12.875,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 1.0705159638746409e-06
+    },
+    {
+      "lat": -12.875,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0010403511114418507
+    },
+    {
+      "lat": -12.791666666666671,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.001137019251473248
+    },
+    {
+      "lat": -12.791666666666671,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 2.1021874374582694e-07
+    },
+    {
+      "lat": -12.791666666666671,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00020438549108803272
+    },
+    {
+      "lat": -12.708333333333336,
+      "lon": -76.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.5086735629665782e-06
+    },
+    {
+      "lat": -12.708333333333336,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 7.526023182435893e-08
+    },
+    {
+      "lat": -12.708333333333336,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 7.353311957558617e-05
+    },
+    {
+      "lat": -12.625,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.003164938883855939
+    },
+    {
+      "lat": -12.625,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 4.0748154850334117e-10
+    },
+    {
+      "lat": -12.625,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 2.819021347022499e-06
+    },
+    {
+      "lat": -12.625,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.002356251236051321
+    },
+    {
+      "lat": -12.541666666666671,
+      "lon": 13.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 4.2472292989259586e-06
+    },
+    {
+      "lat": -12.541666666666671,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.004376316908746958
+    },
+    {
+      "lat": -12.541666666666671,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.0966140280288528e-06
+    },
+    {
+      "lat": -12.541666666666671,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0010677012614905834
+    },
+    {
+      "lat": -12.458333333333336,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0033018055837601423
+    },
+    {
+      "lat": -12.458333333333336,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 5.893037950954749e-07
+    },
+    {
+      "lat": -12.458333333333336,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0005729239201173186
+    },
+    {
+      "lat": -12.375,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 3.824221153081453e-07
+    },
+    {
+      "lat": -12.375,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.00037267920561134815
+    },
+    {
+      "lat": -12.291666666666671,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 0.00453221844509244
+    },
+    {
+      "lat": -12.291666666666671,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.2051993962813867e-06
+    },
+    {
+      "lat": -12.291666666666671,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0011729808757081628
+    },
+    {
+      "lat": -12.208333333333336,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0029680856969207525
+    },
+    {
+      "lat": -12.208333333333336,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 5.428363465398434e-07
+    },
+    {
+      "lat": -12.208333333333336,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.000527828698977828
+    },
+    {
+      "lat": -12.125,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0022370361257344484
+    },
+    {
+      "lat": -12.125,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 2.489762209734181e-07
+    },
+    {
+      "lat": -12.125,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0002434279740555212
+    },
+    {
+      "lat": -12.041666666666671,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0025011866819113493
+    },
+    {
+      "lat": -12.041666666666671,
+      "lon": 34.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.0915027814917266e-06
+    },
+    {
+      "lat": -12.041666666666671,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.485463271450499e-08
+    },
+    {
+      "lat": -11.958333333333336,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.00020043262338731438
+    },
+    {
+      "lat": -11.958333333333336,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.64332321270922e-07
+    },
+    {
+      "lat": -11.958333333333336,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0008406287524849176
+    },
+    {
+      "lat": -11.958333333333336,
+      "lon": 43.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 8.079524377535563e-06
+    },
+    {
+      "lat": -11.875,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.001411803881637752
+    },
+    {
+      "lat": -11.875,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.9393789685295815e-08
+    },
+    {
+      "lat": -11.791666666666671,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 1.6529523918507039e-06
+    },
+    {
+      "lat": -11.791666666666671,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 3.4671434560179515e-12
+    },
+    {
+      "lat": -11.791666666666671,
+      "lon": 34.875,
+      "active_years": 7,
+      "maximum_fraction": 9.605155071312765e-08
+    },
+    {
+      "lat": -11.791666666666671,
+      "lon": 40.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.00356679386459291
+    },
+    {
+      "lat": -11.708333333333336,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.004402589052915573
+    },
+    {
+      "lat": -11.708333333333336,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 9.301146519646863e-09
+    },
+    {
+      "lat": -11.708333333333336,
+      "lon": 34.875,
+      "active_years": 7,
+      "maximum_fraction": 9.077582035388332e-06
+    },
+    {
+      "lat": -11.625,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.00629411730915308
+    },
+    {
+      "lat": -11.625,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.901656361269488e-07
+    },
+    {
+      "lat": -11.625,
+      "lon": 34.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0001846849190769717
+    },
+    {
+      "lat": -11.541666666666671,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.005109049845486879
+    },
+    {
+      "lat": -11.541666666666671,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 2.4002309828574653e-07
+    },
+    {
+      "lat": -11.541666666666671,
+      "lon": 34.875,
+      "active_years": 7,
+      "maximum_fraction": 0.00023367023095488548
+    },
+    {
+      "lat": -11.458333333333336,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0022474629804491997
+    },
+    {
+      "lat": -11.458333333333336,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 6.319142431543412e-10
+    },
+    {
+      "lat": -11.458333333333336,
+      "lon": 34.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.9397987216507317e-06
+    },
+    {
+      "lat": -11.458333333333336,
+      "lon": 34.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0012911278754472733
+    },
+    {
+      "lat": -11.458333333333336,
+      "lon": 43.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.02208501100540161
+    },
+    {
+      "lat": -11.458333333333336,
+      "lon": 153.125,
+      "active_years": 7,
+      "maximum_fraction": 8.404916229665105e-08
+    },
+    {
+      "lat": -11.375,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0007324006874114275
+    },
+    {
+      "lat": -11.375,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 7.396239731782828e-10
+    },
+    {
+      "lat": -11.375,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.395290493950597e-06
+    },
+    {
+      "lat": -11.291666666666671,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0006015867693349719
+    },
+    {
+      "lat": -11.291666666666671,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 2.794958708918216e-10
+    },
+    {
+      "lat": -11.291666666666671,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 2.2308049665298313e-06
+    },
+    {
+      "lat": -11.291666666666671,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0019083108054473996
+    },
+    {
+      "lat": -11.208333333333336,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.000523024529684335
+    },
+    {
+      "lat": -11.208333333333336,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.004097039345651865
+    },
+    {
+      "lat": -11.208333333333336,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.4538674698048055e-10
+    },
+    {
+      "lat": -11.208333333333336,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.0768400215965812e-06
+    },
+    {
+      "lat": -11.208333333333336,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0007226028828881681
+    },
+    {
+      "lat": -11.125,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.002888914430513978
+    },
+    {
+      "lat": -11.125,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 9.137022516370052e-07
+    },
+    {
+      "lat": -11.125,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0008929144823923707
+    },
+    {
+      "lat": -11.041666666666671,
+      "lon": -77.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 4.237767370796064e-06
+    },
+    {
+      "lat": -11.041666666666671,
+      "lon": 29.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00033242799690924585
+    },
+    {
+      "lat": -11.041666666666671,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0012692417949438095
+    },
+    {
+      "lat": -11.041666666666671,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.8119304715801263e-06
+    },
+    {
+      "lat": -11.041666666666671,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0027393100317567587
+    },
+    {
+      "lat": -10.958333333333336,
+      "lon": 29.875,
+      "active_years": 7,
+      "maximum_fraction": 0.00045405933633446693
+    },
+    {
+      "lat": -10.958333333333336,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.001989069627597928
+    },
+    {
+      "lat": -10.958333333333336,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 6.478993327618809e-06
+    },
+    {
+      "lat": -10.875,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.002065961714833975
+    },
+    {
+      "lat": -10.875,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 3.0824805890006246e-06
+    },
+    {
+      "lat": -10.791666666666671,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0024596562143415213
+    },
+    {
+      "lat": -10.791666666666671,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.9301523934700526e-06
+    },
+    {
+      "lat": -10.791666666666671,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 0.001881527015939355
+    },
+    {
+      "lat": -10.708333333333336,
+      "lon": -36.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.4764541447220836e-06
+    },
+    {
+      "lat": -10.708333333333336,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.004551683086901903
+    },
+    {
+      "lat": -10.708333333333336,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.61630655712986e-10
+    },
+    {
+      "lat": -10.708333333333336,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 2.9211237233539578e-06
+    },
+    {
+      "lat": -10.625,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.00366256688721478
+    },
+    {
+      "lat": -10.625,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.2637088932242477e-06
+    },
+    {
+      "lat": -10.625,
+      "lon": 34.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.002203043783083558
+    },
+    {
+      "lat": -10.625,
+      "lon": 121.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.3063793176115723e-06
+    },
+    {
+      "lat": -10.541666666666671,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.006450332701206207
+    },
+    {
+      "lat": -10.541666666666671,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 2.3485945632728544e-07
+    },
+    {
+      "lat": -10.541666666666671,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.415256060179672e-06
+    },
+    {
+      "lat": -10.458333333333336,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0006153855938464403
+    },
+    {
+      "lat": -10.458333333333336,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.7527427139139036e-06
+    },
+    {
+      "lat": -10.458333333333336,
+      "lon": 121.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0009367322199977934
+    },
+    {
+      "lat": -10.375,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.5004591205070028e-06
+    },
+    {
+      "lat": -10.291666666666671,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.004130705259740353
+    },
+    {
+      "lat": -10.291666666666671,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 3.134954101868814e-11
+    },
+    {
+      "lat": -10.291666666666671,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.053021373489173e-07
+    },
+    {
+      "lat": -10.208333333333336,
+      "lon": 34.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.003214254742488265
+    },
+    {
+      "lat": -10.208333333333336,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 8.204954582424762e-08
+    },
+    {
+      "lat": -10.208333333333336,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.047053415793926e-05
+    },
+    {
+      "lat": -10.208333333333336,
+      "lon": 120.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.693218337095459e-06
+    },
+    {
+      "lat": -10.125,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 0.004355167038738728
+    },
+    {
+      "lat": -10.125,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 4.2751753426273353e-07
+    },
+    {
+      "lat": -10.125,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0004165541613474488
+    },
+    {
+      "lat": -10.125,
+      "lon": 151.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.90506322926376e-05
+    },
+    {
+      "lat": -10.041666666666671,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0007803281187079847
+    },
+    {
+      "lat": -10.041666666666671,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 8.063896772547707e-11
+    },
+    {
+      "lat": -10.041666666666671,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 5.231143518358294e-07
+    },
+    {
+      "lat": -10.041666666666671,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0004345086053945124
+    },
+    {
+      "lat": -10.041666666666671,
+      "lon": 147.625,
+      "active_years": 7,
+      "maximum_fraction": 1.6168009153716412e-08
+    },
+    {
+      "lat": -9.958333333333336,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.005040756892412901
+    },
+    {
+      "lat": -9.958333333333336,
+      "lon": 34.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.0552953649822783e-10
+    },
+    {
+      "lat": -9.958333333333336,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 3.136961765903834e-07
+    },
+    {
+      "lat": -9.958333333333336,
+      "lon": 34.375,
+      "active_years": 7,
+      "maximum_fraction": 0.00020707218209281564
+    },
+    {
+      "lat": -9.958333333333336,
+      "lon": 160.375,
+      "active_years": 7,
+      "maximum_fraction": 1.676854315124654e-11
+    },
+    {
+      "lat": -9.958333333333336,
+      "lon": 160.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.0281596019012795e-08
+    },
+    {
+      "lat": -9.875,
+      "lon": -78.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 6.256094309264881e-08
+    },
+    {
+      "lat": -9.875,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.002634963719174266
+    },
+    {
+      "lat": -9.875,
+      "lon": 34.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.750723524513887e-07
+    },
+    {
+      "lat": -9.875,
+      "lon": 34.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0002703586651477963
+    },
+    {
+      "lat": -9.791666666666671,
+      "lon": 33.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.01003093272447586
+    },
+    {
+      "lat": -9.791666666666671,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.188723558698257e-06
+    },
+    {
+      "lat": -9.791666666666671,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 1.9464185818662827e-10
+    },
+    {
+      "lat": -9.791666666666671,
+      "lon": 34.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.6780393252702197e-06
+    },
+    {
+      "lat": -9.708333333333336,
+      "lon": -41.791666666666686,
+      "active_years": 4,
+      "maximum_fraction": 4.5694083183889234e-08
+    },
+    {
+      "lat": -9.708333333333336,
+      "lon": -41.541666666666686,
+      "active_years": 3,
+      "maximum_fraction": 4.479230497622666e-08
+    },
+    {
+      "lat": -9.708333333333336,
+      "lon": -41.45833333333334,
+      "active_years": 3,
+      "maximum_fraction": 3.101021661677805e-07
+    },
+    {
+      "lat": -9.708333333333336,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.003087917109951377
+    },
+    {
+      "lat": -9.708333333333336,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 7.541314630543638e-07
+    },
+    {
+      "lat": -9.708333333333336,
+      "lon": 39.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0037529035471379757
+    },
+    {
+      "lat": -9.625,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.005877695046365261
+    },
+    {
+      "lat": -9.541666666666671,
+      "lon": 147.125,
+      "active_years": 7,
+      "maximum_fraction": 4.1187982446899696e-07
+    },
+    {
+      "lat": -9.458333333333336,
+      "lon": 146.875,
+      "active_years": 7,
+      "maximum_fraction": 4.0505221399200764e-10
+    },
+    {
+      "lat": -9.375,
+      "lon": 159.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.6407927239114883e-09
+    },
+    {
+      "lat": -9.291666666666671,
+      "lon": 28.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0010906117968261242
+    },
+    {
+      "lat": -9.291666666666671,
+      "lon": 28.625,
+      "active_years": 7,
+      "maximum_fraction": 2.1287651179591194e-06
+    },
+    {
+      "lat": -9.208333333333336,
+      "lon": 28.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.000366166525054723
+    },
+    {
+      "lat": -9.208333333333336,
+      "lon": 28.625,
+      "active_years": 7,
+      "maximum_fraction": 2.9411174296001263e-07
+    },
+    {
+      "lat": -9.208333333333336,
+      "lon": 28.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0002965085150208324
+    },
+    {
+      "lat": -9.208333333333336,
+      "lon": 125.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.265636910829926e-06
+    },
+    {
+      "lat": -9.208333333333336,
+      "lon": 152.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.8333983419979716e-13
+    },
+    {
+      "lat": -9.125,
+      "lon": 28.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.004143760073930025
+    },
+    {
+      "lat": -9.125,
+      "lon": 28.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.2673441460719914e-06
+    },
+    {
+      "lat": -9.125,
+      "lon": 28.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.148773208115017e-06
+    },
+    {
+      "lat": -9.125,
+      "lon": 28.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0011492171324789524
+    },
+    {
+      "lat": -9.041666666666671,
+      "lon": 28.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.003278195159509778
+    },
+    {
+      "lat": -9.041666666666671,
+      "lon": 28.625,
+      "active_years": 7,
+      "maximum_fraction": 1.8186448187407223e-06
+    },
+    {
+      "lat": -9.041666666666671,
+      "lon": 28.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 4.724603286376805e-07
+    },
+    {
+      "lat": -9.041666666666671,
+      "lon": 28.875,
+      "active_years": 7,
+      "maximum_fraction": 0.00047340046148747206
+    },
+    {
+      "lat": -8.958333333333336,
+      "lon": -78.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 2.1347707388486015e-06
+    },
+    {
+      "lat": -8.958333333333336,
+      "lon": 28.625,
+      "active_years": 7,
+      "maximum_fraction": 0.004687105771154165
+    },
+    {
+      "lat": -8.958333333333336,
+      "lon": 28.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 5.198992880650621e-07
+    },
+    {
+      "lat": -8.958333333333336,
+      "lon": 28.875,
+      "active_years": 7,
+      "maximum_fraction": 1.3670662610820727e-06
+    },
+    {
+      "lat": -8.958333333333336,
+      "lon": 28.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0013656691880896688
+    },
+    {
+      "lat": -8.958333333333336,
+      "lon": 116.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.639304511831142e-06
+    },
+    {
+      "lat": -8.958333333333336,
+      "lon": 126.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.083659632669878e-07
+    },
+    {
+      "lat": -8.958333333333336,
+      "lon": 161.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.72182548744604e-05
+    },
+    {
+      "lat": -8.875,
+      "lon": 28.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0013424288481473923
+    },
+    {
+      "lat": -8.875,
+      "lon": 28.875,
+      "active_years": 7,
+      "maximum_fraction": 4.193512666006427e-07
+    },
+    {
+      "lat": -8.875,
+      "lon": 28.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00042027010931633413
+    },
+    {
+      "lat": -8.791666666666671,
+      "lon": 28.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.01732911728322506
+    },
+    {
+      "lat": -8.791666666666671,
+      "lon": 28.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 5.666941888193833e-06
+    },
+    {
+      "lat": -8.791666666666671,
+      "lon": 28.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.4418055798159912e-06
+    },
+    {
+      "lat": -8.791666666666671,
+      "lon": 29.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0014389518182724714
+    },
+    {
+      "lat": -8.791666666666671,
+      "lon": 116.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.6465497739991406e-06
+    },
+    {
+      "lat": -8.791666666666671,
+      "lon": 122.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.151823643245734e-07
+    },
+    {
+      "lat": -8.791666666666671,
+      "lon": 122.375,
+      "active_years": 7,
+      "maximum_fraction": 3.041484717414278e-07
+    },
+    {
+      "lat": -8.708333333333336,
+      "lon": -78.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.9233988624023368e-08
+    },
+    {
+      "lat": -8.708333333333336,
+      "lon": 28.875,
+      "active_years": 7,
+      "maximum_fraction": 3.4417209917592118e-06
+    },
+    {
+      "lat": -8.708333333333336,
+      "lon": 28.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 5.485190399667772e-07
+    },
+    {
+      "lat": -8.708333333333336,
+      "lon": 29.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.000547441653907299
+    },
+    {
+      "lat": -8.708333333333336,
+      "lon": 31.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0005815085605718195
+    },
+    {
+      "lat": -8.708333333333336,
+      "lon": 150.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.283452294095766e-12
+    },
+    {
+      "lat": -8.625,
+      "lon": 28.875,
+      "active_years": 7,
+      "maximum_fraction": 0.008828680031001568
+    },
+    {
+      "lat": -8.625,
+      "lon": 28.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.6891251511406153e-06
+    },
+    {
+      "lat": -8.625,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.923373981251643e-08
+    },
+    {
+      "lat": -8.625,
+      "lon": 30.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00018161479965783656
+    },
+    {
+      "lat": -8.625,
+      "lon": 31.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 7.086143227752473e-07
+    },
+    {
+      "lat": -8.625,
+      "lon": 31.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0007016323506832123
+    },
+    {
+      "lat": -8.625,
+      "lon": 113.875,
+      "active_years": 7,
+      "maximum_fraction": 1.3547637536248658e-06
+    },
+    {
+      "lat": -8.625,
+      "lon": 123.375,
+      "active_years": 7,
+      "maximum_fraction": 2.909421823460434e-07
+    },
+    {
+      "lat": -8.541666666666671,
+      "lon": 30.875,
+      "active_years": 7,
+      "maximum_fraction": 4.576304490910843e-05
+    },
+    {
+      "lat": -8.541666666666671,
+      "lon": 30.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.4550538551816317e-10
+    },
+    {
+      "lat": -8.541666666666671,
+      "lon": 31.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 3.49934430232679e-06
+    },
+    {
+      "lat": -8.541666666666671,
+      "lon": 114.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0017259021988138556
+    },
+    {
+      "lat": -8.458333333333336,
+      "lon": 30.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.721253847288608e-07
+    },
+    {
+      "lat": -8.458333333333336,
+      "lon": 31.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.00037010316736996174
+    },
+    {
+      "lat": -8.458333333333336,
+      "lon": 117.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.379526666933089e-07
+    },
+    {
+      "lat": -8.375,
+      "lon": 30.875,
+      "active_years": 7,
+      "maximum_fraction": 2.062783971412685e-10
+    },
+    {
+      "lat": -8.375,
+      "lon": 30.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 7.491224778277683e-07
+    },
+    {
+      "lat": -8.375,
+      "lon": 32.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00013240179396234453
+    },
+    {
+      "lat": -8.375,
+      "lon": 111.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.108080583544506e-07
+    },
+    {
+      "lat": -8.375,
+      "lon": 116.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0015024302992969751
+    },
+    {
+      "lat": -8.375,
+      "lon": 119.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.2717839581455337e-07
+    },
+    {
+      "lat": -8.375,
+      "lon": 140.125,
+      "active_years": 7,
+      "maximum_fraction": 2.0596698959707282e-06
+    },
+    {
+      "lat": -8.375,
+      "lon": 157.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.2989576525512803e-08
+    },
+    {
+      "lat": -8.291666666666671,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 6.199721156008309e-06
+    },
+    {
+      "lat": -8.291666666666671,
+      "lon": 30.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 3.197478393168751e-10
+    },
+    {
+      "lat": -8.291666666666671,
+      "lon": 30.875,
+      "active_years": 7,
+      "maximum_fraction": 8.427661555288068e-07
+    },
+    {
+      "lat": -8.291666666666671,
+      "lon": 32.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.003803408471867442
+    },
+    {
+      "lat": -8.291666666666671,
+      "lon": 32.625,
+      "active_years": 7,
+      "maximum_fraction": 9.597970347385854e-07
+    },
+    {
+      "lat": -8.291666666666671,
+      "lon": 139.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.00010125858534593135
+    },
+    {
+      "lat": -8.208333333333336,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.0900443448445003e-07
+    },
+    {
+      "lat": -8.208333333333336,
+      "lon": 30.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 8.148293773047044e-07
+    },
+    {
+      "lat": -8.208333333333336,
+      "lon": 30.875,
+      "active_years": 7,
+      "maximum_fraction": 0.000806789961643517
+    },
+    {
+      "lat": -8.208333333333336,
+      "lon": 32.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.00030992794199846685
+    },
+    {
+      "lat": -8.208333333333336,
+      "lon": 32.625,
+      "active_years": 7,
+      "maximum_fraction": 9.845518889051164e-07
+    },
+    {
+      "lat": -8.208333333333336,
+      "lon": 156.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 9.169040822598618e-06
+    },
+    {
+      "lat": -8.125,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0007866023806855083
+    },
+    {
+      "lat": -8.125,
+      "lon": 30.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.2677396910021344e-07
+    },
+    {
+      "lat": -8.125,
+      "lon": 32.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.002979311626404524
+    },
+    {
+      "lat": -8.125,
+      "lon": 32.375,
+      "active_years": 1,
+      "maximum_fraction": 5.916296619279393e-11
+    },
+    {
+      "lat": -8.125,
+      "lon": 32.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.2944536820214125e-06
+    },
+    {
+      "lat": -8.125,
+      "lon": 39.458333333333314,
+      "active_years": 4,
+      "maximum_fraction": 0.001914602005854249
+    },
+    {
+      "lat": -8.125,
+      "lon": 110.375,
+      "active_years": 7,
+      "maximum_fraction": 2.848483973139082e-06
+    },
+    {
+      "lat": -8.041666666666671,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0016805196646600962
+    },
+    {
+      "lat": -8.041666666666671,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 6.591368562069988e-10
+    },
+    {
+      "lat": -8.041666666666671,
+      "lon": 30.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 9.474628654970729e-07
+    },
+    {
+      "lat": -8.041666666666671,
+      "lon": 32.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.0018854481168091297
+    },
+    {
+      "lat": -8.041666666666671,
+      "lon": 32.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.549888898460307e-12
+    },
+    {
+      "lat": -8.041666666666671,
+      "lon": 32.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 3.5057809988359168e-09
+    },
+    {
+      "lat": -8.041666666666671,
+      "lon": 32.375,
+      "active_years": 7,
+      "maximum_fraction": 1.7428948240194586e-07
+    },
+    {
+      "lat": -8.041666666666671,
+      "lon": 143.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.4589494884708074e-08
+    },
+    {
+      "lat": -7.958333333333336,
+      "lon": 30.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0026209589559584856
+    },
+    {
+      "lat": -7.958333333333336,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 2.520116615389867e-10
+    },
+    {
+      "lat": -7.958333333333336,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.9241558675275883e-06
+    },
+    {
+      "lat": -7.958333333333336,
+      "lon": 30.791666666666657,
+      "active_years": 2,
+      "maximum_fraction": 0.0016579795628786087
+    },
+    {
+      "lat": -7.958333333333336,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0032912457827478647
+    },
+    {
+      "lat": -7.958333333333336,
+      "lon": 32.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 9.018259028437114e-09
+    },
+    {
+      "lat": -7.958333333333336,
+      "lon": 32.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 8.906458788260352e-06
+    },
+    {
+      "lat": -7.875,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0011539970291778445
+    },
+    {
+      "lat": -7.875,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 6.398013283615001e-07
+    },
+    {
+      "lat": -7.875,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0006338362582027912
+    },
+    {
+      "lat": -7.875,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0027041358407586813
+    },
+    {
+      "lat": -7.875,
+      "lon": 32.125,
+      "active_years": 7,
+      "maximum_fraction": 1.777151451172465e-12
+    },
+    {
+      "lat": -7.875,
+      "lon": 32.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.7503626326131894e-09
+    },
+    {
+      "lat": -7.791666666666671,
+      "lon": -79.54166666666667,
+      "active_years": 7,
+      "maximum_fraction": 3.459105224479231e-11
+    },
+    {
+      "lat": -7.791666666666671,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 0.003219853388145566
+    },
+    {
+      "lat": -7.791666666666671,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 5.86973953886627e-07
+    },
+    {
+      "lat": -7.791666666666671,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0005811745068058372
+    },
+    {
+      "lat": -7.791666666666671,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 0.00662526860833168
+    },
+    {
+      "lat": -7.791666666666671,
+      "lon": 32.125,
+      "active_years": 7,
+      "maximum_fraction": 4.514126850097e-09
+    },
+    {
+      "lat": -7.708333333333336,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0004947150591760874
+    },
+    {
+      "lat": -7.708333333333336,
+      "lon": 30.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 2.2438120805823303e-10
+    },
+    {
+      "lat": -7.708333333333336,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 2.7473367936181603e-07
+    },
+    {
+      "lat": -7.708333333333336,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0008506444864906371
+    },
+    {
+      "lat": -7.708333333333336,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 7.11467690317491e-12
+    },
+    {
+      "lat": -7.708333333333336,
+      "lon": 32.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.000113821931109e-09
+    },
+    {
+      "lat": -7.708333333333336,
+      "lon": 39.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.8361600925563835e-06
+    },
+    {
+      "lat": -7.625,
+      "lon": 30.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.010932047851383686
+    },
+    {
+      "lat": -7.625,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 5.616042630940399e-10
+    },
+    {
+      "lat": -7.625,
+      "lon": 30.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.1242159416724462e-06
+    },
+    {
+      "lat": -7.625,
+      "lon": 31.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.001777558820322156
+    },
+    {
+      "lat": -7.625,
+      "lon": 31.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.781103042830523e-10
+    },
+    {
+      "lat": -7.625,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 1.753800660253546e-07
+    },
+    {
+      "lat": -7.625,
+      "lon": 137.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.91553491851937e-08
+    },
+    {
+      "lat": -7.541666666666671,
+      "lon": 30.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.010467608459293842
+    },
+    {
+      "lat": -7.541666666666671,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.4206940477379248e-06
+    },
+    {
+      "lat": -7.541666666666671,
+      "lon": 31.708333333333314,
+      "active_years": 2,
+      "maximum_fraction": 1.0432712116426046e-07
+    },
+    {
+      "lat": -7.541666666666671,
+      "lon": 31.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 5.151605932951497e-07
+    },
+    {
+      "lat": -7.541666666666671,
+      "lon": 130.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.2007593442103826e-06
+    },
+    {
+      "lat": -7.458333333333336,
+      "lon": 30.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0128077557310462
+    },
+    {
+      "lat": -7.458333333333336,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.9808813906129217e-06
+    },
+    {
+      "lat": -7.375,
+      "lon": 30.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.010043800808489323
+    },
+    {
+      "lat": -7.375,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 6.411760705704594e-11
+    },
+    {
+      "lat": -7.375,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.676548996940255e-06
+    },
+    {
+      "lat": -7.291666666666671,
+      "lon": 30.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.018891623243689537
+    },
+    {
+      "lat": -7.291666666666671,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 1.6247787471002084e-07
+    },
+    {
+      "lat": -7.291666666666671,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0001639210677240044
+    },
+    {
+      "lat": -7.291666666666671,
+      "lon": 113.625,
+      "active_years": 7,
+      "maximum_fraction": 5.415569717115432e-07
+    },
+    {
+      "lat": -7.208333333333336,
+      "lon": 30.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.005663905758410692
+    },
+    {
+      "lat": -7.208333333333336,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 2.2755389181838837e-06
+    },
+    {
+      "lat": -7.208333333333336,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.002256145467981696
+    },
+    {
+      "lat": -7.208333333333336,
+      "lon": 113.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0013652736088261008
+    },
+    {
+      "lat": -7.208333333333336,
+      "lon": 113.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.70170300306927e-07
+    },
+    {
+      "lat": -7.125,
+      "lon": 30.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0031607348937541246
+    },
+    {
+      "lat": -7.125,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 3.5431237392913317e-06
+    },
+    {
+      "lat": -7.041666666666671,
+      "lon": 29.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.001299848547205329
+    },
+    {
+      "lat": -7.041666666666671,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 4.2977274006261723e-07
+    },
+    {
+      "lat": -7.041666666666671,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00042785611003637314
+    },
+    {
+      "lat": -7.041666666666671,
+      "lon": 115.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 7.197382387857942e-07
+    },
+    {
+      "lat": -6.958333333333336,
+      "lon": 29.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.018406229093670845
+    },
+    {
+      "lat": -6.958333333333336,
+      "lon": 30.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 2.2306065328159264e-10
+    },
+    {
+      "lat": -6.958333333333336,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 2.9754454544672626e-07
+    },
+    {
+      "lat": -6.958333333333336,
+      "lon": 30.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 7.642586570000276e-05
+    },
+    {
+      "lat": -6.958333333333336,
+      "lon": 112.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.535644964358653e-06
+    },
+    {
+      "lat": -6.958333333333336,
+      "lon": 155.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.5129261775673197e-12
+    },
+    {
+      "lat": -6.875,
+      "lon": 30.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 5.610786502074916e-07
+    },
+    {
+      "lat": -6.875,
+      "lon": 30.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0005577048286795616
+    },
+    {
+      "lat": -6.875,
+      "lon": 110.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0007626388687640429
+    },
+    {
+      "lat": -6.875,
+      "lon": 134.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.175943217887834e-07
+    },
+    {
+      "lat": -6.791666666666671,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.002143733436241746
+    },
+    {
+      "lat": -6.791666666666671,
+      "lon": 30.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.732698677401004e-10
+    },
+    {
+      "lat": -6.791666666666671,
+      "lon": 30.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 4.948647074343171e-06
+    },
+    {
+      "lat": -6.791666666666671,
+      "lon": 109.125,
+      "active_years": 7,
+      "maximum_fraction": 0.00046826672041788697
+    },
+    {
+      "lat": -6.708333333333336,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 0.00682851392775774
+    },
+    {
+      "lat": -6.708333333333336,
+      "lon": 30.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.1843109177789302e-06
+    },
+    {
+      "lat": -6.708333333333336,
+      "lon": 30.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0011762066278606653
+    },
+    {
+      "lat": -6.625,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.012968850322067738
+    },
+    {
+      "lat": -6.625,
+      "lon": 30.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 7.898059095623466e-08
+    },
+    {
+      "lat": -6.541666666666671,
+      "lon": 29.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 7.333081919469464e-10
+    },
+    {
+      "lat": -6.541666666666671,
+      "lon": 29.875,
+      "active_years": 7,
+      "maximum_fraction": 7.305994813577854e-07
+    },
+    {
+      "lat": -6.541666666666671,
+      "lon": 30.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 4.358731075626565e-06
+    },
+    {
+      "lat": -6.541666666666671,
+      "lon": 30.125,
+      "active_years": 7,
+      "maximum_fraction": 2.333195652681752e-06
+    },
+    {
+      "lat": -6.541666666666671,
+      "lon": 111.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0019576135091483593
+    },
+    {
+      "lat": -6.458333333333336,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.00030445068841800094
+    },
+    {
+      "lat": -6.458333333333336,
+      "lon": 29.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.8294947494723601e-06
+    },
+    {
+      "lat": -6.375,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00610370934009552
+    },
+    {
+      "lat": -6.291666666666671,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0046196626499295235
+    },
+    {
+      "lat": -6.208333333333336,
+      "lon": 39.125,
+      "active_years": 7,
+      "maximum_fraction": 0.002661403501406312
+    },
+    {
+      "lat": -6.125,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 0.009002112783491611
+    },
+    {
+      "lat": -6.125,
+      "lon": 35.125,
+      "active_years": 2,
+      "maximum_fraction": 0.005413687787950039
+    },
+    {
+      "lat": -6.125,
+      "lon": 35.208333333333314,
+      "active_years": 3,
+      "maximum_fraction": 8.725724001124036e-06
+    },
+    {
+      "lat": -6.125,
+      "lon": 149.375,
+      "active_years": 7,
+      "maximum_fraction": 2.7103459032673527e-08
+    },
+    {
+      "lat": -6.041666666666671,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.017946280539035797
+    },
+    {
+      "lat": -6.041666666666671,
+      "lon": 35.125,
+      "active_years": 3,
+      "maximum_fraction": 0.002919922349974513
+    },
+    {
+      "lat": -6.041666666666671,
+      "lon": 106.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 7.338348950725049e-05
+    },
+    {
+      "lat": -6.041666666666671,
+      "lon": 132.875,
+      "active_years": 7,
+      "maximum_fraction": 6.512884453968582e-08
+    },
+    {
+      "lat": -5.958333333333336,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.015246758237481117
+    },
+    {
+      "lat": -5.958333333333336,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 3.138689635306946e-06
+    },
+    {
+      "lat": -5.958333333333336,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.8550996375997784e-06
+    },
+    {
+      "lat": -5.958333333333336,
+      "lon": 106.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0006203834782354534
+    },
+    {
+      "lat": -5.875,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 0.00778981763869524
+    },
+    {
+      "lat": -5.875,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.986550614674343e-06
+    },
+    {
+      "lat": -5.875,
+      "lon": 29.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 2.8011777430947404e-06
+    },
+    {
+      "lat": -5.875,
+      "lon": 29.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0027852302882820368
+    },
+    {
+      "lat": -5.875,
+      "lon": 134.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.88306040374664e-07
+    },
+    {
+      "lat": -5.875,
+      "lon": 148.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.1988563737049844e-08
+    },
+    {
+      "lat": -5.875,
+      "lon": 148.125,
+      "active_years": 7,
+      "maximum_fraction": 2.097773155185223e-08
+    },
+    {
+      "lat": -5.791666666666671,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.004919563885778189
+    },
+    {
+      "lat": -5.791666666666671,
+      "lon": 29.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.7305630990449572e-06
+    },
+    {
+      "lat": -5.791666666666671,
+      "lon": 29.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0017215710831806064
+    },
+    {
+      "lat": -5.708333333333336,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.076060239859402e-11
+    },
+    {
+      "lat": -5.708333333333336,
+      "lon": 29.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 8.72966325005109e-07
+    },
+    {
+      "lat": -5.708333333333336,
+      "lon": 105.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0017580572748556733
+    },
+    {
+      "lat": -5.625,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 2.095536938417908e-11
+    },
+    {
+      "lat": -5.625,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 9.75299769834237e-08
+    },
+    {
+      "lat": -5.625,
+      "lon": 29.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 7.671275670873001e-05
+    },
+    {
+      "lat": -5.625,
+      "lon": 132.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.1554199090824113e-06
+    },
+    {
+      "lat": -5.541666666666671,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.003868340514600277
+    },
+    {
+      "lat": -5.541666666666671,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 5.229103905435295e-08
+    },
+    {
+      "lat": -5.541666666666671,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 5.374161264626309e-05
+    },
+    {
+      "lat": -5.458333333333336,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 0.003492032177746296
+    },
+    {
+      "lat": -5.458333333333336,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 1.425037112312566e-06
+    },
+    {
+      "lat": -5.458333333333336,
+      "lon": 150.625,
+      "active_years": 7,
+      "maximum_fraction": 1.2582382247217083e-08
+    },
+    {
+      "lat": -5.458333333333336,
+      "lon": 154.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.017822081119448e-08
+    },
+    {
+      "lat": -5.375,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 2.9314571747818263e-06
+    },
+    {
+      "lat": -5.375,
+      "lon": 120.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0013005535583943129
+    },
+    {
+      "lat": -5.375,
+      "lon": 121.79166666666663,
+      "active_years": 6,
+      "maximum_fraction": 3.377680332050659e-05
+    },
+    {
+      "lat": -5.291666666666671,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0021499712020158768
+    },
+    {
+      "lat": -5.291666666666671,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 2.0574914287863066e-06
+    },
+    {
+      "lat": -5.291666666666671,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.002051407238468528
+    },
+    {
+      "lat": -5.208333333333336,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.006591183133423328
+    },
+    {
+      "lat": -5.208333333333336,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 3.084024058352952e-07
+    },
+    {
+      "lat": -5.208333333333336,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00031118118204176426
+    },
+    {
+      "lat": -5.208333333333336,
+      "lon": 145.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0004633416247088462
+    },
+    {
+      "lat": -5.208333333333336,
+      "lon": 150.125,
+      "active_years": 7,
+      "maximum_fraction": 3.818404259448016e-09
+    },
+    {
+      "lat": -5.125,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.002611300442367792
+    },
+    {
+      "lat": -5.125,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 1.465429306790611e-07
+    },
+    {
+      "lat": -5.125,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00014985183952376246
+    },
+    {
+      "lat": -5.041666666666671,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00169093266595155
+    },
+    {
+      "lat": -5.041666666666671,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.6369714611608188e-11
+    },
+    {
+      "lat": -5.041666666666671,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.6748870734772936e-08
+    },
+    {
+      "lat": -5.041666666666671,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 2.826718855430954e-06
+    },
+    {
+      "lat": -5.041666666666671,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0023386909160763025
+    },
+    {
+      "lat": -4.958333333333336,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.004301018547266722
+    },
+    {
+      "lat": -4.958333333333336,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.0631064734952815e-08
+    },
+    {
+      "lat": -4.958333333333336,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 4.156021532253362e-05
+    },
+    {
+      "lat": -4.958333333333336,
+      "lon": 119.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0003490161616355181
+    },
+    {
+      "lat": -4.958333333333336,
+      "lon": 122.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 9.099125342082459e-10
+    },
+    {
+      "lat": -4.875,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.004407188855111599
+    },
+    {
+      "lat": -4.875,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.2524218391263275e-06
+    },
+    {
+      "lat": -4.875,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0012521421303972602
+    },
+    {
+      "lat": -4.875,
+      "lon": 119.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0002828908327501267
+    },
+    {
+      "lat": -4.875,
+      "lon": 121.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.0130051242285276e-09
+    },
+    {
+      "lat": -4.875,
+      "lon": 122.125,
+      "active_years": 2,
+      "maximum_fraction": 1.0231482150402371e-07
+    },
+    {
+      "lat": -4.791666666666671,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0037155484315007925
+    },
+    {
+      "lat": -4.791666666666671,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.607598500821041e-06
+    },
+    {
+      "lat": -4.791666666666671,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0035984625574201345
+    },
+    {
+      "lat": -4.708333333333336,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.004191908519715071
+    },
+    {
+      "lat": -4.708333333333336,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.511891305014615e-08
+    },
+    {
+      "lat": -4.708333333333336,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 5.063992284704e-05
+    },
+    {
+      "lat": -4.708333333333336,
+      "lon": 119.375,
+      "active_years": 7,
+      "maximum_fraction": 1.5375877637779922e-06
+    },
+    {
+      "lat": -4.625,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.008627637289464474
+    },
+    {
+      "lat": -4.625,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 2.5031630457306164e-07
+    },
+    {
+      "lat": -4.625,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.0692318131464447e-10
+    },
+    {
+      "lat": -4.625,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 6.788620794395683e-06
+    },
+    {
+      "lat": -4.541666666666671,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0006127721280790865
+    },
+    {
+      "lat": -4.541666666666671,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 7.485659239137021e-07
+    },
+    {
+      "lat": -4.541666666666671,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0007496449979953468
+    },
+    {
+      "lat": -4.541666666666671,
+      "lon": 122.375,
+      "active_years": 7,
+      "maximum_fraction": 5.573169801209588e-07
+    },
+    {
+      "lat": -4.541666666666671,
+      "lon": 122.625,
+      "active_years": 7,
+      "maximum_fraction": 3.0716964829480276e-05
+    },
+    {
+      "lat": -4.541666666666671,
+      "lon": 122.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0003302694240119308
+    },
+    {
+      "lat": -4.458333333333336,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.005525508895516396
+    },
+    {
+      "lat": -4.458333333333336,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.28256799519977e-09
+    },
+    {
+      "lat": -4.458333333333336,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 9.046706509252544e-06
+    },
+    {
+      "lat": -4.458333333333336,
+      "lon": 119.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0009878817945718765
+    },
+    {
+      "lat": -4.375,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.006273467093706131
+    },
+    {
+      "lat": -4.375,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 2.3151520978093032e-10
+    },
+    {
+      "lat": -4.375,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.236608664446976e-06
+    },
+    {
+      "lat": -4.375,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.008000189438462257
+    },
+    {
+      "lat": -4.291666666666671,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.009000486694276333
+    },
+    {
+      "lat": -4.291666666666671,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 5.701674581359839e-07
+    },
+    {
+      "lat": -4.291666666666671,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0006058815633878112
+    },
+    {
+      "lat": -4.291666666666671,
+      "lon": 102.625,
+      "active_years": 7,
+      "maximum_fraction": 5.3950775509292725e-06
+    },
+    {
+      "lat": -4.291666666666671,
+      "lon": 123.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.1380579318683886e-07
+    },
+    {
+      "lat": -4.291666666666671,
+      "lon": 133.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.0736244721319963e-08
+    },
+    {
+      "lat": -4.208333333333336,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 1.9226081349188462e-05
+    },
+    {
+      "lat": -4.208333333333336,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.017385222017765045
+    },
+    {
+      "lat": -4.208333333333336,
+      "lon": 133.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 5.036422834336918e-08
+    },
+    {
+      "lat": -4.125,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 0.004435620736330748
+    },
+    {
+      "lat": -4.125,
+      "lon": 132.875,
+      "active_years": 7,
+      "maximum_fraction": 9.61988474990072e-12
+    },
+    {
+      "lat": -4.041666666666671,
+      "lon": 29.375,
+      "active_years": 7,
+      "maximum_fraction": 0.014074045233428478
+    },
+    {
+      "lat": -3.9583333333333357,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.010298696346580982
+    },
+    {
+      "lat": -3.9583333333333357,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 4.092807284905575e-05
+    },
+    {
+      "lat": -3.9583333333333357,
+      "lon": 120.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0017908817389979959
+    },
+    {
+      "lat": -3.9583333333333357,
+      "lon": 122.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0005149777280166745
+    },
+    {
+      "lat": -3.875,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.015066827647387981
+    },
+    {
+      "lat": -3.875,
+      "lon": 29.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.014295384287834167
+    },
+    {
+      "lat": -3.875,
+      "lon": 130.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.4902433065344667e-08
+    },
+    {
+      "lat": -3.7916666666666714,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.022534940391778946
+    },
+    {
+      "lat": -3.7916666666666714,
+      "lon": 128.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.206392756917921e-07
+    },
+    {
+      "lat": -3.7083333333333357,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.03315136581659317
+    },
+    {
+      "lat": -3.7083333333333357,
+      "lon": 34.875,
+      "active_years": 3,
+      "maximum_fraction": 0.00011539994738996029
+    },
+    {
+      "lat": -3.625,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.039581362158060074
+    },
+    {
+      "lat": -3.625,
+      "lon": 127.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 8.576231630286202e-05
+    },
+    {
+      "lat": -3.5416666666666714,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0468679815530777
+    },
+    {
+      "lat": -3.5416666666666714,
+      "lon": 120.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0010068559786304832
+    },
+    {
+      "lat": -3.5416666666666714,
+      "lon": 128.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 7.362151333012434e-09
+    },
+    {
+      "lat": -3.4583333333333357,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.041050031781196594
+    },
+    {
+      "lat": -3.375,
+      "lon": 128.875,
+      "active_years": 2,
+      "maximum_fraction": 3.805259440881059e-10
+    },
+    {
+      "lat": -3.2916666666666714,
+      "lon": 107.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.844109978170309e-07
+    },
+    {
+      "lat": -3.2916666666666714,
+      "lon": 120.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0010758967837318778
+    },
+    {
+      "lat": -3.2916666666666714,
+      "lon": 128.875,
+      "active_years": 6,
+      "maximum_fraction": 1.160695546786883e-06
+    },
+    {
+      "lat": -3.2083333333333357,
+      "lon": 113.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0005290576373226941
+    },
+    {
+      "lat": -3.2083333333333357,
+      "lon": 120.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0004362156323622912
+    },
+    {
+      "lat": -3.0416666666666714,
+      "lon": 107.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.888640273842393e-12
+    },
+    {
+      "lat": -3.0416666666666714,
+      "lon": 110.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.1886374551295376e-07
+    },
+    {
+      "lat": -3.0416666666666714,
+      "lon": 151.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.609315091749002e-12
+    },
+    {
+      "lat": -2.875,
+      "lon": 10.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 9.126292752625886e-07
+    },
+    {
+      "lat": -2.875,
+      "lon": 99.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 4.3016759043723596e-09
+    },
+    {
+      "lat": -2.875,
+      "lon": 150.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 4.675846376755999e-09
+    },
+    {
+      "lat": -2.7083333333333357,
+      "lon": 121.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 5.4885083955014125e-05
+    },
+    {
+      "lat": -2.5416666666666714,
+      "lon": -55.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.4827269296802115e-05
+    },
+    {
+      "lat": -2.5416666666666714,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0001249191554961726
+    },
+    {
+      "lat": -2.4583333333333357,
+      "lon": 40.875,
+      "active_years": 7,
+      "maximum_fraction": 2.1982252462748875e-07
+    },
+    {
+      "lat": -2.375,
+      "lon": -54.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 4.107201675651595e-06
+    },
+    {
+      "lat": -2.375,
+      "lon": 32.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 2.0321820102253696e-06
+    },
+    {
+      "lat": -2.375,
+      "lon": 32.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0019962626975029707
+    },
+    {
+      "lat": -2.375,
+      "lon": 33.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0020194267854094505
+    },
+    {
+      "lat": -2.375,
+      "lon": 33.375,
+      "active_years": 7,
+      "maximum_fraction": 2.7560608941712417e-06
+    },
+    {
+      "lat": -2.375,
+      "lon": 33.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0027019570115953684
+    },
+    {
+      "lat": -2.375,
+      "lon": 36.04166666666666,
+      "active_years": 3,
+      "maximum_fraction": 0.00010151045717066154
+    },
+    {
+      "lat": -2.375,
+      "lon": 105.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.782771381745988e-07
+    },
+    {
+      "lat": -2.2916666666666714,
+      "lon": -54.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.1606879520009716e-11
+    },
+    {
+      "lat": -2.2916666666666714,
+      "lon": 32.125,
+      "active_years": 7,
+      "maximum_fraction": 0.002935671480372548
+    },
+    {
+      "lat": -2.2916666666666714,
+      "lon": 32.625,
+      "active_years": 7,
+      "maximum_fraction": 0.00017214890976902097
+    },
+    {
+      "lat": -2.2916666666666714,
+      "lon": 33.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.4300101131302654e-07
+    },
+    {
+      "lat": -2.2916666666666714,
+      "lon": 33.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.153554217760757e-08
+    },
+    {
+      "lat": -2.2916666666666714,
+      "lon": 33.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 4.613946657627821e-06
+    },
+    {
+      "lat": -2.2916666666666714,
+      "lon": 36.04166666666666,
+      "active_years": 5,
+      "maximum_fraction": 3.356564775458537e-05
+    },
+    {
+      "lat": -2.2916666666666714,
+      "lon": 146.875,
+      "active_years": 7,
+      "maximum_fraction": 1.974687968697708e-09
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 32.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.274048532286855e-10
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 32.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 3.2124043514158984e-07
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 32.875,
+      "active_years": 7,
+      "maximum_fraction": 8.797715054242872e-07
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 32.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.1118894437677227e-06
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 33.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 5.032226454204647e-06
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 33.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0005818813224323094
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 33.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0010544427204877138
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 105.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.732624342475901e-07
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 105.375,
+      "active_years": 7,
+      "maximum_fraction": 9.258845352633216e-07
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 146.375,
+      "active_years": 7,
+      "maximum_fraction": 5.041492112667356e-09
+    },
+    {
+      "lat": -2.2083333333333357,
+      "lon": 146.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.2231946534011513e-06
+    },
+    {
+      "lat": -2.125,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 5.0265643949387595e-05
+    },
+    {
+      "lat": -2.125,
+      "lon": 32.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 7.783468163324869e-07
+    },
+    {
+      "lat": -2.125,
+      "lon": 105.125,
+      "active_years": 7,
+      "maximum_fraction": 2.6796171823662007e-06
+    },
+    {
+      "lat": -2.125,
+      "lon": 147.375,
+      "active_years": 7,
+      "maximum_fraction": 5.546310433146573e-08
+    },
+    {
+      "lat": -2.0416666666666714,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.016717156395316124
+    },
+    {
+      "lat": -2.0416666666666714,
+      "lon": 32.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.197670932626352e-06
+    },
+    {
+      "lat": -2.0416666666666714,
+      "lon": 32.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.004124082624912262
+    },
+    {
+      "lat": -2.0416666666666714,
+      "lon": 123.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.6764276956091635e-07
+    },
+    {
+      "lat": -2.0416666666666714,
+      "lon": 124.625,
+      "active_years": 7,
+      "maximum_fraction": 5.3208747630151265e-08
+    },
+    {
+      "lat": -2.0416666666666714,
+      "lon": 146.45833333333331,
+      "active_years": 6,
+      "maximum_fraction": 4.58385968071795e-10
+    },
+    {
+      "lat": -1.9583333333333357,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.016186639666557312
+    },
+    {
+      "lat": -1.9583333333333357,
+      "lon": 32.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.2953334994090255e-06
+    },
+    {
+      "lat": -1.875,
+      "lon": -80.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 5.76260049456323e-07
+    },
+    {
+      "lat": -1.875,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.004006256349384785
+    },
+    {
+      "lat": -1.875,
+      "lon": 31.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.003003921592608094
+    },
+    {
+      "lat": -1.875,
+      "lon": 33.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0008095292723737657
+    },
+    {
+      "lat": -1.875,
+      "lon": 100.625,
+      "active_years": 7,
+      "maximum_fraction": 1.2776462110508646e-09
+    },
+    {
+      "lat": -1.7916666666666714,
+      "lon": 29.125,
+      "active_years": 7,
+      "maximum_fraction": 0.018901344388723373
+    },
+    {
+      "lat": -1.7916666666666714,
+      "lon": 29.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.003962924238294363
+    },
+    {
+      "lat": -1.7916666666666714,
+      "lon": 33.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0005791918374598026
+    },
+    {
+      "lat": -1.7916666666666714,
+      "lon": 123.20833333333331,
+      "active_years": 1,
+      "maximum_fraction": 0.0005119756679050624
+    },
+    {
+      "lat": -1.7083333333333357,
+      "lon": 31.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.004392370115965605
+    },
+    {
+      "lat": -1.7083333333333357,
+      "lon": 33.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 9.132060085903504e-07
+    },
+    {
+      "lat": -1.7083333333333357,
+      "lon": 100.625,
+      "active_years": 7,
+      "maximum_fraction": 4.190177151031094e-06
+    },
+    {
+      "lat": -1.625,
+      "lon": 33.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 5.449030140880495e-06
+    },
+    {
+      "lat": -1.625,
+      "lon": 100.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.1950448828865774e-06
+    },
+    {
+      "lat": -1.5416666666666714,
+      "lon": 33.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.361965799645986e-06
+    },
+    {
+      "lat": -1.5416666666666714,
+      "lon": 100.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.3437113643988141e-09
+    },
+    {
+      "lat": -1.4583333333333357,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0022196504287421703
+    },
+    {
+      "lat": -1.4583333333333357,
+      "lon": 33.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.9426543076406233e-06
+    },
+    {
+      "lat": -1.4583333333333357,
+      "lon": 100.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.1631886940886034e-06
+    },
+    {
+      "lat": -1.4583333333333357,
+      "lon": 122.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.00048296721070073545
+    },
+    {
+      "lat": -1.375,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 7.159810593293514e-07
+    },
+    {
+      "lat": -1.375,
+      "lon": 33.625,
+      "active_years": 7,
+      "maximum_fraction": 2.110961077050888e-06
+    },
+    {
+      "lat": -1.375,
+      "lon": 122.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.3464197081702878e-06
+    },
+    {
+      "lat": -1.375,
+      "lon": 130.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.994437859309528e-08
+    },
+    {
+      "lat": -1.2916666666666714,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0016832862747833133
+    },
+    {
+      "lat": -1.2916666666666714,
+      "lon": 33.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.3762784167047357e-06
+    },
+    {
+      "lat": -1.2916666666666714,
+      "lon": 100.29166666666663,
+      "active_years": 6,
+      "maximum_fraction": 1.0179272980082033e-09
+    },
+    {
+      "lat": -1.2916666666666714,
+      "lon": 122.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 9.734274044603808e-07
+    },
+    {
+      "lat": -1.2916666666666714,
+      "lon": 130.625,
+      "active_years": 7,
+      "maximum_fraction": 3.343033141978147e-11
+    },
+    {
+      "lat": -1.2916666666666714,
+      "lon": 130.70833333333331,
+      "active_years": 6,
+      "maximum_fraction": 9.223209929132281e-08
+    },
+    {
+      "lat": -1.2083333333333357,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0023052506148815155
+    },
+    {
+      "lat": -1.2083333333333357,
+      "lon": 33.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.68291465647053e-06
+    },
+    {
+      "lat": -1.125,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0012104579946026206
+    },
+    {
+      "lat": -1.125,
+      "lon": 33.875,
+      "active_years": 7,
+      "maximum_fraction": 8.017077561817132e-06
+    },
+    {
+      "lat": -1.0416666666666714,
+      "lon": -48.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.1446110903534645e-07
+    },
+    {
+      "lat": -1.0416666666666714,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0006761926342733204
+    },
+    {
+      "lat": -1.0416666666666714,
+      "lon": 33.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.1440818070695968e-06
+    },
+    {
+      "lat": -1.0416666666666714,
+      "lon": 100.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.3245049785837182e-06
+    },
+    {
+      "lat": -1.0416666666666714,
+      "lon": 109.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 9.167749794869451e-07
+    },
+    {
+      "lat": -0.9583333333333357,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 0.00167572358623147
+    },
+    {
+      "lat": -0.9583333333333357,
+      "lon": 100.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 8.474692614335311e-10
+    },
+    {
+      "lat": -0.9583333333333357,
+      "lon": 128.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 9.985982529769899e-08
+    },
+    {
+      "lat": -0.9583333333333357,
+      "lon": 134.125,
+      "active_years": 7,
+      "maximum_fraction": 2.2287714784852142e-07
+    },
+    {
+      "lat": -0.875,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 7.973726314958185e-05
+    },
+    {
+      "lat": -0.875,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.1409758826630423e-06
+    },
+    {
+      "lat": -0.875,
+      "lon": 100.125,
+      "active_years": 7,
+      "maximum_fraction": 1.0980136799787488e-09
+    },
+    {
+      "lat": -0.875,
+      "lon": 100.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.8009217203361914e-06
+    },
+    {
+      "lat": -0.875,
+      "lon": 109.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.00035526396823115647
+    },
+    {
+      "lat": -0.875,
+      "lon": 131.125,
+      "active_years": 7,
+      "maximum_fraction": 1.223010031026206e-06
+    },
+    {
+      "lat": -0.7916666666666714,
+      "lon": 31.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 3.112466947641224e-05
+    },
+    {
+      "lat": -0.7916666666666714,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 7.211844490484509e-07
+    },
+    {
+      "lat": -0.7916666666666714,
+      "lon": 33.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.659433562257618e-07
+    },
+    {
+      "lat": -0.7916666666666714,
+      "lon": 127.375,
+      "active_years": 7,
+      "maximum_fraction": 9.897191921481863e-05
+    },
+    {
+      "lat": -0.7083333333333357,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0016850670799613
+    },
+    {
+      "lat": -0.7083333333333357,
+      "lon": 33.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.916001898891409e-07
+    },
+    {
+      "lat": -0.7083333333333357,
+      "lon": 127.375,
+      "active_years": 7,
+      "maximum_fraction": 1.1775089660659432e-05
+    },
+    {
+      "lat": -0.625,
+      "lon": 31.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0037307830061763525
+    },
+    {
+      "lat": -0.625,
+      "lon": 33.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.837729410515749e-07
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0030392236076295376
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.006622924469411373
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 31.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.788927867593884e-07
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 32.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 4.918763174543983e-10
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 32.375,
+      "active_years": 7,
+      "maximum_fraction": 4.3465121279950836e-07
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 32.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.687819910031976e-08
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 32.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.89538887602248e-08
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 32.625,
+      "active_years": 7,
+      "maximum_fraction": 3.701151030099936e-08
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 33.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.0884799766024464e-12
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 33.875,
+      "active_years": 7,
+      "maximum_fraction": 6.990532597228594e-09
+    },
+    {
+      "lat": -0.5416666666666714,
+      "lon": 121.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.69629101268265e-08
+    },
+    {
+      "lat": -0.4583333333333357,
+      "lon": 29.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.015226839110255241
+    },
+    {
+      "lat": -0.4583333333333357,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 6.871733262414637e-07
+    },
+    {
+      "lat": -0.4583333333333357,
+      "lon": 32.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.407574359291175e-06
+    },
+    {
+      "lat": -0.4583333333333357,
+      "lon": 32.625,
+      "active_years": 7,
+      "maximum_fraction": 8.617574349045753e-05
+    },
+    {
+      "lat": -0.4583333333333357,
+      "lon": 33.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 1.650056447033421e-08
+    },
+    {
+      "lat": -0.4583333333333357,
+      "lon": 33.875,
+      "active_years": 7,
+      "maximum_fraction": 1.627256460778881e-05
+    },
+    {
+      "lat": -0.4583333333333357,
+      "lon": 99.875,
+      "active_years": 7,
+      "maximum_fraction": 3.404276867513545e-06
+    },
+    {
+      "lat": -0.4583333333333357,
+      "lon": 104.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.187818758965122e-11
+    },
+    {
+      "lat": -0.375,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0016062608920037746
+    },
+    {
+      "lat": -0.375,
+      "lon": 32.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.000613864220213145
+    },
+    {
+      "lat": -0.375,
+      "lon": 32.125,
+      "active_years": 7,
+      "maximum_fraction": 3.955145075451583e-06
+    },
+    {
+      "lat": -0.375,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.989520156570507e-08
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 29.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.01894272118806839
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 8.644493618703564e-07
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.4846772209152768e-11
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 29.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 2.4708706192200225e-08
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 33.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 9.881451906723626e-11
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 9.668139711038748e-08
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 34.125,
+      "active_years": 7,
+      "maximum_fraction": 1.5789011058586766e-06
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 34.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0010621725814417005
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 34.625,
+      "active_years": 7,
+      "maximum_fraction": 4.99868235692702e-07
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00040020301821641624
+    },
+    {
+      "lat": -0.2916666666666714,
+      "lon": 104.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 8.555041404179065e-07
+    },
+    {
+      "lat": -0.2083333333333357,
+      "lon": 29.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0020249749068170786
+    },
+    {
+      "lat": -0.2083333333333357,
+      "lon": 29.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 9.851248705672333e-07
+    },
+    {
+      "lat": -0.2083333333333357,
+      "lon": 32.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.0977913689202978e-08
+    },
+    {
+      "lat": -0.2083333333333357,
+      "lon": 32.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 2.192223114150238e-08
+    },
+    {
+      "lat": -0.2083333333333357,
+      "lon": 32.875,
+      "active_years": 7,
+      "maximum_fraction": 1.0955510276744462e-08
+    },
+    {
+      "lat": -0.2083333333333357,
+      "lon": 34.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.00022473352146334946
+    },
+    {
+      "lat": -0.2083333333333357,
+      "lon": 34.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.00027416052762418985
+    },
+    {
+      "lat": -0.2083333333333357,
+      "lon": 104.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0001751658710418269
+    },
+    {
+      "lat": -0.125,
+      "lon": 32.125,
+      "active_years": 7,
+      "maximum_fraction": 0.001075164182111621
+    },
+    {
+      "lat": -0.125,
+      "lon": 32.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.853887056313397e-06
+    },
+    {
+      "lat": -0.125,
+      "lon": 32.29166666666666,
+      "active_years": 5,
+      "maximum_fraction": 9.235110951522074e-07
+    },
+    {
+      "lat": -0.125,
+      "lon": 32.375,
+      "active_years": 7,
+      "maximum_fraction": 3.711938632022793e-07
+    },
+    {
+      "lat": -0.125,
+      "lon": 32.875,
+      "active_years": 7,
+      "maximum_fraction": 2.5407738576177508e-05
+    },
+    {
+      "lat": -0.125,
+      "lon": 109.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.3618972591066267e-06
+    },
+    {
+      "lat": -0.041666666666671404,
+      "lon": 32.458333333333314,
+      "active_years": 4,
+      "maximum_fraction": 1.9589460862334818e-06
+    },
+    {
+      "lat": -0.041666666666671404,
+      "lon": 32.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 5.74062141822651e-07
+    },
+    {
+      "lat": -0.041666666666671404,
+      "lon": 33.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 4.5921609626020654e-08
+    },
+    {
+      "lat": -0.041666666666671404,
+      "lon": 33.29166666666666,
+      "active_years": 7,
+      "maximum_fraction": 7.67434414683521e-07
+    },
+    {
+      "lat": -0.041666666666671404,
+      "lon": 33.375,
+      "active_years": 7,
+      "maximum_fraction": 3.835205291125021e-07
+    },
+    {
+      "lat": -0.041666666666671404,
+      "lon": 33.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 4.730260974583622e-11
+    },
+    {
+      "lat": -0.041666666666671404,
+      "lon": 33.875,
+      "active_years": 7,
+      "maximum_fraction": 4.901212946606393e-07
+    },
+    {
+      "lat": 0.0416666666666643,
+      "lon": 33.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0008880483219400048
+    },
+    {
+      "lat": 0.0416666666666643,
+      "lon": 33.54166666666666,
+      "active_years": 7,
+      "maximum_fraction": 5.757295440389498e-08
+    },
+    {
+      "lat": 0.0416666666666643,
+      "lon": 109.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0011660788441076875
+    },
+    {
+      "lat": 0.125,
+      "lon": 33.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0030993700493127108
+    },
+    {
+      "lat": 0.2083333333333286,
+      "lon": 6.791666666666657,
+      "active_years": 6,
+      "maximum_fraction": 0.0004504383832681924
+    },
+    {
+      "lat": 0.375,
+      "lon": 108.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.4756660675629973e-06
+    },
+    {
+      "lat": 0.375,
+      "lon": 124.375,
+      "active_years": 7,
+      "maximum_fraction": 2.6321788482164266e-07
+    },
+    {
+      "lat": 0.4583333333333286,
+      "lon": 121.625,
+      "active_years": 7,
+      "maximum_fraction": 2.021012278419221e-06
+    },
+    {
+      "lat": 0.7083333333333286,
+      "lon": 9.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 3.5442386803197223e-08
+    },
+    {
+      "lat": 0.7083333333333286,
+      "lon": 103.875,
+      "active_years": 7,
+      "maximum_fraction": 9.105815479415469e-08
+    },
+    {
+      "lat": 0.7916666666666643,
+      "lon": 9.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 8.136789983836934e-05
+    },
+    {
+      "lat": 0.875,
+      "lon": 97.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0018502108287066221
+    },
+    {
+      "lat": 0.9583333333333286,
+      "lon": 9.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.7016949627191025e-08
+    },
+    {
+      "lat": 0.9583333333333286,
+      "lon": 103.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.0965331966872327e-06
+    },
+    {
+      "lat": 1.0416666666666643,
+      "lon": 103.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.8246153306099586e-05
+    },
+    {
+      "lat": 1.0416666666666643,
+      "lon": 124.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.8558311965243277e-11
+    },
+    {
+      "lat": 1.125,
+      "lon": 30.541666666666657,
+      "active_years": 1,
+      "maximum_fraction": 0.00363636901602149
+    },
+    {
+      "lat": 1.2083333333333286,
+      "lon": 30.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.002227726625278592
+    },
+    {
+      "lat": 1.2083333333333286,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 1.8007722246693447e-05
+    },
+    {
+      "lat": 1.2916666666666643,
+      "lon": 30.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.00962563045322895
+    },
+    {
+      "lat": 1.2916666666666643,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 7.638731403858401e-06
+    },
+    {
+      "lat": 1.375,
+      "lon": 30.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.037604495882987976
+    },
+    {
+      "lat": 1.375,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 5.471864824357908e-06
+    },
+    {
+      "lat": 1.4583333333333286,
+      "lon": 30.625,
+      "active_years": 7,
+      "maximum_fraction": 1.2553370652312879e-05
+    },
+    {
+      "lat": 1.4583333333333286,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.50512783850354e-07
+    },
+    {
+      "lat": 1.4583333333333286,
+      "lon": 30.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.0002479396644048393
+    },
+    {
+      "lat": 1.5416666666666643,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.3341214980755467e-05
+    },
+    {
+      "lat": 1.5416666666666643,
+      "lon": 30.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 6.568816246499409e-08
+    },
+    {
+      "lat": 1.5416666666666643,
+      "lon": 30.875,
+      "active_years": 7,
+      "maximum_fraction": 6.628133269259706e-05
+    },
+    {
+      "lat": 1.625,
+      "lon": 30.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.030393008142709732
+    },
+    {
+      "lat": 1.625,
+      "lon": 30.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.3470342310029082e-05
+    },
+    {
+      "lat": 1.625,
+      "lon": 98.70833333333331,
+      "active_years": 5,
+      "maximum_fraction": 8.10587664545892e-07
+    },
+    {
+      "lat": 1.625,
+      "lon": 125.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0006894700927659869
+    },
+    {
+      "lat": 1.7083333333333286,
+      "lon": 30.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.030674777925014496
+    },
+    {
+      "lat": 1.7083333333333286,
+      "lon": 30.875,
+      "active_years": 7,
+      "maximum_fraction": 4.2450126784387976e-05
+    },
+    {
+      "lat": 1.7083333333333286,
+      "lon": 30.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.4108600225881673e-05
+    },
+    {
+      "lat": 1.7916666666666643,
+      "lon": 30.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.032072506844997406
+    },
+    {
+      "lat": 1.7916666666666643,
+      "lon": 31.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.0505421414563898e-05
+    },
+    {
+      "lat": 1.7916666666666643,
+      "lon": 31.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.4547955339076e-06
+    },
+    {
+      "lat": 1.875,
+      "lon": 31.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.02389170601963997
+    },
+    {
+      "lat": 1.875,
+      "lon": 31.125,
+      "active_years": 7,
+      "maximum_fraction": 1.8285367332282476e-05
+    },
+    {
+      "lat": 1.875,
+      "lon": 31.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.2652108125621453e-06
+    },
+    {
+      "lat": 1.9583333333333286,
+      "lon": 31.125,
+      "active_years": 7,
+      "maximum_fraction": 0.041514698415994644
+    },
+    {
+      "lat": 1.9583333333333286,
+      "lon": 31.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.8147416489664465e-05
+    },
+    {
+      "lat": 1.9583333333333286,
+      "lon": 31.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.659079862292856e-05
+    },
+    {
+      "lat": 1.9583333333333286,
+      "lon": 109.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.705414423573529e-06
+    },
+    {
+      "lat": 2.0416666666666643,
+      "lon": 31.291666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.02379194274544716
+    },
+    {
+      "lat": 2.0416666666666643,
+      "lon": 102.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.6643110500869085e-11
+    },
+    {
+      "lat": 2.0416666666666643,
+      "lon": 102.375,
+      "active_years": 7,
+      "maximum_fraction": 1.232847157695005e-08
+    },
+    {
+      "lat": 2.375,
+      "lon": 118.125,
+      "active_years": 7,
+      "maximum_fraction": 0.00044496485497802496
+    },
+    {
+      "lat": 2.4583333333333286,
+      "lon": 46.125,
+      "active_years": 7,
+      "maximum_fraction": 3.2443085995481624e-09
+    },
+    {
+      "lat": 2.5416666666666643,
+      "lon": 36.625,
+      "active_years": 7,
+      "maximum_fraction": 1.171687131318322e-06
+    },
+    {
+      "lat": 2.5416666666666643,
+      "lon": 100.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0019766006153076887
+    },
+    {
+      "lat": 2.7916666666666643,
+      "lon": 36.625,
+      "active_years": 7,
+      "maximum_fraction": 2.130264853406061e-09
+    },
+    {
+      "lat": 2.7916666666666643,
+      "lon": 98.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0010897514875978231
+    },
+    {
+      "lat": 2.9583333333333286,
+      "lon": 108.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.025960376769945e-07
+    },
+    {
+      "lat": 3.0416666666666643,
+      "lon": 36.208333333333314,
+      "active_years": 1,
+      "maximum_fraction": 1.5502406313316897e-05
+    },
+    {
+      "lat": 3.125,
+      "lon": 36.208333333333314,
+      "active_years": 1,
+      "maximum_fraction": 7.603864105476532e-06
+    },
+    {
+      "lat": 3.2083333333333286,
+      "lon": 36.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.3118578445769913e-10
+    },
+    {
+      "lat": 3.2916666666666643,
+      "lon": 36.125,
+      "active_years": 7,
+      "maximum_fraction": 3.038935492138961e-10
+    },
+    {
+      "lat": 3.375,
+      "lon": 36.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 5.850535558238334e-07
+    },
+    {
+      "lat": 3.375,
+      "lon": 36.125,
+      "active_years": 7,
+      "maximum_fraction": 3.0378241588913113e-10
+    },
+    {
+      "lat": 3.375,
+      "lon": 125.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 4.337212260452361e-07
+    },
+    {
+      "lat": 3.625,
+      "lon": 35.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.778075653026463e-07
+    },
+    {
+      "lat": 3.625,
+      "lon": 103.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.685595947899856e-05
+    },
+    {
+      "lat": 3.625,
+      "lon": 117.875,
+      "active_years": 7,
+      "maximum_fraction": 3.2875739908178048e-09
+    },
+    {
+      "lat": 3.7083333333333286,
+      "lon": 35.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.9505132498618423e-10
+    },
+    {
+      "lat": 3.7916666666666643,
+      "lon": 35.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.779679205872526e-07
+    },
+    {
+      "lat": 3.875,
+      "lon": 108.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.000829680182505399
+    },
+    {
+      "lat": 4.041666666666664,
+      "lon": 100.625,
+      "active_years": 7,
+      "maximum_fraction": 5.450230844417092e-08
+    },
+    {
+      "lat": 4.208333333333329,
+      "lon": 36.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 4.1252404595591707e-13
+    },
+    {
+      "lat": 4.208333333333329,
+      "lon": 36.125,
+      "active_years": 7,
+      "maximum_fraction": 3.98217764319142e-10
+    },
+    {
+      "lat": 4.291666666666664,
+      "lon": 36.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 2.7682771630566094e-09
+    },
+    {
+      "lat": 4.291666666666664,
+      "lon": 36.125,
+      "active_years": 7,
+      "maximum_fraction": 8.80316747498e-07
+    },
+    {
+      "lat": 4.291666666666664,
+      "lon": 118.625,
+      "active_years": 7,
+      "maximum_fraction": 2.7833966242951647e-09
+    },
+    {
+      "lat": 4.375,
+      "lon": 5.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.00019843703194055706
+    },
+    {
+      "lat": 4.375,
+      "lon": 36.04166666666666,
+      "active_years": 1,
+      "maximum_fraction": 4.120642643101746e-06
+    },
+    {
+      "lat": 4.375,
+      "lon": 118.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.0879264600305305e-08
+    },
+    {
+      "lat": 4.458333333333329,
+      "lon": 95.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.249496219519642e-06
+    },
+    {
+      "lat": 4.458333333333329,
+      "lon": 100.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.0585475795087405e-05
+    },
+    {
+      "lat": 4.875,
+      "lon": -55.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 3.2067778337266373e-13
+    },
+    {
+      "lat": 4.875,
+      "lon": 114.625,
+      "active_years": 7,
+      "maximum_fraction": 3.3190381998338125e-08
+    },
+    {
+      "lat": 5.291666666666664,
+      "lon": 119.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.426040737191215e-07
+    },
+    {
+      "lat": 5.375,
+      "lon": 120.125,
+      "active_years": 7,
+      "maximum_fraction": 5.286821647132456e-08
+    },
+    {
+      "lat": 5.375,
+      "lon": 153.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.020228521359968e-06
+    },
+    {
+      "lat": 5.375,
+      "lon": 153.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.0093049240822438e-06
+    },
+    {
+      "lat": 5.458333333333329,
+      "lon": 115.375,
+      "active_years": 7,
+      "maximum_fraction": 1.4459852536674589e-05
+    },
+    {
+      "lat": 5.541666666666664,
+      "lon": 125.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.310563334300241e-06
+    },
+    {
+      "lat": 5.625,
+      "lon": 95.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.805478746064182e-06
+    },
+    {
+      "lat": 5.958333333333329,
+      "lon": 80.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.1136775128761656e-06
+    },
+    {
+      "lat": 5.958333333333329,
+      "lon": 115.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.7978297012509756e-08
+    },
+    {
+      "lat": 6.458333333333329,
+      "lon": -10.958333333333343,
+      "active_years": 7,
+      "maximum_fraction": 3.940093392884592e-06
+    },
+    {
+      "lat": 6.541666666666664,
+      "lon": -0.041666666666685614,
+      "active_years": 7,
+      "maximum_fraction": 7.259121957758907e-06
+    },
+    {
+      "lat": 6.541666666666664,
+      "lon": 0.04166666666665719,
+      "active_years": 7,
+      "maximum_fraction": 0.005420256406068802
+    },
+    {
+      "lat": 6.541666666666664,
+      "lon": 99.875,
+      "active_years": 5,
+      "maximum_fraction": 5.939855327596888e-07
+    },
+    {
+      "lat": 6.625,
+      "lon": -77.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.0917333703730492e-09
+    },
+    {
+      "lat": 6.625,
+      "lon": 99.79166666666663,
+      "active_years": 6,
+      "maximum_fraction": 2.267675602851682e-09
+    },
+    {
+      "lat": 6.708333333333329,
+      "lon": 101.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.007710038684308529
+    },
+    {
+      "lat": 6.791666666666664,
+      "lon": 125.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0014710219111293554
+    },
+    {
+      "lat": 6.875,
+      "lon": 99.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 9.519161014992505e-10
+    },
+    {
+      "lat": 6.875,
+      "lon": 122.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.2224735428389977e-06
+    },
+    {
+      "lat": 6.958333333333329,
+      "lon": 99.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0015404000878334045
+    },
+    {
+      "lat": 7.041666666666664,
+      "lon": 100.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.00652100145816803
+    },
+    {
+      "lat": 7.208333333333329,
+      "lon": 125.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0007883736398071051
+    },
+    {
+      "lat": 7.208333333333329,
+      "lon": 126.625,
+      "active_years": 7,
+      "maximum_fraction": 2.3289638306778215e-07
+    },
+    {
+      "lat": 7.291666666666664,
+      "lon": 151.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.0293385912518715e-06
+    },
+    {
+      "lat": 7.375,
+      "lon": 100.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.009519364684820175
+    },
+    {
+      "lat": 7.375,
+      "lon": 122.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0009596344898454845
+    },
+    {
+      "lat": 7.375,
+      "lon": 151.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.002204551827162504
+    },
+    {
+      "lat": 7.458333333333329,
+      "lon": 122.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.2703280083978825e-08
+    },
+    {
+      "lat": 7.458333333333329,
+      "lon": 151.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0022036326117813587
+    },
+    {
+      "lat": 7.625,
+      "lon": 98.875,
+      "active_years": 7,
+      "maximum_fraction": 1.3500340401151334e-06
+    },
+    {
+      "lat": 7.625,
+      "lon": 100.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.011117541231215
+    },
+    {
+      "lat": 7.625,
+      "lon": 100.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.009720752015709877
+    },
+    {
+      "lat": 7.708333333333329,
+      "lon": 122.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 6.4663681769161485e-06
+    },
+    {
+      "lat": 8.041666666666657,
+      "lon": -81.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 2.8561658246828436e-11
+    },
+    {
+      "lat": 8.375,
+      "lon": 124.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0012518564471974969
+    },
+    {
+      "lat": 8.541666666666657,
+      "lon": 104.95833333333331,
+      "active_years": 2,
+      "maximum_fraction": 7.4140343713224865e-06
+    },
+    {
+      "lat": 8.625,
+      "lon": -78.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 2.450371069245838e-12
+    },
+    {
+      "lat": 8.875,
+      "lon": -13.291666666666686,
+      "active_years": 7,
+      "maximum_fraction": 8.541025525721224e-11
+    },
+    {
+      "lat": 8.958333333333329,
+      "lon": 99.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.010464632883667946
+    },
+    {
+      "lat": 9.125,
+      "lon": 79.45833333333331,
+      "active_years": 4,
+      "maximum_fraction": 4.615506199456831e-09
+    },
+    {
+      "lat": 9.125,
+      "lon": 123.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0020462186075747013
+    },
+    {
+      "lat": 9.291666666666657,
+      "lon": 106.125,
+      "active_years": 7,
+      "maximum_fraction": 6.473354460467817e-06
+    },
+    {
+      "lat": 9.375,
+      "lon": 118.625,
+      "active_years": 7,
+      "maximum_fraction": 1.943702727658092e-06
+    },
+    {
+      "lat": 9.458333333333329,
+      "lon": 99.875,
+      "active_years": 7,
+      "maximum_fraction": 0.004653083626180887
+    },
+    {
+      "lat": 9.458333333333329,
+      "lon": 106.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.786282266242779e-06
+    },
+    {
+      "lat": 9.541666666666657,
+      "lon": 123.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.565629984019324e-06
+    },
+    {
+      "lat": 9.625,
+      "lon": 125.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.3688102171727223e-06
+    },
+    {
+      "lat": 9.708333333333329,
+      "lon": 124.625,
+      "active_years": 7,
+      "maximum_fraction": 6.110710728535196e-07
+    },
+    {
+      "lat": 9.958333333333329,
+      "lon": 106.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.00285577611066401
+    },
+    {
+      "lat": 10.041666666666657,
+      "lon": 123.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.002152477391064167
+    },
+    {
+      "lat": 10.041666666666657,
+      "lon": 123.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 4.119217010156717e-06
+    },
+    {
+      "lat": 10.125,
+      "lon": 98.375,
+      "active_years": 7,
+      "maximum_fraction": 1.5035070077829005e-07
+    },
+    {
+      "lat": 10.208333333333329,
+      "lon": 119.375,
+      "active_years": 7,
+      "maximum_fraction": 9.828819429458235e-07
+    },
+    {
+      "lat": 10.208333333333329,
+      "lon": 124.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0018875038949772716
+    },
+    {
+      "lat": 10.291666666666657,
+      "lon": 124.625,
+      "active_years": 7,
+      "maximum_fraction": 2.384696244916995e-06
+    },
+    {
+      "lat": 10.291666666666657,
+      "lon": 124.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0016373645048588514
+    },
+    {
+      "lat": 10.375,
+      "lon": 4.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 0.009026789106428623
+    },
+    {
+      "lat": 10.375,
+      "lon": 98.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.7827128330245614e-05
+    },
+    {
+      "lat": 10.541666666666657,
+      "lon": -14.708333333333343,
+      "active_years": 7,
+      "maximum_fraction": 4.0279076074511977e-07
+    },
+    {
+      "lat": 10.541666666666657,
+      "lon": 99.375,
+      "active_years": 7,
+      "maximum_fraction": 2.194665739807533e-06
+    },
+    {
+      "lat": 10.541666666666657,
+      "lon": 121.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0019421365577727556
+    },
+    {
+      "lat": 10.625,
+      "lon": 99.375,
+      "active_years": 7,
+      "maximum_fraction": 0.004554452374577522
+    },
+    {
+      "lat": 10.708333333333329,
+      "lon": 119.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.3486981060850667e-06
+    },
+    {
+      "lat": 10.791666666666657,
+      "lon": 103.125,
+      "active_years": 7,
+      "maximum_fraction": 1.0626808943925425e-06
+    },
+    {
+      "lat": 10.791666666666657,
+      "lon": 119.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0004380656755529344
+    },
+    {
+      "lat": 10.791666666666657,
+      "lon": 124.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 9.100893657887354e-05
+    },
+    {
+      "lat": 10.875,
+      "lon": -74.375,
+      "active_years": 7,
+      "maximum_fraction": 2.039459019442802e-07
+    },
+    {
+      "lat": 10.875,
+      "lon": 108.125,
+      "active_years": 7,
+      "maximum_fraction": 0.004288379568606615
+    },
+    {
+      "lat": 11.041666666666657,
+      "lon": 125.375,
+      "active_years": 7,
+      "maximum_fraction": 1.3625912060888368e-06
+    },
+    {
+      "lat": 11.041666666666657,
+      "lon": 125.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 5.120491550769657e-07
+    },
+    {
+      "lat": 11.125,
+      "lon": -74.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 5.285731390358706e-07
+    },
+    {
+      "lat": 11.125,
+      "lon": -15.791666666666686,
+      "active_years": 7,
+      "maximum_fraction": 3.278119165006643e-10
+    },
+    {
+      "lat": 11.125,
+      "lon": 99.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0075812977738678455
+    },
+    {
+      "lat": 11.125,
+      "lon": 124.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.1330788513296284e-06
+    },
+    {
+      "lat": 11.208333333333329,
+      "lon": -84.875,
+      "active_years": 7,
+      "maximum_fraction": 6.974996153985558e-07
+    },
+    {
+      "lat": 11.208333333333329,
+      "lon": 98.625,
+      "active_years": 7,
+      "maximum_fraction": 5.85856163581866e-08
+    },
+    {
+      "lat": 11.208333333333329,
+      "lon": 102.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.378763383603655e-06
+    },
+    {
+      "lat": 11.208333333333329,
+      "lon": 125.125,
+      "active_years": 7,
+      "maximum_fraction": 0.00042402371764183044
+    },
+    {
+      "lat": 11.291666666666657,
+      "lon": -85.54166666666667,
+      "active_years": 7,
+      "maximum_fraction": 7.709067517680523e-08
+    },
+    {
+      "lat": 11.291666666666657,
+      "lon": -85.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 5.0412751306794235e-08
+    },
+    {
+      "lat": 11.291666666666657,
+      "lon": -84.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.4632752254328807e-07
+    },
+    {
+      "lat": 11.375,
+      "lon": -85.625,
+      "active_years": 7,
+      "maximum_fraction": 4.5902734768787923e-07
+    },
+    {
+      "lat": 11.375,
+      "lon": -85.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.997194076786002e-10
+    },
+    {
+      "lat": 11.375,
+      "lon": -84.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.7136687802121742e-06
+    },
+    {
+      "lat": 11.375,
+      "lon": 123.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0023837864864617586
+    },
+    {
+      "lat": 11.375,
+      "lon": 124.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 8.360447054656106e-07
+    },
+    {
+      "lat": 11.458333333333329,
+      "lon": -85.125,
+      "active_years": 7,
+      "maximum_fraction": 2.669711118841178e-10
+    },
+    {
+      "lat": 11.458333333333329,
+      "lon": -85.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 9.97287429527205e-07
+    },
+    {
+      "lat": 11.541666666666657,
+      "lon": -85.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.4529329128709634e-10
+    },
+    {
+      "lat": 11.625,
+      "lon": -85.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.008552963366327e-10
+    },
+    {
+      "lat": 11.625,
+      "lon": -85.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 5.206566129345447e-07
+    },
+    {
+      "lat": 11.625,
+      "lon": 99.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.089935828233138e-06
+    },
+    {
+      "lat": 11.708333333333329,
+      "lon": -85.375,
+      "active_years": 7,
+      "maximum_fraction": 1.914312319772904e-10
+    },
+    {
+      "lat": 11.708333333333329,
+      "lon": -85.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 6.288012173172319e-07
+    },
+    {
+      "lat": 11.708333333333329,
+      "lon": -16.041666666666686,
+      "active_years": 7,
+      "maximum_fraction": 6.769708988940693e-07
+    },
+    {
+      "lat": 11.708333333333329,
+      "lon": 122.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0018561549950391054
+    },
+    {
+      "lat": 11.791666666666657,
+      "lon": -85.54166666666667,
+      "active_years": 7,
+      "maximum_fraction": 3.0720251342764016e-10
+    },
+    {
+      "lat": 11.791666666666657,
+      "lon": -85.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 6.777333396712493e-07
+    },
+    {
+      "lat": 11.791666666666657,
+      "lon": -85.375,
+      "active_years": 7,
+      "maximum_fraction": 1.4679402511319495e-06
+    },
+    {
+      "lat": 11.791666666666657,
+      "lon": 99.875,
+      "active_years": 7,
+      "maximum_fraction": 0.006578390020877123
+    },
+    {
+      "lat": 11.791666666666657,
+      "lon": 124.125,
+      "active_years": 7,
+      "maximum_fraction": 0.002013735007494688
+    },
+    {
+      "lat": 11.875,
+      "lon": -85.625,
+      "active_years": 7,
+      "maximum_fraction": 2.0167337244636485e-10
+    },
+    {
+      "lat": 11.875,
+      "lon": -85.54166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.0747826308943331e-06
+    },
+    {
+      "lat": 11.958333333333329,
+      "lon": -85.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 9.151389368522445e-11
+    },
+    {
+      "lat": 11.958333333333329,
+      "lon": -85.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 2.0273583345442603e-07
+    },
+    {
+      "lat": 11.958333333333329,
+      "lon": 120.375,
+      "active_years": 7,
+      "maximum_fraction": 1.283898427573149e-06
+    },
+    {
+      "lat": 11.958333333333329,
+      "lon": 125.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 5.714833832826116e-07
+    },
+    {
+      "lat": 12.041666666666657,
+      "lon": -85.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.9005567537533352e-06
+    },
+    {
+      "lat": 12.041666666666657,
+      "lon": 98.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.192314856903522e-09
+    },
+    {
+      "lat": 12.125,
+      "lon": 100.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.001468801754526794
+    },
+    {
+      "lat": 12.125,
+      "lon": 121.875,
+      "active_years": 7,
+      "maximum_fraction": 1.0683536277866779e-09
+    },
+    {
+      "lat": 12.125,
+      "lon": 123.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0021761117968708277
+    },
+    {
+      "lat": 12.208333333333329,
+      "lon": 121.375,
+      "active_years": 7,
+      "maximum_fraction": 1.3919595858169487e-06
+    },
+    {
+      "lat": 12.375,
+      "lon": -86.375,
+      "active_years": 7,
+      "maximum_fraction": 6.58138105791295e-07
+    },
+    {
+      "lat": 12.375,
+      "lon": -86.29166666666667,
+      "active_years": 4,
+      "maximum_fraction": 0.0015859717968851328
+    },
+    {
+      "lat": 12.708333333333329,
+      "lon": 98.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 5.849367568089292e-08
+    },
+    {
+      "lat": 12.958333333333329,
+      "lon": 104.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 7.779919070083352e-11
+    },
+    {
+      "lat": 12.958333333333329,
+      "lon": 124.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0014010455925017595
+    },
+    {
+      "lat": 13.041666666666657,
+      "lon": 104.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.6286094250972383e-07
+    },
+    {
+      "lat": 13.125,
+      "lon": -88.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 5.091355462227831e-11
+    },
+    {
+      "lat": 13.125,
+      "lon": -88.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.4492556488221453e-07
+    },
+    {
+      "lat": 13.125,
+      "lon": 14.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.4541093662501225e-07
+    },
+    {
+      "lat": 13.125,
+      "lon": 103.875,
+      "active_years": 7,
+      "maximum_fraction": 3.9894376691052e-09
+    },
+    {
+      "lat": 13.125,
+      "lon": 103.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.9480108878487954e-06
+    },
+    {
+      "lat": 13.125,
+      "lon": 109.375,
+      "active_years": 7,
+      "maximum_fraction": 0.00408704299479723
+    },
+    {
+      "lat": 13.125,
+      "lon": 122.625,
+      "active_years": 4,
+      "maximum_fraction": 2.435968099234742e-06
+    },
+    {
+      "lat": 13.208333333333329,
+      "lon": 100.875,
+      "active_years": 7,
+      "maximum_fraction": 0.00460742088034749
+    },
+    {
+      "lat": 13.708333333333329,
+      "lon": -61.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 8.98370944923954e-06
+    },
+    {
+      "lat": 13.708333333333329,
+      "lon": 124.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.8840465187963673e-08
+    },
+    {
+      "lat": 13.791666666666657,
+      "lon": 123.125,
+      "active_years": 7,
+      "maximum_fraction": 0.001797124627046287
+    },
+    {
+      "lat": 13.875,
+      "lon": -90.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 3.8060875340306666e-07
+    },
+    {
+      "lat": 13.875,
+      "lon": -90.625,
+      "active_years": 7,
+      "maximum_fraction": 3.0138309625726833e-07
+    },
+    {
+      "lat": 13.875,
+      "lon": 109.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0020416094921529293
+    },
+    {
+      "lat": 14.125,
+      "lon": 98.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.00012291062739677727
+    },
+    {
+      "lat": 14.125,
+      "lon": 109.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0016798349097371101
+    },
+    {
+      "lat": 14.208333333333329,
+      "lon": 97.875,
+      "active_years": 7,
+      "maximum_fraction": 1.5868328873125392e-10
+    },
+    {
+      "lat": 14.458333333333329,
+      "lon": 121.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0013428605161607265
+    },
+    {
+      "lat": 14.625,
+      "lon": 122.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.6896805138676427e-07
+    },
+    {
+      "lat": 14.708333333333329,
+      "lon": 109.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0020019502844661474
+    },
+    {
+      "lat": 14.708333333333329,
+      "lon": 120.875,
+      "active_years": 7,
+      "maximum_fraction": 2.6498896659177262e-06
+    },
+    {
+      "lat": 14.791666666666657,
+      "lon": 74.04166666666666,
+      "active_years": 7,
+      "maximum_fraction": 8.890936875616262e-10
+    },
+    {
+      "lat": 14.791666666666657,
+      "lon": 120.625,
+      "active_years": 1,
+      "maximum_fraction": 0.00034797933767549694
+    },
+    {
+      "lat": 15.458333333333329,
+      "lon": -89.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 9.20451181940507e-09
+    },
+    {
+      "lat": 15.458333333333329,
+      "lon": 97.625,
+      "active_years": 5,
+      "maximum_fraction": 3.272321009717416e-07
+    },
+    {
+      "lat": 15.708333333333329,
+      "lon": 108.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0038458446506410837
+    },
+    {
+      "lat": 15.958333333333329,
+      "lon": 108.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0032517581712454557
+    },
+    {
+      "lat": 16.45833333333333,
+      "lon": 94.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.00011769103002734482
+    },
+    {
+      "lat": 16.70833333333333,
+      "lon": 96.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.00033693373552523553
+    },
+    {
+      "lat": 16.875,
+      "lon": 94.29166666666663,
+      "active_years": 2,
+      "maximum_fraction": 7.715674144037621e-08
+    },
+    {
+      "lat": 16.875,
+      "lon": 96.875,
+      "active_years": 6,
+      "maximum_fraction": 3.376144945832493e-07
+    },
+    {
+      "lat": 16.95833333333333,
+      "lon": -61.79166666666667,
+      "active_years": 4,
+      "maximum_fraction": 6.973660049425234e-08
+    },
+    {
+      "lat": 16.95833333333333,
+      "lon": -61.70833333333334,
+      "active_years": 4,
+      "maximum_fraction": 5.566367988762977e-08
+    },
+    {
+      "lat": 16.95833333333333,
+      "lon": 94.375,
+      "active_years": 7,
+      "maximum_fraction": 3.669966827146709e-05
+    },
+    {
+      "lat": 17.541666666666657,
+      "lon": -61.875,
+      "active_years": 1,
+      "maximum_fraction": 4.877859834800935e-12
+    },
+    {
+      "lat": 17.791666666666657,
+      "lon": -77.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.157800522122443e-10
+    },
+    {
+      "lat": 18.125,
+      "lon": -74.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.685608185653109e-05
+    },
+    {
+      "lat": 18.125,
+      "lon": 83.875,
+      "active_years": 17,
+      "maximum_fraction": 0.09984074532985687
+    },
+    {
+      "lat": 18.291666666666657,
+      "lon": -70.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 4.685283784056082e-06
+    },
+    {
+      "lat": 18.291666666666657,
+      "lon": 108.95833333333331,
+      "active_years": 2,
+      "maximum_fraction": 1.3188896730298438e-07
+    },
+    {
+      "lat": 18.541666666666657,
+      "lon": 93.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.3682933775480706e-08
+    },
+    {
+      "lat": 18.625,
+      "lon": 105.875,
+      "active_years": 7,
+      "maximum_fraction": 0.004563319496810436
+    },
+    {
+      "lat": 18.70833333333333,
+      "lon": 84.54166666666663,
+      "active_years": 17,
+      "maximum_fraction": 0.05286841094493866
+    },
+    {
+      "lat": 19.041666666666657,
+      "lon": 105.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0029883270617574453
+    },
+    {
+      "lat": 19.291666666666657,
+      "lon": 105.875,
+      "active_years": 7,
+      "maximum_fraction": 0.002176922746002674
+    },
+    {
+      "lat": 19.70833333333333,
+      "lon": 85.29166666666663,
+      "active_years": 6,
+      "maximum_fraction": 0.5710521936416626
+    },
+    {
+      "lat": 19.791666666666657,
+      "lon": 85.45833333333331,
+      "active_years": 14,
+      "maximum_fraction": 0.131792351603508
+    },
+    {
+      "lat": 19.791666666666657,
+      "lon": 93.375,
+      "active_years": 7,
+      "maximum_fraction": 3.542904232745059e-05
+    },
+    {
+      "lat": 20.20833333333333,
+      "lon": 92.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 0.0001995028433157131
+    },
+    {
+      "lat": 20.20833333333333,
+      "lon": 110.29166666666663,
+      "active_years": 1,
+      "maximum_fraction": 3.555098260221712e-07
+    },
+    {
+      "lat": 20.541666666666657,
+      "lon": 92.375,
+      "active_years": 6,
+      "maximum_fraction": 1.536649847366789e-07
+    },
+    {
+      "lat": 20.625,
+      "lon": -78.04166666666667,
+      "active_years": 1,
+      "maximum_fraction": 2.9659486244781874e-07
+    },
+    {
+      "lat": 20.625,
+      "lon": 92.375,
+      "active_years": 7,
+      "maximum_fraction": 2.3191795150978578e-07
+    },
+    {
+      "lat": 20.625,
+      "lon": 106.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.30158650285739e-06
+    },
+    {
+      "lat": 20.70833333333333,
+      "lon": 92.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.0601776163384784e-07
+    },
+    {
+      "lat": 20.875,
+      "lon": -78.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 3.144971782997885e-11
+    },
+    {
+      "lat": 20.875,
+      "lon": -78.375,
+      "active_years": 7,
+      "maximum_fraction": 6.48187992169369e-08
+    },
+    {
+      "lat": 21.375,
+      "lon": 108.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.519138651128742e-07
+    },
+    {
+      "lat": 21.45833333333333,
+      "lon": -78.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 6.955190312574189e-10
+    },
+    {
+      "lat": 21.45833333333333,
+      "lon": 108.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.9576416810405135e-08
+    },
+    {
+      "lat": 21.45833333333333,
+      "lon": 111.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 6.658369784418028e-07
+    },
+    {
+      "lat": 21.541666666666657,
+      "lon": -78.875,
+      "active_years": 2,
+      "maximum_fraction": 2.5751708108145976e-06
+    },
+    {
+      "lat": 21.541666666666657,
+      "lon": 72.375,
+      "active_years": 11,
+      "maximum_fraction": 0.23089614510536194
+    },
+    {
+      "lat": 21.541666666666657,
+      "lon": 108.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.1243226083479385e-07
+    },
+    {
+      "lat": 21.625,
+      "lon": -79.875,
+      "active_years": 7,
+      "maximum_fraction": 1.836539809119131e-07
+    },
+    {
+      "lat": 21.625,
+      "lon": -79.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.4312392382365147e-09
+    },
+    {
+      "lat": 21.875,
+      "lon": 112.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 5.319578804119374e-07
+    },
+    {
+      "lat": 21.95833333333333,
+      "lon": 72.29166666666666,
+      "active_years": 9,
+      "maximum_fraction": 2.14032315852819e-05
+    },
+    {
+      "lat": 21.95833333333333,
+      "lon": 72.375,
+      "active_years": 9,
+      "maximum_fraction": 1.8885206372942775e-05
+    },
+    {
+      "lat": 21.95833333333333,
+      "lon": 121.625,
+      "active_years": 1,
+      "maximum_fraction": 1.520132908439109e-09
+    },
+    {
+      "lat": 22.041666666666657,
+      "lon": -81.125,
+      "active_years": 7,
+      "maximum_fraction": 9.549597917990482e-11
+    },
+    {
+      "lat": 22.041666666666657,
+      "lon": 121.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.836982275766786e-06
+    },
+    {
+      "lat": 22.125,
+      "lon": -83.875,
+      "active_years": 7,
+      "maximum_fraction": 5.4433980949397665e-06
+    },
+    {
+      "lat": 22.125,
+      "lon": -83.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 3.2593338801234495e-06
+    },
+    {
+      "lat": 22.125,
+      "lon": -83.625,
+      "active_years": 7,
+      "maximum_fraction": 2.6332181732868776e-06
+    },
+    {
+      "lat": 22.125,
+      "lon": 72.375,
+      "active_years": 9,
+      "maximum_fraction": 8.823241842037532e-06
+    },
+    {
+      "lat": 22.20833333333333,
+      "lon": -78.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.0122820637281649e-10
+    },
+    {
+      "lat": 22.20833333333333,
+      "lon": -78.125,
+      "active_years": 4,
+      "maximum_fraction": 2.070787132879559e-07
+    },
+    {
+      "lat": 22.291666666666657,
+      "lon": -73.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 2.298172745440752e-07
+    },
+    {
+      "lat": 22.541666666666657,
+      "lon": -73.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 9.151374058546935e-08
+    },
+    {
+      "lat": 22.541666666666657,
+      "lon": 114.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.1209733581126784e-07
+    },
+    {
+      "lat": 22.541666666666657,
+      "lon": 121.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.432371547911316e-05
+    },
+    {
+      "lat": 22.625,
+      "lon": -82.625,
+      "active_years": 7,
+      "maximum_fraction": 2.206650606240146e-06
+    },
+    {
+      "lat": 22.625,
+      "lon": -74.20833333333334,
+      "active_years": 2,
+      "maximum_fraction": 1.0985287124398724e-09
+    },
+    {
+      "lat": 22.625,
+      "lon": 113.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.808562855236232e-05
+    },
+    {
+      "lat": 22.791666666666657,
+      "lon": 116.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 9.470941790823417e-07
+    },
+    {
+      "lat": 23.541666666666657,
+      "lon": -76.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 6.23330900784147e-12
+    },
+    {
+      "lat": 23.791666666666657,
+      "lon": 120.125,
+      "active_years": 7,
+      "maximum_fraction": 0.00010228426981484517
+    },
+    {
+      "lat": 24.45833333333333,
+      "lon": 118.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 0.0001340496528428048
+    },
+    {
+      "lat": 24.541666666666657,
+      "lon": 118.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.8018610009894473e-07
+    },
+    {
+      "lat": 24.70833333333333,
+      "lon": -76.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 2.9458096406642653e-08
+    },
+    {
+      "lat": 24.875,
+      "lon": -76.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 7.680477587257428e-09
+    },
+    {
+      "lat": 24.875,
+      "lon": 120.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0002721695345826447
+    },
+    {
+      "lat": 25.125,
+      "lon": 119.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 5.628634198728832e-07
+    },
+    {
+      "lat": 25.375,
+      "lon": -102.70833333333334,
+      "active_years": 1,
+      "maximum_fraction": 0.00021957288845442235
+    },
+    {
+      "lat": 25.375,
+      "lon": 119.375,
+      "active_years": 7,
+      "maximum_fraction": 2.3645880276035314e-07
+    },
+    {
+      "lat": 25.791666666666657,
+      "lon": -102.70833333333334,
+      "active_years": 1,
+      "maximum_fraction": 0.0016329745994880795
+    },
+    {
+      "lat": 25.791666666666657,
+      "lon": -102.625,
+      "active_years": 1,
+      "maximum_fraction": 0.01583881676197052
+    },
+    {
+      "lat": 25.791666666666657,
+      "lon": -102.54166666666667,
+      "active_years": 5,
+      "maximum_fraction": 0.06624355912208557
+    },
+    {
+      "lat": 25.875,
+      "lon": -102.70833333333334,
+      "active_years": 2,
+      "maximum_fraction": 0.000468182610347867
+    },
+    {
+      "lat": 25.95833333333333,
+      "lon": -102.875,
+      "active_years": 2,
+      "maximum_fraction": 0.007078729569911957
+    },
+    {
+      "lat": 25.95833333333333,
+      "lon": -102.79166666666667,
+      "active_years": 2,
+      "maximum_fraction": 0.00023671903181821108
+    },
+    {
+      "lat": 26.45833333333333,
+      "lon": -78.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 4.234622252852205e-08
+    },
+    {
+      "lat": 26.45833333333333,
+      "lon": 119.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 8.002258056194478e-08
+    },
+    {
+      "lat": 26.70833333333333,
+      "lon": 120.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 4.456648738937474e-08
+    },
+    {
+      "lat": 26.875,
+      "lon": 120.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.282213872855209e-07
+    },
+    {
+      "lat": 27.041666666666657,
+      "lon": 120.375,
+      "active_years": 7,
+      "maximum_fraction": 4.19037023675628e-05
+    },
+    {
+      "lat": 27.041666666666657,
+      "lon": 120.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.265694891117164e-07
+    },
+    {
+      "lat": 27.70833333333333,
+      "lon": -15.708333333333343,
+      "active_years": 7,
+      "maximum_fraction": 5.283527955424194e-12
+    },
+    {
+      "lat": 27.875,
+      "lon": 120.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.42942172437688e-08
+    },
+    {
+      "lat": 27.95833333333333,
+      "lon": -16.708333333333343,
+      "active_years": 7,
+      "maximum_fraction": 3.023019390369086e-09
+    },
+    {
+      "lat": 28.041666666666657,
+      "lon": -17.375,
+      "active_years": 7,
+      "maximum_fraction": 1.0521127372098427e-11
+    },
+    {
+      "lat": 28.125,
+      "lon": 121.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.5224361972250335e-08
+    },
+    {
+      "lat": 28.20833333333333,
+      "lon": 121.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 8.329268297302406e-08
+    },
+    {
+      "lat": 28.70833333333333,
+      "lon": -18.041666666666686,
+      "active_years": 7,
+      "maximum_fraction": 5.1656421362622496e-09
+    },
+    {
+      "lat": 28.70833333333333,
+      "lon": 121.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.0913552728197828e-07
+    },
+    {
+      "lat": 29.041666666666657,
+      "lon": 116.29166666666663,
+      "active_years": 20,
+      "maximum_fraction": 0.004914070945233107
+    },
+    {
+      "lat": 29.041666666666657,
+      "lon": 122.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.507261218757776e-08
+    },
+    {
+      "lat": 29.125,
+      "lon": 116.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 7.942628599266754e-07
+    },
+    {
+      "lat": 29.45833333333333,
+      "lon": 122.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.849660712759942e-05
+    },
+    {
+      "lat": 30.541666666666657,
+      "lon": 121.125,
+      "active_years": 7,
+      "maximum_fraction": 4.672904765357089e-07
+    },
+    {
+      "lat": 30.625,
+      "lon": 90.375,
+      "active_years": 7,
+      "maximum_fraction": 1.6228912500082515e-05
+    },
+    {
+      "lat": 30.625,
+      "lon": 90.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.1978605602157586e-08
+    },
+    {
+      "lat": 30.70833333333333,
+      "lon": 81.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 6.789433086851204e-07
+    },
+    {
+      "lat": 30.70833333333333,
+      "lon": 90.375,
+      "active_years": 7,
+      "maximum_fraction": 3.724129328475101e-06
+    },
+    {
+      "lat": 30.70833333333333,
+      "lon": 90.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.099452761100909e-13
+    },
+    {
+      "lat": 30.70833333333333,
+      "lon": 90.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.9331946033449583e-10
+    },
+    {
+      "lat": 30.70833333333333,
+      "lon": 90.625,
+      "active_years": 7,
+      "maximum_fraction": 7.851084782295459e-10
+    },
+    {
+      "lat": 30.70833333333333,
+      "lon": 90.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.957242356023016e-08
+    },
+    {
+      "lat": 30.70833333333333,
+      "lon": 121.45833333333331,
+      "active_years": 6,
+      "maximum_fraction": 2.911186811616062e-07
+    },
+    {
+      "lat": 30.791666666666657,
+      "lon": 61.208333333333314,
+      "active_years": 3,
+      "maximum_fraction": 0.0026807517278939486
+    },
+    {
+      "lat": 30.791666666666657,
+      "lon": 121.625,
+      "active_years": 7,
+      "maximum_fraction": 5.154694804332394e-07
+    },
+    {
+      "lat": 30.95833333333333,
+      "lon": 85.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.73196485270455e-06
+    },
+    {
+      "lat": 30.95833333333333,
+      "lon": 85.54166666666663,
+      "active_years": 6,
+      "maximum_fraction": 3.951321214668013e-10
+    },
+    {
+      "lat": 30.95833333333333,
+      "lon": 85.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 6.818195288360585e-07
+    },
+    {
+      "lat": 31.041666666666657,
+      "lon": 120.125,
+      "active_years": 7,
+      "maximum_fraction": 5.1614664698718116e-05
+    },
+    {
+      "lat": 31.125,
+      "lon": 84.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.0235552281301352e-06
+    },
+    {
+      "lat": 31.125,
+      "lon": 84.125,
+      "active_years": 7,
+      "maximum_fraction": 8.217782898611858e-09
+    },
+    {
+      "lat": 31.125,
+      "lon": 120.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 7.68061145208776e-05
+    },
+    {
+      "lat": 31.125,
+      "lon": 120.125,
+      "active_years": 7,
+      "maximum_fraction": 1.7177739209728315e-05
+    },
+    {
+      "lat": 31.20833333333333,
+      "lon": 86.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.0477082216530107e-06
+    },
+    {
+      "lat": 31.20833333333333,
+      "lon": 119.95833333333331,
+      "active_years": 19,
+      "maximum_fraction": 0.00043394521344453096
+    },
+    {
+      "lat": 31.20833333333333,
+      "lon": 120.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 8.51173886928791e-09
+    },
+    {
+      "lat": 31.20833333333333,
+      "lon": 120.125,
+      "active_years": 7,
+      "maximum_fraction": 4.854765027484387e-12
+    },
+    {
+      "lat": 31.20833333333333,
+      "lon": 120.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.847511275192119e-08
+    },
+    {
+      "lat": 31.291666666666657,
+      "lon": 86.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 3.4562268069748825e-07
+    },
+    {
+      "lat": 31.291666666666657,
+      "lon": 120.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.4793386981182266e-05
+    },
+    {
+      "lat": 31.291666666666657,
+      "lon": 120.125,
+      "active_years": 7,
+      "maximum_fraction": 4.049321589150168e-08
+    },
+    {
+      "lat": 31.291666666666657,
+      "lon": 120.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 6.067227786843432e-06
+    },
+    {
+      "lat": 31.541666666666657,
+      "lon": 117.625,
+      "active_years": 7,
+      "maximum_fraction": 7.838226156309247e-05
+    },
+    {
+      "lat": 31.541666666666657,
+      "lon": 121.375,
+      "active_years": 7,
+      "maximum_fraction": 1.8127879286566895e-07
+    },
+    {
+      "lat": 31.625,
+      "lon": 89.125,
+      "active_years": 7,
+      "maximum_fraction": 1.0295684660377447e-06
+    },
+    {
+      "lat": 31.70833333333333,
+      "lon": 89.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 7.862997335905675e-06
+    },
+    {
+      "lat": 31.70833333333333,
+      "lon": 89.125,
+      "active_years": 7,
+      "maximum_fraction": 3.5375851137331438e-09
+    },
+    {
+      "lat": 31.70833333333333,
+      "lon": 89.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.746897507677204e-06
+    },
+    {
+      "lat": 31.791666666666657,
+      "lon": 88.875,
+      "active_years": 4,
+      "maximum_fraction": 2.3964009869814618e-06
+    },
+    {
+      "lat": 31.791666666666657,
+      "lon": 89.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.2136272814776703e-09
+    },
+    {
+      "lat": 31.875,
+      "lon": 89.125,
+      "active_years": 7,
+      "maximum_fraction": 5.18590595813273e-13
+    },
+    {
+      "lat": 33.20833333333333,
+      "lon": -115.70833333333334,
+      "active_years": 9,
+      "maximum_fraction": 0.007575798314064741
+    },
+    {
+      "lat": 33.29166666666666,
+      "lon": -115.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.2897221068897124e-08
+    },
+    {
+      "lat": 33.29166666666666,
+      "lon": 118.54166666666663,
+      "active_years": 20,
+      "maximum_fraction": 0.001604394637979567
+    },
+    {
+      "lat": 33.29166666666666,
+      "lon": 118.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.2673110177274793e-05
+    },
+    {
+      "lat": 33.375,
+      "lon": 118.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 8.852144674165174e-05
+    },
+    {
+      "lat": 33.45833333333333,
+      "lon": -115.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 3.3093353835056405e-08
+    },
+    {
+      "lat": 34.95833333333333,
+      "lon": 25.791666666666657,
+      "active_years": 4,
+      "maximum_fraction": 3.1941706168936435e-08
+    },
+    {
+      "lat": 34.95833333333333,
+      "lon": 97.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.777979491635051e-06
+    },
+    {
+      "lat": 35.04166666666666,
+      "lon": 24.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 8.560090414277965e-09
+    },
+    {
+      "lat": 36.375,
+      "lon": 10.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.1464052818155324e-07
+    },
+    {
+      "lat": 36.375,
+      "lon": 22.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 9.640158893375883e-09
+    },
+    {
+      "lat": 36.45833333333333,
+      "lon": 121.04166666666663,
+      "active_years": 1,
+      "maximum_fraction": 5.7693373634037926e-08
+    },
+    {
+      "lat": 36.625,
+      "lon": 100.54166666666663,
+      "active_years": 2,
+      "maximum_fraction": 2.1721016310038976e-05
+    },
+    {
+      "lat": 36.625,
+      "lon": 100.625,
+      "active_years": 7,
+      "maximum_fraction": 1.8728648001342663e-06
+    },
+    {
+      "lat": 36.70833333333333,
+      "lon": 27.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.5442011003230505e-09
+    },
+    {
+      "lat": 36.70833333333333,
+      "lon": 100.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.159559360530693e-05
+    },
+    {
+      "lat": 36.70833333333333,
+      "lon": 100.625,
+      "active_years": 7,
+      "maximum_fraction": 2.444985769400887e-09
+    },
+    {
+      "lat": 36.79166666666666,
+      "lon": 99.875,
+      "active_years": 7,
+      "maximum_fraction": 1.08824826838827e-06
+    },
+    {
+      "lat": 36.79166666666666,
+      "lon": 100.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.9786936805997755e-13
+    },
+    {
+      "lat": 36.79166666666666,
+      "lon": 100.625,
+      "active_years": 2,
+      "maximum_fraction": 2.1792185833646727e-09
+    },
+    {
+      "lat": 36.79166666666666,
+      "lon": 122.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.475231610787887e-07
+    },
+    {
+      "lat": 36.875,
+      "lon": 25.375,
+      "active_years": 7,
+      "maximum_fraction": 1.5530504660077327e-09
+    },
+    {
+      "lat": 36.875,
+      "lon": 99.79166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.183035121561261e-06
+    },
+    {
+      "lat": 36.875,
+      "lon": 99.875,
+      "active_years": 7,
+      "maximum_fraction": 1.77028658399081e-09
+    },
+    {
+      "lat": 36.875,
+      "lon": 122.125,
+      "active_years": 7,
+      "maximum_fraction": 0.00010187703446717933
+    },
+    {
+      "lat": 36.95833333333333,
+      "lon": 100.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.98546127056043e-13
+    },
+    {
+      "lat": 36.95833333333333,
+      "lon": 100.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 2.2375910846417213e-10
+    },
+    {
+      "lat": 36.95833333333333,
+      "lon": 100.375,
+      "active_years": 7,
+      "maximum_fraction": 1.555264694808045e-09
+    },
+    {
+      "lat": 37.04166666666666,
+      "lon": 100.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.577190376193641e-10
+    },
+    {
+      "lat": 37.04166666666666,
+      "lon": 100.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.176817185452819e-07
+    },
+    {
+      "lat": 37.125,
+      "lon": -7.375,
+      "active_years": 7,
+      "maximum_fraction": 6.772898473172972e-07
+    },
+    {
+      "lat": 37.125,
+      "lon": 99.875,
+      "active_years": 7,
+      "maximum_fraction": 2.5691804239613703e-06
+    },
+    {
+      "lat": 37.125,
+      "lon": 99.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 6.180339795491818e-08
+    },
+    {
+      "lat": 37.125,
+      "lon": 100.04166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.3967667200631695e-07
+    },
+    {
+      "lat": 37.125,
+      "lon": 100.125,
+      "active_years": 7,
+      "maximum_fraction": 1.540277025924297e-07
+    },
+    {
+      "lat": 37.125,
+      "lon": 100.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.8511005350774212e-07
+    },
+    {
+      "lat": 37.29166666666666,
+      "lon": 119.79166666666663,
+      "active_years": 2,
+      "maximum_fraction": 2.6566939936856215e-07
+    },
+    {
+      "lat": 37.79166666666666,
+      "lon": 25.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.1029525239791838e-06
+    },
+    {
+      "lat": 38.20833333333333,
+      "lon": 21.625,
+      "active_years": 7,
+      "maximum_fraction": 4.7659042934355966e-08
+    },
+    {
+      "lat": 38.29166666666666,
+      "lon": -0.4583333333333428,
+      "active_years": 7,
+      "maximum_fraction": 3.8319562634114845e-08
+    },
+    {
+      "lat": 38.29166666666666,
+      "lon": 22.375,
+      "active_years": 7,
+      "maximum_fraction": 1.32352395709745e-08
+    },
+    {
+      "lat": 38.29166666666666,
+      "lon": 97.625,
+      "active_years": 7,
+      "maximum_fraction": 4.937172337626805e-10
+    },
+    {
+      "lat": 38.54166666666666,
+      "lon": 23.458333333333314,
+      "active_years": 7,
+      "maximum_fraction": 1.5400974717749705e-08
+    },
+    {
+      "lat": 38.70833333333333,
+      "lon": 117.625,
+      "active_years": 7,
+      "maximum_fraction": 1.1500427277155723e-09
+    },
+    {
+      "lat": 38.79166666666666,
+      "lon": 1.375,
+      "active_years": 7,
+      "maximum_fraction": 3.690417305080018e-09
+    },
+    {
+      "lat": 38.875,
+      "lon": 87.95833333333331,
+      "active_years": 2,
+      "maximum_fraction": 2.675943234359268e-12
+    },
+    {
+      "lat": 38.875,
+      "lon": 88.125,
+      "active_years": 1,
+      "maximum_fraction": 4.158327016057228e-09
+    },
+    {
+      "lat": 38.875,
+      "lon": 117.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.1772995911485395e-08
+    },
+    {
+      "lat": 38.95833333333333,
+      "lon": 1.125,
+      "active_years": 7,
+      "maximum_fraction": 1.3977730084491213e-08
+    },
+    {
+      "lat": 38.95833333333333,
+      "lon": 1.625,
+      "active_years": 7,
+      "maximum_fraction": 1.6428113980282433e-08
+    },
+    {
+      "lat": 39.04166666666666,
+      "lon": 23.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 7.648579547492318e-09
+    },
+    {
+      "lat": 39.04166666666666,
+      "lon": 118.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 6.487749004691068e-09
+    },
+    {
+      "lat": 39.125,
+      "lon": 88.70833333333331,
+      "active_years": 1,
+      "maximum_fraction": 7.224645881542813e-11
+    },
+    {
+      "lat": 39.125,
+      "lon": 118.125,
+      "active_years": 7,
+      "maximum_fraction": 2.7131775937050406e-08
+    },
+    {
+      "lat": 39.125,
+      "lon": 118.625,
+      "active_years": 2,
+      "maximum_fraction": 1.8528585599142389e-07
+    },
+    {
+      "lat": 39.125,
+      "lon": 118.70833333333331,
+      "active_years": 3,
+      "maximum_fraction": 1.3031120715822908e-07
+    },
+    {
+      "lat": 39.20833333333333,
+      "lon": 23.041666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.1339610139771139e-08
+    },
+    {
+      "lat": 39.20833333333333,
+      "lon": 23.125,
+      "active_years": 7,
+      "maximum_fraction": 1.1650871783785988e-05
+    },
+    {
+      "lat": 39.20833333333333,
+      "lon": 119.125,
+      "active_years": 7,
+      "maximum_fraction": 1.4881265997246373e-07
+    },
+    {
+      "lat": 39.20833333333333,
+      "lon": 122.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 4.689226500431687e-07
+    },
+    {
+      "lat": 39.29166666666666,
+      "lon": 122.375,
+      "active_years": 7,
+      "maximum_fraction": 1.192587859577543e-07
+    },
+    {
+      "lat": 39.375,
+      "lon": 19.875,
+      "active_years": 7,
+      "maximum_fraction": 4.205749526420277e-09
+    },
+    {
+      "lat": 39.375,
+      "lon": 26.125,
+      "active_years": 7,
+      "maximum_fraction": 3.8166012927831616e-07
+    },
+    {
+      "lat": 39.375,
+      "lon": 122.45833333333331,
+      "active_years": 6,
+      "maximum_fraction": 3.485431250283e-07
+    },
+    {
+      "lat": 39.79166666666666,
+      "lon": 123.875,
+      "active_years": 7,
+      "maximum_fraction": 4.727179430119577e-07
+    },
+    {
+      "lat": 39.875,
+      "lon": 23.791666666666657,
+      "active_years": 7,
+      "maximum_fraction": 1.6178175335848644e-12
+    },
+    {
+      "lat": 40.20833333333333,
+      "lon": 23.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 8.909763664632919e-07
+    },
+    {
+      "lat": 40.20833333333333,
+      "lon": 45.375,
+      "active_years": 12,
+      "maximum_fraction": 0.0001648214674787596
+    },
+    {
+      "lat": 40.45833333333333,
+      "lon": 0.5416666666666572,
+      "active_years": 7,
+      "maximum_fraction": 9.30675960262306e-05
+    },
+    {
+      "lat": 40.45833333333333,
+      "lon": 22.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 4.77785670227604e-06
+    },
+    {
+      "lat": 40.875,
+      "lon": 121.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 4.467302971988829e-07
+    },
+    {
+      "lat": 41.95833333333333,
+      "lon": 86.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.031792205123509e-10
+    },
+    {
+      "lat": 41.95833333333333,
+      "lon": 87.29166666666663,
+      "active_years": 1,
+      "maximum_fraction": 1.2372677993255365e-08
+    },
+    {
+      "lat": 44.625,
+      "lon": 81.125,
+      "active_years": 7,
+      "maximum_fraction": 4.474584258673531e-08
+    },
+    {
+      "lat": 44.625,
+      "lon": 81.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.071083372356952e-06
+    },
+    {
+      "lat": 44.70833333333333,
+      "lon": 132.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.5689284860751513e-11
+    },
+    {
+      "lat": 44.79166666666666,
+      "lon": 132.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 5.523808255247786e-08
+    },
+    {
+      "lat": 44.875,
+      "lon": 82.95833333333331,
+      "active_years": 7,
+      "maximum_fraction": 8.768304304851426e-09
+    },
+    {
+      "lat": 44.875,
+      "lon": 83.04166666666663,
+      "active_years": 6,
+      "maximum_fraction": 1.6447152972887125e-08
+    },
+    {
+      "lat": 44.95833333333333,
+      "lon": 132.625,
+      "active_years": 7,
+      "maximum_fraction": 6.587735867924494e-08
+    },
+    {
+      "lat": 45.04166666666666,
+      "lon": 132.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.880094864514792e-11
+    },
+    {
+      "lat": 45.125,
+      "lon": 132.625,
+      "active_years": 7,
+      "maximum_fraction": 6.65222876783389e-11
+    },
+    {
+      "lat": 45.125,
+      "lon": 132.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 7.360394249644742e-08
+    },
+    {
+      "lat": 45.20833333333333,
+      "lon": 132.04166666666663,
+      "active_years": 4,
+      "maximum_fraction": 5.113959105074173e-07
+    },
+    {
+      "lat": 45.20833333333333,
+      "lon": 132.125,
+      "active_years": 7,
+      "maximum_fraction": 1.605875752375141e-07
+    },
+    {
+      "lat": 45.20833333333333,
+      "lon": 132.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 7.226207913296756e-12
+    },
+    {
+      "lat": 45.20833333333333,
+      "lon": 132.625,
+      "active_years": 7,
+      "maximum_fraction": 1.0754428814152561e-07
+    },
+    {
+      "lat": 45.29166666666666,
+      "lon": 53.04166666666666,
+      "active_years": 20,
+      "maximum_fraction": 0.001179317245259881
+    },
+    {
+      "lat": 45.29166666666666,
+      "lon": 53.29166666666666,
+      "active_years": 4,
+      "maximum_fraction": 0.0016573206521570683
+    },
+    {
+      "lat": 45.29166666666666,
+      "lon": 132.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.954916216272977e-07
+    },
+    {
+      "lat": 45.29166666666666,
+      "lon": 132.375,
+      "active_years": 7,
+      "maximum_fraction": 4.496446308621671e-07
+    },
+    {
+      "lat": 46.20833333333333,
+      "lon": -93.625,
+      "active_years": 7,
+      "maximum_fraction": 1.8201471146256365e-12
+    },
+    {
+      "lat": 46.29166666666666,
+      "lon": -93.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 1.1057736948316688e-09
+    },
+    {
+      "lat": 46.29166666666666,
+      "lon": -93.625,
+      "active_years": 7,
+      "maximum_fraction": 1.8196994133745648e-08
+    },
+    {
+      "lat": 46.29166666666666,
+      "lon": -1.375,
+      "active_years": 7,
+      "maximum_fraction": 0.0153999337926507
+    },
+    {
+      "lat": 46.29166666666666,
+      "lon": 53.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.04399068281054497
+    },
+    {
+      "lat": 46.79166666666666,
+      "lon": -91.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 2.1156470353389523e-08
+    },
+    {
+      "lat": 46.875,
+      "lon": 52.958333333333314,
+      "active_years": 2,
+      "maximum_fraction": 0.024962522089481354
+    },
+    {
+      "lat": 47.20833333333333,
+      "lon": 87.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 8.217755365080848e-09
+    },
+    {
+      "lat": 47.79166666666666,
+      "lon": 117.625,
+      "active_years": 7,
+      "maximum_fraction": 1.5420205556893052e-08
+    },
+    {
+      "lat": 47.79166666666666,
+      "lon": 117.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 5.70816061085111e-09
+    },
+    {
+      "lat": 47.875,
+      "lon": 117.70833333333331,
+      "active_years": 7,
+      "maximum_fraction": 8.651279131299816e-06
+    },
+    {
+      "lat": 47.95833333333333,
+      "lon": -114.125,
+      "active_years": 1,
+      "maximum_fraction": 2.755537131804431e-09
+    },
+    {
+      "lat": 48.125,
+      "lon": -94.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 1.084965971231977e-11
+    },
+    {
+      "lat": 48.125,
+      "lon": -94.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 3.222200462005276e-08
+    },
+    {
+      "lat": 48.79166666666666,
+      "lon": 117.125,
+      "active_years": 7,
+      "maximum_fraction": 9.232880074705463e-06
+    },
+    {
+      "lat": 48.79166666666666,
+      "lon": 117.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.0677979389583925e-08
+    },
+    {
+      "lat": 48.79166666666666,
+      "lon": 117.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 7.521980933233863e-06
+    },
+    {
+      "lat": 48.875,
+      "lon": 117.20833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.937558807314389e-10
+    },
+    {
+      "lat": 48.875,
+      "lon": 117.375,
+      "active_years": 7,
+      "maximum_fraction": 5.665521829456566e-09
+    },
+    {
+      "lat": 48.875,
+      "lon": 117.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 4.006908966402989e-06
+    },
+    {
+      "lat": 48.95833333333333,
+      "lon": -95.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.0009547969093546271
+    },
+    {
+      "lat": 48.95833333333333,
+      "lon": 117.29166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.2398506100150826e-09
+    },
+    {
+      "lat": 48.95833333333333,
+      "lon": 117.375,
+      "active_years": 7,
+      "maximum_fraction": 8.832510278722339e-10
+    },
+    {
+      "lat": 48.95833333333333,
+      "lon": 117.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 1.5137224806949234e-08
+    },
+    {
+      "lat": 48.95833333333333,
+      "lon": 117.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 1.0664869478205219e-05
+    },
+    {
+      "lat": 49.04166666666666,
+      "lon": -95.125,
+      "active_years": 7,
+      "maximum_fraction": 1.1815302070061762e-09
+    },
+    {
+      "lat": 49.04166666666666,
+      "lon": 117.45833333333331,
+      "active_years": 7,
+      "maximum_fraction": 2.3606483434690517e-09
+    },
+    {
+      "lat": 49.04166666666666,
+      "lon": 117.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 3.1596918415033315e-09
+    },
+    {
+      "lat": 49.04166666666666,
+      "lon": 117.625,
+      "active_years": 7,
+      "maximum_fraction": 2.2642013846052578e-06
+    },
+    {
+      "lat": 49.125,
+      "lon": 117.54166666666663,
+      "active_years": 7,
+      "maximum_fraction": 6.194132984305156e-10
+    },
+    {
+      "lat": 49.125,
+      "lon": 117.625,
+      "active_years": 7,
+      "maximum_fraction": 3.354459821025557e-08
+    },
+    {
+      "lat": 50.375,
+      "lon": -98.125,
+      "active_years": 7,
+      "maximum_fraction": 0.0162799209356308
+    },
+    {
+      "lat": 50.375,
+      "lon": -98.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.14141294360160828
+    },
+    {
+      "lat": 50.45833333333333,
+      "lon": -98.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.0027180456090718508
+    },
+    {
+      "lat": 50.45833333333333,
+      "lon": -98.125,
+      "active_years": 7,
+      "maximum_fraction": 0.08902100473642349
+    },
+    {
+      "lat": 50.45833333333333,
+      "lon": -96.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.0123815992847085
+    },
+    {
+      "lat": 50.54166666666666,
+      "lon": -98.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.01704530604183674
+    },
+    {
+      "lat": 50.54166666666666,
+      "lon": -98.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.1086944192647934
+    },
+    {
+      "lat": 50.54166666666666,
+      "lon": -96.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.0022260798141360283
+    },
+    {
+      "lat": 50.54166666666666,
+      "lon": 69.04166666666666,
+      "active_years": 2,
+      "maximum_fraction": 0.001028123777359724
+    },
+    {
+      "lat": 50.625,
+      "lon": -98.375,
+      "active_years": 7,
+      "maximum_fraction": 0.01966552995145321
+    },
+    {
+      "lat": 50.625,
+      "lon": -98.29166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.17012786865234375
+    },
+    {
+      "lat": 50.625,
+      "lon": -96.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 3.1098978070076555e-05
+    },
+    {
+      "lat": 50.70833333333333,
+      "lon": -98.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.057461950927972794
+    },
+    {
+      "lat": 50.70833333333333,
+      "lon": -98.375,
+      "active_years": 7,
+      "maximum_fraction": 0.2394229620695114
+    },
+    {
+      "lat": 50.79166666666666,
+      "lon": -98.45833333333334,
+      "active_years": 1,
+      "maximum_fraction": 0.047944389283657074
+    },
+    {
+      "lat": 50.79166666666666,
+      "lon": -96.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.001211625523865223
+    },
+    {
+      "lat": 50.875,
+      "lon": -96.45833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.00023355829762294888
+    },
+    {
+      "lat": 50.95833333333333,
+      "lon": -96.875,
+      "active_years": 7,
+      "maximum_fraction": 0.008830157108604908
+    },
+    {
+      "lat": 51.04166666666666,
+      "lon": -96.625,
+      "active_years": 7,
+      "maximum_fraction": 0.000513071077875793
+    },
+    {
+      "lat": 51.20833333333333,
+      "lon": -99.79166666666667,
+      "active_years": 3,
+      "maximum_fraction": 0.06326676160097122
+    },
+    {
+      "lat": 51.20833333333333,
+      "lon": -99.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.2461158186197281
+    },
+    {
+      "lat": 51.20833333333333,
+      "lon": -98.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.0983007401227951
+    },
+    {
+      "lat": 51.375,
+      "lon": -99.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.04447656497359276
+    },
+    {
+      "lat": 51.45833333333333,
+      "lon": -99.04166666666667,
+      "active_years": 4,
+      "maximum_fraction": 0.02274119295179844
+    },
+    {
+      "lat": 51.70833333333333,
+      "lon": -99.875,
+      "active_years": 7,
+      "maximum_fraction": 0.008757062256336212
+    },
+    {
+      "lat": 51.70833333333333,
+      "lon": -99.375,
+      "active_years": 7,
+      "maximum_fraction": 0.013027933426201344
+    },
+    {
+      "lat": 51.875,
+      "lon": -104.375,
+      "active_years": 7,
+      "maximum_fraction": 0.036784008145332336
+    },
+    {
+      "lat": 51.875,
+      "lon": -104.29166666666667,
+      "active_years": 2,
+      "maximum_fraction": 0.15994597971439362
+    },
+    {
+      "lat": 51.95833333333333,
+      "lon": -104.375,
+      "active_years": 6,
+      "maximum_fraction": 0.3004668354988098
+    },
+    {
+      "lat": 51.95833333333333,
+      "lon": -97.875,
+      "active_years": 7,
+      "maximum_fraction": 0.0011973866494372487
+    },
+    {
+      "lat": 51.95833333333333,
+      "lon": -96.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.00025604493566788733
+    },
+    {
+      "lat": 52.45833333333333,
+      "lon": -97.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.0002493944193702191
+    },
+    {
+      "lat": 52.625,
+      "lon": -99.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.0006344333523884416
+    },
+    {
+      "lat": 52.70833333333333,
+      "lon": -99.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.00031973072327673435
+    },
+    {
+      "lat": 52.79166666666666,
+      "lon": 5.541666666666657,
+      "active_years": 7,
+      "maximum_fraction": 9.974558633984998e-05
+    },
+    {
+      "lat": 52.875,
+      "lon": -98.625,
+      "active_years": 7,
+      "maximum_fraction": 0.0017757724272087216
+    },
+    {
+      "lat": 52.875,
+      "lon": -98.54166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.0006476573180407286
+    },
+    {
+      "lat": 52.95833333333333,
+      "lon": -100.79166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.0006758495583198965
+    },
+    {
+      "lat": 53.20833333333333,
+      "lon": -100.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.00029436376644298434
+    },
+    {
+      "lat": 53.45833333333333,
+      "lon": -100.29166666666667,
+      "active_years": 1,
+      "maximum_fraction": 0.0001542719401186332
+    },
+    {
+      "lat": 53.625,
+      "lon": -98.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.00046149539411999285
+    },
+    {
+      "lat": 53.625,
+      "lon": -97.95833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.00020923730335198343
+    },
+    {
+      "lat": 53.70833333333333,
+      "lon": -98.125,
+      "active_years": 7,
+      "maximum_fraction": 0.00010188481246586889
+    },
+    {
+      "lat": 55.45833333333333,
+      "lon": -115.20833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.025356397032737732
+    },
+    {
+      "lat": 55.45833333333333,
+      "lon": -115.125,
+      "active_years": 7,
+      "maximum_fraction": 0.016620075330138206
+    },
+    {
+      "lat": 55.45833333333333,
+      "lon": -115.04166666666667,
+      "active_years": 7,
+      "maximum_fraction": 0.002813288476318121
+    },
+    {
+      "lat": 56.29166666666666,
+      "lon": 46.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.08684056997299194
+    },
+    {
+      "lat": 57.95833333333333,
+      "lon": 27.958333333333314,
+      "active_years": 7,
+      "maximum_fraction": 3.931035826099105e-05
+    },
+    {
+      "lat": 58.29166666666666,
+      "lon": 38.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 0.0004033836303278804
+    },
+    {
+      "lat": 58.29166666666666,
+      "lon": 38.625,
+      "active_years": 7,
+      "maximum_fraction": 0.00011682694457704201
+    },
+    {
+      "lat": 58.375,
+      "lon": 31.458333333333314,
+      "active_years": 12,
+      "maximum_fraction": 8.83778920979239e-06
+    },
+    {
+      "lat": 58.875,
+      "lon": -110.70833333333334,
+      "active_years": 7,
+      "maximum_fraction": 0.0011070836335420609
+    },
+    {
+      "lat": 60.95833333333333,
+      "lon": 35.625,
+      "active_years": 7,
+      "maximum_fraction": 2.385289189987816e-05
+    },
+    {
+      "lat": 60.95833333333333,
+      "lon": 35.708333333333314,
+      "active_years": 7,
+      "maximum_fraction": 9.541156032355502e-06
+    },
+    {
+      "lat": 61.125,
+      "lon": 36.125,
+      "active_years": 7,
+      "maximum_fraction": 4.7955629270290956e-05
+    },
+    {
+      "lat": 61.125,
+      "lon": 36.208333333333314,
+      "active_years": 7,
+      "maximum_fraction": 2.3977814635145478e-05
+    },
+    {
+      "lat": 61.29166666666666,
+      "lon": 38.79166666666666,
+      "active_years": 7,
+      "maximum_fraction": 0.010957319289445877
+    }
+  ],
+  "figure": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/version_a_v5_crop_from_numerical_barren_2003_2022.png"
+}

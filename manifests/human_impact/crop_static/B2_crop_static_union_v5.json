@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "failures": [],
+  "active_union_cells": 1123777,
+  "classes": [
+    12,
+    14,
+    15
+  ],
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_static/HumanImpact_VersionA_B2_crop_static_union_v5.nc",
+    "sha256": "72b7e6b745219933639de5ba9738af0fe494d77817819ee019885c4f78119138"
+  },
+  "contract": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/configs/human_impact/version_a_crop_static_v1.yaml",
+    "sha256": "69f0d6b4ea5bc94b13dbf9b1be38923d64132ba8b7db696432ec1856b0021093"
+  }
+}

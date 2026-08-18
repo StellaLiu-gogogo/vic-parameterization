@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "checks": {
+    "coordinates_match": true,
+    "dimensions": true,
+    "lai_active_complete": true,
+    "lai_inactive_fill": true,
+    "lai_range": true,
+    "lai_provenance": true,
+    "fcanopy_active_complete": true,
+    "fcanopy_inactive_fill": true,
+    "fcanopy_range": true,
+    "fcanopy_provenance": true,
+    "albedo_active_complete": true,
+    "albedo_inactive_fill": true,
+    "albedo_range": true,
+    "albedo_provenance": true
+  },
+  "failed_checks": [],
+  "provenance_counts": {
+    "lai": [
+      0,
+      123656916,
+      0,
+      119690244,
+      373260,
+      91608
+    ],
+    "fcanopy": [
+      0,
+      123656916,
+      0,
+      119690244,
+      373260,
+      91608
+    ],
+    "albedo": [
+      0,
+      101318712,
+      22338204,
+      119690244,
+      373260,
+      91608
+    ]
+  },
+  "extrema": {
+    "lai": [
+      0.0,
+      7.0
+    ],
+    "fcanopy": [
+      0.009999998845160007,
+      1.0
+    ],
+    "albedo": [
+      0.006327272858470678,
+      0.9944000244140625
+    ]
+  },
+  "figures": [
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A0_coverage_global_2003.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A0_coverage_global_2015.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A0_coverage_global_2022.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A1_albedo_provenance_2015-07_Indus-Ganges.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A1_albedo_provenance_2015-07_North-China-Plain.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A1_albedo_provenance_2015-07_Nile.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A1_albedo_provenance_2015-07_Mississippi.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A1_albedo_provenance_2015-07_Murray-Darling.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A1_albedo_provenance_2015-07_South-America.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A1_albedo_provenance_2015-07_Southeast-Asia.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/human_impact/crop_canopy/A1_albedo_provenance_2015-07_Sub-Saharan-Africa.png"
+  ],
+  "scientific_status": "candidate pending review of spatial-extension maps and distance distributions"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "input": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/monthly_veghist/v1/HumanImpact_VersionA_16class_monthly_veghist_2021.nc",
+  "checks": {
+    "dimensions": {
+      "time": 12,
+      "veg_class": 16,
+      "lat": 1680,
+      "lon": 4320
+    },
+    "dimension_contract": true,
+    "class_axis": true,
+    "time_axis": true,
+    "all_active_finite": true,
+    "all_inactive_fill": true,
+    "ranges": true
+  },
+  "statistics": {
+    "lai": {
+      "finite": 108737076,
+      "minimum": 0.0,
+      "maximum": 7.0,
+      "active_missing": 0,
+      "inactive_finite": 0,
+      "out_of_range": 0
+    },
+    "fcanopy": {
+      "finite": 108737076,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "active_missing": 0,
+      "inactive_finite": 0,
+      "out_of_range": 0
+    },
+    "albedo": {
+      "finite": 108737076,
+      "minimum": 0.0,
+      "maximum": 0.999000072479248,
+      "active_missing": 0,
+      "inactive_finite": 0,
+      "out_of_range": 0
+    }
+  }
+}

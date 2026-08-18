@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "checks": {
+    "class_ids": true,
+    "coordinates": true,
+    "lai_tile_identity": true,
+    "lai_provenance_identity": true,
+    "fcanopy_tile_identity": true,
+    "fcanopy_provenance_identity": true,
+    "albedo_tile_identity": true,
+    "albedo_provenance_identity": true,
+    "lai_weighted_invariance": true,
+    "fcanopy_weighted_invariance": true,
+    "albedo_weighted_invariance": true
+  },
+  "maximum_area_weighted_absolute_error": {
+    "lai": 9.5367431640625e-07,
+    "fcanopy": 1.7881393432617188e-07,
+    "albedo": 1.1920928955078125e-07
+  },
+  "failed_checks": []
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "class_id": 16,
+  "mask_union_cells": 15308,
+  "canopy_values": {
+    "LAI": 0.0,
+    "fcanopy": 0.0,
+    "albedo": 0.2
+  },
+  "root_values": {
+    "root_depth": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "root_fract": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "library_values": {
+    "overstory": 0,
+    "rarc": 100.0,
+    "rmin": 0.0,
+    "wind_h": 10.0,
+    "RGL": 0.0,
+    "rad_atten": 0.0,
+    "wind_atten": 0.0,
+    "trunk_ratio": 0.0,
+    "veg_rough": 0.0,
+    "displacement": 0.0
+  },
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/numerical_barren/HumanImpact_VersionA_B3_numerical_barren_v1.nc",
+    "sha256": "24960da143cb8979944b9c2a429e6b995ec25f9d5ad82aee12fbc3bc9aabf650"
+  },
+  "activity_mask": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_activity_masks_v5/HumanImpact_VersionA_activity_masks_v5_2003_2022_5min_domain_nogl.nc",
+    "sha256": "e3b147d99556a757955e35727e9a8009b8c7ee04bd06800cfc665a295aba7c17"
+  },
+  "contract": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/configs/human_impact/version_a_numerical_barren_v1.yaml",
+    "sha256": "6ca21582d33765c51d7d2ee48925c40da5137da8163e007d4ca1523bb577e460"
+  }
+}

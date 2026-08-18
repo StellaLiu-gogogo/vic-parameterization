@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "checks": {
+    "class_ids": true,
+    "coordinates": true,
+    "lai_tile_identity": true,
+    "lai_provenance_identity": true,
+    "fcanopy_tile_identity": true,
+    "fcanopy_provenance_identity": true,
+    "albedo_tile_identity": true,
+    "albedo_provenance_identity": true
+  },
+  "failed_checks": []
+}

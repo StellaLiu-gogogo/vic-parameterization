@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "technically_accepted_dynamic_three_crop_tiles",
+  "date": "2026-08-12",
+  "product": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_canopy/HumanImpact_VersionA_A2_crop_tiles_dynamic_2003_2022.nc",
+    "sha256": "b7a12819abb6f03ed0816f3d2b530cd4bece4fd43777faa7ec229733d607ed00",
+    "dimensions": [240, 3, 1680, 4320],
+    "crop_tile_class_ids": [12, 14, 15]
+  },
+  "checks": {
+    "class_ids": true,
+    "coordinates": true,
+    "tile_values_identical_to_parent": true,
+    "tile_provenance_identical_to_parent": true,
+    "area_weighted_invariance": true,
+    "netcdf4_lossless_compression": true,
+    "checksum_matches_production_manifest": true
+  },
+  "maximum_area_weighted_absolute_error": {
+    "lai": 9.5367431640625e-07,
+    "fcanopy": 1.7881393432617188e-07,
+    "albedo": 1.1920928955078125e-07
+  },
+  "encoding": {
+    "format": "NETCDF4",
+    "deflate_level": 4,
+    "shuffle": true,
+    "fletcher32": true,
+    "chunks": [1, 1, 120, 240]
+  },
+  "scope": "Dynamic LAI, fcanopy and albedo only. This is not a complete VIC parameter bundle.",
+  "remaining_gates": [
+    "static climatology period decision",
+    "authoritative crop root and vegetation-library template",
+    "16-class bundle assembly",
+    "VIC read and energy/water-balance smoke tests"
+  ]
+}

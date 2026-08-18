@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "region": "Mekong",
+  "bounds": {
+    "lon": [
+      94.0,
+      108.0
+    ],
+    "lat": [
+      8.0,
+      34.0
+    ]
+  },
+  "shape": {
+    "time": 12,
+    "veg_class": 16,
+    "lat": 312,
+    "lon": 168
+  },
+  "active_cells": 43274,
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "paddy_gt_ir_records": 0,
+  "monthly_fallow_fraction_sum": [
+    4115.39501953125,
+    4101.35107421875,
+    3438.080810546875,
+    2528.3544921875,
+    769.44482421875,
+    1185.1446533203125,
+    983.3414306640625,
+    1757.958251953125,
+    2100.2939453125,
+    3420.624267578125,
+    3746.67724609375,
+    4310.93359375
+  ],
+  "maximum_absolute_o2_minus_o1_cv": 0.9394038319587708,
+  "o1": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_pilot/mekong/landuse_O1_2020.nc",
+    "sha256": "23d4e1e358cabb10fc49cf712df60cb94b67b31d1f52beaad648ab13a7dc9e1d"
+  },
+  "o2": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_pilot/mekong/landuse_O2_2020.nc",
+    "sha256": "c9495216f5e5187f26a9f6cb4d0cfb4db04d09956cdc05201ee58322420f064e"
+  },
+  "forcing_config": "PLUGIN_FORCE_TYPE CV coverage MONTH <prefix>",
+  "runtime_status": "not_run_parameter_bundle_and_irrigation_mapping_not_accepted"
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "baseline_date": "2026-08-14",
+  "scope": "Human-impact Version A global 5 arcmin 16-class vegetation/land-use parameterization",
+  "current_claim": "interface_candidate_only",
+  "gate_order": ["I", "P", "R"],
+  "status_vocabulary": ["pass", "fail", "pending", "not_applicable"],
+  "hard_check_rule": "fail or pending blocks acceptance of its gate; later gates require all earlier gates to pass",
+  "gates": {
+    "I": {
+      "name": "interface",
+      "current_status": "technical_evidence_exists_revalidation_required",
+      "checks": [
+        {"id": "I-01", "check": "veg_class is exactly ordered integers 1 through 16", "hard": true},
+        {"id": "I-02", "check": "NVEGTYPES=16, Nbare=1, class 16 is final bare class", "hard": true},
+        {"id": "I-03", "check": "class semantics match locked schema and class 11 is empty", "hard": true},
+        {"id": "I-04", "check": "irrigation veg_class=[14,15], paddy=[0,1], class 12 excluded", "hard": true},
+        {"id": "I-05", "check": "active-cell Cv values are finite and within [0,1]", "hard": true},
+        {"id": "I-06", "check": "annual active-cell Cv closes to one within declared tolerance", "hard": true},
+        {"id": "I-07", "check": "inactive cells use the agreed fill convention and are excluded from closure", "hard": true},
+        {"id": "I-08", "check": "Nveg equals count of positive non-bare classes 1 through 15", "hard": true},
+        {"id": "I-09", "check": "static allocation contains union of every class positive in any forcing year", "hard": true},
+        {"id": "I-10", "check": "forcing dimensions, grid, coordinates, calendar and year naming match runtime configuration", "hard": true},
+        {"id": "I-11", "check": "raw LC_Type2 class 0 water is excluded before terrestrial normalization", "hard": true},
+        {"id": "I-12", "check": "before evidence-based crop allocation, zero-terrestrial-support active cells use class16=1, classes1-15=0 and Nveg=0; final residual remains class 16", "hard": true},
+        {"id": "I-13", "check": "numerical-barren fallback flag, counts, area and footprint are archived", "hard": true},
+        {"id": "I-14", "check": "annual transition diagnostics report zero positive Cv outside allocation union", "hard": true},
+        {"id": "I-15", "check": "annual class-group area accounting reconciles with generation ledgers", "hard": true}
+      ]
+    },
+    "P": {
+      "name": "parameter_completeness",
+      "current_status": "pending",
+      "checks": [
+        {"id": "P-01", "check": "root depth/fractions are valid and fractions close to one on every allocated non-bare tile", "hard": true},
+        {"id": "P-02", "check": "monthly LAI, fcanopy and albedo are complete and physically valid", "hard": true},
+        {"id": "P-03", "check": "aerodynamic fields and vegetation-library constants cover every referenced class", "hard": true},
+        {"id": "P-04", "check": "classes 12, 14 and 15 inherit identical parent-crop physical fields", "hard": true},
+        {"id": "P-05", "check": "crop fields cover the expanded v5 crop-from-numerical-barren union", "hard": true},
+        {"id": "P-06", "check": "class 16 fields cover the numerical-barren footprint with approved fallback values", "hard": true},
+        {"id": "P-07", "check": "class 11 remains zero and is not silently parameterized", "hard": true},
+        {"id": "P-08", "check": "class 13 urban parameter source and physical treatment are accepted", "hard": true},
+        {"id": "P-09", "check": "no unresolved, fill, NaN or invalid values remain on active allocated support", "hard": true},
+        {"id": "P-10", "check": "field-level source and build provenance are archived", "hard": true}
+      ]
+    },
+    "R": {
+      "name": "runtime_readiness",
+      "current_status": "pending",
+      "checks": [
+        {"id": "R-01", "check": "parameter, land-use, crop and irrigation files have identical grid/class/mask identity", "hard": true},
+        {"id": "R-02", "check": "VIC image driver initializes the 16-class bundle without interface errors", "hard": true},
+        {"id": "R-03", "check": "land-use smoke test covers zero-positive, positive-zero and fallback-crop transitions", "hard": true},
+        {"id": "R-04", "check": "transition state redistribution passes conservation/tolerance diagnostics", "hard": true},
+        {"id": "R-05", "check": "rainfed, irrigated non-paddy and paddy branches follow the intended mappings", "hard": true},
+        {"id": "R-06", "check": "non-WOFOST Version A run succeeds with required WATERUSE crop-management dependencies", "hard": true},
+        {"id": "R-07", "check": "restart across dynamic-Cv year boundary is continuous", "hard": true},
+        {"id": "R-08", "check": "bounded regional run covers every class/management/fallback transition archetype", "hard": true},
+        {"id": "R-09", "check": "water and energy outputs are finite and show no area/tile double counting", "hard": true},
+        {"id": "R-10", "check": "configuration, executable version, manifests, logs and QA summary are reproducible", "hard": true}
+      ]
+    }
+  },
+  "release_labels": {
+    "interface_candidate": ["I"],
+    "parameter_candidate": ["I", "P"],
+    "runnable_version_a_candidate": ["I", "P", "R"]
+  },
+  "canonical_docs": [
+    "docs/HumanImpact_VersionA_16class_schema.md",
+    "docs/HumanImpact_VersionA_16class接口契约.md",
+    "docs/HumanImpact_VersionA源码接口审计_阶段1.md",
+    "docs/HumanImpact_VersionA_dynamic_landuse源码接口审计.md",
+    "docs/decisions.md"
+  ]
+}

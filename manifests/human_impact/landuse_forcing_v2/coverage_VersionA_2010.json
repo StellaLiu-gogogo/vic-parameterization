@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "year": 2010,
+  "valid_cells": 2174436,
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v2/coverage_VersionA_2010.nc",
+  "sha256": "85a3c874b8340c6698f8e2da01660b33f5d07a75b24009536dca547a51f846fb"
+}

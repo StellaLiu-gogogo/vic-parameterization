@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "classes": [
+    {
+      "class_id": 1,
+      "missing_cells": 3108,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 3108,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 9.263588905334473
+    },
+    {
+      "class_id": 2,
+      "missing_cells": 818,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 818,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 9.253908157348633
+    },
+    {
+      "class_id": 3,
+      "missing_cells": 1770,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 1770,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 9.225512504577637
+    },
+    {
+      "class_id": 4,
+      "missing_cells": 3207,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 3207,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 9.261295318603516
+    },
+    {
+      "class_id": 5,
+      "missing_cells": 2884,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 2884,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 9.2565336227417
+    },
+    {
+      "class_id": 6,
+      "missing_cells": 1369,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 1369,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 9.265959739685059
+    },
+    {
+      "class_id": 7,
+      "missing_cells": 3022,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 3022,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 17.903310775756836
+    },
+    {
+      "class_id": 8,
+      "missing_cells": 2996,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 2996,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 12.91805648803711
+    },
+    {
+      "class_id": 9,
+      "missing_cells": 3867,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 3867,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 65.49846649169922
+    },
+    {
+      "class_id": 10,
+      "missing_cells": 5478,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 5478,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 25.639989852905273
+    },
+    {
+      "class_id": 11,
+      "missing_cells": 0
+    },
+    {
+      "class_id": 13,
+      "missing_cells": 2090,
+      "b3_numerical_barren": 0,
+      "nearest_500km": 2090,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 9.26290225982666
+    },
+    {
+      "class_id": 16,
+      "missing_cells": 3683,
+      "b3_numerical_barren": 241,
+      "nearest_500km": 3442,
+      "latitude_band": 0,
+      "global": 0,
+      "nearest_distance_km_max": 11.0435791015625
+    }
+  ],
+  "total_missing_cells": 34292,
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/HumanImpact_VersionA_B4_static_vegetation_16class_v4.nc",
+    "sha256": "de867231973c07e763075e19e0acc6e27518672092db52fb04c67610a921f81a"
+  },
+  "source": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/HumanImpact_VersionA_B4_static_vegetation_16class_v3.nc",
+    "sha256": "b612fa5c3bf09df9dff0107a58b501ca98355719f5552824ad2eb9dfba3fd300"
+  },
+  "b3_barren": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/numerical_barren/HumanImpact_VersionA_B3_numerical_barren_v1.nc",
+    "sha256": "24960da143cb8979944b9c2a429e6b995ec25f9d5ad82aee12fbc3bc9aabf650"
+  }
+}

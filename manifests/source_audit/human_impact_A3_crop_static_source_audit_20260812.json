@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "field_contract_numeric_values_and_global_crop_static_component_accepted",
+  "authoritative_vic_source": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_coupled/VIC",
+    "branch": "modflow_coupled",
+    "commit": "c0350feb08831cc68c0a4c3a38ae806ebd95f4bf"
+  },
+  "required_noncarbon_crop_fields": [
+    "overstory",
+    "rarc",
+    "rmin",
+    "wind_h",
+    "RGL",
+    "rad_atten",
+    "wind_atten",
+    "trunk_ratio",
+    "veg_rough",
+    "displacement",
+    "root_depth",
+    "root_fract"
+  ],
+  "rejected_candidates": {
+    "old_08HumanImpact_04Landcover_param_expand": [
+      "reads excluded 01oc_natural parameter template",
+      "reads /lustre/backup/WUR/ESG/marin052/parameters/temp/landuseCoverage_untimed.nc",
+      "nearest-neighbour method lacks the new distance and provenance contract"
+    ],
+    "current_soil_image_driver_smoke_candidates": [
+      "mixed history includes nauta008 paths",
+      "non-soil template is the excluded 01oc_natural parameter file",
+      "not an accepted independent crop vegetation-library product"
+    ]
+  },
+  "recommended_route": "build a new independently sourced generic crop template shared exactly by Version-A classes 12, 14 and 15",
+  "official_vic_example_candidate": {
+    "status": "accepted_for_version_a_baseline",
+    "source": "/lustre/nobackup/WUR/ESG/liu297/vic_coupled/VIC/docs/Documentation/Drivers/Classic/VegLib.md",
+    "values_shared_by_corn_and_soy_examples": {
+      "overstory": 0,
+      "rarc_s_m-1": 25.0,
+      "rmin_s_m-1": 220.0,
+      "wind_h_m": 2.0,
+      "RGL_W_m-2": 100.0,
+      "rad_atten": 0.5,
+      "wind_atten": 0.5,
+      "trunk_ratio": 0.2
+    },
+    "not_resolved_by_example": [
+      "generic crop height and resulting monthly veg_rough/displacement",
+      "generic root_depth/root_fract profile"
+    ]
+  },
+  "height_root_options": {
+    "status": "accepted_for_version_a_baseline",
+    "recommended_combination": "H1_R1",
+    "H1": {
+      "crop_height_m": 1.0,
+      "veg_rough_m": 0.123,
+      "displacement_m": 0.67
+    },
+    "R1": {
+      "root_depth_m": [0.3, 0.7, 0.0],
+      "root_fraction": [0.46, 0.54, 0.0],
+      "derivation": "FAO 40/30/20/10 equal-quarter root-zone water-extraction guideline aggregated to 0-0.3 and 0.3-1.0 m"
+    },
+    "reference_ranges": {
+      "FAO_root_depth_m": {
+        "rice": 0.5,
+        "soybean": 0.6,
+        "maize": 0.9,
+        "wheat": 1.0
+      },
+      "FAO56_maximum_height_m": {
+        "rice": 1.0,
+        "wheat": 1.0,
+        "field_maize": 2.0
+      }
+    }
+  },
+  "deferred_route": "crop-group-specific root and aerodynamic parameters belong to Version B/WOFOST",
+  "global_production": {
+    "slurm_job": "42017141",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:01:42",
+    "max_rss_kib": 1456056,
+    "active_union_cells": 1122622,
+    "output_sha256": "89e3b154eb6791bd2edee1ea8bc17a364e0a4b940a48ef5387829aa24b4d3cb5",
+    "qa_status": "pass"
+  },
+  "bundle_status": "blocked pending static-climatology-period decision and dedicated 14-to-16-class assembly"
+}

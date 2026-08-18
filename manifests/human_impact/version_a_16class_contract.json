@@ -25,9 +25,16 @@
     "purpose": "isolate irrigation and paddy management physics in Version A"
   },
   "blocked_fields": {
-    "albedo": "final crop albedo product not yet accepted",
-    "LAI_fcanopy": "accepted VIC14 products use old Cv>0.001 footprint and require Candidate-L footprint gap filling",
-    "root_and_static_library": "authoritative accepted parent-crop source not yet assembled in vic_parameter"
+    "dynamic_crop_canopy": "A2 passed on the pre-v5 Candidate-L footprint but does not cover the v5 crop-from-numerical-barren union; rebuild/extend LAI, fcanopy and albedo before assembly",
+    "static_crop_parameters": "A3 passed on the pre-v5 crop union but requires extension to the v5 crop-from-numerical-barren union",
+    "numerical_barren_parameters": "v5 residual numerical class-16 barren lacks complete dynamic/static LAI, fcanopy and albedo coverage; root and vegetation-library coverage must also be audited",
+    "merged_16class_products": "no final 16-class dynamic vegetation history or static parameter component has been assembled or accepted"
+  },
+  "v5_status": {
+    "cv16": "technical_QA_pass",
+    "landuse_forcing_2003_2022": "technical_QA_pass",
+    "vegetation_parameters": "incomplete_after_barren_baseline_update",
+    "complete_parameter_bundle": "not_built"
   },
   "prohibited_use": "Cv16 interface files must not be supplied as VIC PARAMETERS files"
 }

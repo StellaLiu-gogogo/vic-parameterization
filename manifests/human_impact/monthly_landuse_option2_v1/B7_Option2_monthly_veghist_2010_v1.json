@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "built_pending_QA",
+  "year": 2010,
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_veghist/v1/HumanImpact_VersionA_Option2_16class_monthly_veghist_2010.nc",
+  "provenance_counts": {
+    "lai": {
+      "direct_dynamic": 108148404,
+      "static_fallback": 11290812,
+      "b3_override": 183696,
+      "inactive": 1273836288
+    },
+    "fcanopy": {
+      "direct_dynamic": 108148404,
+      "static_fallback": 11290812,
+      "b3_override": 183696,
+      "inactive": 1273836288
+    },
+    "albedo": {
+      "direct_dynamic": 91062408,
+      "static_fallback": 28376808,
+      "b3_override": 183696,
+      "inactive": 1273836288
+    }
+  },
+  "sources": {
+    "natural": {
+      "lai": "outputs/vegetation/final_vic14/lai_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+      "fcanopy": "outputs/vegetation/final_vic14/fcanopy_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+      "albedo": "outputs/vegetation/final_vic14/albedo_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc"
+    },
+    "crop": "work/human_impact/crop_canopy/HumanImpact_VersionA_B2_crop_tiles_union_dynamic_2003_2022.nc",
+    "static": "work/human_impact/monthly_landuse_option2_v1/HumanImpact_VersionA_Option2_static_vegetation_16class_v1.nc",
+    "b3": "work/human_impact/numerical_barren/HumanImpact_VersionA_B3_numerical_barren_v1.nc"
+  }
+}

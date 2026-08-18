@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "gate": "I",
+  "status": "not_accepted",
+  "release_label": "pre_interface_candidate",
+  "counts": {
+    "pass": 8,
+    "fail": 1,
+    "pending": 6
+  },
+  "checks": [
+    {
+      "id": "I-01",
+      "status": "pass",
+      "summary": "Schema and dynamic-union class axes must both be ordered 1..16.",
+      "evidence": [
+        "schema",
+        "dynamic_union"
+      ]
+    },
+    {
+      "id": "I-02",
+      "status": "pass",
+      "summary": "Class 16 must be the final bare class with Nbare=1.",
+      "evidence": [
+        "schema"
+      ]
+    },
+    {
+      "id": "I-03",
+      "status": "pass",
+      "summary": "Locked management semantics and empty class 11 are represented in schema and union evidence.",
+      "evidence": [
+        "schema",
+        "dynamic_union"
+      ]
+    },
+    {
+      "id": "I-04",
+      "status": "fail",
+      "summary": "The current configuration must reference an irrigation file eligible for the 16-class mapping.",
+      "evidence": [
+        "contract",
+        "irrigation_inventory"
+      ]
+    },
+    {
+      "id": "I-05",
+      "status": "pass",
+      "summary": "Accepted annual forcing builders enforce finite, nonnegative Cv; closure bounds each fraction.",
+      "evidence": [
+        "forcing_acceptance"
+      ]
+    },
+    {
+      "id": "I-06",
+      "status": "pass",
+      "summary": "Maximum recorded annual closure error is 2.384185791015625e-07; tolerance is 2e-6.",
+      "evidence": [
+        "forcing_acceptance"
+      ]
+    },
+    {
+      "id": "I-07",
+      "status": "pending",
+      "summary": "Active-cell counts agree, but fill-value and inactive-mask identity are not recorded in the acceptance manifest.",
+      "evidence": [
+        "forcing_acceptance"
+      ]
+    },
+    {
+      "id": "I-08",
+      "status": "pending",
+      "summary": "Cv16 files contain Nveg, but no accepted manifest directly compares it with the full-period non-bare allocation union.",
+      "evidence": [
+        "dynamic_union",
+        "barren_baseline"
+      ]
+    },
+    {
+      "id": "I-09",
+      "status": "pending",
+      "summary": "The required union is quantified, but no assembled parameter bundle exists to prove that it is preallocated.",
+      "evidence": [
+        "dynamic_union",
+        "contract"
+      ]
+    },
+    {
+      "id": "I-10",
+      "status": "pass",
+      "summary": "All 20 yearly forcing records are present and technically accepted; runtime cross-file identity remains Gate R.",
+      "evidence": [
+        "forcing_acceptance"
+      ]
+    },
+    {
+      "id": "I-11",
+      "status": "pending",
+      "summary": "The approved scientific definition excludes raw water, but this manifest set does not retain a direct raw-class-0 accounting check.",
+      "evidence": [
+        "barren_baseline"
+      ]
+    },
+    {
+      "id": "I-12",
+      "status": "pass",
+      "summary": "The numerical-barren baseline and evidence-based crop residual both pass their dedicated audits.",
+      "evidence": [
+        "barren_baseline",
+        "barren_crop_spatial_qa"
+      ]
+    },
+    {
+      "id": "I-13",
+      "status": "pass",
+      "summary": "Fallback and crop-from-barren counts, areas and union footprint are archived.",
+      "evidence": [
+        "barren_baseline",
+        "barren_crop_spatial_qa"
+      ]
+    },
+    {
+      "id": "I-14",
+      "status": "pending",
+      "summary": "Annual union diagnostics exist, but zero positivity outside an assembled static allocation cannot yet be tested.",
+      "evidence": [
+        "dynamic_union",
+        "contract"
+      ]
+    },
+    {
+      "id": "I-15",
+      "status": "pending",
+      "summary": "Crop-from-barren area is archived, but a complete annual natural/crop/urban/barren reconciliation ledger is not identified.",
+      "evidence": [
+        "barren_crop_spatial_qa"
+      ]
+    }
+  ],
+  "inputs": {
+    "schema": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/version_a_16class_schema.json",
+    "contract": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/version_a_16class_contract.json",
+    "forcing_acceptance": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/landuse_forcing_v5/VersionA_v5_landuse_forcing_2003_2022_acceptance.json",
+    "dynamic_union": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/landuse_forcing_v5/dynamic_union_v5.json",
+    "barren_baseline": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/landuse_forcing_v5/Cv16_barren_baseline_v5_2003_2022.json",
+    "barren_crop_spatial_qa": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/landuse_forcing_v5/crop_from_numerical_barren_spatial_QA.json",
+    "irrigation_inventory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/manifests/human_impact/irrigation_inventory_phase1.json"
+  }
+}

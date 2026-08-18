@@ -7,6 +7,7 @@ from vic_parameter.human_impact.mirca import (
     MircaFile,
     aggregate_arrays,
     expand_calendar_months,
+    inventory_year,
     subset_latitude,
 )
 
@@ -69,3 +70,14 @@ def test_expand_calendar_months_reorders_labels_and_restores_missing_zero():
     result, missing = expand_calendar_months(source, np.array([1, 3, 2]))
     np.testing.assert_array_equal(result[:4, 0, 0], [10.0, 20.0, 30.0, 0.0])
     assert missing == (4, 5, 6, 7, 8, 9, 10, 11, 12)
+
+
+def test_v2_rice_names_are_inventoried_and_aggregated_as_paddy(tmp_path):
+    values = np.ones((12, 1, 2), dtype=np.float32)
+    crops = ["Rice1", "Rice2", "Rice3"] + [f"Crop{index}" for index in range(26)]
+    for system, selected in (("ir", crops), ("rf", crops[:-1])):
+        for crop in selected:
+            _write(tmp_path / f"MIRCA-OS_{crop}_2020_{system}.nc", values)
+    records = inventory_year(tmp_path, 2020)
+    result = aggregate_arrays(records)
+    np.testing.assert_array_equal(result["monthly_paddy"], 3 * values)

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scientific_semantics": "official MIRCA-OS v2 monthly growing area grids; NetCDF data variable is named harvested_area",
+  "archive": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/Monthly Growing Area Grids.rar",
+  "root": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area",
+  "total_files": 285,
+  "years": [
+    {
+      "year": 2000,
+      "file_count": 57,
+      "counts": {
+        "ir": 29,
+        "rf": 28
+      },
+      "rice": {
+        "ir": 3,
+        "rf": 3
+      },
+      "samples": {
+        "ir": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2000/MIRCA-OS_Barley_2000_ir.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        },
+        "rf": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2000/MIRCA-OS_Barley_2000_rf.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        }
+      }
+    },
+    {
+      "year": 2005,
+      "file_count": 57,
+      "counts": {
+        "ir": 29,
+        "rf": 28
+      },
+      "rice": {
+        "ir": 3,
+        "rf": 3
+      },
+      "samples": {
+        "ir": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2005/MIRCA-OS_Barley_2005_ir.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        },
+        "rf": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2005/MIRCA-OS_Barley_2005_rf.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        }
+      }
+    },
+    {
+      "year": 2010,
+      "file_count": 57,
+      "counts": {
+        "ir": 29,
+        "rf": 28
+      },
+      "rice": {
+        "ir": 3,
+        "rf": 3
+      },
+      "samples": {
+        "ir": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2010/MIRCA-OS_Barley_2010_ir.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        },
+        "rf": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2010/MIRCA-OS_Barley_2010_rf.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        }
+      }
+    },
+    {
+      "year": 2015,
+      "file_count": 57,
+      "counts": {
+        "ir": 29,
+        "rf": 28
+      },
+      "rice": {
+        "ir": 3,
+        "rf": 3
+      },
+      "samples": {
+        "ir": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2015/MIRCA-OS_Barley_2015_ir.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        },
+        "rf": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2015/MIRCA-OS_Barley_2015_rf.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        }
+      }
+    },
+    {
+      "year": 2020,
+      "file_count": 57,
+      "counts": {
+        "ir": 29,
+        "rf": 28
+      },
+      "rice": {
+        "ir": 3,
+        "rf": 3
+      },
+      "samples": {
+        "ir": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2020/MIRCA-OS_Barley_2020_ir.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        },
+        "rf": {
+          "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/raw/human_impact/mirca_os_v2/monthly_growing_area/2020/MIRCA-OS_Barley_2020_rf.nc",
+          "dimensions": {
+            "month": 12,
+            "latitude": 2160,
+            "longitude": 4320
+          },
+          "data_variable": "harvested_area",
+          "long_name": "harvested area"
+        }
+      }
+    }
+  ],
+  "option2_input_inventory_gate": "pass",
+  "remaining_gate": "numeric monthly aggregation and area-bound QA"
+}

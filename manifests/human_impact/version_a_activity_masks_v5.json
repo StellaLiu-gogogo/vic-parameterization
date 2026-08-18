@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "status": "B0_activity_masks_complete",
+  "encoding": "uint16 bit-packed classes; monthly mask normalized through month_to_year_index",
+  "years": [
+    {
+      "year": 2003,
+      "class_active_cells": [
+        272697,
+        303561,
+        84209,
+        281853,
+        385354,
+        89516,
+        601840,
+        776393,
+        908307,
+        1349147,
+        0,
+        960919,
+        159236,
+        502575,
+        250020,
+        567858
+      ],
+      "ordinary_crop_cells": 984424,
+      "crop_from_numerical_barren_cells": 18,
+      "residual_numerical_barren_cells": 14528
+    },
+    {
+      "year": 2004,
+      "class_active_cells": [
+        267127,
+        301323,
+        84585,
+        284931,
+        379380,
+        87454,
+        589495,
+        767179,
+        903697,
+        1332427,
+        0,
+        960221,
+        159291,
+        502579,
+        250018,
+        564128
+      ],
+      "ordinary_crop_cells": 983697,
+      "crop_from_numerical_barren_cells": 18,
+      "residual_numerical_barren_cells": 14566
+    },
+    {
+      "year": 2005,
+      "class_active_cells": [
+        266129,
+        300054,
+        90278,
+        289860,
+        375418,
+        86128,
+        575854,
+        763974,
+        899575,
+        1320109,
+        0,
+        948395,
+        159344,
+        499491,
+        243458,
+        569497
+      ],
+      "ordinary_crop_cells": 972523,
+      "crop_from_numerical_barren_cells": 18,
+      "residual_numerical_barren_cells": 14561
+    },
+    {
+      "year": 2006,
+      "class_active_cells": [
+        265729,
+        299691,
+        92760,
+        289269,
+        369468,
+        85463,
+        565890,
+        760483,
+        897585,
+        1312773,
+        0,
+        954626,
+        159414,
+        510827,
+        256361,
+        569367
+      ],
+      "ordinary_crop_cells": 978562,
+      "crop_from_numerical_barren_cells": 26,
+      "residual_numerical_barren_cells": 14573
+    },
+    {
+      "year": 2007,
+      "class_active_cells": [
+        271643,
+        300293,
+        96149,
+        295835,
+        372892,
+        84831,
+        561337,
+        767354,
+        901335,
+        1313003,
+        0,
+        955203,
+        159499,
+        510922,
+        256449,
+        568007
+      ],
+      "ordinary_crop_cells": 979154,
+      "crop_from_numerical_barren_cells": 24,
+      "residual_numerical_barren_cells": 14569
+    },
+    {
+      "year": 2008,
+      "class_active_cells": [
+        270325,
+        300724,
+        96391,
+        295065,
+        373191,
+        85504,
+        557360,
+        771088,
+        901903,
+        1311308,
+        0,
+        955994,
+        159594,
+        510951,
+        256503,
+        562096
+      ],
+      "ordinary_crop_cells": 979960,
+      "crop_from_numerical_barren_cells": 22,
+      "residual_numerical_barren_cells": 14533
+    },
+    {
+      "year": 2009,
+      "class_active_cells": [
+        267485,
+        301451,
+        99966,
+        295964,
+        371387,
+        83610,
+        552881,
+        775999,
+        904841,
+        1307742,
+        0,
+        956321,
+        159687,
+        510989,
+        256528,
+        557206
+      ],
+      "ordinary_crop_cells": 980333,
+      "crop_from_numerical_barren_cells": 21,
+      "residual_numerical_barren_cells": 14568
+    },
+    {
+      "year": 2010,
+      "class_active_cells": [
+        270062,
+        303302,
+        101598,
+        299219,
+        372658,
+        81799,
+        551055,
+        782364,
+        908668,
+        1302375,
+        0,
+        948831,
+        159776,
+        472545,
+        235318,
+        549578
+      ],
+      "ordinary_crop_cells": 968961,
+      "crop_from_numerical_barren_cells": 13,
+      "residual_numerical_barren_cells": 14480
+    },
+    {
+      "year": 2011,
+      "class_active_cells": [
+        275080,
+        306197,
+        103424,
+        308075,
+        376284,
+        80222,
+        547865,
+        788502,
+        911623,
+        1307404,
+        0,
+        950605,
+        159888,
+        502937,
+        262528,
+        544786
+      ],
+      "ordinary_crop_cells": 972375,
+      "crop_from_numerical_barren_cells": 17,
+      "residual_numerical_barren_cells": 14401
+    },
+    {
+      "year": 2012,
+      "class_active_cells": [
+        277453,
+        305611,
+        105346,
+        304709,
+        373957,
+        79668,
+        551033,
+        796111,
+        912839,
+        1305791,
+        0,
+        950108,
+        159972,
+        502949,
+        262560,
+        540022
+      ],
+      "ordinary_crop_cells": 971878,
+      "crop_from_numerical_barren_cells": 18,
+      "residual_numerical_barren_cells": 14403
+    },
+    {
+      "year": 2013,
+      "class_active_cells": [
+        277385,
+        305237,
+        103339,
+        303944,
+        374715,
+        79091,
+        553767,
+        796135,
+        914995,
+        1302141,
+        0,
+        949889,
+        160072,
+        503027,
+        262628,
+        540800
+      ],
+      "ordinary_crop_cells": 971683,
+      "crop_from_numerical_barren_cells": 17,
+      "residual_numerical_barren_cells": 14520
+    },
+    {
+      "year": 2014,
+      "class_active_cells": [
+        279065,
+        306494,
+        100636,
+        307170,
+        376095,
+        77715,
+        556408,
+        797766,
+        925864,
+        1303451,
+        0,
+        950089,
+        160193,
+        503073,
+        262669,
+        543655
+      ],
+      "ordinary_crop_cells": 971905,
+      "crop_from_numerical_barren_cells": 16,
+      "residual_numerical_barren_cells": 14490
+    },
+    {
+      "year": 2015,
+      "class_active_cells": [
+        277393,
+        305699,
+        97448,
+        307008,
+        378146,
+        76478,
+        556365,
+        797895,
+        933692,
+        1306427,
+        0,
+        947891,
+        160304,
+        498496,
+        213924,
+        546696
+      ],
+      "ordinary_crop_cells": 970327,
+      "crop_from_numerical_barren_cells": 9,
+      "residual_numerical_barren_cells": 14497
+    },
+    {
+      "year": 2016,
+      "class_active_cells": [
+        274386,
+        304116,
+        95720,
+        308747,
+        381200,
+        76668,
+        560821,
+        798241,
+        933877,
+        1313427,
+        0,
+        1084230,
+        160411,
+        530017,
+        248207,
+        546448
+      ],
+      "ordinary_crop_cells": 1080972,
+      "crop_from_numerical_barren_cells": 1196,
+      "residual_numerical_barren_cells": 14527
+    },
+    {
+      "year": 2017,
+      "class_active_cells": [
+        273938,
+        305184,
+        94949,
+        310882,
+        379961,
+        74948,
+        559114,
+        792250,
+        935391,
+        1310965,
+        0,
+        1083610,
+        160513,
+        529957,
+        248169,
+        550306
+      ],
+      "ordinary_crop_cells": 1083414,
+      "crop_from_numerical_barren_cells": 1190,
+      "residual_numerical_barren_cells": 14484
+    },
+    {
+      "year": 2018,
+      "class_active_cells": [
+        270943,
+        305866,
+        93082,
+        303358,
+        378407,
+        75134,
+        560743,
+        792019,
+        936162,
+        1313354,
+        0,
+        1083721,
+        160613,
+        529905,
+        248191,
+        548726
+      ],
+      "ordinary_crop_cells": 1084106,
+      "crop_from_numerical_barren_cells": 1198,
+      "residual_numerical_barren_cells": 14488
+    },
+    {
+      "year": 2019,
+      "class_active_cells": [
+        268600,
+        305306,
+        92466,
+        300701,
+        378378,
+        72678,
+        560454,
+        791890,
+        931528,
+        1312027,
+        0,
+        1083780,
+        160728,
+        529918,
+        248191,
+        544167
+      ],
+      "ordinary_crop_cells": 1084537,
+      "crop_from_numerical_barren_cells": 1196,
+      "residual_numerical_barren_cells": 14471
+    },
+    {
+      "year": 2020,
+      "class_active_cells": [
+        266844,
+        305614,
+        91558,
+        300805,
+        381372,
+        69444,
+        558881,
+        791740,
+        931605,
+        1311297,
+        0,
+        1065359,
+        160862,
+        506969,
+        215939,
+        540618
+      ],
+      "ordinary_crop_cells": 1061057,
+      "crop_from_numerical_barren_cells": 1204,
+      "residual_numerical_barren_cells": 14475
+    },
+    {
+      "year": 2021,
+      "class_active_cells": [
+        269140,
+        306019,
+        91158,
+        294623,
+        382628,
+        65392,
+        550348,
+        788005,
+        918324,
+        1304864,
+        0,
+        1065249,
+        160948,
+        506988,
+        215941,
+        540600
+      ],
+      "ordinary_crop_cells": 1060892,
+      "crop_from_numerical_barren_cells": 1210,
+      "residual_numerical_barren_cells": 14486
+    },
+    {
+      "year": 2022,
+      "class_active_cells": [
+        272155,
+        308065,
+        87357,
+        283481,
+        377333,
+        56944,
+        533647,
+        772859,
+        901616,
+        1298143,
+        0,
+        1064954,
+        161021,
+        506890,
+        215933,
+        540339
+      ],
+      "ordinary_crop_cells": 1060618,
+      "crop_from_numerical_barren_cells": 1211,
+      "residual_numerical_barren_cells": 14449
+    }
+  ],
+  "union_class_active_cells": [
+    365445,
+    348286,
+    159415,
+    445802,
+    495690,
+    155262,
+    725468,
+    955667,
+    1094245,
+    1583784,
+    0,
+    1107530,
+    161021,
+    537830,
+    281351,
+    644627
+  ],
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_activity_masks_v5/HumanImpact_VersionA_activity_masks_v5_2003_2022_5min_domain_nogl.nc",
+    "sha256": "e3b147d99556a757955e35727e9a8009b8c7ee04bd06800cfc665a295aba7c17"
+  },
+  "sources": [
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2003_5min_domain_nogl.nc",
+      "sha256": "50555828259324e52a2bcfae1a522bd21f726a2295d63261a1ae05325392eb1d"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2004_5min_domain_nogl.nc",
+      "sha256": "a1cb59a3e3153e602d98145debcaa5813ac269a3fe07f74e14d52fa256c44a61"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2005_5min_domain_nogl.nc",
+      "sha256": "0172d8bc7510dbc42087b6488a4cf01328576e2412b2a07e7cde6ead08feafea"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2006_5min_domain_nogl.nc",
+      "sha256": "b8634eab4242c27ab79612708696b03bc420041f2cf3ccf5d1ebf060e8d11cd1"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2007_5min_domain_nogl.nc",
+      "sha256": "8057c8fbc4be9ac7ca48b3b4afb68362e52c6e951b07d037f65611c5d059b10d"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2008_5min_domain_nogl.nc",
+      "sha256": "11294dee3bc1b4394187fcd1aceed396d51dc48f90de3bb76ca3eb5c3fc21206"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2009_5min_domain_nogl.nc",
+      "sha256": "4d77dc6b43788519aa7e583a138d4fc7778f0145e46e78b9fa6d5dac775c4bd0"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2010_5min_domain_nogl.nc",
+      "sha256": "c15f8c6cb05d241a33d05cc381b708b0241d980c36794867d891144b0298e5db"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2011_5min_domain_nogl.nc",
+      "sha256": "588007eafca3be80270714b8c74b0ee1add39c10bf213b22c9511f386e6705d7"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2012_5min_domain_nogl.nc",
+      "sha256": "9e277aa83b27c23dcfab0981da8c989f293a5e67406933c5de2ad081560480c0"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2013_5min_domain_nogl.nc",
+      "sha256": "1ff05f9d4e4e5a009cb5b86ded74d7b28ce30bfc7e4c1f2946b10cadb133e384"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2014_5min_domain_nogl.nc",
+      "sha256": "8df16a537a011386c66799d0c0d0712a9685c7d4555a92f4a5506a13b3a68c79"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2015_5min_domain_nogl.nc",
+      "sha256": "61a56da60c386c87f023db19ff56651b2bbaaf7e874821dea9d863726759b30e"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2016_5min_domain_nogl.nc",
+      "sha256": "6eafa446e16136de7c8ee5249e8a7265f63ab26ae32f79ebe3bc8338bfdd12d3"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2017_5min_domain_nogl.nc",
+      "sha256": "0fb6d280ee6df0b7c837d7bc31267410decb745f3df054263e5b673913d38f04"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2018_5min_domain_nogl.nc",
+      "sha256": "23e8d3cfe8b1af69f34dfe81bbfd128f1cf5123f71022b570f18a3ddced41f85"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2019_5min_domain_nogl.nc",
+      "sha256": "e1c7365d7726f1730615b9d29df7ffb45cfbaf6f0907d4ea59f1f911a90e6f33"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2020_5min_domain_nogl.nc",
+      "sha256": "548520ff0cdff31b18b7808559747194a2c01ae77bb6688522ee2c6979a2d9f2"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2021_5min_domain_nogl.nc",
+      "sha256": "544d9a5b9bf6cc97f9c6c1fc10bcdd69dffa3d550c55fdfbdd235d190946c6c8"
+    },
+    {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2022_5min_domain_nogl.nc",
+      "sha256": "dab49ecdbf665b794b88538d1886152c52d23d166f68d03c255efccf5c33158f"
+    }
+  ]
+}

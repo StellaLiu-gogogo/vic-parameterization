@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "B1 v5 union parent-crop canopy completeness and physical-range QA",
+  "crop_union_cells": 1123777,
+  "crop_from_numerical_barren_union_cells": 1273,
+  "time_records": 240,
+  "checks": {
+    "lai": {
+      "missing_on_union": 0,
+      "finite_outside_union": 0,
+      "minimum": 0.0,
+      "maximum": 7.0,
+      "range": [0.0, 20.0],
+      "status": "pass"
+    },
+    "fcanopy": {
+      "missing_on_union": 0,
+      "finite_outside_union": 0,
+      "minimum": 0.009999998845160007,
+      "maximum": 1.0,
+      "range": [0.0, 1.0],
+      "status": "pass"
+    },
+    "albedo": {
+      "missing_on_union": 0,
+      "finite_outside_union": 0,
+      "minimum": 0.006327272858470678,
+      "maximum": 0.9944000244140625,
+      "range": [0.0, 1.0],
+      "status": "pass"
+    }
+  },
+  "activity_mask": "work/human_impact/version_a_activity_masks_v5/HumanImpact_VersionA_activity_masks_v5_2003_2022_5min_domain_nogl.nc",
+  "candidate": "work/human_impact/crop_canopy/CandidateL_v5_union_parent_crop_canopy_B1_dynamic_2003_2022.nc"
+}

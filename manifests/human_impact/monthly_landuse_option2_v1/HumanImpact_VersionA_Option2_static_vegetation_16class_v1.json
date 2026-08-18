@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "existing_class16_donor_cells": 644627,
+  "newly_allocated_class16_cells": 907153,
+  "donor_distance_km": {
+    "maximum": 526.4380446210537,
+    "mean": 55.8010515507708,
+    "p99": 279.33050388648667
+  },
+  "maximum_cv_closure_error": 4.440892098500626e-16,
+  "unresolved_added_class16_values": {
+    "LAI": 0,
+    "fcanopy": 0,
+    "albedo": 0,
+    "displacement": 0,
+    "veg_rough": 0,
+    "root_depth": 0,
+    "root_fract": 0,
+    "overstory": 0,
+    "rarc": 0,
+    "rmin": 0,
+    "RGL": 0,
+    "rad_atten": 0,
+    "wind_atten": 0,
+    "trunk_ratio": 0,
+    "wind_h": 0
+  },
+  "source": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/HumanImpact_VersionA_B4_static_vegetation_16class_v4.nc",
+    "sha256": "de867231973c07e763075e19e0acc6e27518672092db52fb04c67610a921f81a"
+  },
+  "allocation": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_v1/HumanImpact_VersionA_Option2_union_allocation_v2.nc",
+    "sha256": "84cdc54b84c23e447ca133df6996c38dbb7245ee18dda2ee83f263807bd63e8d"
+  },
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_v1/HumanImpact_VersionA_Option2_static_vegetation_16class_v1.nc",
+    "sha256": "b20ed55334610b5fbbeb6078790c02b3d7009384b3c03425f8aaf5cd2cf2bd8f"
+  }
+}

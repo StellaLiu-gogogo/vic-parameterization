@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "status": "technical_QA_pass",
+  "scientific_definition": "Version-A v4 fixed climatological natural donor with annual Candidate-L crop",
+  "expected_active_cells": 2188551,
+  "years": [
+    2003,
+    2022
+  ],
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "annual_manifests": [
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2003,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2003.nc",
+      "sha256": "50a71afb09829de468667430538e6128b2fe4f0ed0c9d9f46a4a64bfe5d70592"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2004,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2004.nc",
+      "sha256": "c4b193762747431cde6b48877ccbb30df55f579a82f7a57ad17a875d380e8538"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2005,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2005.nc",
+      "sha256": "a5b7dd2f387e344368c575c3efc91480b148f924734998ee973605832f99d9a8"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2006,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2006.nc",
+      "sha256": "02c7548d8a5287a5fcba0f12a429f0fca6c4bddaa1f98307183e416ab8ffb922"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2007,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2007.nc",
+      "sha256": "38b1ef2ebc3418c0173055e63d199ebf9119044d87b9efbe5308cf5d9e253d2c"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2008,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2008.nc",
+      "sha256": "e26fd047a393a828089260800de0f345791b50753c5bd4686d684178b72a2fd8"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2009,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2009.nc",
+      "sha256": "909b58c61928041e34500054bd5bf85911ae5b4e66f30f62cb3b4415c1da0ffb"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2010,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2010.nc",
+      "sha256": "1105a1cc6ed41bc1c61fc476dbbeb283cb96668e29ab30aacc092779af309a07"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2011,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2011.nc",
+      "sha256": "cf4a06f2a2e68db22c9dab5901a583a32b9ede8845acf1d4e27637469a0dad8d"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2012,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2012.nc",
+      "sha256": "ec672a7fcfe4d097c957814cd67f8d4ede23e6d5f7bf5d6128fe8f905a032852"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2013,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2013.nc",
+      "sha256": "5b2ef8ef2bc1abbbce7ec547f8032239b38f160b6d9459058acf3ed6e3b2e850"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2014,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2014.nc",
+      "sha256": "7e9b559679bba669f2e89676f2c2d6961d9167de2d6bc1191e154552106c818e"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2015,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2015.nc",
+      "sha256": "6f4dba5ccb6000da60f61eb21ec8bb980567623e4c102d0247fdf183af54fe25"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2016,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2016.nc",
+      "sha256": "41b3c90fe881e0cc6706d897b5f26d8fc5eb3a0f6a20f85a7a7f23d233c26156"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2017,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2017.nc",
+      "sha256": "694e4af43ba6bd5f8687848a45e62acd6f6b9081770ef5201423dece479f8e27"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2018,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2018.nc",
+      "sha256": "a5514d23f25cddb2f4bdeba5d75e9ef8405031fef94f731d1ae078fe99a91e74"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2019,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2019.nc",
+      "sha256": "f3f421dd1df09a3dfc170bee93466bd47cd0e25b64c852ed012646ead8f5a100"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2020,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2020.nc",
+      "sha256": "951ddcbd7338a416b3fcf61b7d4eb62614b999540c4327aef8d95aebc5a040fb"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2021,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2021.nc",
+      "sha256": "c7947a818e2e35a429e56538069e2bd305aa68603c6c0ba47ba03e0194704837"
+    },
+    {
+      "schema_version": 1,
+      "status": "pass",
+      "year": 2022,
+      "valid_cells": 2188551,
+      "maximum_cv_closure_error": 2.384185791015625e-07,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/landuse_forcing_v4/coverage_VersionA_v4_2022.nc",
+      "sha256": "174268b61f734ada28f9f91555343b72ac4af0929cd4de4e66c6277b5e2a3d19"
+    }
+  ]
+}

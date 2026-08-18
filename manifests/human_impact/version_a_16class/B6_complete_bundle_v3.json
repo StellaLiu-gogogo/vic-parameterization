@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "assembled_pending_B6_audit",
+  "variable_count": 75,
+  "veg_class_count": 16,
+  "coordinate_maximum_difference": 2.842170943040401e-14,
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/v1/vic_global_5min_HumanImpact_VersionA_16class_soil-v10_root-b_v3.nc",
+    "sha256": "cbdd97467b37a7f629e57cc2afe6e71f76c9ef4ffa9bf945146869cbca487347"
+  },
+  "mother": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v1/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v1.nc",
+    "sha256": "9d1d1dd09d517a2e29c72a58aac4c8430a9891cc14c4c0d9b13c5483dfe16316"
+  },
+  "vegetation": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_16class/HumanImpact_VersionA_B4_static_vegetation_16class_v4.nc",
+    "sha256": "de867231973c07e763075e19e0acc6e27518672092db52fb04c67610a921f81a"
+  }
+}

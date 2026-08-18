@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "pilot_built_pending_bounded_vic_smoke",
+  "year": 2022,
+  "temporal_mapping": "hold_2020",
+  "counts": {
+    "valid_cells": 2188551,
+    "support_cells": 1034498,
+    "fallow_positive_records": 9842971
+  },
+  "maximum_cv_closure_error": 2.384185791015625e-07,
+  "maximum_seasonal_fallow_fraction": 1.0,
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/option2/monthly_landuse/v1/coverage_VersionA_Option2_2022.nc",
+    "sha256": "8c76ed853de7747760906aa443bfba7dc1495e2ec5344fa06d9b09018ad05556"
+  }
+}

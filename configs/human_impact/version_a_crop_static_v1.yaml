@@ -1,0 +1,37 @@
+schema_version: 1
+product_id: human_impact_version_a_crop_static_v1
+status: locked_for_implementation
+classes:
+  12: rainfed_crop
+  14: irrigated_non_paddy_crop
+  15: irrigated_paddy_crop
+dimensions:
+  month: 12
+  root_zone: 3
+values:
+  overstory: 0
+  rarc_s_m-1: 25.0
+  rmin_s_m-1: 220.0
+  wind_h_m: 2.0
+  RGL_W_m-2: 100.0
+  rad_atten: 0.5
+  wind_atten: 0.5
+  trunk_ratio: 0.2
+  crop_height_m: 1.0
+  veg_rough_m: 0.123
+  displacement_m: 0.67
+  root_depth_m: [0.3, 0.7, 0.0]
+  root_fraction: [0.46, 0.54, 0.0]
+masking:
+  source: A2_any_finite_canopy_month_union
+  inactive: netcdf_fill_value
+qa:
+  tolerance: 1.0e-6
+  require_tile_identity: true
+provenance:
+  decision_date: 2026-08-12
+  documentation: docs/HumanImpact_A3_crop_height_root候选与建议.md
+  vic_veglib: /lustre/nobackup/WUR/ESG/liu297/vic_coupled/VIC/docs/Documentation/Drivers/Classic/VegLib.md
+  note: >-
+    Generic management-only baseline. The three crop tiles intentionally share
+    identical vegetation physics; management flags and area are handled elsewhere.

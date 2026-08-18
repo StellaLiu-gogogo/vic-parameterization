@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "residuals": {
+    "OUT_WATER_ERROR": {
+      "tolerance": 0.001,
+      "option1_maximum_absolute": 1.0076071703224443e-05,
+      "option2_maximum_absolute": 0.007952442392706871,
+      "option1_mean_absolute": 2.525824541770241e-09,
+      "option2_mean_absolute": 1.1163208023695263e-06,
+      "yearly_maximum_absolute": {
+        "2018": {
+          "option1": 4.730774890049361e-06,
+          "option2": 0.0003314364585094154
+        },
+        "2019": {
+          "option1": 5.293607500789221e-06,
+          "option2": 0.007952442392706871
+        },
+        "2020": {
+          "option1": 3.1765471248945687e-06,
+          "option2": 2.13595249078935e-05
+        },
+        "2021": {
+          "option1": 1.0076071703224443e-05,
+          "option2": 2.124079765053466e-05
+        },
+        "2022": {
+          "option1": 4.239013833284844e-06,
+          "option2": 2.0873998437309638e-05
+        }
+      },
+      "maximum_absolute_full_period_signed_sum_per_cell": 0.007953482304145987,
+      "full_period_signed_sum": {
+        "option1": -1.8525411353692567e-06,
+        "option2": -0.013392644793891633
+      },
+      "maximum_absolute_cumulative_path": {
+        "option1": 7.992399562894992e-06,
+        "option2": 0.007957689849059275
+      },
+      "pass": false
+    },
+    "OUT_ENERGY_ERROR": {
+      "tolerance": 0.001,
+      "option1_maximum_absolute": 3.045467110496247e-06,
+      "option2_maximum_absolute": 2.0148670500930166e-06,
+      "option1_mean_absolute": 2.2102770981741863e-07,
+      "option2_mean_absolute": 1.768652481248445e-07,
+      "yearly_maximum_absolute": {
+        "2018": {
+          "option1": 2.3377758679998806e-06,
+          "option2": 2.0148670500930166e-06
+        },
+        "2019": {
+          "option1": 2.0676341137004783e-06,
+          "option2": 1.9593144315877e-06
+        },
+        "2020": {
+          "option1": 3.045467110496247e-06,
+          "option2": 1.7646294736550772e-06
+        },
+        "2021": {
+          "option1": 2.0676104668382322e-06,
+          "option2": 1.7985817066801246e-06
+        },
+        "2022": {
+          "option1": 2.0214481537550455e-06,
+          "option2": 1.9673486804094864e-06
+        }
+      },
+      "maximum_absolute_full_period_signed_sum_per_cell": 7.0285149063265e-05,
+      "full_period_signed_sum": {
+        "option1": -0.0007384857870405548,
+        "option2": 7.533600192297096e-05
+      },
+      "maximum_absolute_cumulative_path": {
+        "option1": 7.1341210572895e-05,
+        "option2": 5.599595710747973e-05
+      },
+      "pass": true
+    }
+  },
+  "differences": {
+    "OUT_RUNOFF": {
+      "maximum_absolute_daily": 48.58112335205078,
+      "mean_absolute_daily": 0.051524553857573666,
+      "maximum_absolute_full_period_sum": 162.9450388164696,
+      "maximum_absolute_annual_sum": {
+        "2018": 54.72192147473092,
+        "2019": 9.088108744472265,
+        "2020": 67.41085649271554,
+        "2021": 15.38199759554097,
+        "2022": 36.97279044089393
+      }
+    },
+    "OUT_BASEFLOW": {
+      "maximum_absolute_daily": 2.0629308819770813,
+      "mean_absolute_daily": 0.14852221054855194,
+      "maximum_absolute_full_period_sum": 385.5618151091039,
+      "maximum_absolute_annual_sum": {
+        "2018": 23.52937034633942,
+        "2019": 88.59123310446739,
+        "2020": 77.05082816292997,
+        "2021": 112.3096779063344,
+        "2022": 112.1928904633969
+      }
+    },
+    "OUT_EVAP": {
+      "maximum_absolute_daily": 2.8421499729156494,
+      "mean_absolute_daily": 0.22138560580724645,
+      "maximum_absolute_full_period_sum": 481.56993247242644,
+      "maximum_absolute_annual_sum": {
+        "2018": 79.50960945387305,
+        "2019": 95.48732549790293,
+        "2020": 102.39079462178051,
+        "2021": 97.87885676044971,
+        "2022": 117.27183721633628
+      }
+    },
+    "OUT_SWNET": {
+      "maximum_absolute_daily": 24.632919311523438,
+      "mean_absolute_daily": 4.35299711335789
+    },
+    "OUT_LWNET": {
+      "maximum_absolute_daily": 19.810226440429688,
+      "mean_absolute_daily": 3.050808079570407
+    },
+    "OUT_LATENT": {
+      "maximum_absolute_daily": 79.96966552734375,
+      "mean_absolute_daily": 6.241421119528867
+    },
+    "OUT_SENSIBLE": {
+      "maximum_absolute_daily": 43.250643253326416,
+      "mean_absolute_daily": 5.098285206407889
+    },
+    "OUT_GRND_FLUX": {
+      "maximum_absolute_daily": 14.945353031158447,
+      "mean_absolute_daily": 2.249271459254803
+    },
+    "OUT_SOIL_MOIST": {
+      "maximum_absolute_daily": 93.7100830078125,
+      "mean_absolute_daily": 10.06833602147474,
+      "maximum_absolute_end_of_year": {
+        "2018": 17.9521484375,
+        "2019": 35.3399658203125,
+        "2020": 28.09832763671875,
+        "2021": 18.72698974609375,
+        "2022": 22.17156982421875
+      }
+    },
+    "OUT_SWE": {
+      "maximum_absolute_daily": 0.0,
+      "mean_absolute_daily": 0.0,
+      "maximum_absolute_end_of_year": {
+        "2018": 0.0,
+        "2019": 0.0,
+        "2020": 0.0,
+        "2021": 0.0,
+        "2022": 0.0
+      }
+    },
+    "OUT_SURF_TEMP": {
+      "maximum_absolute_daily": 3.3455352783203125,
+      "mean_absolute_daily": 0.492060161368087,
+      "maximum_absolute_end_of_year": {
+        "2018": 0.6104679107666016,
+        "2019": 0.8313865661621094,
+        "2020": 1.1997337341308594,
+        "2021": 0.5013599395751953,
+        "2022": 0.8320102691650391
+      }
+    }
+  },
+  "month_boundary": {
+    "OUT_RUNOFF": {
+      "maximum_boundary_change": 0.4596257209777832,
+      "nonboundary_change_p99": 4.301767933368616,
+      "boundary_to_nonboundary_p99_ratio": 0.10684577320233563
+    },
+    "OUT_BASEFLOW": {
+      "maximum_boundary_change": 0.25072693824768066,
+      "nonboundary_change_p99": 0.21467455178499176,
+      "boundary_to_nonboundary_p99_ratio": 1.1679397309225423
+    },
+    "OUT_EVAP": {
+      "maximum_boundary_change": 1.11612868309021,
+      "nonboundary_change_p99": 1.136153551936149,
+      "boundary_to_nonboundary_p99_ratio": 0.9823748569796625
+    },
+    "OUT_SWNET": {
+      "maximum_boundary_change": 17.98847198486328,
+      "nonboundary_change_p99": 7.477449417114242,
+      "boundary_to_nonboundary_p99_ratio": 2.4056962449911885
+    },
+    "OUT_LWNET": {
+      "maximum_boundary_change": 9.658973693847656,
+      "nonboundary_change_p99": 7.288255405426016,
+      "boundary_to_nonboundary_p99_ratio": 1.3252792549855854
+    },
+    "OUT_LATENT": {
+      "maximum_boundary_change": 31.500808715820312,
+      "nonboundary_change_p99": 31.931566047668458,
+      "boundary_to_nonboundary_p99_ratio": 0.9865099841578363
+    },
+    "OUT_SENSIBLE": {
+      "maximum_boundary_change": 18.67727279663086,
+      "nonboundary_change_p99": 17.929373216628974,
+      "boundary_to_nonboundary_p99_ratio": 1.0417136489360503
+    },
+    "OUT_GRND_FLUX": {
+      "maximum_boundary_change": 5.324074029922485,
+      "nonboundary_change_p99": 3.5534916400909307,
+      "boundary_to_nonboundary_p99_ratio": 1.498265528432831
+    },
+    "OUT_SOIL_MOIST": {
+      "maximum_boundary_change": 4.55401611328125,
+      "nonboundary_change_p99": 4.365676879882794,
+      "boundary_to_nonboundary_p99_ratio": 1.0431409008454864
+    },
+    "OUT_SWE": {
+      "maximum_boundary_change": 0.0,
+      "nonboundary_change_p99": 0.0,
+      "boundary_to_nonboundary_p99_ratio": null
+    },
+    "OUT_SURF_TEMP": {
+      "maximum_boundary_change": 1.6334056854248047,
+      "nonboundary_change_p99": 1.1345034599304191,
+      "boundary_to_nonboundary_p99_ratio": 1.43975381575741
+    }
+  },
+  "period": {
+    "start_year": 2018,
+    "end_year": 2022,
+    "days": 1826
+  },
+  "checks": {
+    "complete_continuous_period": true,
+    "water_and_energy_residuals": false
+  },
+  "status": "fail"
+}

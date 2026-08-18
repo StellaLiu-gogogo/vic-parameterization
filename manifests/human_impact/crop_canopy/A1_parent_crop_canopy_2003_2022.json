@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "A1_parent_crop_canopy_candidate_complete",
+  "scientific_status": "candidate_pending_distance_and_spatial_QA",
+  "neighbor_limit_km": 500.0,
+  "latitude_band_degrees": 5.0,
+  "provenance_counts": {
+    "lai": [
+      0,
+      123656916,
+      0,
+      119690244,
+      373260,
+      91608
+    ],
+    "fcanopy": [
+      0,
+      123656916,
+      0,
+      119690244,
+      373260,
+      91608
+    ],
+    "albedo": [
+      0,
+      101318712,
+      22338204,
+      119690244,
+      373260,
+      91608
+    ]
+  },
+  "sources": {
+    "lai": {
+      "dynamic": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/lai_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+      "static": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/lai_VIC14_static_climatology_2003_2022_domain_nogl.nc"
+    },
+    "fcanopy": {
+      "dynamic": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/fcanopy_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+      "static": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/fcanopy_VIC14_static_climatology_2003_2022_domain_nogl.nc"
+    },
+    "albedo": {
+      "dynamic": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/albedo_VIC14_dynamic_monthly_2003_2022_domain_nogl.nc",
+      "static": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/vegetation/final_vic14/albedo_VIC14_static_climatology_2003_2022_domain_nogl.nc"
+    }
+  },
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_canopy/CandidateL_v2_parent_crop_canopy_A1_dynamic_2003_2022.nc",
+    "sha256": "a71bc6683c52a2d22a2d0a4d8847028f3bd3a0b84a7a1a6e3e0f4f11baebe5ba"
+  }
+}

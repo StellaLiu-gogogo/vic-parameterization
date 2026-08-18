@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "A2_dynamic_three_crop_tiles_complete",
+  "scientific_status": "candidate pending invariance QA",
+  "classes": {
+    "12": "rainfed",
+    "14": "irrigated non-paddy",
+    "15": "irrigated paddy"
+  },
+  "parent": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_canopy/CandidateL_v5_union_parent_crop_canopy_B1_dynamic_2003_2022.nc",
+    "sha256": "bca2f2d913928fdf91e19ff160c219be5ef114cc2b58e1b41c22c14354d1e499"
+  },
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/crop_canopy/HumanImpact_VersionA_B2_crop_tiles_union_dynamic_2003_2022.nc",
+    "sha256": "9b7215e563eb51ab2e454004711ab076106c6d476f22715aacd9316dbd15586f"
+  }
+}

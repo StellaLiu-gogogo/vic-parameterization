@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "epsilon": 1e-12,
+  "placeholder_cells": 1440611,
+  "placeholder_tiles": 2475091,
+  "maximum_normalization_adjustment": 1.5468024927578483e-07,
+  "maximum_cell_placeholder_adjustment": 1e-11,
+  "maximum_closure_error": 4.440892098500626e-16,
+  "output": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_v1/HumanImpact_VersionA_Option2_union_allocation_v2.nc",
+    "sha256": "84cdc54b84c23e447ca133df6996c38dbb7245ee18dda2ee83f263807bd63e8d"
+  },
+  "start_cv": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/version_a_cv16_barren_baseline_v5/HumanImpact_VersionA_Cv16_barren_baseline_v5_2003_5min_domain_nogl.nc",
+    "sha256": "50555828259324e52a2bcfae1a522bd21f726a2295d63261a1ae05325392eb1d"
+  },
+  "activity_mask": {
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/work/human_impact/monthly_landuse_option2_v1/HumanImpact_VersionA_Option2_activity_union_2003_2022_v2.nc",
+    "sha256": "58ba821454c7ea0465ae8c68b116e7a6f14fe291eaa9e1dba6e642cdfc60c24e"
+  }
+}
