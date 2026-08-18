@@ -37,10 +37,13 @@ def main() -> None:
     p.add_argument("--years", type=int, nargs="+", default=[1980, 1990, 2000, 2010, 2014])
     p.add_argument("--domain", type=Path,
                    default=Path("/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc"))
+    p.add_argument("--legacy-root", type=Path,
+                   default=Path("/lustre/backup/WUR/ESG/marin052/waterUseForcing/historic"),
+                   help="root of the legacy historic forcing tree")
     p.add_argument("--out", type=Path, default=Path("qa/water_use/downscaling_conservation.json"))
     args = p.parse_args()
 
-    base = Path("/lustre/backup/WUR/ESG/marin052/waterUseForcing/historic")
+    base = args.legacy_root
     raw_var, raw_file, prod_dir, prod_tpl = {
         "domestic": ("domww", "domww_histsoc_annual_1901_2021.nc", "demand", "domwith_mm_day_{year}.nc"),
         "industrial": ("indww", "indww_histsoc_annual_1901_2021.nc", "demand", "indwith_mm_day_{year}.nc"),

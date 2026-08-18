@@ -13,18 +13,22 @@ import xarray as xr
 
 from vic_parameter.wateruse_gwfrac import arc_id_to_grid, fill_nearest, replicate_to_children
 
-BASE = Path("/lustre/backup/WUR/ESG/marin052/waterUseForcing")
-SECTOR_TABLES = {
-    "domestic": BASE / "domestic/input/G_FRACTGW_DOM.txt",
-    "industrial": BASE / "historic/industrial/input/G_FRACTGW_MAN.txt",
-    "irrigation": BASE / "irrigation/input/G_FRACTGW_IRRIG.txt",
+#: Relative layout of the WaterGAP tables inside the legacy forcing tree; the
+#: tree root itself is a CLI argument so nothing is pinned to one user's paths.
+SECTOR_TABLE_RELPATH = {
+    "domestic": "domestic/input/G_FRACTGW_DOM.txt",
+    "industrial": "historic/industrial/input/G_FRACTGW_MAN.txt",
+    "irrigation": "irrigation/input/G_FRACTGW_IRRIG.txt",
 }
-LOOKUP = BASE / "historic/industrial/input/Arc_ID_lon_lat_continentalarea.txt"
+LOOKUP_RELPATH = "historic/industrial/input/Arc_ID_lon_lat_continentalarea.txt"
+DEFAULT_WATERGAP_ROOT = Path("/lustre/backup/WUR/ESG/marin052/waterUseForcing")
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--sector", choices=sorted(SECTOR_TABLES) + ["livestock"], required=True)
+    p.add_argument("--sector", choices=sorted(SECTOR_TABLE_RELPATH) + ["livestock"], required=True)
+    p.add_argument("--watergap-root", type=Path, default=DEFAULT_WATERGAP_ROOT,
+                   help="root of the legacy forcing tree holding the WaterGAP Arc_ID tables")
     p.add_argument("--years", type=int, nargs="+", required=True)
     p.add_argument("--livestock-policy", choices=["zero", "domestic"], default="zero",
                    help="livestock has no WaterGAP table; 'zero' reproduces the legacy "
@@ -50,10 +54,10 @@ def main() -> None:
         parent = np.zeros((plat.size, plon.size))
         report = {"note": "livestock set to zero groundwater fraction (legacy assumption)"}
     else:
-        table = SECTOR_TABLES["domestic" if source == "domestic" else source]
+        table = args.watergap_root / SECTOR_TABLE_RELPATH["domestic" if source == "domestic" else source]
         values = pd.read_csv(table, sep="\t")
         values.columns = [c.strip().strip('"') for c in values.columns]
-        lookup = pd.read_csv(LOOKUP, sep="\t")
+        lookup = pd.read_csv(args.watergap_root / LOOKUP_RELPATH, sep="\t")
         parent = arc_id_to_grid(values, lookup, plat, plon)
         parent, report = fill_nearest(parent, parent_active, max_steps=args.max_fill_steps)
         report["source_table"] = str(table)

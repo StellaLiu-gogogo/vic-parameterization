@@ -31,10 +31,13 @@ REGIONS = {
     "north_boundary": (-180, 180, 76, 84),
     "south_boundary": (-180, 180, -56, -46),
 }
-LEGACY = {
-    "domestic": "/lustre/backup/WUR/ESG/marin052/waterUseForcing/historic/domestic/output/demand/domwith_mm_day_{year}.nc",
-    "industrial": "/lustre/backup/WUR/ESG/marin052/waterUseForcing/historic/industrial/output/demand/indwith_mm_day_{year}.nc",
+#: Legacy products used only for the comparison panels; the tree root is a CLI
+#: argument so the tool is not pinned to one user's paths.
+LEGACY_RELPATH = {
+    "domestic": "historic/domestic/output/demand/domwith_mm_day_{year}.nc",
+    "industrial": "historic/industrial/output/demand/indwith_mm_day_{year}.nc",
 }
+DEFAULT_LEGACY_ROOT = Path("/lustre/backup/WUR/ESG/marin052/waterUseForcing")
 
 
 def sub(lon, lat, field, extent):
@@ -63,6 +66,8 @@ def main() -> None:
     p.add_argument("--domain", type=Path,
                    default=Path("/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc"))
     p.add_argument("--outdir", type=Path, default=Path("figures/water_use/sectors"))
+    p.add_argument("--legacy-root", type=Path, default=DEFAULT_LEGACY_ROOT,
+                   help="root of the legacy forcing tree used for the comparison panels")
     p.add_argument("--version", default="v1.1.0_20260818")
     args = p.parse_args()
     args.outdir.mkdir(parents=True, exist_ok=True)
@@ -115,8 +120,8 @@ def main() -> None:
             figures.append(str(out))
 
     # legacy comparison
-    for sector, tpl in LEGACY.items():
-        legacy_path = Path(tpl.format(year=args.year))
+    for sector, tpl in LEGACY_RELPATH.items():
+        legacy_path = args.legacy_root / tpl.format(year=args.year)
         if not legacy_path.exists():
             continue
         legacy = read(legacy_path, "demand")
