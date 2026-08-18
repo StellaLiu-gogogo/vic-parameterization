@@ -1,0 +1,33 @@
+# Water-use remote-withdrawal receiving network.
+# Parameters frozen by the user on 2026-08-14 (see docs/decisions.md).
+inputs:
+  routing: outputs/routing/v1.0.0_20260804/vic_global_5min_routing_v1.0.0_20260804.nc
+  decomposition: outputs/decomposition/v1.0.0_20260808/vic_global_5min_file_decomposition_routing_v1.0.0_20260804_groups256_v1.0.0_20260808.nc
+  decomposition_variable: basin
+  delta:
+    file: work/water_use/delta/delta_5min_nogl.nc
+    variable: delta
+
+parameters:
+  search_radius: 2          # grid cells (~18 km); tightened from 3 on 2026-08-14
+  max_distance_km: 50.0
+  min_area_ratio: 20.0      # supplier upstream area / demander upstream area; tightened from 5
+  max_sources: 5
+  path_exclusion_steps: 16  # routing steps used to reject directly connected pairs
+
+outputs:
+  netcdf_dir: work/water_use/receiving
+  qa_dir: qa/water_use
+  filename_template: vic_global_5min_wateruse_receiving_{region}_candidate.nc
+  decomposition_template: vic_global_5min_wateruse_decomposition_{region}_candidate.nc
+
+pilots:
+  indus:
+    lat_min: 23.0
+    lat_max: 37.5
+    lon_min: 66.0
+    lon_max: 82.5
+
+decomposition:
+  n_groups: 128
+  cap: null          # null -> largest single routing basin (69,678 cells), keeps ntasks=32
