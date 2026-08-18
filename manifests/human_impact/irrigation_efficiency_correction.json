@@ -1,0 +1,25 @@
+{
+  "source": "outputs/human_impact/irrigation_parameter_candidate_v1/irrigationParameters_5min_candidate_v1.nc",
+  "source_sha256": "a95918d3f089eff86330505195801b2d053283ef74f60b626e57b297143ac5fd",
+  "output": "outputs/human_impact/irrigation_parameter_candidate_v2_efficiency_corrected/irrigationParameters_5min_candidate_v2.nc",
+  "output_sha256": "bf46766ffdc274eab610eef8541e5e152a42f25bfbaad8f7bdba785c37f2c792",
+  "variable": "irrigation_efficiency",
+  "operation": "reciprocal",
+  "before": {
+    "min": 1.3888888888888884,
+    "max": 4.347826086956522,
+    "mean": 2.0584813832562823,
+    "count": 2188551
+  },
+  "after": {
+    "min": 0.22999999999999995,
+    "max": 0.7200000000000003,
+    "mean": 0.5425239947287321
+  },
+  "variables_unchanged": [
+    "groundwater_fraction",
+    "paddy",
+    "veg_class"
+  ],
+  "generated_utc": "2026-08-18T13:59:54+00:00"
+}

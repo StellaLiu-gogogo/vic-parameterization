@@ -808,3 +808,24 @@
 - **唯一缺口**：`integration_smoke` 为 `deferred`，标注
   `required_before_run_config_switch`。本项目已建成 smoke 框架，
   可直接补跑 `IRRIGATION=TRUE + WATERUSE=TRUE`。
+
+## 2026-08-18 irrigation efficiency 口径问题与修正副本
+
+- **发现**：`irrigation_parameter_candidate_v1`（他人产出）与 Marin 的 legacy
+  `irrigationParameters.nc` 的 `irrigation_efficiency` 均为 1.389–4.348，
+  存的是「取水/需水」= 1/效率（两文件的 long_name 自述如此）。
+  而 VIC 有两处用法都要求 (0,1]：
+  `irr_use.c:95` 的 `demand *= (1/efficiency)`，
+  与 `irr_use.c:103` 的 `consumption_frac = efficiency`
+  （`wu_run_local.c:292` 用它算 `returned = withdrawn*(1-consumption_frac)`）。
+- **实证**（Slurm 42086803，2010-07-01…10，全球冷启动 A/B）：
+  源值 consumed/withdrawn = 1.3519、returned/withdrawn = −0.3519、
+  **415,091 个格点回流为负**；取倒数后为 0.5266 / +0.4734 / **0 个负格点**。
+  两组 `OUT_WATER_ERROR` **完全相同** ⇒ 该缺陷对 VIC 的水量诊断是**静默的**。
+- **产出**：`outputs/human_impact/irrigation_parameter_candidate_v2_efficiency_corrected/`
+  —— 仅对 `irrigation_efficiency` 取倒数，其余变量逐格不变，
+  由 `tools/build_irrigation_efficiency_correction.py` 生成，不修改源文件。
+- **影响**：Marin 已完成的 human-impact 运行使用同一 legacy 口径，
+  灌溉取水被低估、灌溉回流为负，且无任何告警。
+- **待确认**：应由数据侧还是代码侧修正，需与 candidate_v1 作者确认口径约定。
+  在确认前本文件保持 candidate 状态，不promote。
