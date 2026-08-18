@@ -751,3 +751,60 @@
   WaterGAP 无 livestock 表；牧区实际大量用地下水，此设定可能高估干旱区地表取水。
   工具已支持 `--livestock-policy domestic` 借用 domestic 占比。
 - 未确认：WaterGAP 表的版本与上游文献引用。
+
+## 2026-08-18 SSP 期补齐，1979–2100 时间序列完整
+
+- 产品：`outputs/water_use/sectors/v1.1.0_20260818/`（1.5 GB，846 个文件）与
+  `outputs/water_use/gwfrac/v1.1.0_20260818/`（246 MB，489 个文件）。
+  histsoc 1979–2021 + ssp126/ssp370 2022–2100，domestic 与 industrial 各含
+  demand 与 consumption_fraction；gwfrac 四个 sector 全期。
+- **SSP 期的亚 0.5° 人口 proxy 冻结在 Yan et al. 2020**，而不是改用
+  GPWv4 2015 + ISIMIP SSP 30′（legacy 做法）。理由：两种方案的亚父格形态都是
+  静态的，用同一份 proxy 可使 2021/2022 接缝**不含 proxy 切换**，
+  且全期只用一个可引用的 proxy。
+- 守恒：全部 6 组（2 sector × 3 experiment）**父格残差均为 0.0**。
+- **2021/2022 接缝步降幅度较大，本版本未做偏差订正**：
+  | sector | histsoc 2021 | ssp126 2022 | ssp370 2022 |
+  |---|---|---|---|
+  | domestic | 640.8 | 517.9（−19.2%） | 584.9（−8.7%） |
+  | industrial | 1096.3 | 796.3（**−27.4%**） | 949.4（−13.4%） |
+  成因是 ISIMIP3a histsoc 与 ISIMIP3b SSP modelavg 是两套不同产品
+  （2015 年二者相差仅约 3%，但 histsoc 在 2015–2021 增长更快，差距累积）。
+  用户已表示接缝「跳就跳吧」，故按原样发布；若后续需要，可加乘性偏差订正
+  把 SSP 序列锚定到 histsoc 的 2021 端点。
+- SSP 的 consumption 取自 `*wc_2015soc_*`，**不随情景变化**，仅 withdrawal 有情景差异。
+
+## 2026-08-18 用户决策（第三批）
+
+- **livestock gwfrac 维持 0**（100% 地表水，沿用 legacy）。已知限制照旧记录。
+- **2021/2022 接缝的偏差订正：不做**，按原样保留步降。
+
+## 2026-08-18 完整 water-use forcing 的 VIC smoke test 通过
+
+- Slurm array 42085811，2010-01-01…03，全球 5′，32 MPI，挂载全部 9 条 water-use
+  forcing + 新的 receiving network 与 water-use decomposition。
+- **GWM=TRUE**（保留外部 baseflow）11m26s、exit 0、0 ERROR；
+  **GWM=FALSE**（关闭 ROUTING_FORCE，gwfrac 生效）29m53s、exit 0、0 ERROR。
+- **水量闭合未因 water use 变差**：`OUT_WATER_ERROR` 的 max/mean/超阈格点数
+  与「需求为 0」的基线运行完全相同（0.1048 / 1.79e-05 / 16,577）。
+- **forcing 确实被应用**：同配置下对比无需求基线，78.1% 的格点河道流量发生变化，
+  全球净效应为负（取水），局地正值来自回流与 remote withdrawal 调配。
+- 注意：GWM=TRUE 与 GWM=FALSE 的流量量级不可直接比较，两者同时改了 ROUTING_FORCE。
+- 遗留：仅 3 天、未测 restart；IRRIGATION=FALSE（irrigation 参数未重建）；
+  SSP 期 forcing 未单独 smoke；NONRENEWABLE_WITHDRAWAL 分支未测。
+
+## 2026-08-18 irrigation 参数候选（他人产出）复核结论
+
+- 文件：`outputs/human_impact/irrigation_parameter_candidate_v1/irrigationParameters_5min_candidate_v1.nc`。
+- **结构符合 VIC 源码要求**：`irr_class` 维度 + `veg_class`/`paddy`/
+  `groundwater_fraction`/`irrigation_efficiency`。`irrigation_offset` 仅在
+  `OFFSET_IRRIGATION=TRUE` 时需要（当前 FALSE），缺失不构成阻碍。
+- 本项目独立复核：网格与 domain 完全一致、active 格点 100% 覆盖、无 fill/NaN；
+  `groundwater_fraction` 均值 0.2556 与本项目 WaterGAP 版本**完全一致**
+  （仅 0.18% 格点差 >0.01，同源不同填补）；
+  `irrigation_efficiency` 1.389–4.348，是**乘在 demand 上得 withdrawal 的倍率**
+  （`irr_use.c:87-88`），>1 正确，对应效率 23%–72%。
+- 其自带 QA manifest 13 项检查全过，**质量可用**。
+- **唯一缺口**：`integration_smoke` 为 `deferred`，标注
+  `required_before_run_config_switch`。本项目已建成 smoke 框架，
+  可直接补跑 `IRRIGATION=TRUE + WATERUSE=TRUE`。

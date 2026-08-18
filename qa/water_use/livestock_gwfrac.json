@@ -1,0 +1,16 @@
+{
+  "note": "livestock set to zero groundwater fraction (legacy assumption)",
+  "sector": "livestock",
+  "active_cells": 2188551,
+  "min": 0.0,
+  "mean": 0.0,
+  "max": 0.0,
+  "cells_at_zero_pct": 100.0,
+  "cells_at_one_pct": 0.0,
+  "outside_unit_interval": 0,
+  "years": [
+    2022,
+    2100
+  ],
+  "time_invariant": true
+}

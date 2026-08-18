@@ -1,0 +1,72 @@
+[
+  {
+    "sector": "domestic",
+    "year": 2000,
+    "raw_total_km3yr": 351.44,
+    "product_total_km3yr": 342.42,
+    "total_loss_km3yr": 9.02,
+    "total_loss_pct": 2.567,
+    "loss_parents_with_no_active_child_km3yr": 1.541,
+    "loss_parents_with_no_active_child_pct": 0.439,
+    "loss_inside_active_parents_km3yr": 7.479,
+    "loss_inside_active_parents_pct": 2.128,
+    "parents_losing_more_than_1pct": 23564,
+    "parents_with_active_children_and_zero_product": 23434
+  },
+  {
+    "sector": "domestic",
+    "year": 2014,
+    "raw_total_km3yr": 512.723,
+    "product_total_km3yr": 498.255,
+    "total_loss_km3yr": 14.469,
+    "total_loss_pct": 2.822,
+    "loss_parents_with_no_active_child_km3yr": 0.479,
+    "loss_parents_with_no_active_child_pct": 0.093,
+    "loss_inside_active_parents_km3yr": 13.99,
+    "loss_inside_active_parents_pct": 2.728,
+    "parents_losing_more_than_1pct": 30885,
+    "parents_with_active_children_and_zero_product": 30758
+  },
+  {
+    "sector": "industrial",
+    "year": 1980,
+    "raw_total_km3yr": 699.541,
+    "product_total_km3yr": 688.052,
+    "total_loss_km3yr": 11.489,
+    "total_loss_pct": 1.642,
+    "loss_parents_with_no_active_child_km3yr": 0.9,
+    "loss_parents_with_no_active_child_pct": 0.129,
+    "loss_inside_active_parents_km3yr": 10.589,
+    "loss_inside_active_parents_pct": 1.514,
+    "parents_losing_more_than_1pct": 13250,
+    "parents_with_active_children_and_zero_product": 13145
+  },
+  {
+    "sector": "industrial",
+    "year": 2000,
+    "raw_total_km3yr": 754.151,
+    "product_total_km3yr": 739.65,
+    "total_loss_km3yr": 14.501,
+    "total_loss_pct": 1.923,
+    "loss_parents_with_no_active_child_km3yr": 1.257,
+    "loss_parents_with_no_active_child_pct": 0.167,
+    "loss_inside_active_parents_km3yr": 13.244,
+    "loss_inside_active_parents_pct": 1.756,
+    "parents_losing_more_than_1pct": 13776,
+    "parents_with_active_children_and_zero_product": 13672
+  },
+  {
+    "sector": "industrial",
+    "year": 2014,
+    "raw_total_km3yr": 964.456,
+    "product_total_km3yr": 953.975,
+    "total_loss_km3yr": 10.48,
+    "total_loss_pct": 1.087,
+    "loss_parents_with_no_active_child_km3yr": 0.888,
+    "loss_parents_with_no_active_child_pct": 0.092,
+    "loss_inside_active_parents_km3yr": 9.592,
+    "loss_inside_active_parents_pct": 0.995,
+    "parents_losing_more_than_1pct": 29630,
+    "parents_with_active_children_and_zero_product": 29507
+  }
+]

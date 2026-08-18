@@ -1,0 +1,68 @@
+[
+  {
+    "year": 1979,
+    "stocks_from_year": 1979,
+    "national_total_km3_yr": 42.3277,
+    "gridded_total_km3_yr": 42.3195,
+    "relative_error": -0.00019286,
+    "unmapped_national_total_km3_yr": 0.0,
+    "cells_with_demand": 1914065,
+    "max_mm_day": 0.66018,
+    "mean_mm_day_over_land": 0.0007738
+  },
+  {
+    "year": 1990,
+    "stocks_from_year": 1990,
+    "national_total_km3_yr": 47.1131,
+    "gridded_total_km3_yr": 47.0995,
+    "relative_error": -0.00028893,
+    "unmapped_national_total_km3_yr": 0.0,
+    "cells_with_demand": 1914056,
+    "max_mm_day": 0.25402,
+    "mean_mm_day_over_land": 0.000852
+  },
+  {
+    "year": 2000,
+    "stocks_from_year": 2000,
+    "national_total_km3_yr": 48.7871,
+    "gridded_total_km3_yr": 48.7709,
+    "relative_error": -0.00033349,
+    "unmapped_national_total_km3_yr": 0.0,
+    "cells_with_demand": 1914150,
+    "max_mm_day": 0.2426,
+    "mean_mm_day_over_land": 0.000862
+  },
+  {
+    "year": 2015,
+    "stocks_from_year": 2015,
+    "national_total_km3_yr": 55.4263,
+    "gridded_total_km3_yr": 55.4142,
+    "relative_error": -0.00021836,
+    "unmapped_national_total_km3_yr": 0.0,
+    "cells_with_demand": 1913264,
+    "max_mm_day": 0.2356,
+    "mean_mm_day_over_land": 0.0009607
+  },
+  {
+    "year": 2021,
+    "stocks_from_year": 2021,
+    "national_total_km3_yr": 58.2428,
+    "gridded_total_km3_yr": 58.2324,
+    "relative_error": -0.00017867,
+    "unmapped_national_total_km3_yr": 0.0,
+    "cells_with_demand": 1913468,
+    "max_mm_day": 0.22434,
+    "mean_mm_day_over_land": 0.0010041
+  },
+  {
+    "year": 2050,
+    "stocks_from_year": 2021,
+    "national_total_km3_yr": 58.2428,
+    "gridded_total_km3_yr": 58.2324,
+    "relative_error": -0.00017867,
+    "unmapped_national_total_km3_yr": 0.0,
+    "cells_with_demand": 1913468,
+    "max_mm_day": 0.22434,
+    "mean_mm_day_over_land": 0.0010041
+  }
+]

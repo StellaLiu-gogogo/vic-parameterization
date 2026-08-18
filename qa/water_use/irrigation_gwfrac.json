@@ -1,0 +1,31 @@
+{
+  "target_cells": 66642,
+  "initially_missing": 2531,
+  "filled": 2283,
+  "still_missing": 248,
+  "max_fill_step": 6,
+  "filled_by_step": {
+    "1": 1975,
+    "2": 237,
+    "3": 54,
+    "4": 13,
+    "5": 3,
+    "6": 1
+  },
+  "source_table": "/lustre/backup/WUR/ESG/marin052/waterUseForcing/irrigation/input/G_FRACTGW_IRRIG.txt",
+  "unreached_filled_with_global_mean": 248,
+  "global_mean_used": 0.25011,
+  "sector": "irrigation",
+  "active_cells": 2188551,
+  "min": 0.0,
+  "mean": 0.25555,
+  "max": 1.0,
+  "cells_at_zero_pct": 16.251,
+  "cells_at_one_pct": 2.346,
+  "outside_unit_interval": 0,
+  "years": [
+    2022,
+    2100
+  ],
+  "time_invariant": true
+}

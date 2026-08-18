@@ -1,0 +1,862 @@
+[
+  {
+    "sector": "industrial",
+    "year": 1979,
+    "population_proxy_year": 1979,
+    "parent_total_km3_yr": 689.8367,
+    "child_total_km3_yr": 688.9268,
+    "relative_error": -0.001319024,
+    "parents_using_population": 29323,
+    "parents_using_even_fallback": 12891,
+    "demand_rescued_by_fallback_km3_yr": 7.59729,
+    "parents_without_active_child": 137,
+    "lost_km3_yr": 0.90991,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 753058,
+    "max_mm_day": 41.46367,
+    "consumption_fraction_range": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1980,
+    "population_proxy_year": 1980,
+    "parent_total_km3_yr": 699.5412,
+    "child_total_km3_yr": 698.6412,
+    "relative_error": -0.001286607,
+    "parents_using_population": 29328,
+    "parents_using_even_fallback": 12896,
+    "demand_rescued_by_fallback_km3_yr": 8.12292,
+    "parents_without_active_child": 137,
+    "lost_km3_yr": 0.90003,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 753190,
+    "max_mm_day": 39.16902,
+    "consumption_fraction_range": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1981,
+    "population_proxy_year": 1981,
+    "parent_total_km3_yr": 693.0999,
+    "child_total_km3_yr": 692.1989,
+    "relative_error": -0.001299912,
+    "parents_using_population": 29332,
+    "parents_using_even_fallback": 12902,
+    "demand_rescued_by_fallback_km3_yr": 8.14245,
+    "parents_without_active_child": 137,
+    "lost_km3_yr": 0.90097,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 753347,
+    "max_mm_day": 36.95697,
+    "consumption_fraction_range": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1982,
+    "population_proxy_year": 1982,
+    "parent_total_km3_yr": 684.6622,
+    "child_total_km3_yr": 683.7848,
+    "relative_error": -0.001281522,
+    "parents_using_population": 29340,
+    "parents_using_even_fallback": 12909,
+    "demand_rescued_by_fallback_km3_yr": 8.16433,
+    "parents_without_active_child": 137,
+    "lost_km3_yr": 0.87741,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 753579,
+    "max_mm_day": 36.55005,
+    "consumption_fraction_range": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1983,
+    "population_proxy_year": 1983,
+    "parent_total_km3_yr": 684.015,
+    "child_total_km3_yr": 683.1214,
+    "relative_error": -0.001306464,
+    "parents_using_population": 29350,
+    "parents_using_even_fallback": 12914,
+    "demand_rescued_by_fallback_km3_yr": 8.25403,
+    "parents_without_active_child": 140,
+    "lost_km3_yr": 0.89364,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 753736,
+    "max_mm_day": 35.02317,
+    "consumption_fraction_range": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1984,
+    "population_proxy_year": 1984,
+    "parent_total_km3_yr": 687.4492,
+    "child_total_km3_yr": 686.5278,
+    "relative_error": -0.001340321,
+    "parents_using_population": 29358,
+    "parents_using_even_fallback": 12922,
+    "demand_rescued_by_fallback_km3_yr": 8.4437,
+    "parents_without_active_child": 141,
+    "lost_km3_yr": 0.9214,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 753911,
+    "max_mm_day": 33.83396,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1985,
+    "population_proxy_year": 1985,
+    "parent_total_km3_yr": 688.7266,
+    "child_total_km3_yr": 687.8029,
+    "relative_error": -0.001341148,
+    "parents_using_population": 29493,
+    "parents_using_even_fallback": 13073,
+    "demand_rescued_by_fallback_km3_yr": 8.54544,
+    "parents_without_active_child": 142,
+    "lost_km3_yr": 0.92368,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 759423,
+    "max_mm_day": 32.01914,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1986,
+    "population_proxy_year": 1986,
+    "parent_total_km3_yr": 696.6122,
+    "child_total_km3_yr": 695.6413,
+    "relative_error": -0.001393776,
+    "parents_using_population": 29499,
+    "parents_using_even_fallback": 13075,
+    "demand_rescued_by_fallback_km3_yr": 8.67202,
+    "parents_without_active_child": 142,
+    "lost_km3_yr": 0.97092,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 759520,
+    "max_mm_day": 30.34779,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1987,
+    "population_proxy_year": 1987,
+    "parent_total_km3_yr": 706.2057,
+    "child_total_km3_yr": 705.1849,
+    "relative_error": -0.001445457,
+    "parents_using_population": 29503,
+    "parents_using_even_fallback": 13079,
+    "demand_rescued_by_fallback_km3_yr": 8.82101,
+    "parents_without_active_child": 142,
+    "lost_km3_yr": 1.02079,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 759610,
+    "max_mm_day": 29.39825,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1988,
+    "population_proxy_year": 1988,
+    "parent_total_km3_yr": 715.7305,
+    "child_total_km3_yr": 714.656,
+    "relative_error": -0.001501309,
+    "parents_using_population": 29595,
+    "parents_using_even_fallback": 13194,
+    "demand_rescued_by_fallback_km3_yr": 9.07377,
+    "parents_without_active_child": 143,
+    "lost_km3_yr": 1.07453,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 763859,
+    "max_mm_day": 28.95099,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1989,
+    "population_proxy_year": 1989,
+    "parent_total_km3_yr": 721.1178,
+    "child_total_km3_yr": 720.0268,
+    "relative_error": -0.001512955,
+    "parents_using_population": 29597,
+    "parents_using_even_fallback": 13198,
+    "demand_rescued_by_fallback_km3_yr": 9.203,
+    "parents_without_active_child": 144,
+    "lost_km3_yr": 1.09102,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 763932,
+    "max_mm_day": 30.29555,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1990,
+    "population_proxy_year": 1990,
+    "parent_total_km3_yr": 719.4192,
+    "child_total_km3_yr": 718.3219,
+    "relative_error": -0.001525249,
+    "parents_using_population": 29605,
+    "parents_using_even_fallback": 13199,
+    "demand_rescued_by_fallback_km3_yr": 9.2931,
+    "parents_without_active_child": 144,
+    "lost_km3_yr": 1.09729,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 763964,
+    "max_mm_day": 29.81328,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1991,
+    "population_proxy_year": 1991,
+    "parent_total_km3_yr": 718.2312,
+    "child_total_km3_yr": 717.1454,
+    "relative_error": -0.001511691,
+    "parents_using_population": 29814,
+    "parents_using_even_fallback": 13327,
+    "demand_rescued_by_fallback_km3_yr": 8.82092,
+    "parents_without_active_child": 144,
+    "lost_km3_yr": 1.08574,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 770157,
+    "max_mm_day": 30.60892,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1992,
+    "population_proxy_year": 1992,
+    "parent_total_km3_yr": 717.1904,
+    "child_total_km3_yr": 716.1031,
+    "relative_error": -0.001516127,
+    "parents_using_population": 29820,
+    "parents_using_even_fallback": 13331,
+    "demand_rescued_by_fallback_km3_yr": 9.0466,
+    "parents_without_active_child": 145,
+    "lost_km3_yr": 1.08735,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 770285,
+    "max_mm_day": 29.32133,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1993,
+    "population_proxy_year": 1993,
+    "parent_total_km3_yr": 718.3112,
+    "child_total_km3_yr": 717.2125,
+    "relative_error": -0.001529558,
+    "parents_using_population": 29882,
+    "parents_using_even_fallback": 13358,
+    "demand_rescued_by_fallback_km3_yr": 9.26379,
+    "parents_without_active_child": 145,
+    "lost_km3_yr": 1.0987,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 771405,
+    "max_mm_day": 31.53491,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1994,
+    "population_proxy_year": 1994,
+    "parent_total_km3_yr": 723.0384,
+    "child_total_km3_yr": 721.9055,
+    "relative_error": -0.001566885,
+    "parents_using_population": 29887,
+    "parents_using_even_fallback": 13359,
+    "demand_rescued_by_fallback_km3_yr": 9.42911,
+    "parents_without_active_child": 145,
+    "lost_km3_yr": 1.13292,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 771461,
+    "max_mm_day": 32.37819,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1995,
+    "population_proxy_year": 1995,
+    "parent_total_km3_yr": 731.5351,
+    "child_total_km3_yr": 730.3998,
+    "relative_error": -0.001551951,
+    "parents_using_population": 29978,
+    "parents_using_even_fallback": 13421,
+    "demand_rescued_by_fallback_km3_yr": 9.67582,
+    "parents_without_active_child": 160,
+    "lost_km3_yr": 1.13531,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 772961,
+    "max_mm_day": 30.79881,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1996,
+    "population_proxy_year": 1996,
+    "parent_total_km3_yr": 737.5306,
+    "child_total_km3_yr": 736.3673,
+    "relative_error": -0.001577393,
+    "parents_using_population": 29980,
+    "parents_using_even_fallback": 13423,
+    "demand_rescued_by_fallback_km3_yr": 9.81223,
+    "parents_without_active_child": 160,
+    "lost_km3_yr": 1.16338,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 773020,
+    "max_mm_day": 29.69815,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1997,
+    "population_proxy_year": 1997,
+    "parent_total_km3_yr": 741.4234,
+    "child_total_km3_yr": 740.2367,
+    "relative_error": -0.001600526,
+    "parents_using_population": 29985,
+    "parents_using_even_fallback": 13425,
+    "demand_rescued_by_fallback_km3_yr": 10.01459,
+    "parents_without_active_child": 160,
+    "lost_km3_yr": 1.18667,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 773079,
+    "max_mm_day": 28.96931,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1998,
+    "population_proxy_year": 1998,
+    "parent_total_km3_yr": 743.3647,
+    "child_total_km3_yr": 742.1538,
+    "relative_error": -0.001628912,
+    "parents_using_population": 29987,
+    "parents_using_even_fallback": 13427,
+    "demand_rescued_by_fallback_km3_yr": 10.25104,
+    "parents_without_active_child": 160,
+    "lost_km3_yr": 1.21088,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 773155,
+    "max_mm_day": 34.47123,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 1999,
+    "population_proxy_year": 1999,
+    "parent_total_km3_yr": 743.5863,
+    "child_total_km3_yr": 742.3512,
+    "relative_error": -0.001660934,
+    "parents_using_population": 29991,
+    "parents_using_even_fallback": 13432,
+    "demand_rescued_by_fallback_km3_yr": 10.32678,
+    "parents_without_active_child": 160,
+    "lost_km3_yr": 1.23505,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 773264,
+    "max_mm_day": 34.03264,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2000,
+    "population_proxy_year": 2000,
+    "parent_total_km3_yr": 754.1508,
+    "child_total_km3_yr": 752.8938,
+    "relative_error": -0.001666774,
+    "parents_using_population": 29995,
+    "parents_using_even_fallback": 13417,
+    "demand_rescued_by_fallback_km3_yr": 10.3443,
+    "parents_without_active_child": 162,
+    "lost_km3_yr": 1.257,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 772932,
+    "max_mm_day": 33.713,
+    "consumption_fraction_range": [
+      0.0,
+      0.9
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2001,
+    "population_proxy_year": 2001,
+    "parent_total_km3_yr": 762.4059,
+    "child_total_km3_yr": 761.0692,
+    "relative_error": -0.001753207,
+    "parents_using_population": 32661,
+    "parents_using_even_fallback": 29265,
+    "demand_rescued_by_fallback_km3_yr": 9.21138,
+    "parents_without_active_child": 175,
+    "lost_km3_yr": 1.33666,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1304588,
+    "max_mm_day": 32.44547,
+    "consumption_fraction_range": [
+      0.0,
+      0.8692
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2002,
+    "population_proxy_year": 2002,
+    "parent_total_km3_yr": 773.2516,
+    "child_total_km3_yr": 771.8346,
+    "relative_error": -0.0018325,
+    "parents_using_population": 32661,
+    "parents_using_even_fallback": 29265,
+    "demand_rescued_by_fallback_km3_yr": 8.69008,
+    "parents_without_active_child": 175,
+    "lost_km3_yr": 1.41698,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1304588,
+    "max_mm_day": 31.17092,
+    "consumption_fraction_range": [
+      0.0,
+      0.8602
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2003,
+    "population_proxy_year": 2003,
+    "parent_total_km3_yr": 787.4297,
+    "child_total_km3_yr": 785.9277,
+    "relative_error": -0.001907532,
+    "parents_using_population": 32662,
+    "parents_using_even_fallback": 29267,
+    "demand_rescued_by_fallback_km3_yr": 8.22126,
+    "parents_without_active_child": 175,
+    "lost_km3_yr": 1.50205,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1304629,
+    "max_mm_day": 31.88013,
+    "consumption_fraction_range": [
+      0.0,
+      0.8731
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2004,
+    "population_proxy_year": 2004,
+    "parent_total_km3_yr": 808.9341,
+    "child_total_km3_yr": 807.3277,
+    "relative_error": -0.001985761,
+    "parents_using_population": 32664,
+    "parents_using_even_fallback": 29264,
+    "demand_rescued_by_fallback_km3_yr": 7.78968,
+    "parents_without_active_child": 175,
+    "lost_km3_yr": 1.60635,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1304535,
+    "max_mm_day": 32.15912,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2005,
+    "population_proxy_year": 2005,
+    "parent_total_km3_yr": 823.2428,
+    "child_total_km3_yr": 821.5647,
+    "relative_error": -0.002038453,
+    "parents_using_population": 23914,
+    "parents_using_even_fallback": 2542,
+    "demand_rescued_by_fallback_km3_yr": 4.59354,
+    "parents_without_active_child": 162,
+    "lost_km3_yr": 1.67814,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 365018,
+    "max_mm_day": 31.009,
+    "consumption_fraction_range": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2006,
+    "population_proxy_year": 2006,
+    "parent_total_km3_yr": 814.7257,
+    "child_total_km3_yr": 813.8369,
+    "relative_error": -0.001090903,
+    "parents_using_population": 32647,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 7.00744,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.88879,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302963,
+    "max_mm_day": 40.99976,
+    "consumption_fraction_range": [
+      0.0,
+      0.86
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2007,
+    "population_proxy_year": 2007,
+    "parent_total_km3_yr": 831.428,
+    "child_total_km3_yr": 830.5446,
+    "relative_error": -0.001062486,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 7.26887,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.88338,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302965,
+    "max_mm_day": 40.48299,
+    "consumption_fraction_range": [
+      0.0,
+      0.8622
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2008,
+    "population_proxy_year": 2008,
+    "parent_total_km3_yr": 842.0891,
+    "child_total_km3_yr": 841.2085,
+    "relative_error": -0.001045726,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 7.48863,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.88059,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 38.91295,
+    "consumption_fraction_range": [
+      0.0,
+      0.8602
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2009,
+    "population_proxy_year": 2009,
+    "parent_total_km3_yr": 845.7557,
+    "child_total_km3_yr": 844.8842,
+    "relative_error": -0.001030461,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 7.64346,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.87152,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 37.00958,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2010,
+    "population_proxy_year": 2010,
+    "parent_total_km3_yr": 852.9799,
+    "child_total_km3_yr": 852.1195,
+    "relative_error": -0.001008794,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 7.76216,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.86048,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 35.82263,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2011,
+    "population_proxy_year": 2011,
+    "parent_total_km3_yr": 886.0595,
+    "child_total_km3_yr": 885.1883,
+    "relative_error": -0.000983174,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 7.88758,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.87115,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 35.47233,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2012,
+    "population_proxy_year": 2012,
+    "parent_total_km3_yr": 915.654,
+    "child_total_km3_yr": 914.7751,
+    "relative_error": -0.000959894,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.00825,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.87893,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 41.03919,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2013,
+    "population_proxy_year": 2013,
+    "parent_total_km3_yr": 942.6295,
+    "child_total_km3_yr": 941.7457,
+    "relative_error": -0.000937589,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.12628,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.8838,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 46.50423,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2014,
+    "population_proxy_year": 2014,
+    "parent_total_km3_yr": 964.4555,
+    "child_total_km3_yr": 963.5676,
+    "relative_error": -0.000920652,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.21206,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.88793,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 51.87124,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2015,
+    "population_proxy_year": 2015,
+    "parent_total_km3_yr": 978.5542,
+    "child_total_km3_yr": 977.664,
+    "relative_error": -0.000909753,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.30761,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.89024,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 52.70649,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2016,
+    "population_proxy_year": 2016,
+    "parent_total_km3_yr": 998.8323,
+    "child_total_km3_yr": 997.9339,
+    "relative_error": -0.000899406,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.42898,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.89836,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 53.52984,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2017,
+    "population_proxy_year": 2017,
+    "parent_total_km3_yr": 1018.7576,
+    "child_total_km3_yr": 1017.8512,
+    "relative_error": -0.000889723,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.52355,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.90641,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 54.34142,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2018,
+    "population_proxy_year": 2018,
+    "parent_total_km3_yr": 1038.1158,
+    "child_total_km3_yr": 1037.2011,
+    "relative_error": -0.000881096,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.62697,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.91468,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 55.14133,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2019,
+    "population_proxy_year": 2019,
+    "parent_total_km3_yr": 1055.897,
+    "child_total_km3_yr": 1054.9745,
+    "relative_error": -0.000873693,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.70531,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.92253,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 55.92969,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2020,
+    "population_proxy_year": 2020,
+    "parent_total_km3_yr": 1073.3028,
+    "child_total_km3_yr": 1072.373,
+    "relative_error": -0.000866326,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.80479,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.92983,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 56.7066,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  },
+  {
+    "sector": "industrial",
+    "year": 2021,
+    "population_proxy_year": 2020,
+    "parent_total_km3_yr": 1097.2658,
+    "child_total_km3_yr": 1096.3246,
+    "relative_error": -0.000857765,
+    "parents_using_population": 32648,
+    "parents_using_even_fallback": 29182,
+    "demand_rescued_by_fallback_km3_yr": 8.92478,
+    "parents_without_active_child": 71,
+    "lost_km3_yr": 0.9412,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1302950,
+    "max_mm_day": 57.22174,
+    "consumption_fraction_range": [
+      0.0,
+      0.8571
+    ]
+  }
+]

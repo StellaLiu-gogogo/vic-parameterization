@@ -1,0 +1,40 @@
+[
+  {
+    "sector": "domestic",
+    "year": 2000,
+    "parent_total_km3_yr": 351.4405,
+    "child_total_km3_yr": 349.8991,
+    "relative_error": -0.004385899,
+    "parents_using_population": 31953,
+    "parents_using_even_fallback": 23133,
+    "demand_rescued_by_fallback_km3_yr": 5.99882,
+    "parents_without_active_child": 201,
+    "lost_km3_yr": 1.54138,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1083062,
+    "max_mm_day": 11.59168,
+    "consumption_fraction_range": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "sector": "domestic",
+    "year": 2014,
+    "parent_total_km3_yr": 512.7234,
+    "child_total_km3_yr": 512.2445,
+    "relative_error": -0.000934045,
+    "parents_using_population": 32846,
+    "parents_using_even_fallback": 30418,
+    "demand_rescued_by_fallback_km3_yr": 12.90188,
+    "parents_without_active_child": 72,
+    "lost_km3_yr": 0.47891,
+    "max_parent_residual_relative": 0.0,
+    "cells_with_demand": 1330818,
+    "max_mm_day": 11.8255,
+    "consumption_fraction_range": [
+      0.0,
+      1.0
+    ]
+  }
+]
