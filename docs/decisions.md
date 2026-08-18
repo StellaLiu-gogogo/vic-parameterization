@@ -795,6 +795,9 @@
 
 ## 2026-08-18 irrigation 参数候选（他人产出）复核结论
 
+> **已由下节的口径核查废止。** 本节保留为审计过程记录；其中
+> “`irrigation_efficiency > 1` 正确”和“质量可用”的判断不得作为生产依据。
+
 - 文件：`outputs/human_impact/irrigation_parameter_candidate_v1/irrigationParameters_5min_candidate_v1.nc`。
 - **结构符合 VIC 源码要求**：`irr_class` 维度 + `veg_class`/`paddy`/
   `groundwater_fraction`/`irrigation_efficiency`。`irrigation_offset` 仅在
@@ -804,7 +807,8 @@
   （仅 0.18% 格点差 >0.01，同源不同填补）；
   `irrigation_efficiency` 1.389–4.348，是**乘在 demand 上得 withdrawal 的倍率**
   （`irr_use.c:87-88`），>1 正确，对应效率 23%–72%。
-- 其自带 QA manifest 13 项检查全过，**质量可用**。
+- 其自带 QA manifest 13 项检查全过，但这些检查未覆盖 efficiency 与 VIC
+  消费/回流计算的语义契约，因此不能据此判定 v1 可用于生产。
 - **唯一缺口**：`integration_smoke` 为 `deferred`，标注
   `required_before_run_config_switch`。本项目已建成 smoke 框架，
   可直接补跑 `IRRIGATION=TRUE + WATERUSE=TRUE`。
@@ -827,5 +831,20 @@
   由 `tools/build_irrigation_efficiency_correction.py` 生成，不修改源文件。
 - **影响**：Marin 已完成的 human-impact 运行使用同一 legacy 口径，
   灌溉取水被低估、灌溉回流为负，且无任何告警。
-- **待确认**：应由数据侧还是代码侧修正，需与 candidate_v1 作者确认口径约定。
-  在确认前本文件保持 candidate 状态，不promote。
+- **处理决定**：采用数据侧修正，现行候选为 v2；v1 仅保留作来源与差异审计，
+  不得用于 VIC 运行配置。v2 在完成正式 integration smoke 前保持 candidate 状态，
+  不 promote。
+
+## 2026-08-18 irrigation efficiency 口径冻结为 [0, 1]
+
+- 用户已与 `candidate_v1` 的作者确认：**`irrigation_efficiency` 一律采用 [0, 1] 口径**
+  （每单位取水中被作物用掉的比例），与 VIC `irr_use.c:95`、`irr_use.c:103` 的
+  两处用法一致。**不再使用「取水/需水」的倒数口径。**
+- 修正**在数据侧**进行，不改源码。
+- 该约定已写成可执行检查：`src/vic_parameter/irrigation_parameters.py`
+  的 `validate_dataset()` 拒绝任何 >1 的 efficiency 并输出诊断；
+  `tools/build_irrigation_efficiency_correction.py` 写出前强制调用。
+  测试见 `tests/test_irrigation_parameters.py`（13 项）。
+- 现存文件检查：`candidate_v2`（本项目修正版）通过；
+  `candidate_v1` 与 Marin 的 legacy 文件均不通过（全域 >1）。
+- **后续任何 irrigation 参数产品都必须通过该检查才能发布。**

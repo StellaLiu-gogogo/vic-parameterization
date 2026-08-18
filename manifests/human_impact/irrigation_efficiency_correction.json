@@ -2,7 +2,7 @@
   "source": "outputs/human_impact/irrigation_parameter_candidate_v1/irrigationParameters_5min_candidate_v1.nc",
   "source_sha256": "a95918d3f089eff86330505195801b2d053283ef74f60b626e57b297143ac5fd",
   "output": "outputs/human_impact/irrigation_parameter_candidate_v2_efficiency_corrected/irrigationParameters_5min_candidate_v2.nc",
-  "output_sha256": "bf46766ffdc274eab610eef8541e5e152a42f25bfbaad8f7bdba785c37f2c792",
+  "output_sha256": "c1ff4e3deb906a57e802c2027d3fc84b84c20904be74b185abe8aa60aa61f4b8",
   "variable": "irrigation_efficiency",
   "operation": "reciprocal",
   "before": {
@@ -21,5 +21,18 @@
     "paddy",
     "veg_class"
   ],
-  "generated_utc": "2026-08-18T13:59:54+00:00"
+  "contract_validation": {
+    "passed": true,
+    "checks": {
+      "has_irr_class_dimension": true,
+      "has_groundwater_fraction": true,
+      "has_irrigation_efficiency": true,
+      "has_veg_class": true,
+      "has_paddy": true,
+      "efficiency_in_unit_interval": true,
+      "groundwater_fraction_in_range": true,
+      "paddy_is_binary": true
+    }
+  },
+  "generated_utc": "2026-08-18T19:51:39+00:00"
 }

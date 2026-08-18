@@ -33,6 +33,8 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
+from vic_parameter.irrigation_parameters import validate_dataset
+
 
 def sha256sum(path: Path) -> str:
     digest = hashlib.sha256()
@@ -112,6 +114,10 @@ def main() -> None:
         "generated_utc": generated,
     })
 
+    verdict = validate_dataset(out_ds)
+    if not verdict.passed:
+        raise SystemExit(f"corrected file fails the irrigation contract: {verdict.checks}")
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     encoding = {v: {"zlib": True, "complevel": 4} for v in out_ds.data_vars}
     for v in out_ds.data_vars:
@@ -125,6 +131,7 @@ def main() -> None:
         "variable": args.variable, "operation": "reciprocal",
         "before": before, "after": after,
         "variables_unchanged": [v for v in ds.data_vars if v != args.variable],
+        "contract_validation": {"passed": verdict.passed, "checks": verdict.checks},
         "generated_utc": generated,
     }
     qa = args.qa or Path("manifests/human_impact/irrigation_efficiency_correction.json")
