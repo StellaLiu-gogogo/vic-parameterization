@@ -1,0 +1,141 @@
+{
+  "checks": {
+    "active_cell_count": 2188551,
+    "bad_fraction_sum_tile_count": 0,
+    "classes": {
+      "1": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 263011,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.699999988079071,
+        "root_fraction_min": 0.0
+      },
+      "10": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 1304078,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.800000011920929,
+        "root_fraction_min": 0.0
+      },
+      "11": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 0,
+        "root_depth_max": null,
+        "root_depth_min": null,
+        "root_fraction_max": null,
+        "root_fraction_min": null
+      },
+      "12": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 415755,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.800000011920929,
+        "root_fraction_min": 0.0
+      },
+      "13": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 154427,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.800000011920929,
+        "root_fraction_min": 0.0
+      },
+      "14": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 1287458,
+        "root_depth_max": 0.0,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.0,
+        "root_fraction_min": 0.0
+      },
+      "2": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 301011,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.699999988079071,
+        "root_fraction_min": 0.0
+      },
+      "3": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 82873,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.699999988079071,
+        "root_fraction_min": 0.0
+      },
+      "4": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 280624,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.699999988079071,
+        "root_fraction_min": 0.0
+      },
+      "5": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 368482,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.699999988079071,
+        "root_fraction_min": 0.0
+      },
+      "6": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 85633,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.6000000238418579,
+        "root_fraction_min": 0.0
+      },
+      "7": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 581522,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.699999988079071,
+        "root_fraction_min": 0.0
+      },
+      "8": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 759706,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.699999988079071,
+        "root_fraction_min": 0.0
+      },
+      "9": {
+        "bad_fraction_sum_tile_count": 0,
+        "present_tile_count": 884101,
+        "root_depth_max": 0.699999988079071,
+        "root_depth_min": 0.0,
+        "root_fraction_max": 0.6000000238418579,
+        "root_fraction_min": 0.0
+      }
+    },
+    "negative_value_count": 0,
+    "root_deeper_than_soil_cell_count": 32350,
+    "root_deeper_than_soil_fraction_of_active": 0.01478146956593655
+  },
+  "cv_threshold": 0.001,
+  "figures": [
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/root_vic14_legacy5min_v1/global_dominant_vegetation_shallow_root_fraction.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/root_vic14_legacy5min_v1/global_dominant_vegetation_total_root_depth_m.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/root_vic14_legacy5min_v1/global_root_depth_exceeds_soil_profile.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/root_vic14_legacy5min_v1/region_amazon_dominant_vegetation_shallow_root_fraction.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/root_vic14_legacy5min_v1/region_nile_dominant_vegetation_shallow_root_fraction.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/root_vic14_legacy5min_v1/region_indus_ganges_dominant_vegetation_shallow_root_fraction.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/root_vic14_legacy5min_v1/region_yangtze_dominant_vegetation_shallow_root_fraction.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/root_vic14_legacy5min_v1/region_mackenzie_dominant_vegetation_shallow_root_fraction.png"
+  ],
+  "parameter_reference": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc",
+  "product": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/root/root_vic14_legacy5min_v1.nc",
+  "schema_version": 1,
+  "sha256": {
+    "parameter_reference": "9d24b780b75ad6d76514828e472b33a50a94707ccd01183b97362793f8cc8132",
+    "root": "fa43bec4c369c8c0d490f20082c5ebe3794ed5e7baa250bc658577f04a0c1b8a"
+  }
+}

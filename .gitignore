@@ -38,6 +38,8 @@ logs/*
 # reproducible local/Lustre artefacts and must not be committed.
 data/*
 !data/.gitkeep
+raw/*
+!raw/.gitkeep
 candidates/*
 !candidates/.gitkeep
 intermediate/*
@@ -49,6 +51,11 @@ diagnostics/*
 !diagnostics/.gitkeep
 figures/*
 !figures/.gitkeep
+qa/**/*.png
+qa/**/*.jpg
+qa/**/*.jpeg
+qa/**/*.pdf
+qa/**/*.svg
 
 # Manifests remain versionable by default.  Ignore only high-volume,
 # reproducible per-tile/per-date inventories; keep compact global summaries,
@@ -106,6 +113,7 @@ manifests/soil/soilgrids2_cosby_residual_image_driver_candidate_v10/global_qa.js
 *.txz
 *.zip
 *.7z
+*.rar
 
 # Secrets must never enter the repository.
 .netrc

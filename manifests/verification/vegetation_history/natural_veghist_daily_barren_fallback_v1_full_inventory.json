@@ -1,0 +1,2913 @@
+{
+  "complete_year_count": 44,
+  "schema_version": 1,
+  "status": "passed",
+  "total_bytes": 1297032612530,
+  "total_gib": 1207.95575206168,
+  "years": {
+    "1979": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1979.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1979-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1980": {
+      "bytes": 30557603137,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1980.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1980-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1981": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1981.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1981-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1982": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1982.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1982-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1983": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1983.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1983-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1984": {
+      "bytes": 30557603137,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1984.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1984-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1985": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1985.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1985-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1986": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1986.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1986-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1987": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1987.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1987-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1988": {
+      "bytes": 30557603137,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1988.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1988-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1989": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1989.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1989-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1990": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1990.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1990-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1991": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1991.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1991-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1992": {
+      "bytes": 30557603137,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1992.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1992-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1993": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1993.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1993-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1994": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1994.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1994-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1995": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1995.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1995-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1996": {
+      "bytes": 30557603137,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1996.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1996-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1997": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1997.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1997-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1998": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1998.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1998-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "1999": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_1999.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 1999-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2000": {
+      "bytes": 30557603137,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2000.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2000-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2001": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2001.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2001-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2002": {
+      "bytes": 30472126188,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2002.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2002-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2003": {
+      "bytes": 28413527169,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2003.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2003-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2004": {
+      "bytes": 28384430548,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2004.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2004-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2005": {
+      "bytes": 28272683092,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2005.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2005-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2006": {
+      "bytes": 28238037617,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2006.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2006-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2007": {
+      "bytes": 28270381831,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2007.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2007-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2008": {
+      "bytes": 28355870479,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2008.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2008-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2009": {
+      "bytes": 28243149440,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2009.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2009-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2010": {
+      "bytes": 28254308105,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2010.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2010-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2011": {
+      "bytes": 28235528684,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2011.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2011-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2012": {
+      "bytes": 28328600228,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2012.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2012-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2013": {
+      "bytes": 28206717320,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2013.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2013-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2014": {
+      "bytes": 28268686045,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2014.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2014-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2015": {
+      "bytes": 28261680223,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2015.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2015-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2016": {
+      "bytes": 28343350733,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2016.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2016-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2017": {
+      "bytes": 28237834105,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2017.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2017-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2018": {
+      "bytes": 28237438436,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2018.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2018-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2019": {
+      "bytes": 28221749081,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2019.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2019-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2020": {
+      "bytes": 28252546218,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 366,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 366,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2020.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2020-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            366,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2021": {
+      "bytes": 28117686606,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2021.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2021-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    },
+    "2022": {
+      "bytes": 28044516364,
+      "calendar": "standard",
+      "dimensions": {
+        "lat": 1680,
+        "lon": 4320,
+        "time": 365,
+        "veg_class": 14
+      },
+      "exists": true,
+      "expected_days": 365,
+      "passed": true,
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/veghist_daily_barren_fallback_v1/natural_veghist_barren_fallback_v1_2022.nc",
+      "time_daily_consecutive": true,
+      "time_units": "days since 2022-01-01 00:00:00",
+      "variables": {
+        "albedo": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "fcanopy": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        },
+        "lai": {
+          "compression_level": 4,
+          "dimensions": [
+            "time",
+            "veg_class",
+            "lat",
+            "lon"
+          ],
+          "shape": [
+            365,
+            14,
+            1680,
+            4320
+          ],
+          "zlib": true
+        }
+      }
+    }
+  }
+}

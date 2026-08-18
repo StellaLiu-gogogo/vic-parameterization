@@ -1,0 +1,878 @@
+{
+  "checks": {
+    "classes": {
+      "RGL": {
+        "1": {
+          "max": 30.0,
+          "min": 30.0,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 100.0,
+          "min": 100.0,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 100.0,
+          "min": 100.0,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 100.0,
+          "min": 100.0,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 30.0,
+          "min": 30.0,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 30.0,
+          "min": 30.0,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 30.0,
+          "min": 30.0,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 50.0,
+          "min": 50.0,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 75.0,
+          "min": 75.0,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 75.0,
+          "min": 75.0,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 75.0,
+          "min": 75.0,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 100.0,
+          "min": 100.0,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "displacement": {
+        "1": {
+          "max": 13.399999618530273,
+          "min": 13.399999618530273,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 0.33500000834465027,
+          "min": 0.33500000834465027,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 1.340000033378601,
+          "min": 1.340000033378601,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 0.33500000834465027,
+          "min": 0.33500000834465027,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 20.100000381469727,
+          "min": 20.100000381469727,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 6.699999809265137,
+          "min": 6.699999809265137,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 13.399999618530273,
+          "min": 13.399999618530273,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 10.050000190734863,
+          "min": 10.050000190734863,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 3.3499999046325684,
+          "min": 3.3499999046325684,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 3.3499999046325684,
+          "min": 3.3499999046325684,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 1.6749999523162842,
+          "min": 1.6749999523162842,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 0.6700000166893005,
+          "min": 0.6700000166893005,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "overstory": {
+        "1": {
+          "max": 1.0,
+          "min": 1.0,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 1.0,
+          "min": 1.0,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 1.0,
+          "min": 1.0,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 1.0,
+          "min": 1.0,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 1.0,
+          "min": 1.0,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "rad_atten": {
+        "1": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "rarc": {
+        "1": {
+          "max": 50.0,
+          "min": 50.0,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 2.0,
+          "min": 2.0,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 2.0,
+          "min": 2.0,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 3.0,
+          "min": 3.0,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 100.0,
+          "min": 100.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 50.0,
+          "min": 50.0,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 40.0,
+          "min": 40.0,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 40.0,
+          "min": 40.0,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 45.0,
+          "min": 45.0,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 3.0,
+          "min": 3.0,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 2.5,
+          "min": 2.5,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 3.0,
+          "min": 3.0,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 2.0,
+          "min": 2.0,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "rmin": {
+        "1": {
+          "max": 120.0,
+          "min": 120.0,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 80.0,
+          "min": 80.0,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 80.0,
+          "min": 80.0,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 135.0,
+          "min": 135.0,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 80.0,
+          "min": 80.0,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 120.0,
+          "min": 120.0,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 80.0,
+          "min": 80.0,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 100.0,
+          "min": 100.0,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 135.0,
+          "min": 135.0,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 135.0,
+          "min": 135.0,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 110.0,
+          "min": 110.0,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 80.0,
+          "min": 80.0,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "trunk_ratio": {
+        "1": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 0.20000000298023224,
+          "min": 0.20000000298023224,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "veg_rough": {
+        "1": {
+          "max": 2.4600000381469727,
+          "min": 2.4600000381469727,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 0.061500001698732376,
+          "min": 0.061500001698732376,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 0.2460000067949295,
+          "min": 0.2460000067949295,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 0.061500001698732376,
+          "min": 0.061500001698732376,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 3.690000057220459,
+          "min": 3.690000057220459,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 1.2300000190734863,
+          "min": 1.2300000190734863,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 2.4600000381469727,
+          "min": 2.4600000381469727,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 1.8450000286102295,
+          "min": 1.8450000286102295,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 0.6150000095367432,
+          "min": 0.6150000095367432,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 0.6150000095367432,
+          "min": 0.6150000095367432,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 0.3075000047683716,
+          "min": 0.3075000047683716,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 0.12300000339746475,
+          "min": 0.12300000339746475,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "wind_atten": {
+        "1": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 0.0,
+          "min": 0.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 0.5,
+          "min": 0.5,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      },
+      "wind_h": {
+        "1": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 263011,
+          "unique_count": 1
+        },
+        "10": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 1304078,
+          "unique_count": 1
+        },
+        "11": {
+          "max": null,
+          "min": null,
+          "present_tile_count": 0,
+          "unique_count": 0
+        },
+        "12": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 415755,
+          "unique_count": 1
+        },
+        "13": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 154427,
+          "unique_count": 1
+        },
+        "14": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 1287458,
+          "unique_count": 1
+        },
+        "2": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 301011,
+          "unique_count": 1
+        },
+        "3": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 82873,
+          "unique_count": 1
+        },
+        "4": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 280624,
+          "unique_count": 1
+        },
+        "5": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 368482,
+          "unique_count": 1
+        },
+        "6": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 85633,
+          "unique_count": 1
+        },
+        "7": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 581522,
+          "unique_count": 1
+        },
+        "8": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 759706,
+          "unique_count": 1
+        },
+        "9": {
+          "max": 10.0,
+          "min": 10.0,
+          "present_tile_count": 884101,
+          "unique_count": 1
+        }
+      }
+    },
+    "finite_failure_count": 0,
+    "maximum_monthly_displacement_difference": 0.0,
+    "maximum_monthly_roughness_difference": 0.0
+  },
+  "figures": [
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/vegetation_library_vic14_legacy5min_v1/global_dominant_vegetation_height_m.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/vegetation_library_vic14_legacy5min_v1/global_dominant_vegetation_roughness_m.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/vegetation_library_vic14_legacy5min_v1/global_dominant_vegetation_overstory_flag.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/vegetation_library_vic14_legacy5min_v1/global_dominant_vegetation_rmin_s_m.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/vegetation_library_vic14_legacy5min_v1/global_dominant_vegetation_RGL_W_m2.png"
+  ],
+  "library": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/vegetation_library/vegetation_library_vic14_legacy5min_v1.nc",
+  "schema_version": 1
+}

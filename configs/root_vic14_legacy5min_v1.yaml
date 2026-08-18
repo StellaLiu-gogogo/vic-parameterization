@@ -1,0 +1,45 @@
+schema_version: 1
+product_id: root_vic14_legacy5min_v1
+status: locked_for_implementation
+description: >-
+  Root-A baseline: exact class-wise constants reverse-audited from the legacy
+  5 arc-minute natural parameter file. This is not the spatial Vliet root map
+  used by Dropper's final 0.5 degree global production chain.
+classification:
+  source_product: MODIS_MCD12Q1_LC_Type2
+  vic_axis: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  water_source_class: 0
+  empty_source_class: 11
+dimensions:
+  root_zone: 3
+values:
+  root_depth_m:
+    default_vegetated: [0.3, 0.7, 0.0]
+    11: [0.0, 0.0, 0.0]
+    14: [0.0, 0.0, 0.0]
+  root_fraction:
+    1: [0.3, 0.7, 0.0]
+    2: [0.3, 0.7, 0.0]
+    3: [0.3, 0.7, 0.0]
+    4: [0.3, 0.7, 0.0]
+    5: [0.3, 0.7, 0.0]
+    6: [0.6, 0.4, 0.0]
+    7: [0.7, 0.3, 0.0]
+    8: [0.7, 0.3, 0.0]
+    9: [0.6, 0.4, 0.0]
+    10: [0.8, 0.2, 0.0]
+    11: [0.0, 0.0, 0.0]
+    12: [0.8, 0.2, 0.0]
+    13: [0.8, 0.2, 0.0]
+    14: [0.0, 0.0, 0.0]
+masking:
+  inactive_cell: netcdf_fill_value
+  active_empty_or_bare_class: zeros
+qa:
+  fraction_sum_tolerance: 1.0e-6
+  expected_total_depth_m: 1.0
+  compare_reference: /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc
+provenance:
+  legacy_generation_script: /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/04Vegetation/02SaveDefaultVars.R
+  audit_date: 2026-08-12
+  documentation: docs/Natural_root_RootA来源审计与实施契约.md

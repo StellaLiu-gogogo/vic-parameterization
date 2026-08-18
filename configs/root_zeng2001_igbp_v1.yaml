@@ -1,0 +1,38 @@
+schema_version: 1
+product_id: root_zeng2001_igbp_v1
+status: coefficient_contract_locked_discretization_candidate
+equation:
+  cumulative_fraction: "Y(d) = 1 - 0.5 * (exp(-a*d) + exp(-b*d))"
+  depth_units: m
+  normalization: truncate_at_local_soil_bottom_then_renormalize_accessible_fraction
+classification:
+  source: IGBP coefficients from Zeng_2001
+  target: MODIS_MCD12Q1_LC_Type2_to_VIC14
+coefficients:
+  1: {name: evergreen_needleleaf_forest, a_m-1: 6.706, b_m-1: 2.175}
+  2: {name: evergreen_broadleaf_forest, a_m-1: 7.344, b_m-1: 1.303}
+  3: {name: deciduous_needleleaf_forest, a_m-1: 7.066, b_m-1: 1.953}
+  4: {name: deciduous_broadleaf_forest, a_m-1: 5.990, b_m-1: 1.955}
+  5: {name: mixed_forest, a_m-1: 4.453, b_m-1: 1.631}
+  6: {name: closed_shrublands, a_m-1: 6.326, b_m-1: 1.567}
+  7: {name: open_shrublands, a_m-1: 7.718, b_m-1: 1.262}
+  8: {name: woody_savannas, a_m-1: 7.604, b_m-1: 2.300}
+  9: {name: savannas, a_m-1: 8.235, b_m-1: 1.627}
+  10: {name: grasslands, a_m-1: 10.740, b_m-1: 2.608}
+  11: {name: permanent_wetlands_empty, excluded: true}
+  12: {name: croplands, a_m-1: 5.558, b_m-1: 2.614}
+  13: {name: urban_legacy_crop_analogue, a_m-1: 5.558, b_m-1: 2.614, provisional: true}
+  14: {name: barren_vic_bare_tile, excluded: true}
+vic_encoding:
+  root_zone_count: 3
+  root_zone_depth: local_soil_layer_thickness
+  root_zone_fraction: integrated_zeng_fraction_between_layer_interfaces
+  inaccessible_below_soil_fraction: discarded_before_renormalization
+qa:
+  fraction_sum_tolerance: 1.0e-6
+  minimum_accessible_cumulative_fraction: 1.0e-6
+  compare_against: root_vic14_legacy5min_v1
+references:
+  primary: "Zeng, X. (2001), Journal of Hydrometeorology 2, 525-530, DOI 10.1175/1525-7541(2001)002<0525:GVRDFL>2.0.CO;2"
+  vic_source: vic/drivers/shared_all/src/calc_root_fraction.c
+

@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "active_cells": 2188551,
+    "all_data_variables_zlib": true,
+    "all_pure_barren_cells_including_observed_barren": 221934,
+    "cv_closure_bad_cells": 0,
+    "exact_soil_coordinates": true,
+    "fallback_values_exact": true,
+    "injected_fallback_cells": 14506,
+    "missing_on_positive_cv_tiles": {
+      "LAI": 0,
+      "albedo": 0,
+      "fcanopy": 0
+    },
+    "nveg_mismatch_cells": 0,
+    "physical_ranges": {
+      "LAI": {
+        "max": 7.0,
+        "min": 0.0,
+        "out_of_range": 0
+      },
+      "albedo": {
+        "max": 0.999000072479248,
+        "min": 0.0,
+        "out_of_range": 0
+      },
+      "fcanopy": {
+        "max": 1.0,
+        "min": 0.0,
+        "out_of_range": 0
+      }
+    }
+  },
+  "component": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/components/natural_static_vegetation_barren_fallback_soil-v10-grid_v2.nc",
+  "figures": [
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/static_vegetation_component_v2/global_nat-s_static_dominant-vic14-class.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/static_vegetation_component_v2/global_nat-s_static_nveg-excluding-bare.png",
+    "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/figures/natural/static_vegetation_component_v2/global_nat-s_static_injected-barren-fallback-only_active-cells.png"
+  ],
+  "schema_version": 1,
+  "soil": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/candidates/soil/vic_soil_soilgrids2_cosby_residual_5m_image_driver_candidate_v10/vic_global_5min_soilgrids2_cosby_residual_image_driver_candidate_v10.nc",
+  "status": "passed"
+}

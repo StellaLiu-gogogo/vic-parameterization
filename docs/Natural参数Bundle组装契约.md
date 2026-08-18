@@ -1,6 +1,7 @@
 # Natural参数Bundle组装契约
 
-> 状态：2026-07-30已建立安全assembler骨架和合成测试；尚未组装或发布最终科学参数文件。
+> 状态：2026-08-13已建立安全assembler骨架和合成测试；Root-B 与
+> bundle-ready static vegetation component 正在生产，尚未组装或发布最终参数文件。
 
 ## 1. 边界
 
@@ -57,7 +58,11 @@ parameter bundle中的`LAI/albedo/fcanopy`契约仍是
 `(veg_class, month, lat, lon)`的12个月气候态。240个月dynamic产品应作为
 独立forcing文件进入VIC，不把`time=240`强塞进parameter变量。
 
-Cv在基础parameter中仍是`(veg_class, lat, lon)`。dynamic land-use forcing的
+Cv在基础parameter中仍是`(veg_class, lat, lon)`。NAT-S 已锁定 active
+pure-water/domain-conflict cell 的显式 fallback：class14 Cv=1、Nveg=0、LAI/fcanopy=0、
+albedo=0.2。这些值由独立 component builder 写入，assembler 仍不做科学填补。
+
+dynamic land-use forcing的
 类别并集、初始tile分配和占位Cv问题必须先通过单独smoke；组装器不会自行创建
 极小正占位值。
 

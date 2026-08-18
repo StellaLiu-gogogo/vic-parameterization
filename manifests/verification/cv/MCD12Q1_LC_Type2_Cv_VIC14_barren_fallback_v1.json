@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "status": "passed_canonical_domain_closure",
+  "domain_active_cells": 2188551,
+  "fallback_class": 14,
+  "fallback_name": "barren",
+  "dynamic": [
+    {
+      "year": 2003,
+      "fallback_cells": 14528,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2004,
+      "fallback_cells": 14566,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2005,
+      "fallback_cells": 14561,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2006,
+      "fallback_cells": 14573,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2007,
+      "fallback_cells": 14569,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2008,
+      "fallback_cells": 14533,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2009,
+      "fallback_cells": 14568,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2010,
+      "fallback_cells": 14480,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2011,
+      "fallback_cells": 14401,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2012,
+      "fallback_cells": 14403,
+      "maximum_active_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2013,
+      "fallback_cells": 14520,
+      "maximum_active_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2014,
+      "fallback_cells": 14490,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2015,
+      "fallback_cells": 14497,
+      "maximum_active_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2016,
+      "fallback_cells": 14527,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2017,
+      "fallback_cells": 14484,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2018,
+      "fallback_cells": 14488,
+      "maximum_active_closure_error": 1.7881393432617188e-07
+    },
+    {
+      "year": 2019,
+      "fallback_cells": 14471,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2020,
+      "fallback_cells": 14475,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2021,
+      "fallback_cells": 14486,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    },
+    {
+      "year": 2022,
+      "fallback_cells": 14449,
+      "maximum_active_closure_error": 1.1920928955078125e-07
+    }
+  ],
+  "static": {
+    "year": null,
+    "fallback_cells": 14506,
+    "maximum_active_closure_error": 1.1920928955078125e-07
+  },
+  "dynamic_output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/cv/MCD12Q1_LC_Type2_Cv_VIC14_dynamic_annual_2003_2022_domain_nogl_cv_gt_0p001_barren_fallback_v1.nc",
+  "static_output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/cv/MCD12Q1_LC_Type2_Cv_VIC14_static_2003_2022_domain_nogl_cv_gt_0p001_barren_fallback_v1.nc"
+}
