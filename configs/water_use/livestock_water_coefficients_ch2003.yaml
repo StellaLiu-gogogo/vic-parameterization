@@ -1,0 +1,58 @@
+# Per-head drinking and service water requirements, litre/animal/day.
+#
+# Source: Chapagain A.K. & Hoekstra A.Y. (2003), "Virtual water flows between
+# nations in relation to trade in livestock and livestock products",
+# Value of Water Research Report Series No. 13, UNESCO-IHE Delft.
+#   Table 3.8 -- drinking water requirement (p. 29)
+#   Table 3.9 -- service water requirement  (p. 30)
+# Local copy: data/raw/water_use/literature/ChapagainHoekstra2003_ValueOfWaterReport13.pdf
+#
+# These are the tables underlying Mekonnen & Hoekstra (2012, Ecosystems 15:401-415),
+# whose global direct livestock water footprint (46 Gm3/yr) matches the total the
+# legacy VIC-WUR constants encode (48.2 km3/yr).
+#
+# CH2003 has no buffalo and no duck category. Following Mekonnen & Hoekstra (2012)
+# -- "include 'buffaloes' in the category of 'beef cattle' and 'asses and mules' in
+# the category of 'horses'" -- buffalo inherits beef cattle and duck inherits poultry.
+#
+# Poultry values are per single bird here; the legacy scripts carried them per 100
+# birds, which is the origin of their unexplained /100 factors.
+
+units: litre_per_animal_per_day
+source: Chapagain & Hoekstra (2003), Value of Water Research Report Series No. 13
+tables: {drinking: "Table 3.8", service: "Table 3.9"}
+
+adult_coefficients:
+  # species: {drinking: {industrial, grazing}, service: {industrial, grazing}}
+  beef_cattle:   {drinking: {industrial: 38.0, grazing: 22.0}, service: {industrial: 11.0, grazing: 5.0}}
+  dairy_cattle:  {drinking: {industrial: 70.0, grazing: 40.0}, service: {industrial: 22.0, grazing: 5.0}}
+  swine:         {drinking: {industrial: 14.0, grazing: 8.0},  service: {industrial: 50.0, grazing: 25.0}}
+  sheep:         {drinking: {industrial: 7.6,  grazing: 6.0},  service: {industrial: 5.0,  grazing: 5.0}}
+  goats:         {drinking: {industrial: 3.8,  grazing: 3.5},  service: {industrial: 5.0,  grazing: 5.0}}
+  broiler_chicken: {drinking: {industrial: 0.18, grazing: 0.18}, service: {industrial: 0.09, grazing: 0.09}}
+  laying_hen:    {drinking: {industrial: 0.30, grazing: 0.30}, service: {industrial: 0.15, grazing: 0.15}}
+  horses:        {drinking: {industrial: 45.0, grazing: 45.0}, service: {industrial: 5.0,  grazing: 5.0}}
+
+# Mapping from the eight FAOSTAT/GLW species codes onto the CH2003 categories.
+species_mapping:
+  Ct: beef_cattle       # cattle -- see note below on the beef/dairy split
+  Bf: beef_cattle       # buffalo, per Mekonnen & Hoekstra (2012)
+  Ho: horses
+  Pg: swine
+  Sh: sheep
+  Gt: goats
+  Ch: broiler_chicken
+  Dk: broiler_chicken   # ducks, no separate CH2003 category
+
+open_questions:
+  - "Cattle: FAOSTAT reports a single 'Cattle' stock, while CH2003 separates beef and
+     dairy (38 vs 70 l/day drinking). A beef/dairy split fraction is needed; FAOSTAT
+     'Milk Animals' (element 5318) can supply it per country and year."
+  - "Farming-system weights (industrial vs grazing vs mixed) are country and species
+     specific in Mekonnen & Hoekstra (2012); a source for those shares must be chosen.
+     CH2003 takes mixed as the average of the other two."
+  - "The legacy temperature-sensitivity triplets (cattle 44.1/73.2/102.3, swine
+     17.2/28.3/46.7, sheep 8.7/12.9/20.1, goats 7.6/9.6/11.9, poultry 13.2/25.8/50.5)
+     are NOT in CH2003 and remain unsourced. Poultry values divided by 100 do fall in
+     the CH2003 range (0.132/0.258/0.505 vs 0.18-0.30), confirming they are per 100
+     birds. Decision on whether to keep the temperature adjustment is pending."
