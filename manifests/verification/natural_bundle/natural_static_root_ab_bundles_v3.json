@@ -1,0 +1,343 @@
+{
+  "active_cells": 2188551,
+  "bundles": {
+    "Root-A": {
+      "acceptance": {
+        "1_dyncv_compat_violations_by_year": {
+          "2003": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2004": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2005": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2006": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2007": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2008": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2009": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2010": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2011": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2012": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2013": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2014": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2015": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2016": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2017": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2018": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2019": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2020": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2021": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2022": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          }
+        },
+        "2_regression": {
+          "cv_change_on_existing_tiles_max": 5.99996400019176e-06,
+          "cv_change_outside_gained_cells_max": 0.0,
+          "fcanopy_floor_delta_max": 0.0001001,
+          "non_sanctioned_variables_identical": true,
+          "nveg_changed_cells": 625306,
+          "nveg_changed_outside_gained_cells": 0,
+          "sanctioned_field_scope_violations": {
+            "LAI": 0,
+            "albedo": 0,
+            "fcanopy": 0
+          },
+          "tiles_removed": 0,
+          "variables_compared": 70
+        },
+        "3_vic_contract": {
+          "cv_closure_bad_cells_1e-6": 0,
+          "nveg_bound_violations": {
+            "over": 0,
+            "under": 0
+          },
+          "nveg_rule_violations": 0,
+          "root_fract_closure_bad_tiles_1e-5": 0
+        },
+        "4_non_finite_on_tiles": {},
+        "5_fcanopy_min_finite": 0.0001001,
+        "6_vic_preflight": {
+          "notes": [
+            "annual_prec has 35399 non-finite active cells; VIC reads it but never uses it, so this cannot affect a run -- it is still a gap in the product"
+          ],
+          "problems": [],
+          "status": "PASS"
+        }
+      },
+      "audit_status": "PASS",
+      "barren_fallback_fill": {
+        "LAI": {
+          "cells": 241,
+          "value": 0.0,
+          "values_filled": 2892
+        },
+        "albedo": {
+          "cells": 241,
+          "value": 0.2,
+          "values_filled": 2892
+        },
+        "fcanopy": {
+          "cells": 241,
+          "value": 0.0001001,
+          "values_filled": 2892
+        }
+      },
+      "cells_with_new_tiles": 661447,
+      "epsilon_cv": 1e-06,
+      "fcanopy_floor": 0.0001001,
+      "fcanopy_values_floored": 7696044,
+      "max_new_tiles_per_cell": 6,
+      "new_tiles_per_class": {
+        "1": 56530,
+        "10": 133105,
+        "11": 0,
+        "12": 58171,
+        "13": 547,
+        "14": 51191,
+        "2": 26278,
+        "3": 36119,
+        "4": 88804,
+        "5": 71154,
+        "6": 53616,
+        "7": 87861,
+        "8": 86455,
+        "9": 93543
+      },
+      "new_tiles_total": 843374,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v3/vic_global_5min_natural_static_soil-v10_root-a_v3.nc",
+      "output_md5": "dd53056d43811eeac3798d386cba736c",
+      "sidecar_union_tile_flags": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v3/union_tile_additions_root-a_v3.nc"
+    },
+    "Root-B": {
+      "acceptance": {
+        "1_dyncv_compat_violations_by_year": {
+          "2003": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2004": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2005": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2006": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2007": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2008": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2009": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2010": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2011": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2012": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2013": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2014": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2015": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2016": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2017": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2018": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2019": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2020": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2021": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          },
+          "2022": {
+            "cell_class_pairs": 0,
+            "cells": 0
+          }
+        },
+        "2_regression": {
+          "cv_change_on_existing_tiles_max": 5.99996400019176e-06,
+          "cv_change_outside_gained_cells_max": 0.0,
+          "fcanopy_floor_delta_max": 0.0001001,
+          "non_sanctioned_variables_identical": true,
+          "nveg_changed_cells": 625306,
+          "nveg_changed_outside_gained_cells": 0,
+          "sanctioned_field_scope_violations": {
+            "LAI": 0,
+            "albedo": 0,
+            "fcanopy": 0
+          },
+          "tiles_removed": 0,
+          "variables_compared": 70
+        },
+        "3_vic_contract": {
+          "cv_closure_bad_cells_1e-6": 0,
+          "nveg_bound_violations": {
+            "over": 0,
+            "under": 0
+          },
+          "nveg_rule_violations": 0,
+          "root_fract_closure_bad_tiles_1e-5": 0
+        },
+        "4_non_finite_on_tiles": {},
+        "5_fcanopy_min_finite": 0.0001001,
+        "6_vic_preflight": {
+          "notes": [
+            "annual_prec has 35399 non-finite active cells; VIC reads it but never uses it, so this cannot affect a run -- it is still a gap in the product"
+          ],
+          "problems": [],
+          "status": "PASS"
+        }
+      },
+      "audit_status": "PASS",
+      "barren_fallback_fill": {
+        "LAI": {
+          "cells": 241,
+          "value": 0.0,
+          "values_filled": 2892
+        },
+        "albedo": {
+          "cells": 241,
+          "value": 0.2,
+          "values_filled": 2892
+        },
+        "fcanopy": {
+          "cells": 241,
+          "value": 0.0001001,
+          "values_filled": 2892
+        }
+      },
+      "cells_with_new_tiles": 661447,
+      "epsilon_cv": 1e-06,
+      "fcanopy_floor": 0.0001001,
+      "fcanopy_values_floored": 7696044,
+      "max_new_tiles_per_cell": 6,
+      "new_tiles_per_class": {
+        "1": 56530,
+        "10": 133105,
+        "11": 0,
+        "12": 58171,
+        "13": 547,
+        "14": 51191,
+        "2": 26278,
+        "3": 36119,
+        "4": 88804,
+        "5": 71154,
+        "6": 53616,
+        "7": 87861,
+        "8": 86455,
+        "9": 93543
+      },
+      "new_tiles_total": 843374,
+      "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v3/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v3.nc",
+      "output_md5": "e5cf464691020bc5ac40a293a13e3eef",
+      "sidecar_union_tile_flags": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v3/union_tile_additions_root-b_v3.nc"
+    }
+  },
+  "inputs": {
+    "Root-A baseline (v2)": {
+      "md5": "4784b67b40bf6168a010ed0aee9d7feb",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v2/vic_global_5min_natural_static_soil-v10_root-a_v2.nc"
+    },
+    "Root-B baseline (v2)": {
+      "md5": "d8265bb0b6425134eb17dc875c2f4664",
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v2/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v2.nc"
+    },
+    "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+    "union source (dynamic Cv)": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/cv/MCD12Q1_LC_Type2_Cv_VIC14_dynamic_annual_2003_2022_domain_nogl_cv_gt_0p001_barren_fallback_v1.nc"
+  },
+  "schema_version": 1,
+  "status": "passed_bundle_release_qa_pending_VIC_smoke"
+}

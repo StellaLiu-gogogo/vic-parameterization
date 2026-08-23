@@ -1,0 +1,189 @@
+{
+  "active_cells": 2188551,
+  "barren_fallback_cells": 241,
+  "barren_root_fract_nonzero_tiles": 0,
+  "cv_change_on_existing_tiles_max": 5.99996400019176e-06,
+  "cv_change_outside_gained_cells_max": 0.0,
+  "cv_closure_bad_cells_1e-6": 0,
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+  "dynamic_cv": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/cv/MCD12Q1_LC_Type2_Cv_VIC14_dynamic_annual_2003_2022_domain_nogl_cv_gt_0p001_barren_fallback_v1.nc",
+  "dyncv_compat_violations_by_year": {
+    "2003": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2004": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2005": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2006": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2007": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2008": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2009": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2010": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2011": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2012": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2013": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2014": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2015": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2016": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2017": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2018": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2019": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2020": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2021": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    },
+    "2022": {
+      "cell_class_pairs": 0,
+      "cells": 0
+    }
+  },
+  "fcanopy_floor_delta_max": 0.0001001,
+  "fcanopy_min_finite": 0.0001001,
+  "new_tile_cv_max": 9.999990521549625e-07,
+  "new_tile_cv_min": 9.999939776845267e-07,
+  "new_tiles_total": 843374,
+  "non_finite_on_tiles": {},
+  "non_sanctioned_variables_identical": {
+    "AreaFract": true,
+    "Ds": true,
+    "Dsmax": true,
+    "Ksat": true,
+    "Ksat_valid_fraction": true,
+    "Nelev": true,
+    "Nlayer": true,
+    "Pfactor": true,
+    "RGL": true,
+    "Wcr_FRACT": true,
+    "Wcr_FRACT_valid_fraction": true,
+    "Wfc_FRACT": true,
+    "Wfc_FRACT_valid_fraction": true,
+    "Wpwp_FRACT": true,
+    "Wpwp_FRACT_valid_fraction": true,
+    "Ws": true,
+    "annual_prec": true,
+    "avg_T": true,
+    "baseflow_source_distance_km": true,
+    "bubble": true,
+    "bubble_valid_fraction": true,
+    "bulk_density": true,
+    "bulk_density_valid_fraction": true,
+    "c": true,
+    "depth": true,
+    "displacement": true,
+    "dp": true,
+    "elev": true,
+    "elevation": true,
+    "expt": true,
+    "expt_valid_fraction": true,
+    "fs_active": true,
+    "gapfill_distance_degrees": true,
+    "infilt": true,
+    "init_moist": true,
+    "lat": true,
+    "lon": true,
+    "max_moist": true,
+    "month": true,
+    "nlayer": true,
+    "overstory": true,
+    "phi_s": true,
+    "phi_s_compatibility_flag": true,
+    "phi_s_valid_fraction": true,
+    "porosity_valid_fraction": true,
+    "quartz": true,
+    "quartz_valid_fraction": true,
+    "rad_atten": true,
+    "rarc": true,
+    "resid_moist": true,
+    "resid_moist_valid_fraction": true,
+    "residual_moisture_source_flag": true,
+    "rmin": true,
+    "root_depth": true,
+    "root_fract": true,
+    "root_zone": true,
+    "rough": true,
+    "run_cell": true,
+    "snow_band": true,
+    "snow_rough": true,
+    "soil_density": true,
+    "soil_depth_nearest_distance_km": true,
+    "soil_depth_source_class": true,
+    "soil_parameter_source_flag": true,
+    "soil_profile_source_flag": true,
+    "trunk_ratio": true,
+    "veg_class": true,
+    "veg_rough": true,
+    "wind_atten": true,
+    "wind_h": true
+  },
+  "nveg_bound_violations": {
+    "over": 0,
+    "under": 0
+  },
+  "nveg_changed_cells": 625306,
+  "nveg_changed_outside_gained_cells": 0,
+  "nveg_rule_violations": 0,
+  "problems": [],
+  "root_fract_closure_bad_tiles_1e-5": 0,
+  "sanctioned_field_scope_violations": {
+    "LAI": 0,
+    "albedo": 0,
+    "fcanopy": 0
+  },
+  "status": "PASS",
+  "tiles_added": 843374,
+  "tiles_removed": 0,
+  "v2": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v2/vic_global_5min_natural_static_soil-v10_root-a_v2.nc",
+  "v3": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v3/vic_global_5min_natural_static_soil-v10_root-a_v3.nc"
+}

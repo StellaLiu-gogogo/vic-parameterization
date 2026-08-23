@@ -1,0 +1,22 @@
+{
+  "bundle": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/natural/bundles/v3/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v3.nc",
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+  "nbare": 1,
+  "missing_required": [],
+  "grid_matches_domain": true,
+  "active_cells": 2188551,
+  "cv_closure_failures": 0,
+  "root_closure_failures": 0,
+  "nveg_violations": {
+    "over": 0,
+    "under": 0
+  },
+  "non_finite": {
+    "annual_prec": 35399
+  },
+  "status": "PASS",
+  "problems": [],
+  "notes": [
+    "annual_prec has 35399 non-finite active cells; VIC reads it but never uses it, so this cannot affect a run -- it is still a gap in the product"
+  ]
+}
