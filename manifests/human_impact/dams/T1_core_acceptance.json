@@ -1,0 +1,87 @@
+{
+  "file": "outputs/human_impact/dam_parameter_candidate_v1/T1_core/dam_params_5min_T1_core.nc",
+  "n_dam_class": 1203,
+  "slices_sampled": 400,
+  "checks": [
+    {
+      "check": "all VIC-required variables present",
+      "status": "PASS",
+      "detail": "missing: []"
+    },
+    {
+      "check": "dimension order matches VIC's hyperslab reads (service/service_fraction must be dam_class,lat,lon)",
+      "status": "PASS",
+      "detail": "{}"
+    },
+    {
+      "check": "grid shape matches the domain file",
+      "status": "PASS",
+      "detail": "(1680, 4320) vs (1680, 4320)"
+    },
+    {
+      "check": "lat/lon within VIC's 0.01 degree domain tolerance",
+      "status": "PASS",
+      "detail": "max dlat=0.00000 max dlon=0.00000"
+    },
+    {
+      "check": "id_map is unique over domain-active cells",
+      "status": "PASS",
+      "detail": "0 duplicates"
+    },
+    {
+      "check": "every dam id resolves to an active cell in id_map",
+      "status": "PASS",
+      "detail": "0 dams unmatched"
+    },
+    {
+      "check": "dam ids unique (informational: the plugin supports several dams per cell)",
+      "status": "PASS",
+      "detail": "1 cells carry more than one dam_class"
+    },
+    {
+      "check": "type is 0 or 1 (dam_set_info calls log_err otherwise)",
+      "status": "PASS",
+      "detail": "{0: 4, 1: 1199}"
+    },
+    {
+      "check": "year in [0, 65535] -- the plugin stores it in an unsigned short, so a negative value wraps to 65535 and the dam never activates",
+      "status": "PASS",
+      "detail": "min=0 max=2022"
+    },
+    {
+      "check": "capacity finite and positive",
+      "status": "PASS",
+      "detail": "min=500.0"
+    },
+    {
+      "check": "inflow_fraction in (0, 1]",
+      "status": "PASS",
+      "detail": "min=0.5638475119999647 max=1.0"
+    },
+    {
+      "check": "Nservice >= 1 for every dam (0 leaves the dam unable to see demand)",
+      "status": "PASS",
+      "detail": "0 dams below 1"
+    },
+    {
+      "check": "Nservice equals the number of service>0 cells (400 slices sampled)",
+      "status": "PASS",
+      "detail": "0/400 mismatched"
+    },
+    {
+      "check": "service stores the dam's cell id, not the serviced cell's own id (dam_init.c matches ivar[i] against id_map[k])",
+      "status": "PASS",
+      "detail": "0/400 wrong"
+    },
+    {
+      "check": "no service cell outside the domain mask (VIC scatters active cells only)",
+      "status": "PASS",
+      "detail": "0/400 affected"
+    },
+    {
+      "check": "service_fraction finite and in (0, 1] wherever service > 0",
+      "status": "PASS",
+      "detail": "0/400 wrong"
+    }
+  ]
+}

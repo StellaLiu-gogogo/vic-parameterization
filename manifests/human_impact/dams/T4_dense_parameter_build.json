@@ -1,0 +1,19 @@
+{
+  "tier": "T4_dense",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/dam_parameter_candidate_v1/T4_dense/dam_params_5min_T4_dense.nc",
+  "n_dam_class": 14291,
+  "n_global": 8180,
+  "n_local": 6111,
+  "Nservice_sum": 109467,
+  "Nservice_mean": 7.659855853334267,
+  "Nservice_max": 451,
+  "Nservice_eq1": 2448,
+  "n_duplicate_cell_ids": 296,
+  "year_min": 0,
+  "year_max": 2022,
+  "n_year_defaulted": 5151,
+  "capacity_hm3": 6711944.600000001,
+  "file_size_MB": 9.4,
+  "bbox_cells_written": 1619591,
+  "seconds": 23.0
+}

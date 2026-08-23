@@ -1,0 +1,19 @@
+{
+  "tier": "T3_extended",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/dam_parameter_candidate_v1/T3_extended/dam_params_5min_T3_extended.nc",
+  "n_dam_class": 7982,
+  "n_global": 6294,
+  "n_local": 1688,
+  "Nservice_sum": 80204,
+  "Nservice_mean": 10.048108243547983,
+  "Nservice_max": 451,
+  "Nservice_eq1": 1158,
+  "n_duplicate_cell_ids": 57,
+  "year_min": 0,
+  "year_max": 2022,
+  "n_year_defaulted": 1833,
+  "capacity_hm3": 6641176.9,
+  "file_size_MB": 6.0,
+  "bbox_cells_written": 1379480,
+  "seconds": 13.1
+}

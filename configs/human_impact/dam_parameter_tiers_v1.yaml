@@ -1,0 +1,96 @@
+schema_version: 1
+product_id: human_impact_dam_parameter_5min_candidate_v1
+status: component_qa_passed_integration_smoke_pending
+grid: vic_global_5min_nogl
+consumer:
+  plugin: VIC-WUR dams
+  global_param_option: DAMS TRUE
+  global_param_key: DAMS_PARAMETERS
+  source_tree: /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/02vic_src/plugins/dams
+dimensions:
+  dam_class: per_tier
+  lat: 1680
+  lon: 4320
+sources:
+  gdw_corrected_5min: /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/08HumanImpact/01Dam/Data/GDW_reservoirs_corrected_5min.csv
+  gdw_version: GDW v1.0 reservoirs
+  domain: /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc
+  routing: /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_routing_param_wbt.nc
+  discharge_monthly: /lustre/nobackup/WUR/ESG/liu297/vic_global/00pre_analysis/downscaling5min/07TestRun/results/nat_g_r_s1_monthly_20250318_110839.1979-01.nc
+  discharge_note: 384 monthly steps of naturalised OUT_DISCHARGE, cached as a 2D mean
+selection:
+  common:
+    instream_only: true
+    dor_pc_min: 10.0
+    match_max: null
+    match_max_rationale: >-
+      MODEL_CATCH_FRAC correlates with reservoir size, so capping it removes the
+      largest reservoirs first; at T1_core a cap of 5 drops storage coverage from
+      78.6% to 52.8%. The fix belongs in the snapping, not the selection.
+  tiers:
+    T1_core:
+      quality_max: 3
+      cap_mcm_min: 500.0
+      label: core / high-impact reservoirs only
+      reproduces: legacy q3cap500
+    T2_standard:
+      quality_max: 3
+      cap_mcm_min: 100.0
+      label: 'standard: large + medium reservoirs'
+    T3_extended:
+      quality_max: 4
+      cap_mcm_min: 20.0
+      label: 'extended: adds small regulating reservoirs'
+      reproduces: legacy q4cap20
+    T4_dense:
+      quality_max: 4
+      cap_mcm_min: 5.0
+      label: 'dense: near-complete instream GDW coverage'
+merge:
+  key: snapped 5 arcmin cell
+  local_global_split: MODEL_AREA_FRAC < 1 is local, >= 1 is global
+  local_and_global_merged_separately: true
+  rules:
+    CAP_MCM: sum
+    MODEL_AREA_FRAC: sum_clipped_to_1
+    YEAR: min
+    CATCH_SKM: max
+    DOR_PC: max
+    MODEL_CATCH_FRAC: min
+    USE_IRRI: presence
+    USE_SUPP: presence
+service:
+  min_fraction: 0.1
+  max_service_cells: 1000
+  fraction: dam_mean_discharge_over_cell_mean_discharge_clipped_to_1
+  restricted_to_domain_active_cells: true
+writer:
+  default_build_year: 0
+  default_build_year_rationale: >-
+    dam_con_struct.year is an unsigned short, so a negative sentinel becomes
+    65535 and the dam never activates; 0 means active from the first simulated year.
+  service_dims: [dam_class, lat, lon]
+  service_value: dam_cell_id
+  chunk: [1, 128, 128]
+  bounding_box_writes: true
+qa:
+  require_variable_set_exact: true
+  require_service_dims_order: true
+  require_coordinates_within_degrees: 0.01
+  require_id_map_unique_on_active_cells: true
+  require_every_dam_id_resolvable: true
+  require_type_in: [0, 1]
+  require_year_range: [0, 65535]
+  require_capacity_positive: true
+  require_inflow_fraction_range: [0.0, 1.0]
+  require_nservice_min: 1
+  require_service_value_equals_dam_id: true
+  require_service_cells_inside_mask: true
+  require_service_fraction_range: [0.0, 1.0]
+promotion:
+  approved: false
+  recommended_for_production: T3_extended
+  integration_smoke: pending
+  note: >-
+    Component QA passed for all four tiers. Switching DAMS_PARAMETERS in a run
+    configuration is a separate, explicit step.

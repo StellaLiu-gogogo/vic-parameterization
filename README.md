@@ -45,7 +45,8 @@ natural 与 human-impact 参数。原有 `vic_global` 文件和外部参考目�
 | Root parameters | 暂用基础路线 | 计划先采用植被类型特异的原始 root 参数；后续再细化，尚需纳入最终 assembler。 |
 | Natural bundle | 尚未组装 | 等待 Albedo 最终验收、root 接口锁定和 assembler 变量级契约检查；之后执行 water/energy-balance smoke tests。 |
 | Human-impact crop | 候选产品完成 | MIRCA-OS v2 与 MODIS cropland reconciliation、rainfed/irrigated、paddy/non-paddy 管理分类已有代码和 2003–2022 candidate-L 产品。 |
-| 其他 human impacts | 部分实施 | Irrigation parameter candidate v1 已完成组件级 QA，集成 smoke 按计划延后；dam/reservoir、water use、land-use forcing、pumping capacity 和最终 human bundle 尚未完成。Climate forcing 暂不在本工程范围内。 |
+| Human-impact dam / reservoir | 候选产品完成 | 基于 GDW v1.0 的四档 dam 参数（T1_core / T2_standard / T3_extended / T4_dense）已生成，16 项 VIC 插件契约检查全部通过；推荐 `T3_extended` 用于大规模跑。集成 smoke 待做。 |
+| 其他 human impacts | 部分实施 | Irrigation parameter candidate v1 已完成组件级 QA，集成 smoke 按计划延后；water use、land-use forcing、pumping capacity 和最终 human bundle 尚未完成。Climate forcing 暂不在本工程范围内。 |
 
 ## 已验收 vegetation 契约
 
@@ -127,6 +128,32 @@ bundle。
 - [Version A 16-class 接口契约](docs/HumanImpact_VersionA_16class接口契约.md)
 - [Crop 后续实施计划](docs/HumanImpact_crop后续实施计划_等待albedo.md)
 - [VIC-WUR crop/irrigation 源码契约审计](docs/VIC-WUR_crop_irrigation源码契约审计.md)
+
+## Human-impact dam / reservoir 路线
+
+VIC-WUR `DAMS TRUE` 按 `dam_class` 索引大坝：保留 N 个大坝就需要长度为 N 的
+`dam_class` 维。本工程提供四档精细程度，共用 `INSTREAM` 与 `DOR_PC >= 10`，
+仅在 GDW 质量与库容阈值上分级：
+
+| tier | QUALITY <= | CAP_MCM >= | dam_class | 占 GDW 河道内库容 |
+|---|---|---|---|---|
+| `T1_core` | 3 | 500 | 1 203 | 78.6% |
+| `T2_standard` | 3 | 100 | 3 420 | 85.1% |
+| `T3_extended` | 4 | 20 | 7 982 | 90.5% |
+| `T4_dense` | 4 | 5 | 14 291 | 91.5% |
+
+`T1_core` 复现历史 `q3cap500`，`T3_extended` 复现历史 `q4cap20`。
+
+```bash
+sbatch slurm/build_dam_parameter_candidate.slurm            # 全流程
+sbatch slurm/build_dam_parameter_candidate.slurm T3_extended
+```
+
+文档：
+
+- [Dam 参数分级重建](docs/HumanImpact_Dam参数分级重建_20260819.md)
+- [Dam 参数分级对比表](docs/HumanImpact_Dam参数分级对比表.md)
+- 配置：[`configs/human_impact/dam_parameter_tiers_v1.yaml`](configs/human_impact/dam_parameter_tiers_v1.yaml)
 
 ## 仓库结构
 

@@ -1,0 +1,19 @@
+{
+  "tier": "T1_core",
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/dam_parameter_candidate_v1/T1_core/dam_params_5min_T1_core.nc",
+  "n_dam_class": 1203,
+  "n_global": 1199,
+  "n_local": 4,
+  "Nservice_sum": 32173,
+  "Nservice_mean": 26.74397339983375,
+  "Nservice_max": 451,
+  "Nservice_eq1": 120,
+  "n_duplicate_cell_ids": 1,
+  "year_min": 0,
+  "year_max": 2022,
+  "n_year_defaulted": 62,
+  "capacity_hm3": 5767848.1,
+  "file_size_MB": 1.9,
+  "bbox_cells_written": 926993,
+  "seconds": 2.4
+}
