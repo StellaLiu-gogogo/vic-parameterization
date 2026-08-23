@@ -2,6 +2,75 @@
 
 > Status updated 2026-08-12. Newer dated entries supersede conflicting provisional notes.
 
+## 2026-08-22 Owner decisions: spin-up, production route, combined smoke
+
+Recorded from the owner, same day as the E4b/E5a/E6 gate results. Details and
+tracking checklist in `Natural_生产准备计划_20260822.md`.
+
+- **Spin-up: cycle the first 10 forcing years (1979-1988) three times**, then
+  review convergence before deciding on more cycles. Cv during spin-up is the
+  bundle-v3 static composition (dynamic Cv has no pre-2003 data); the
+  static-spin-up-to-dynamic-production handover relies on the v3 union tiles
+  plus `lu_apply` conservative state migration.
+- **Production route: NAT-PCV** (dynamic Cv via the landuse plugin + monthly
+  vegetation-history forcing via FROM_VEGHIST), not NAT-P.
+- **Combined smoke before production: 5 years (2003-2007), full production
+  candidate configuration** including routing — the dynamic-Cv + FROM_VEGHIST
+  combination has never run together. Long-run stability and energy-balance
+  convergence are the acceptance focus; SBU economy is explicitly not a
+  constraint for this test.
+- **STATE_COMPRESS: test level 2** as the production setting. Level 9 state
+  writes measured 27 min to 2 h+ on the global domain and are the dominant
+  end-of-run cost; level 2 wrote a 3.07 GB routed state within a 38-minute
+  total job (E6). Final confirmation after the E6-BASIN/E5b acceptance.
+- **Energy-error acceptance threshold, decided**: Option A is the formal
+  acceptance gate — area-weighted annual mean |EE| < 0.5 W/m², p99 < 5 W/m²,
+  area fraction with |EE| > 1 W/m² below 5%, zero NaN/Inf. Option B is a
+  regression warning line, not a failure criterion — mean < 0.1 W/m²,
+  p99 < 2 W/m², fraction > 1 W/m² below 2%; crossing B requires manual review
+  and a written explanation. Rationale in the plan document §3. This closes the
+  energy-error item among the seven owner-ratification items in the design
+  document. Measured E4b/E5a baselines (mean ≈ 0.050, p99 ≈ 0.97, 0.92%) pass A
+  with ~10x margin and sit inside B.
+
+## 2026-08-22 FILE decomposition is much faster than BASIN — correcting the 2026-08-08 note
+
+**This supersedes the performance claim in the 2026-08-08 entry below.** That entry
+recorded "FILE ... 3,332.61 seconds for initialization ... BASIN remains preferable
+for faster initialization". Measured on the global 5-arcmin domain (2,188,551 active
+cells) at 192 ranks during Gate E6, **the opposite is true**:
+
+| decomposition | measured |
+| --- | --- |
+| `FILE` (groups256) | reached `rout_start` in **43 s total**, including domain read and decomposition (job 25967407); a corrected run reached model timestep 2 within ~10 min wall (job 25967447) |
+| `BASIN` | **still inside decomposition after 15 min 23 s**, never reached `rout_start` (job 25967408, cancelled) |
+
+So FILE is faster by at least a factor of ~20 at this scale, not slower.
+
+The source explains why, and predicts the same ordering:
+
+- `rout_decomposition.c:417` `get_basins_decomposition()` (FILE path) does a
+  dedup scan of `ncells_active` against `Nbasin`, where for this product
+  `Nbasin = 256` computational groups → ~5.6e8 comparisons.
+- `rout_decomposition.c:423` `get_basins_routing()` (BASIN path) traces each cell
+  downstream to its terminal to *construct* basins, and yields
+  `Nbasin = 79,461` scientific basins, which the subsequent decomposition must
+  then process. Both the tracing and the 79k-group handling dominate.
+
+The 2026-08-08 figure was taken at 8 ranks on an earlier state of the code/product
+and should not be used for planning. **Recommendation: use `DECOMPOSITION FILE`
+with the published `groups256` file for global routed runs.** The scientific
+equivalence recorded on 2026-08-08 (zero changed values among 6,565,653 active
+discharge values, FILE vs BASIN) is unaffected by this correction and still stands.
+
+Related trap found in the same gate, recorded so it is not re-derived:
+`ROUT_STEPS_PER_DAY` must match the routing parameter file's `time` axis.
+`vic_global_5min_routing_v1.0.0_20260804.nc` has `time` at 3600 s steps
+(`UH_LENGTH = 49`), so it requires **`ROUT_STEPS_PER_DAY 24`**; `1` fails at
+`rout_start.c:58` with "ROUT_STEPS_PER_DAY and time in routing parameter file do
+not match". It must also divide evenly by `MODEL_STEPS_PER_DAY`
+(`rout_get_global_param.c`), which `24 % 1` satisfies.
+
 ## 2026-08-18 Version A monthly land-use Option 1/Option 2 decision
 
 - Select Option 1 as the recommended Version A production line: retain annual
@@ -113,11 +182,15 @@
   file and 8-rank, three-day VIC smoke 41947012 completed initialization,
   simulation and state output. Its first three days contain zero changed values
   among 6,565,653 active discharge values relative to BASIN decomposition.
-- Record the current FILE implementation performance limitation: the smoke used
+- ~~Record the current FILE implementation performance limitation: the smoke used
   3,332.61 seconds for initialization and 4,350.35 seconds total because
   `get_basins_decomposition()` performs nested linear searches. Use FILE when a
   fixed reproducible partition is required; BASIN remains preferable for faster
-  initialization until the C lookup is optimized.
+  initialization until the C lookup is optimized.~~
+  **CORRECTED 2026-08-22 — see the top entry.** At 192 ranks on the global
+  domain, FILE reaches `rout_start` in 43 s while BASIN is still decomposing
+  after 15 min. FILE is the faster option, not the slower one. The scientific
+  equivalence recorded above is unaffected.
 
 - Treat Lake Alexandrina as an external-draining lake and connect the Murray
   system to the coastal outlet near 35.54 S, 138.96 E. The reviewed
