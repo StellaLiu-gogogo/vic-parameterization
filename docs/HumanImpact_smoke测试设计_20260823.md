@@ -49,7 +49,11 @@
 | **decomposition 相容性**：routing 要 FILE/groups256，water-use 有自己的专用 decomposition（v1.0.0_20260817）——`DECOMPOSITION` 是全局唯一选项，需确认 groups256 是否满足 remote-withdrawal 的 receiving-network 约束（供-受格点跨 rank 时 `wu_remote` 的 MPI 行为），或需要合并两约束重制分解文件 | 新风险，H 线特有，**必须先离线判定** |
 | dam/irrigation/wateruse 参数文件的变量名与插件读取名逐一比对 | — |
 
-### H1 — WATERUSE（+routing），全球 1979-01 一个月　【配置已就绪，2026-08-24】
+### H1 — WATERUSE（+routing），全球 1979-01 一个月　【✅ 已通过，2026-08-24】
+
+> 验收：[`HumanImpact_H1_WATERUSE验收_20260824.md`](HumanImpact_H1_WATERUSE验收_20260824.md)（job 26006279）
+> remote withdrawal 占取水量 17.25%/193,310 格点；EE/WE 与 E6 对照逐位相同；
+> 遗留 GWM=TRUE 臂待跑。
 
 **2026-08-24 修订：改用 14 类自然 bundle、时段对齐 E6，以取得严格单变量对照。**
 原设计写的是「E4b 基线 + 2003-01」。改动理由：E6 的配置与输出都还在 Snellius
