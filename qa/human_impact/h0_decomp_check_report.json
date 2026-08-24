@@ -1,0 +1,26 @@
+{
+ "1_2_links": {
+  "links_total": 2498451,
+  "supplier_id_unresolvable": 0,
+  "cross_group_under_wateruse_decomp": 0,
+  "cross_group_under_groups256": 338124,
+  "cross_group_pct_groups256": 13.533
+ },
+ "3_routing_basin_atomicity": {
+  "routing_basins": 79461,
+  "basins_split_across_groups": 0,
+  "pass": true
+ },
+ "3b_mask_consistency": {
+  "wu_active": 2188551,
+  "rt_active": 2188551,
+  "mismatch": 0
+ },
+ "4_balance_wateruse_decomp": {
+  "n_groups": 128,
+  "largest": 69678,
+  "smallest": 3154,
+  "total_active": 2188551,
+  "max_usable_ntasks": 31.41
+ }
+}

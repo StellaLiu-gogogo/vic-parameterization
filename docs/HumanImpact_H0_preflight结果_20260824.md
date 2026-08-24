@@ -38,8 +38,9 @@
 
 ## C. monthly veghist fcanopy 下限 — **不通过（阻塞 FROM_VEGHIST 类 H-run）**
 
-20 个文件均未做下限处理。逐年扫描（2003–2007 已全量核实，逐年计数完全相同，
-为固定空间模式；全 20 年扫描 JSON 归档于会话 scratchpad）：
+20 个文件均未做下限处理。全 20 年（2003–2022）全量扫描完成，逐年计数
+逐字节相同（固定空间模式）；JSON 归档：`qa/human_impact/h0_data_checks_report.json`
+与 `h0_decomp_check_report.json`：
 
 - 每年 `min(fcanopy) = 0.0`，`n(≤1e-4) = 7,735,524`（含未分配瓦片）。
 - **真实暴露**（当年 `coverage>0` 的已分配瓦片上）：全部集中在
