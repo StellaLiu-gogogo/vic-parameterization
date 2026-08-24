@@ -5,6 +5,12 @@
 > 设计与 natural E-gates 同纪律的验证阶梯。natural 线（E1–E6/E5c）踩过的坑
 > 在此全部前置为检查项，避免重付学费。
 > 状态：设计稿，待负责人确认后排期。
+> **2026-08-24 更新**：H0 已执行完毕，结果见
+> [`HumanImpact_H0_preflight结果_20260824.md`](HumanImpact_H0_preflight结果_20260824.md)。
+> 要点：A/B/E/G 通过；**C（veghist fcanopy floor）不通过**，修复已交办
+> （`vic_coupled/prompts/prompt_hi_veghist_fcanopy_floor.md`）；
+> 开放问题 #1 关闭——H1–H4 直接用 wateruse-aware decomposition
+> （groups256 下 13.5% remote 链接会被**静默丢弃**，严禁用于 WATERUSE run）。
 
 ## 0. 组件现状（设计前提，来自各验收文档）
 
