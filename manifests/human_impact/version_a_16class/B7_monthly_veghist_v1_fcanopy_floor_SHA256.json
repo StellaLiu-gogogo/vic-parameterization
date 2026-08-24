@@ -1,0 +1,838 @@
+{
+  "schema_version": 1,
+  "name": "B7_monthly_veghist_v1_fcanopy_floor_SHA256",
+  "status": "pass",
+  "date": "2026-08-24",
+  "description": "SHA256 manifest and final acceptance record for the HumanImpact Version-A 16-class monthly veghist v1 files after the fcanopy floor (1.001e-4) fix.",
+  "directory": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/monthly_veghist/v1",
+  "checksum_file": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/outputs/human_impact/version_a/monthly_veghist/v1/SHA256SUMS",
+  "checksum_file_sha256": "cdc96b5512f6db1800af4eccf26c9f99bdf007d6a1790e8a3861055ee620f8ed",
+  "floor": {
+    "value_float32_as_double": 0.00010009999823523685,
+    "literal": "np.float32(1.001e-4)",
+    "vic_threshold_MIN_FCANOPY": 0.0001,
+    "rule": "data = np.where(np.isfinite(data), np.maximum(data, np.float32(1.001e-4)), data)"
+  },
+  "acceptance_checks": [
+    "fcanopy_max_le_1",
+    "fcanopy_min_ge_floor",
+    "fcanopy_min_gt_vic_thresh",
+    "fcanopy_no_le_1e-4",
+    "finite_count_albedo_matches_build_qa",
+    "finite_count_fcanopy_matches_build_qa",
+    "finite_count_lai_matches_build_qa",
+    "nan_mask_albedo_equals_lai",
+    "nan_mask_fcanopy_equals_lai",
+    "time_first_is_zero",
+    "time_n_is_12",
+    "time_units_matches_year"
+  ],
+  "all_files_pass": true,
+  "n_files": 20,
+  "files": [
+    {
+      "year": 2003,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2003.nc",
+      "sha256": "f739430348e8d724c8ee8f92434c12579139c8ec61ad086114f8da2d979afba1",
+      "size_bytes": 1184600899,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2003-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2004,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2004.nc",
+      "sha256": "696128a84c9cae5f45479efba3364c09153c9e8a7d8c5146cf8621b2b3d0df67",
+      "size_bytes": 1184073471,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2004-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2005,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2005.nc",
+      "sha256": "df4fa1d9c2aa9fe754c8dc3734beca1d32c89c20c33b32109dca272288c952fa",
+      "size_bytes": 1183657390,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2005-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2006,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2006.nc",
+      "sha256": "0c1ace3fb40670c67195329c68687964edccc6145082cbdf694f432d7a8cbafd",
+      "size_bytes": 1183541965,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2006-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2007,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2007.nc",
+      "sha256": "79b812d464d57e28a2961d98b29ce255f854b5b334c6595015f31a208b174d3b",
+      "size_bytes": 1183464681,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2007-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2008,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2008.nc",
+      "sha256": "26d66abdbef778fd8e35b696c2962d5e423da577c16f1895e2f59843cfa7aaa8",
+      "size_bytes": 1184162156,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2008-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2009,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2009.nc",
+      "sha256": "0e1f6b1aaecec25629ed1f4f6f499bf6a1b119f3fc6fbca858eb1a1872dc5e7f",
+      "size_bytes": 1183646352,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2009-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2010,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2010.nc",
+      "sha256": "e8d1533e3ad297b42c1c0795d7494ed5003ae8ce68f95861a63f739fbcde8021",
+      "size_bytes": 1183489228,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2010-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2011,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2011.nc",
+      "sha256": "0c1352b36edebefdca8c1413793fdce94ab46af2b52a1c8dba59fabd3ed9f189",
+      "size_bytes": 1182118789,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2011-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2012,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2012.nc",
+      "sha256": "f2640a5acffb1d725918cde190f76e569fc45e79f1f88002ebb3ccdb6ea0e6ab",
+      "size_bytes": 1182882667,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2012-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2013,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2013.nc",
+      "sha256": "dea9d7ab284b130c9b22d65929392827e6668b9f409e7acd4fc6688572a45371",
+      "size_bytes": 1181568577,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2013-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2014,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2014.nc",
+      "sha256": "b9a4b1919c75a2a295aff6dff4586fbcababcb5b197c0404e746e23bc7efe70b",
+      "size_bytes": 1182409673,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2014-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2015,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2015.nc",
+      "sha256": "eb664d12b81f68dd497da30546aa14a4419708c734ae236dfd42555b82b67182",
+      "size_bytes": 1181709498,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2015-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2016,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2016.nc",
+      "sha256": "0d45d3bb9a3e247712d548078d9fc4cbd731c957c076ed0698f7a2c107aa9715",
+      "size_bytes": 1181269219,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2016-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2017,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2017.nc",
+      "sha256": "c8ecb3a7330113b7f61c224e6121b4b2abe45346dc79d9538e04e9f4915404ab",
+      "size_bytes": 1180619813,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2017-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2018,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2018.nc",
+      "sha256": "ede3c3d73361923b39fc08a9362bf24cc524171c6402dc4ddf30f47268bdda49",
+      "size_bytes": 1181268055,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2018-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2019,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2019.nc",
+      "sha256": "0d6ada28b511e7c23623babdca8be82aa89d543f0397b305aee6579203a213e5",
+      "size_bytes": 1181619324,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2019-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2020,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2020.nc",
+      "sha256": "ae941857ecafe4154813f16e3aabfdaadf315415fe397f03f1f251a8eb219275",
+      "size_bytes": 1180443534,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2020-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2021,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2021.nc",
+      "sha256": "74cb4a654083aaa85a57d0a8d9e5426bd52c557ca4ec450482352c9b580efe37",
+      "size_bytes": 1180628372,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2021-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    },
+    {
+      "year": 2022,
+      "name": "HumanImpact_VersionA_16class_monthly_veghist_2022.nc",
+      "sha256": "098e3d03c791dfbcc829cd261616f464ad8e75dd826b342bf8c2327a35ce7f9b",
+      "size_bytes": 1182066752,
+      "fcanopy_min_finite": 0.00010009999823523685,
+      "fcanopy_max_finite": 1.0,
+      "fcanopy_n_le_1e-4": 0,
+      "finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "expected_finite": {
+        "lai": 108737076,
+        "fcanopy": 108737076,
+        "albedo": 108737076
+      },
+      "nan_mask_mismatch": {
+        "fcanopy_vs_lai": 0,
+        "albedo_vs_lai": 0
+      },
+      "time_units": "days since 2022-01-01 00:00:00",
+      "time_first": 0.0,
+      "checks": {
+        "fcanopy_no_le_1e-4": true,
+        "fcanopy_min_ge_floor": true,
+        "fcanopy_min_gt_vic_thresh": true,
+        "fcanopy_max_le_1": true,
+        "finite_count_lai_matches_build_qa": true,
+        "finite_count_fcanopy_matches_build_qa": true,
+        "finite_count_albedo_matches_build_qa": true,
+        "nan_mask_fcanopy_equals_lai": true,
+        "nan_mask_albedo_equals_lai": true,
+        "time_n_is_12": true,
+        "time_first_is_zero": true,
+        "time_units_matches_year": true
+      },
+      "all_checks_pass": true
+    }
+  ],
+  "related_docs": [
+    "docs/HumanImpact_veghist_fcanopy_floor修复_20260824.md",
+    "docs/HumanImpact_H0_preflight结果_20260824.md"
+  ]
+}

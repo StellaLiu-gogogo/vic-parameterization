@@ -53,6 +53,8 @@
 重算 md5/SHA256 清单。已写交办 prompt：
 `vic_coupled/prompts/prompt_hi_veghist_fcanopy_floor.md`。
 
+2026-08-24 修复已落地并验证，见 [`HumanImpact_veghist_fcanopy_floor修复_20260824.md`](HumanImpact_veghist_fcanopy_floor修复_20260824.md)。
+
 ## D. 按年分文件与时轴
 
 - 文件名均为 `<prefix><YYYY>.nc` 形态，匹配 VIC `"%s%4d.nc"` 约定 ✓
