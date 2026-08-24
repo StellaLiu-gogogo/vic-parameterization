@@ -17,7 +17,7 @@
 | 组件 | 状态 | 含义 |
 |---|---|---|
 | 16-class VersionA Option1 bundle（3 crop 类年内恒定 Cv + 月度管理植被） | **已验收** | H 线的参数底座 |
-| water-use forcing/params/receiving network/专用 decomposition | **已验收，含小尺度 VIC smoke（两种 GWM 模式）** | WATERUSE 单件最成熟 |
+| water-use forcing/params/receiving network/专用 decomposition | **已验收，含全球 5′ 32-MPI VIC smoke（两种 GWM 模式均过）** | WATERUSE 单件最成熟 |
 | irrigation parameters `candidate_v1` | QA 过，**integration smoke 未做** | H 线最大的未知数 |
 | dam parameter tiers v1 | 参数重建完成 | 未经运行验证 |
 | dynamic crop Cv（Option1，2003–2022） | 已验收 | 年际切换与 natural dynCv 同机制 |
@@ -49,30 +49,65 @@
 | **decomposition 相容性**：routing 要 FILE/groups256，water-use 有自己的专用 decomposition（v1.0.0_20260817）——`DECOMPOSITION` 是全局唯一选项，需确认 groups256 是否满足 remote-withdrawal 的 receiving-network 约束（供-受格点跨 rank 时 `wu_remote` 的 MPI 行为），或需要合并两约束重制分解文件 | 新风险，H 线特有，**必须先离线判定** |
 | dam/irrigation/wateruse 参数文件的变量名与插件读取名逐一比对 | — |
 
-### H1 — WATERUSE（+routing），全球 2003-01 一个月
+### H1 — WATERUSE（+routing），全球 1979-01 一个月　【配置已就绪，2026-08-24】
 
-- 配置：E4b 生产基线 + routing(FILE) + `WATERUSE TRUE`（先 `GWM FALSE`，
-  与已过的小尺度 smoke 同构放大）。
+**2026-08-24 修订：改用 14 类自然 bundle、时段对齐 E6，以取得严格单变量对照。**
+原设计写的是「E4b 基线 + 2003-01」。改动理由：E6 的配置与输出都还在 Snellius
+（`/scratch-shared/sliu/e6/result_smoke/e6_smoke.1979-01.nc`），直接沿用 E6 配置、
+同时段、同 bundle，**只开水资源利用这一件事**，就得到现成的严格单变量对照；
+一旦出问题责任方唯一。16 类 bundle + 月度管理植被 + 动态 Cv 整体后移到 H2。
+
+- 站点：**Snellius**（负责人 2026-08-24 定：所有 smoke 只在 Snellius 跑，
+  即使 Anunna 数据齐全零传输——已过的 water-use 全球 smoke 当初跑在 Anunna，
+  但那里的二进制停在 2025-03 的 `23445ee3`，缺 `1b0597b9` 与 `f2f2dbde` 两个修复）。
+- 配置：`/projects/0/prjs2087/vic/simulations/h1/global_h1.txt`
+  作业：`run_h1.slurm`（32 MPI rank + 整节点内存，见脚本内说明）
+- 关键开关：**`REMOTE_WITHDRAWAL TRUE` 必须显式写**。它默认 `FALSE`
+  （`plugin_init_library.c:61`），不写则 remote withdrawal 关闭且
+  `wu_init()` 根本不读 receiving network（`wu_init.c:348` 拿它当门）——
+  整套 wateruse-aware decomposition 的工作全部落空，且不报错。
+- 部门映射（沿用已过 smoke）：domestic→`MUN_*`、industrial→`MAN_*`、
+  livestock→`LIV_*`；industrial 是 manufacturing+energy 合并，故 `ENE_*` 不挂载。
+  注意 `wu_nonrenewable.c:45` 把 `WU_ENERGY` 排除在化石地下水取水之外，
+  因此能源用水在 MAN 流里继承了制造业的非可再生取水权限（H1 无影响，
+  `NONRENEWABLE_WITHDRAWAL` 保持 FALSE）。
 - 验收：0 ERROR/NaN；**部门预算闭合**：withdrawal ≤ demand、
   consumption ≤ withdrawal、`LOCAL/REMOTE_WITH` 逐部门量级 vs forcing 对账；
-  EE/WE 走 A/B 双线。
-- 通过后同配置跑 2003 全年看季节性。
+  EE/WE 走 A/B 双线；**与 E6 对照**证明 forcing 真被应用（河道流量变化格点占比
+  与量级，比照已过 smoke 的 78.1% / mean −0.019 m³/s）。
+- 三个必须为零的告警签名（它们是 warning 不是 error，会被静默吞掉）：
+  `No receiving cells were found`、`wu_set_routing_order made no progress`、
+  `WU remote withdrawal skipped`。已写进 `run_h1.slurm` 的收尾扫描。
+- 通过后同配置跑整年看季节性。
 
-### H2 — +IRRIGATION（关键 gate：从未集成过）
+### H2 — 切换 16 类 bundle + 月度管理植被 + 动态 crop Cv（新增，2026-08-24）
+
+H1 之后、灌溉之前的独立一级：只换参数底座，插件组合不变。这样"水资源利用
+是否正常"与"16 类底座是否正常"两件事互不掩盖。
+
+- 配置：H1 配置 + `PARAMETERS` 换 16 类 bundle v3 + `FCAN/LAI/ALB_SRC FROM_VEGHIST`
+  + 月度管理植被 forcing + `LANDUSE_FORCE TRUE` + 动态 crop Cv（按年分文件）。
+  时段改 2003-01（动态 Cv 最早年份）。
+- 前置：**monthly veghist 的 fcanopy floor 必须已落地并通过 12 项验收**
+  （见 `HumanImpact_veghist_fcanopy_floor修复_20260824.md`）。
+- 验收：0 ERROR/NaN；`Nveg<=count(Cv>0)<=Nveg+Nbare` 运行期无报错；
+  水/能量预算不劣于 H1；作物类瓦片确实被分配（逐类活动瓦片计数）。
+
+### H3 — +IRRIGATION（关键 gate：从未集成过）
 
 - 先 **2003-07 单月**（北半球灌溉峰）再 2003 全年。
 - 验收：灌溉只发生在 class 14/15 瓦片；paddy 蓄水在物理界内；
   `IRR demand → WU withdrawal → 消耗` 三级预算闭合；灌区土壤水异于 H1
-  而非灌区 bitwise 接近 H1（隔离性检查）；EE/WE 双线。
+  而非灌区 bitwise 接近 H2（隔离性检查）；EE/WE 双线。
 - 前置：irrigation forcing 拆年文件；建议 lu_apply 加固补丁已合入。
 
-### H3 — +DAMS，全球 2003 全年
+### H4 — +DAMS，全球 2003 全年
 
 - 验收：库容全程 ∈ [0, cap]；出库非负；**有坝/无坝对照**下游 discharge
   差异空间上局限于坝下游（用 routing_basin 变量做归属检查）；
   年末库容不漂移出合理带。
 
-### H4 — 全配置 human-impact 组合年（=H 线的 E5c）
+### H5 — 全配置 human-impact 组合年（=H 线的 E5c）
 
 - 16-class bundle + 月度管理植被(FROM_VEGHIST) + crop dynCv(LANDUSE) +
   routing + WATERUSE + IRRIGATION + DAMS，2003–2007 五年，冷启动。
@@ -85,14 +120,25 @@
 | 项 | 估计 |
 |---|---|
 | H0 | 0 SBU（离线） |
-| H1/H2/H3 单月 smoke | 各 ~200 SBU |
-| H1–H3 全年 | 各 ~350–500 SBU |
-| H4 五年 | ~2,000 SBU |
-| 合计到 H4 | **< 5,000 SBU（预算 <1%）** |
+| H1–H4 单月 smoke | 各 ~200 SBU |
+| H1–H4 全年 | 各 ~350–500 SBU |
+| H5 五年 | ~2,000 SBU |
+| 合计到 H5 | **< 5,500 SBU（预算 ~1%）** |
+
+## 3b. 配置文件约定（负责人 2026-08-24 定）
+
+所有 smoke 的配置文件必须把 VIC 的**全部** simulation 选项写完整，
+默认值也要显式写出并标 `# default`，便于逐项查验。
+理由见 H1 的 `REMOTE_WITHDRAWAL`：依赖默认值会让一个决定性开关悄悄关闭。
+选项与默认值来源：核心 `drivers/image/src/get_global_param.c` +
+`drivers/shared_all/src/initialize_options.c` / `initialize_global.c`；
+插件 `plugins/*/src/*_get_global_param.c` + `plugin_initialize_options()`。
+禁用插件的**文件路径类**选项写成注释（写实值会触发路径校验）。
 
 ## 4. 开放问题（负责人/参数侧）
 
-1. wateruse 专用 decomposition 与 routing groups256 的合并策略（H0 判定后定）。
+1. ~~wateruse 专用 decomposition 与 routing groups256 的合并策略~~
+   **已关闭（H0 §F）**：直接用 wateruse-aware 版，无需合并重制。
 2. H 线生产是否 GWM=TRUE（与耦合路线联动；wateruse smoke 已验证两种模式）。
 3. dams 的 EFR 联动（`EFR` 插件本轮是否入列，还是留待生产后）。
 4. crop 灌溉需求与 MIRCA 月历的年份覆盖 vs 生产时段。
