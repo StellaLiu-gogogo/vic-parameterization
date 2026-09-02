@@ -135,13 +135,18 @@ rainfed class 12 不进入 irrigation mapping。
 
 ### 6.2 第二阶段网格与数值审计
 
+> **后续勘误（2026-08-18）**：本节记录的是 legacy/v1 的原始数值口径，
+> 不是现行 VIC 输入建议。后续源码契约核查确认 VIC 需要 (0,1] 的常规效率；
+> 现行候选 v2 已对 v1 逐格取倒数。下面关于 legacy 定义和缺口的事实仍有效，
+> 但“不应按 0 到 1 fraction 处理”的生产结论已废止。
+
 自动审计确认：
 
 - legacy irrigation 5' 输出、现存 2015 groundwater candidate 和正式 `vic_global_5min_nogl` 参考参数的 `lat/lon` 坐标逐值完全一致；最大绝对坐标差为 0
 - legacy `landmask.nc:mask` 与正式参数 `run_cell` 没有 CDO 报告的数值差异，活动格点数均为 2,188,551
 - legacy irrigation 输出中的 `groundwater_fraction` 与现存 2015 groundwater candidate 没有 CDO 报告的数值差异
 - 两份 groundwater 变量的 NaN 数均为 0
-- legacy `irrigation_efficiency` 的有效值范围为 1.3889 到 4.3478，符合 Droppers 源码中 `1 / (Efficiency / 100)` 的定义，不应误按 0 到 1 fraction 裁剪
+- legacy `irrigation_efficiency` 的有效值范围为 1.3889 到 4.3478，符合 Droppers 源码中 `1 / (Efficiency / 100)` 的定义；该口径用于追溯上游，但不能直接作为 VIC 的现行效率输入
 - legacy `irrigation_efficiency` 含 8,651 个 NaN，且 8,651 个全部位于活动陆地格点
 
 efficiency 的权威 legacy 生成逻辑位于：
@@ -202,6 +207,8 @@ efficiency 的权威 legacy 生成逻辑位于：
 
 ## 7. 下一步建议
 
-1. 保持 candidate v1 和 QA manifest 不变，继续推进其余 human-impact 参数生产。
-2. 大部分 human-impact 参数完成后，统一准备最小初始化、短时段和耦合 smoke matrix。
-3. smoke run 通过后再决定是否将 candidate v1 晋升为 production，并更新正式运行配置。
+1. 保持 candidate v1 和其 QA manifest 不变，仅作来源与差异审计；运行配置不得引用 v1。
+2. 后续测试使用 `irrigation_parameter_candidate_v2_efficiency_corrected`；完成正式
+   `IRRIGATION=TRUE + WATERUSE=TRUE` integration smoke 后再决定 promotion。
+3. 大部分 human-impact 参数完成后，统一准备最小初始化、短时段和耦合 smoke matrix。
+4. smoke run 通过后再决定是否将 candidate v2 晋升为 production，并更新正式运行配置。

@@ -8,6 +8,11 @@
 
 ## 结论：**通过**
 
+> ⚠️ **2026-08-26：本次运行的 `BASEFLOW` 设成了 `ARNO`，应为 `NIJSSEN2001`**——
+> 土壤 bundle 把 Nijssen2001 的 d1–d4 存在 ARNO 的变量名下，写 ARNO 会跳过转换，
+> 实测 baseflow 只占产流的 0.0785%。**差分与守恒类结论仍然成立，绝对量不可引用**，
+> 逐条见 [`HumanImpact_BASEFLOW配置错误_20260826.md`](HumanImpact_BASEFLOW配置错误_20260826.md) §4。
+
 这是设计稿标注的**全线最大未知数**——灌溉参数过了自身 QA，但插件从未与
 water-use 集成运行过。对照臂是同月同配置、仅 `IRRIGATION FALSE`，
 两臂相减即灌溉插件本身。

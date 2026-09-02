@@ -8,6 +8,11 @@
 
 ## 结论：**通过**
 
+> ⚠️ **2026-08-26：本次运行的 `BASEFLOW` 设成了 `ARNO`，应为 `NIJSSEN2001`**——
+> 土壤 bundle 把 Nijssen2001 的 d1–d4 存在 ARNO 的变量名下，写 ARNO 会跳过转换，
+> 实测 baseflow 只占产流的 0.0785%。**差分与守恒类结论仍然成立，绝对量不可引用**，
+> 逐条见 [`HumanImpact_BASEFLOW配置错误_20260826.md`](HumanImpact_BASEFLOW配置错误_20260826.md) §4。
+
 H2 相对已通过的 H1 改了三件事，一次到位：
 `PARAMETERS` → 16 类 bundle v3；`LAI/FCAN/ALB_SRC` → `FROM_VEGHIST` + 三条月度
 管理植被 forcing；`LANDUSE_FORCE TRUE` + 动态作物 Cv。
