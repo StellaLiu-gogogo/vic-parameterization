@@ -4,6 +4,13 @@
 > 范围：从决定同时保留 Root-A 和 Root-B 开始，至 1979 vegetation-history pilot 运行期间。  
 > 状态语义：“已生成”不等于“已通过 VIC 物理 smoke”；本文分开记录。
 
+> 2026-08-18 后记：本文主体是 2026-08-12 的阶段快照，文中“正在生产”的
+> Root-B、vegetation component 和 v1 bundle 后来均已生成。最新状态以
+> `Natural参数Bundle组装契约.md`、`Natural_RootA_RootB全球QA与主产品建议_20260813.md`
+> 和 `Natural_E1能量闭合结果与冠层积雪残差.md` 为准。v1 bundle 的变量级
+> release QA 因 inactive-cell `overstory` mask/fill 不一致而失败；E1 已完成，
+> E2、Root-A/B 同 forcing 对照和 E3 仍未完成。
+
 ## 1. 根系参数：为什么保留两套
 
 ### Root-A：旧5′兼容基线

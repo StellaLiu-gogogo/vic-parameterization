@@ -5,7 +5,9 @@
 > 源码：`wur-wsg/VIC` `dd2a2ebe`（`monthly_veghist_forcing`，从 `c0350feb` 分出）
 > 参数：`vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v1.nc`
 > 设计依据：`Natural_VIC严格能量平衡源码审计与smoke设计.md` Gate E1
-> 状态：**E1 通过；但发现一个未解释的残差，需要有相关知识的人接手**
+> 状态：**E1 已执行并通过启动/水量/不收敛门禁；森林+积雪能量残差未解释。**
+> 本结果只覆盖 Root-B、5个站点和31天，不代表 E2 代表流域全年、Root-A/B
+> 对照或 E3 spin-up 已完成。
 
 ## 1. 结论
 

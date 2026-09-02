@@ -1,7 +1,10 @@
 # Natural参数Bundle组装契约
 
-> 状态：2026-08-13已建立安全assembler骨架和合成测试；Root-B 与
-> bundle-ready static vegetation component 正在生产，尚未组装或发布最终参数文件。
+> 状态更新（2026-08-18）：Root-A/Root-B、bundle-ready static vegetation
+> component 与两个 NAT-S v1 bundle 均已生成。结构和科学闭合检查通过，但 v1
+> release QA 发现 `overstory` 在 inactive cells 的 mask/fill 没有保持来源一致，
+> 因而 manifest 正确标为 `failed`。修复后的 v2 正在重组和复验。Gate E1 已完成；
+> E2 代表流域全年、Root-A/B 对照和 E3 spin-up 尚未关闭。
 
 ## 1. 边界
 
@@ -91,3 +94,33 @@ dynamic land-use forcing的
 - 输出schema审计、逐变量数值报告和地图全部生成；
 - water balance与energy balance smoke通过；
 - 最终文件仍写入`vic_parameter/outputs`，不得覆盖既有`vic_global`文件。
+
+## 7. 2026-08-13 至 2026-08-18 实施状态
+
+已完成：
+
+- Root-A 和 Root-B 参数接口、生成算法与全球数值 QA；
+- static vegetation component；
+- Root-A/Root-B NAT-S v1 bundle 实际组装；
+- 维度、坐标、压缩、显式 replacement、Cv/Nveg、snow-band 和 root closure 检查；
+- Root-B bundle 的 Gate E1 五站点、31天严格能水量 smoke。
+
+v1 尚未通过 release QA 的唯一变量是 `overstory`。vegetation library 使用
+`int8/_FillValue=-127`，soil template 中的目标变量使用
+`float64/_FillValue=-9999`。旧 assembler 将 masked int8 数据直接赋给 float64
+目标，导致 inactive cells 写成普通数值 `-127`，而不是目标 fill。active-cell
+有效值没有发生差异，但 mask-level source identity 不成立，因此不得把 v1
+manifest 改写成通过。
+
+修复要求是先转换到目标 dtype，再用目标 `_FillValue` 填充 source mask；修复后
+必须生成新版本文件，不能覆盖 v1，并重新运行完整变量级 release QA。
+
+v2 首次组装还暴露了同一类更上游问题：soil v10 template 的 `avg_T` 使用
+`missing_value=-9999`，但真正的 `_FillValue` 被旧 NCO 流程误写成反向属性
+`eulaVlliF_`。NetCDF4 会按 `missing_value` 返回 masked array，因此安全 assembler
+现在会在缺少合法 `_FillValue` 时，将 scalar `missing_value` 提升为新文件的真实
+`_FillValue`。这属于修复 NetCDF mask 契约，不改变任何 active-cell 科学数值。
+
+物理 smoke 状态：Gate E1 water balance 达到机器精度；四类站点 energy error
+接近机器精度，但森林+积雪站点仍有最高约 10.33 W m-2 的未解释残差。该残差不
+阻止记录 E1 已执行，但阻止宣称完整 energy-balance 验收已经关闭。

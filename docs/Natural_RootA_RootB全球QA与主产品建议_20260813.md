@@ -3,6 +3,11 @@
 > 日期：2026-08-13  
 > 状态：数值 QA 通过；建议 Root-B 作为科学主产品，Root-A 作为 legacy 敏感性对照。
 
+> 2026-08-18 更新：Root-B 已进入实际 NAT-S bundle 并完成 Gate E1 五站点短期
+> smoke；water balance 通过，但该 smoke 没有包含 Root-A 同 forcing 对照，且
+> 森林+积雪站点存在未解释 energy residual。因此 Root-B 仍是科学主候选，尚未
+> 因物理 smoke 而升格为唯一正式默认。
+
 ## 1. 对比边界
 
 两套 root 使用相同的 final SoilGrids2/Cosby residual soil v10、相同的

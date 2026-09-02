@@ -91,9 +91,12 @@ outputs/water_use/
 - 该产品**不进入 VIC 参数文件**（VIC 与 MODFLOW 都不读 `pumping_capacity` 变量，
   MODFLOW 读的是独立的年度文件）。
 
-### 3.6 irrigation parameters（他人产出，本项目复核）
+### 3.6 irrigation parameters（v2 efficiency 口径修正候选）
 
-- 文件：`outputs/human_impact/irrigation_parameter_candidate_v1/`。
+- 现行候选：
+  `outputs/human_impact/irrigation_parameter_candidate_v2_efficiency_corrected/`。
+- v2 以 v1 为源，仅对 `irrigation_efficiency` 逐格取倒数；v1 仅保留作
+  来源审计，不得用于运行配置。
 - **结构符合源码要求**：`irr_class` 维度 + `veg_class`/`paddy`/
   `groundwater_fraction`/`irrigation_efficiency`
   （`irrigation_offset` 仅在 `OFFSET_IRRIGATION=TRUE` 时需要，当前为 FALSE）。
@@ -101,14 +104,18 @@ outputs/water_use/
   - 网格与 domain 完全一致，active 格点 100% 覆盖，无 fill、无 NaN；
   - `groundwater_fraction` 均值 **0.2556**，与本项目 WaterGAP 版本
     （0.2556）**均值一致**，仅 0.18% 的格点差 >0.01 —— 同源不同填补；
-  - `irrigation_efficiency` 范围 1.389–4.348、均值 2.059。
-    该量在源码中是**乘在 demand 上得到 withdrawal** 的倍率
-    （`irr_use.c:87-88`），故 >1 正确，对应效率 23%–72%。
-- 其自带 QA manifest 13 项检查全过。
+  - v2 `irrigation_efficiency` 范围 **0.230–0.720**、均值 **0.5425**，
+    表示 `crop requirement / withdrawal`；这与 `irr_use.c` 中
+    `demand *= 1/efficiency` 以及将同一值作为 `consumption_frac` 的用法一致；
+  - 除 `irrigation_efficiency` 的值和相关属性外，v2 与 v1 逐格一致；
+    `source * corrected = 1` 的最大偏差为 1.11e-16。
+- v1 自带 QA manifest 13 项检查全过，但未检查 efficiency 的源码语义；
+  v2 已完成转换完整性检查和 10 天全球 A/B 诊断。
 - **遗留**：`integration_smoke` 状态为 `deferred`，
   且标注 `required_before_run_config_switch`。
   本项目已建成可复用的 smoke 框架，可直接补跑
-  `IRRIGATION=TRUE + WATERUSE=TRUE` 组合。
+  `IRRIGATION=TRUE + WATERUSE=TRUE` 组合。正式 smoke 和 promotion 完成前，
+  v2 仍为 candidate。
 
 ---
 
