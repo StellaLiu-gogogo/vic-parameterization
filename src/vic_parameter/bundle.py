@@ -86,13 +86,26 @@ def validate_variable_mapping(
 
 def _copy_data(source, target) -> None:
     """Copy a variable without materializing a global 4-D field in memory."""
+    def write(index, values) -> None:
+        # Cast before filling so a target fill value cannot overflow the
+        # source dtype (for example int8 -127 into float64 -9999).
+        values = np.ma.asarray(values).astype(target.dtype)
+        if np.ma.isMaskedArray(values) and np.any(np.ma.getmaskarray(values)):
+            target_fill = getattr(target, "_FillValue", None)
+            if target_fill is None:
+                raise ValueError(
+                    f"cannot copy masked values into {target.name} without a target _FillValue"
+                )
+            values = np.ma.filled(values, target_fill)
+        target[index] = values
+
     if source.ndim == 0:
         target.assignValue(source.getValue())
         return
     if source.shape[0] == 0:
         return
     for index in range(source.shape[0]):
-        target[index, ...] = source[index, ...]
+        write((index, Ellipsis), source[index, ...])
 
 
 def assemble_parameter_bundle(
@@ -148,7 +161,24 @@ def assemble_parameter_bundle(
                 )
 
                 for name, template_variable in template.variables.items():
+                    if name in replacements:
+                        replacement = replacements[name]
+                        source_variable = handles[Path(replacement.path)][
+                            replacement.variable
+                        ]
+                    else:
+                        source_variable = template_variable
                     fill = getattr(template_variable, "_FillValue", None)
+                    # Some legacy templates have no valid _FillValue even
+                    # though a replacement source is masked.  In that case
+                    # preserve the source mask by defining its fill value on
+                    # the newly created target variable.
+                    if fill is None:
+                        fill = getattr(source_variable, "_FillValue", None)
+                    if fill is None and "missing_value" in source_variable.ncattrs():
+                        candidate = np.asarray(source_variable.getncattr("missing_value"))
+                        if candidate.size == 1:
+                            fill = candidate.reshape(()).item()
                     options = {}
                     if template_variable.ndim > 0 and name not in template.dimensions:
                         options = {
@@ -167,13 +197,6 @@ def assemble_parameter_bundle(
                     _copy_attributes(
                         template_variable, target, skip={"_FillValue"}
                     )
-                    if name in replacements:
-                        replacement = replacements[name]
-                        source_variable = handles[Path(replacement.path)][
-                            replacement.variable
-                        ]
-                    else:
-                        source_variable = template_variable
                     _copy_data(source_variable, target)
     except Exception:
         partial.unlink(missing_ok=True)

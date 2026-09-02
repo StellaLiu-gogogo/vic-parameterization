@@ -75,3 +75,88 @@ def test_assembler_refuses_existing_or_partial_output(tmp_path):
     output.touch()
     with pytest.raises(FileExistsError):
         assemble_parameter_bundle(template, output, {})
+
+
+def test_assembler_translates_source_mask_to_target_fill_value(tmp_path):
+    template = tmp_path / "template.nc"
+    source = tmp_path / "source.nc"
+    output = tmp_path / "output.nc"
+    write_bundle(template, np.ones((2, 2)))
+    with netCDF4.Dataset(source, "w") as dataset:
+        dataset.createDimension("lat", 2)
+        dataset.createDimension("lon", 2)
+        dataset.createVariable("lat", "f8", ("lat",))[:] = [-0.5, 0.5]
+        dataset.createVariable("lon", "f8", ("lon",))[:] = [10.0, 20.0]
+        variable = dataset.createVariable(
+            "overstory", "i1", ("lat", "lon"), fill_value=-127
+        )
+        variable[:] = np.ma.array(
+            [[1, 0], [0, 1]], mask=[[False, True], [False, False]]
+        )
+
+    assemble_parameter_bundle(
+        template,
+        output,
+        {"elev": VariableSource(source, "overstory")},
+        required_replacements={"elev"},
+    )
+
+    with netCDF4.Dataset(output) as dataset:
+        actual = dataset["elev"][:]
+        np.testing.assert_array_equal(np.ma.getmaskarray(actual), [[False, True], [False, False]])
+        np.testing.assert_array_equal(actual.compressed(), [1.0, 0.0, 1.0])
+
+
+def test_assembler_adopts_source_fill_when_template_has_none(tmp_path):
+    template = tmp_path / "template.nc"
+    source = tmp_path / "source.nc"
+    output = tmp_path / "output.nc"
+    with netCDF4.Dataset(template, "w") as dataset:
+        dataset.createDimension("lat", 2)
+        dataset.createDimension("lon", 2)
+        dataset.createVariable("lat", "f8", ("lat",))[:] = [-0.5, 0.5]
+        dataset.createVariable("lon", "f8", ("lon",))[:] = [10.0, 20.0]
+        dataset.createVariable("Cv", "f8", ("lat", "lon"))[:] = 1.0
+    with netCDF4.Dataset(source, "w") as dataset:
+        dataset.createDimension("lat", 2)
+        dataset.createDimension("lon", 2)
+        dataset.createVariable("lat", "f8", ("lat",))[:] = [-0.5, 0.5]
+        dataset.createVariable("lon", "f8", ("lon",))[:] = [10.0, 20.0]
+        variable = dataset.createVariable(
+            "Cv", "f4", ("lat", "lon"), fill_value=np.nan
+        )
+        variable[:] = np.ma.array(
+            [[0.25, 0.5], [0.75, 1.0]], mask=[[False, True], [False, False]]
+        )
+
+    assemble_parameter_bundle(
+        template,
+        output,
+        {"Cv": VariableSource(source, "Cv")},
+        required_replacements={"Cv"},
+    )
+
+    with netCDF4.Dataset(output) as dataset:
+        actual = dataset["Cv"][:]
+        assert np.isnan(dataset["Cv"]._FillValue)
+        np.testing.assert_array_equal(np.ma.getmaskarray(actual), [[False, True], [False, False]])
+        np.testing.assert_allclose(actual.compressed(), [0.25, 0.75, 1.0])
+
+
+def test_assembler_promotes_legacy_missing_value_to_fill_value(tmp_path):
+    template = tmp_path / "template.nc"
+    output = tmp_path / "output.nc"
+    with netCDF4.Dataset(template, "w") as dataset:
+        dataset.createDimension("lat", 2)
+        variable = dataset.createVariable("avg_T", "f8", ("lat",))
+        variable.missing_value = -9999.0
+        variable.eulaVlliF_ = -9999.0
+        variable[:] = [12.0, -9999.0]
+
+    assemble_parameter_bundle(template, output, {})
+
+    with netCDF4.Dataset(output) as dataset:
+        variable = dataset["avg_T"]
+        assert variable._FillValue == -9999.0
+        assert variable.missing_value == -9999.0
+        np.testing.assert_array_equal(np.ma.getmaskarray(variable[:]), [False, True])
