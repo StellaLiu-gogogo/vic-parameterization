@@ -2,7 +2,7 @@
 
 > 日期：2026-08-24
 > 动机依据：[`HumanImpact_H0_preflight结果_20260824.md`](HumanImpact_H0_preflight结果_20260824.md) §C（H1 排期的唯一数据侧阻塞项）
-> 交办 prompt：`vic_coupled/prompts/prompt_hi_veghist_fcanopy_floor.md`
+> 交办 prompt：`prompts/prompt_hi_veghist_fcanopy_floor.md`
 > 被修对象：`outputs/human_impact/version_a/monthly_veghist/v1/HumanImpact_VersionA_16class_monthly_veghist_{2003..2022}.nc`（20 个文件）
 > 结论：**20/20 通过最终验收**；2004 因过程事故重建后重修，详见 §5
 

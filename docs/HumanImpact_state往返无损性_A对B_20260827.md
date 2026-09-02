@@ -267,7 +267,7 @@ S1 证明**不跨年也差**，所以 Cv 只是扰动**显形**的地方，不�
 
 ### 7.1 修复内容
 
-代码侧按 [`prompt_restart_lu_apply_clobbers_snow_state.md`](../../../vic_coupled/prompts/prompt_restart_lu_apply_clobbers_snow_state.md)
+代码侧按 [`prompt_restart_lu_apply_clobbers_snow_state.md`](prompts/prompt_restart_lu_apply_clobbers_snow_state.md)
 交付三个提交（`0ff3e996` → `e083c9f3`）：
 
 | SHA | 内容 |

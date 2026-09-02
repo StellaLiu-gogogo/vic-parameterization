@@ -479,7 +479,8 @@ H5 分析最初把它与 mm 类一同"逐月求和 ÷ 年数"并标 `mm/yr`—�
 - 分析文档 → `vic_global/vic_parameter/docs/`（中文，带日期后缀）
 - 运行/事件日志 → `vic_infra/runs/YYYY-MM.md`（表格行中文、叙述节英文，
   `### date — title`）
-- 任务书 → `vic_coupled/prompts/`
+- 任务书 → `vic_parameter/docs/prompts/`（2026-09-02 从 `vic_coupled/prompts/` 迁入；
+  那个目录不在任何仓库里，12 份任务书只有本地一份）
 - ADR-0003：**不就地改 VIC 源码**，修复走新 SHA
 
 ### 9.1 Anunna 工作区已退役（2026-08-31）

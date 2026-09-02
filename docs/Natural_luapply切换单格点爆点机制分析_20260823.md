@@ -3,7 +3,7 @@
 对象：Gate E5c-r2（job 25969481，binary `f2f2dbde`）中 50.5417°N/−124.3750°W
 （BC 海岸山脉）在首次 dynamic Cv 年际切换出现的 `OUT_ENERGY_ERROR = −1.206e8
 W/m²`、`OUT_WATER_ERROR = −2.871e6 mm` 单月非物理值（2003-12 记录，次月恢复，
-后续三次切换零复发）。任务书：`vic_coupled/prompts/prompt_luapply_transition_cell_blowup.md`。
+后续三次切换零复发）。任务书：`prompts/prompt_luapply_transition_cell_blowup.md`。
 本分析在 WUR 侧对 `f2f2dbde` 源码做的纯代码取证（Snellius 数据本地不可达），
 结论按 **已确定 / 已排除 / 候选（无法判定）** 分级。
 

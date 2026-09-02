@@ -4,7 +4,7 @@
 **逐年、逐月** forcing（`monthly_veghist_forcing` 接口），并按锁定规则回填 1979–2002。
 本文件与 `Natural_*` 系列同风格，明确区分**已确定 / 已排除 / 无法判定**。
 
-任务书：`vic_coupled/prompts/prompt_monthly_veghist_conversion.md`
+任务书：`prompts/prompt_monthly_veghist_conversion.md`
 接口契约与源码审计：`Natural_monthly_veghist_forcing源码审计与设计.md`
 回填契约：`Natural_dynamic_vegetation_Cv_Nveg与1979_2002回填契约.md` §4
 

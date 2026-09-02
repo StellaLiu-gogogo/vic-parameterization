@@ -1,7 +1,7 @@
 # Natural static bundle v3：按 dynamic Cv 并集分配植被瓦片
 
 > 日期：2026-08-22
-> 任务来源：`/lustre/nobackup/WUR/ESG/liu297/vic_coupled/prompts/prompt_bundle_v3_union_tiles.md`
+> 任务来源：`prompts/prompt_bundle_v3_union_tiles.md`
 > 基线：`outputs/natural/bundles/v2/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v2.nc`
 > （md5 `d8265bb0b6425134eb17dc875c2f4664`，构建时已校验）；root-a 同步产出
 > 并集来源：`outputs/natural/cv/MCD12Q1_LC_Type2_Cv_VIC14_dynamic_annual_2003_2022_domain_nogl_cv_gt_0p001_barren_fallback_v1.nc`

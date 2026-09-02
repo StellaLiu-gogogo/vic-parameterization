@@ -98,7 +98,7 @@ natural"——方向对了，但真正的杀手不是大幅度，而是**幅度�
 
 ## 5. 建议的修法（交代码侧，按 ADR-0003 走新 SHA）
 
-任务书：`vic_coupled/prompts/prompt_luapply_deadband_asymmetry.md`
+任务书：`prompts/prompt_luapply_deadband_asymmetry.md`
 
 核心是让"收"与"放"的判据一致。两个候选：
 

@@ -12,7 +12,7 @@
 > **2026-08-24 更新**：H0 已执行完毕，结果见
 > [`HumanImpact_H0_preflight结果_20260824.md`](HumanImpact_H0_preflight结果_20260824.md)。
 > 要点：A/B/E/G 通过；**C（veghist fcanopy floor）不通过**，修复已交办
-> （`vic_coupled/prompts/prompt_hi_veghist_fcanopy_floor.md`）；
+> （`prompts/prompt_hi_veghist_fcanopy_floor.md`）；
 > 开放问题 #1 关闭——H1–H4 直接用 wateruse-aware decomposition
 > （groups256 下 13.5% remote 链接会被**静默丢弃**，严禁用于 WATERUSE run）。
 

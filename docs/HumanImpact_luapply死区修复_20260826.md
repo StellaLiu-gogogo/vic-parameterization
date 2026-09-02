@@ -3,7 +3,7 @@
 > 日期：2026-08-26
 > 分支：`fix-luapply-deadband-asymmetry`，SHA **`0ff3e996`**
 > 构建：`code/VIC-0ff3e996`，binary sha256 `78dfb834…`，`dirty_at_build = 0`
-> 任务书：`vic_coupled/prompts/prompt_luapply_deadband_asymmetry.md`
+> 任务书：`prompts/prompt_luapply_deadband_asymmetry.md`
 > 缺陷分析：[`HumanImpact_H4重跑阻断_luapply死区不对称_20260826.md`](HumanImpact_H4重跑阻断_luapply死区不对称_20260826.md)
 > 状态：**已构建、已部署、跨年际切换验收通过**（job 26052300，2026-08-26）
 

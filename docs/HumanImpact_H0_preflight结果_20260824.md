@@ -51,7 +51,7 @@
 修复要求（与 natural 线 7b3eaaa9 完全一致）：对全部 20 个文件的 `fcanopy`
 有限值取 `max(v, 1.001e-4)`（float32 下严格大于 VIC double 阈值 1e-4），
 重算 md5/SHA256 清单。已写交办 prompt：
-`vic_coupled/prompts/prompt_hi_veghist_fcanopy_floor.md`。
+`prompts/prompt_hi_veghist_fcanopy_floor.md`。
 
 2026-08-24 修复已落地并验证，见 [`HumanImpact_veghist_fcanopy_floor修复_20260824.md`](HumanImpact_veghist_fcanopy_floor修复_20260824.md)。
 
