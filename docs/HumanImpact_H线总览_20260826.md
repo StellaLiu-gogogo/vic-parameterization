@@ -449,6 +449,7 @@ H5 分析最初把它与 mm 类一同"逐月求和 ÷ 年数"并标 `mm/yr`—�
 | [`HumanImpact_Hline_spinup设计_20260826.md`](HumanImpact_Hline_spinup设计_20260826.md) | spin-up 四段设计 |
 | [`HumanImpact_Hline_spinup执行与收敛_20260902.md`](HumanImpact_Hline_spinup执行与收敛_20260902.md) | **spin-up 执行记录**：c1/c2 完成；c1→c2 与自然线逐场吻合；水库五年四判据全不满足 |
 | [`HumanImpact_重启luapply覆写snow状态修复_20260828.md`](HumanImpact_重启luapply覆写snow状态修复_20260828.md) | **重启无损性修复说明**（`bbc60550`→`00901b95`→`e083c9f3` 三次提交与逐轮验收） |
+| [`prompts/prompt_hprod_handover_20260905.md`](prompts/prompt_hprod_handover_20260905.md) | **41 年生产交接书**（接手 agent 的入口：作业链、路径、验收步骤、教训、未决项） |
 
 ### 8.2 16 类底座（VersionA）
 
