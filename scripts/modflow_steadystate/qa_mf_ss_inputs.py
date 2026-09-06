@@ -323,6 +323,14 @@ def main():
         'diff_p95': float(np.nanpercentile(dr[inside], 95)),
         'n_cells_diff_gt_50mm': int(np.sum(inside & (np.abs(dr) > 50))),
     }
+    # Audit section 2.2 quotes ~227 mm/yr. That is the UNWEIGHTED mean over
+    # every valid cell of the placeholder, not the area-weighted mean over the
+    # active domain (243.97 mm/yr), so both are reported: only the first is
+    # comparable with the number in the document.
+    qa['recharge']['new_unweighted_mean_all_valid_mm_yr'] = float(np.nanmean(v['new_recharge']))
+    qa['recharge']['ref_unweighted_mean_all_valid_mm_yr'] = float(np.nanmean(v['ref_recharge']))
+    qa['recharge']['new_unweighted_mean_in_domain_mm_yr'] = float(np.nanmean(v['new_recharge'][inside]))
+    qa['recharge']['ref_unweighted_mean_in_domain_mm_yr'] = float(np.nanmean(v['ref_recharge'][inside]))
     qa['recharge']['new_over_ref'] = (
         qa['recharge']['new_area_weighted_mean_mm_yr']
         / qa['recharge']['ref_area_weighted_mean_mm_yr'])
@@ -428,7 +436,11 @@ def main():
           md_table(['quantity', 'value'], [
               ['new area-weighted global mean', '%s mm/yr' % fmt(r['new_area_weighted_mean_mm_yr'], 1)],
               ['reference area-weighted global mean', '%s mm/yr' % fmt(r['ref_area_weighted_mean_mm_yr'], 1)],
-              ['audit reference (section 2.2)', '%s mm/yr' % fmt(r['audit_reference_mm_yr'], 1)],
+              ['new unweighted mean, all valid cells', '%s mm/yr' % fmt(r['new_unweighted_mean_all_valid_mm_yr'], 1)],
+              ['reference unweighted mean, all valid cells', '%s mm/yr' % fmt(r['ref_unweighted_mean_all_valid_mm_yr'], 1)],
+              ['audit reference (section 2.2, unweighted, all valid cells)', '%s mm/yr' % fmt(r['audit_reference_mm_yr'], 1)],
+              ['new unweighted mean, active domain', '%s mm/yr' % fmt(r['new_unweighted_mean_in_domain_mm_yr'], 1)],
+              ['reference unweighted mean, active domain', '%s mm/yr' % fmt(r['ref_unweighted_mean_in_domain_mm_yr'], 1)],
               ['new / reference', fmt(r['new_over_ref'], 3)],
               ['area-weighted mean difference', '%s mm/yr' % fmt(r['diff_area_weighted_mean_mm_yr'], 1)],
               ['difference p5 / p50 / p95', '%s / %s / %s mm/yr' % (
