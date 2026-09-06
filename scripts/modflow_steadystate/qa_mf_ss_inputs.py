@@ -63,22 +63,31 @@ AUDIT = {
     'n_zero_bankfull_cells': 37819,
 }
 
-# Search boxes around the river mouths: (lat0, lat1, lon0, lon1)
+# Search boxes over the LOWER COURSE of each river: (lat0, lat1, lon0, lon1).
+# Deliberately generous. This is not a gauged station comparison: VIC-WUR routes
+# some basins well short of their real mouth (with the placeholder product a
+# tight box at the Congo mouth returns 750 m3/s against a real ~41,000, and the
+# basin maximum sits inland at 3.0 S, 17.2 E), so a box that only covers the
+# coast would compare two products at a cell that carries no river. What the
+# table is for is a like-for-like comparison of the same large-river cell in
+# both products; the located lat/lon is printed so a shifted outlet is visible.
 RIVER_BOXES = {
-    'Amazon':      (-3.0, 1.0, -52.0, -48.0),
-    'Congo':       (-7.0, -4.0, 11.0, 14.5),
-    'Mississippi': (28.0, 31.5, -91.5, -88.0),
-    'Yangtze':     (30.0, 33.0, 118.5, 122.5),
-    'Ganges':      (21.5, 25.0, 87.5, 92.0),
-    'Nile':        (29.5, 32.0, 29.0, 32.5),
-    'Yenisei':     (66.0, 72.0, 80.0, 88.0),
-    'Lena':        (68.0, 73.0, 123.0, 130.0),
-    'Ob':          (62.0, 68.0, 65.0, 74.0),
-    'Mekong':      (8.5, 11.5, 104.5, 107.0),
-    'Niger':       (4.0, 6.5, 5.0, 7.5),
-    'Parana':      (-35.5, -32.0, -60.5, -57.5),
-    'Mackenzie':   (66.0, 70.0, -136.0, -130.0),
-    'Amur':        (51.0, 54.5, 139.0, 142.5),
+    'Amazon':      (-4.0, 2.0, -53.0, -48.0),
+    'Congo':       (-8.0, 0.0, 10.0, 20.0),
+    'Mississippi': (28.0, 33.0, -92.0, -88.0),
+    'Yangtze':     (29.0, 33.0, 117.0, 123.0),
+    'Ganges':      (21.0, 26.0, 87.0, 92.0),
+    'Nile':        (28.0, 33.0, 28.0, 34.0),
+    'Yenisei':     (65.0, 73.0, 78.0, 90.0),
+    'Lena':        (66.0, 74.0, 120.0, 132.0),
+    'Ob':          (60.0, 69.0, 64.0, 76.0),
+    'Mekong':      (8.0, 13.0, 103.0, 108.0),
+    'Niger':       (3.0, 9.0, 3.0, 9.0),
+    'Parana':      (-36.0, -30.0, -61.0, -57.0),
+    'Mackenzie':   (65.0, 70.0, -137.0, -128.0),
+    'Amur':        (48.0, 56.0, 128.0, 145.0),
+    'Volga':       (44.0, 49.0, 45.0, 51.0),
+    'Danube':      (43.0, 47.0, 27.0, 31.0),
 }
 
 # Mean-discharge classes for the stratified bankfull diagnostic (m3/s)
@@ -141,7 +150,7 @@ def area_weighted_mean(v, inside, area):
 
 
 def river_outlets(new_q, ref_q, lat, lon):
-    """Cell of maximum mean discharge inside each river-mouth box."""
+    """Cell of maximum mean discharge inside each lower-course box."""
     rows = []
     for name, (la0, la1, lo0, lo1) in RIVER_BOXES.items():
         i = np.where((lat >= la0) & (lat <= la1))[0]
@@ -448,9 +457,11 @@ def main():
               ['cells with |difference| > 50 mm/yr', fmt(r['n_cells_diff_gt_50mm'])],
           ]), '']
 
-    L += ['## 3. Mean discharge at the major river outlets', '',
-          'Outlet = cell of maximum mean discharge inside the box, located '
-          'independently in each product.', '']
+    L += ['## 3. Mean discharge on the major rivers', '',
+          'Cell of maximum mean discharge inside a generous box over the lower '
+          'course of each river, located independently in each product. Not a '
+          'gauged-station comparison: some basins are routed well short of '
+          'their real mouth, so read the located lat/lon alongside the value.', '']
     rows = []
     for o in qa['river_outlets']:
         rows.append([o['river'], fmt(o.get('new_q_m3s'), 1), fmt(o.get('ref_q_m3s'), 1),
@@ -458,7 +469,7 @@ def main():
                      fmt(o.get('same_cell')),
                      '%s, %s' % (fmt(o.get('new_lat'), 3), fmt(o.get('new_lon'), 3))])
     L += [md_table(['river', 'new (m3/s)', 'reference (m3/s)', 'new/ref',
-                    'same cell', 'new outlet lat, lon'], rows), '']
+                    'same cell', 'new cell lat, lon'], rows), '']
 
     L += ['## 4. Bankfull discharge', '']
     rows = []

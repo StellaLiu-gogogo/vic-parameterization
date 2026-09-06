@@ -25,17 +25,21 @@ mkdir -p logs
 ROOT=/lustre/nobackup/WUR/ESG/liu297/vic_global
 NEW="${QA_NEW_DIR:-$ROOT/vic_parameter/outputs/modflow_steadystate/inputs_prod41yr_gwm_v1}"
 OUT="${QA_OUT_DIR:-$NEW/qa}"
+NEW_MEAN="${QA_NEW_MEAN:-$NEW/mean41yr_1979_2019_natpcv_gwm_v1.nc}"
+NEW_BANK="${QA_NEW_BANK:-$NEW/bankfull_discharge_daily_1979_2019_natpcv_gwm_v1.nc}"
+TAG="${QA_TAG:-prod41_gwm_v1}"
 
 echo "host=$(hostname) job=${SLURM_JOB_ID} start=$(date -Is)"
 echo "commit=$(git rev-parse HEAD)  dirty=$(git status --porcelain | wc -l) file(s)"
+echo "tag=$TAG new_mean=$NEW_MEAN new_bank=$NEW_BANK out=$OUT"
 
 python scripts/modflow_steadystate/qa_mf_ss_inputs.py \
-    --new-mean     "$NEW/mean41yr_1979_2019_natpcv_gwm_v1.nc" \
-    --new-bankfull "$NEW/bankfull_discharge_daily_1979_2019_natpcv_gwm_v1.nc" \
+    --new-mean     "$NEW_MEAN" \
+    --new-bankfull "$NEW_BANK" \
     --ref-mean     "$ROOT/01oc_natural/99input_processing/inputmaps_vicwurmf/mean30year_1979_2010_vicwur5min.nc" \
     --ref-bankfull "$ROOT/01oc_natural/99input_processing/bankfull_discharge_daily_1979_2018.nc" \
     --audit-bankfull "$ROOT/01oc_natural/10mf_ss_rebuild/bankfull_discharge_daily_v2.nc" \
     --domain       "$ROOT/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc" \
     --outdir       "$OUT" \
-    --tag          prod41_gwm_v1
+    --tag          "$TAG"
 echo "mf_ss_qa done $(date -Is)"
