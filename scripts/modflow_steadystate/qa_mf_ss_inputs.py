@@ -92,6 +92,11 @@ def parse_args():
     p.add_argument('--new-bankfull', required=True, help='New bankfull product')
     p.add_argument('--ref-mean', required=True, help='Reference recharge/discharge product')
     p.add_argument('--ref-bankfull', required=True, help='Reference bankfull product')
+    p.add_argument('--audit-bankfull', default=None,
+                   help='Optional third bankfull product: the one the audit numbers in '
+                        'section 2.4 were measured on. Reported both over all its valid '
+                        'cells and restricted to the active domain, because the audit '
+                        'figures were taken over all of them.')
     p.add_argument('--domain', required=True, help='VIC domain NetCDF (mask, area)')
     p.add_argument('--outdir', required=True, help='Directory for the QA outputs')
     p.add_argument('--tag', default='qa', help='Prefix for the output file names')
@@ -163,7 +168,12 @@ def river_outlets(new_q, ref_q, lat, lon):
 
 
 def bankfull_diag(qb, qm, inside):
-    """Global and per-magnitude-class Qbank / Qmean diagnostics."""
+    """Global and per-magnitude-class Qbank / Qmean diagnostics.
+
+    `inside` selects the cells to report on: pass the active-domain mask for
+    the product as the steady state will use it, or an all-True mask to
+    reproduce a figure that was measured over every valid cell.
+    """
     both = inside & ~np.isnan(qb) & ~np.isnan(qm)
     with np.errstate(invalid='ignore', divide='ignore'):
         below = both & (qb < qm)
@@ -324,6 +334,29 @@ def main():
     qa['bankfull_new'] = bankfull_diag(v['new_bankfull'], v['new_discharge'], inside)
     qa['bankfull_ref'] = bankfull_diag(v['ref_bankfull'], v['ref_discharge'], inside)
 
+    # The audit numbers were measured over every valid cell of a product whose
+    # land mask is wider than the active domain, so the same product is
+    # reported both ways: that is what tells a coverage difference apart from
+    # a hydrological one.
+    if args.audit_bankfull:
+        aqb = get(args.audit_bankfull, args.bankfull_var).values.astype(np.float64)
+        try:
+            aqm = get(args.audit_bankfull, 'mean_discharge').values.astype(np.float64)
+            qm_src = 'mean_discharge inside the same product'
+        except KeyError:
+            aqm = v['ref_discharge']
+            qm_src = 'reference DISCHARGE_INPUT'
+        allcells = np.ones_like(inside, dtype=bool)
+        qa['bankfull_audit_product'] = {
+            'path': args.audit_bankfull,
+            'qmean_source': qm_src,
+            'n_valid_cells_total': int(np.sum(~np.isnan(aqb))),
+            'n_valid_cells_in_domain': int(np.sum(~np.isnan(aqb) & inside)),
+            'n_valid_cells_outside_domain': int(np.sum(~np.isnan(aqb) & ~inside)),
+            'over_all_valid_cells': bankfull_diag(aqb, aqm, allcells),
+            'over_active_domain': bankfull_diag(aqb, aqm, inside),
+        }
+
     # ---- daily vs monthly mean discharge cross-check -----------------------
     try:
         qmean_daily = get(args.new_bankfull, 'mean_discharge').values.astype(np.float64)
@@ -428,9 +461,24 @@ def main():
                  fmt(a['ratio_qbank_qmean_median'], 2), fmt(a['ratio_qbank_qmean_p95'], 2),
                  fmt(a['pct_qbank_below_qmean'], 3), '-',
                  fmt(a['n_zero_bankfull_cells']), '-'])
+    ab = qa.get('bankfull_audit_product')
+    if ab:
+        for label, key in (('audit product, all valid cells', 'over_all_valid_cells'),
+                           ('audit product, active domain only', 'over_active_domain')):
+            b = ab[key]
+            rows.append([label, fmt(b['ratio_p05'], 2), fmt(b['ratio_p50'], 2),
+                         fmt(b['ratio_p95'], 2), fmt(b['pct_qbank_below_qmean'], 4),
+                         fmt(b['n_qbank_below_qmean']), fmt(b['n_zero_bankfull_cells']),
+                         fmt(b['qbank_max_m3s'], 1)])
     L += [md_table(['product', 'ratio p5', 'ratio p50', 'ratio p95',
                     '% Qbank<Qmean', 'n Qbank<Qmean', 'n zero bankfull',
                     'max Qbank (m3/s)'], rows), '',
+          ('The audit row quotes `%s`, measured over every valid cell of a '
+           'product whose land mask reaches %s cells beyond the active domain. '
+           'The row below it restricts the same product to the domain, which is '
+           'the only comparison the steady state cares about.'
+           % (os.path.basename(ab['path']), fmt(ab['n_valid_cells_outside_domain']))
+           if ab else ''), '',
           '### 4a. Qbank/Qmean stratified by mean discharge (new product)', '',
           'The global median hides a strong size dependence; this is the graded '
           'diagnostic the audit asks for instead of a single number.', '']

@@ -8,7 +8,10 @@
 #SBATCH --partition=main
 
 # QA of the three MODFLOW steady-state hydrological inputs: the new 41-year
-# NAT-PCV (GWM=TRUE) products against the placeholder products they replace.
+# NAT-PCV (GWM=TRUE) products against the placeholder products they replace,
+# plus the August 2026 rebuild bankfull (bankfull_discharge_daily_v2.nc) that
+# audit section 2.4 measured its figures on. That product is read-only here
+# and is NOT the one the steady state uses.
 
 # conda's gdal-activate.sh references unset variables, so enable strict mode
 # only after activation
@@ -31,6 +34,7 @@ python scripts/modflow_steadystate/qa_mf_ss_inputs.py \
     --new-bankfull "$NEW/bankfull_discharge_daily_1979_2019_natpcv_gwm_v1.nc" \
     --ref-mean     "$ROOT/01oc_natural/99input_processing/inputmaps_vicwurmf/mean30year_1979_2010_vicwur5min.nc" \
     --ref-bankfull "$ROOT/01oc_natural/99input_processing/bankfull_discharge_daily_1979_2018.nc" \
+    --audit-bankfull "$ROOT/01oc_natural/10mf_ss_rebuild/bankfull_discharge_daily_v2.nc" \
     --domain       "$ROOT/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc" \
     --outdir       "$OUT" \
     --tag          prod41_gwm_v1
