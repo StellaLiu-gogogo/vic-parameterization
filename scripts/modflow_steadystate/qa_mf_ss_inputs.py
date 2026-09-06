@@ -90,6 +90,19 @@ RIVER_BOXES = {
     'Danube':      (43.0, 47.0, 27.0, 31.0),
 }
 
+# Windows over large inland water bodies. The natural-line parameter bundle has
+# no open-water class, so lakes are parameterised as bare soil and produce a
+# land-like recharge over open water (the Great Lakes forensics of 2026-09-06
+# measured ~520 mm/yr over 3,188 pure bare-soil cells there). These cells are
+# active in the domain and this QA only quantifies them; deciding what the RCH
+# package should do with them is a science call, not a preprocessing one.
+LAKE_BOXES = {
+    'Great Lakes':   (41.0, 49.5, -93.0, -76.0),
+    'Caspian Sea':   (36.5, 47.5, 46.5, 55.0),
+    'Lake Victoria': (-3.0, 0.5, 31.5, 35.0),
+    'Lake Baikal':   (51.0, 56.0, 103.0, 110.0),
+}
+
 # Mean-discharge classes for the stratified bankfull diagnostic (m3/s)
 QMEAN_EDGES = [0.0, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0, np.inf]
 
@@ -347,6 +360,29 @@ def main():
         qa['recharge']['new_area_weighted_mean_mm_yr']
         / qa['recharge']['ref_area_weighted_mean_mm_yr'])
 
+    # ---- large inland water bodies ----------------------------------------
+    lakes = []
+    for name, (la0, la1, lo0, lo1) in LAKE_BOXES.items():
+        i = np.where((lat >= la0) & (lat <= la1))[0]
+        j = np.where((lon >= lo0) & (lon <= lo1))[0]
+        sel = np.zeros_like(inside)
+        sel[np.ix_(i, j)] = True
+        sel &= inside
+        n = int(sel.sum())
+        if not n:
+            continue
+        rn, rr = v['new_recharge'][sel], v['ref_recharge'][sel]
+        lakes.append({
+            'window': name, 'box': [la0, la1, lo0, lo1], 'n_active_cells': n,
+            'new_recharge_p50': float(np.nanpercentile(rn, 50)),
+            'new_recharge_p95': float(np.nanpercentile(rn, 95)),
+            'new_recharge_max': float(np.nanmax(rn)),
+            'ref_recharge_p50': float(np.nanpercentile(rr, 50)),
+            'n_new_recharge_gt_400mm': int(np.sum(rn > 400)),
+            'n_ref_recharge_gt_400mm': int(np.sum(rr > 400)),
+        })
+    qa['inland_water_windows'] = lakes
+
     # ---- discharge --------------------------------------------------------
     qa['river_outlets'] = river_outlets(v['new_discharge'], v['ref_discharge'], lat, lon)
 
@@ -472,6 +508,20 @@ def main():
                   fmt(r['diff_p05'], 1), fmt(r['diff_p50'], 1), fmt(r['diff_p95'], 1))],
               ['cells with |difference| > 50 mm/yr', fmt(r['n_cells_diff_gt_50mm'])],
           ]), '']
+
+    if qa['inland_water_windows']:
+        L += ['### 2a. Recharge over large inland water bodies', '',
+              'The natural-line bundle has no open-water class, so lakes are '
+              'parameterised as bare soil and carry a land-like recharge. These '
+              'cells are active in the domain and are passed through unchanged; '
+              'what the RCH package should do with them is a science decision.', '']
+        rows = [[w['window'], fmt(w['n_active_cells']), fmt(w['new_recharge_p50'], 1),
+                 fmt(w['new_recharge_p95'], 1), fmt(w['new_recharge_max'], 1),
+                 fmt(w['ref_recharge_p50'], 1), fmt(w['n_new_recharge_gt_400mm']),
+                 fmt(w['n_ref_recharge_gt_400mm'])]
+                for w in qa['inland_water_windows']]
+        L += [md_table(['window', 'active cells', 'new p50', 'new p95', 'new max',
+                        'ref p50', 'new > 400 mm/yr', 'ref > 400 mm/yr'], rows), '']
 
     L += ['## 3. Mean discharge on the major rivers', '',
           'Cell of maximum mean discharge inside a generous box over the lower '
