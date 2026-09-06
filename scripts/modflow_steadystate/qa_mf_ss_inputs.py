@@ -1,0 +1,473 @@
+#!/usr/bin/env python
+"""QA for the three MODFLOW 6 steady-state hydrological inputs.
+
+Compares a NEW set of VIC-WUR products (recharge, mean discharge, bankfull
+discharge) against the REFERENCE set the steady-state workflow used before,
+on the active VIC domain, and writes:
+
+  <outdir>/<tag>_qa.json    machine-readable diagnostics
+  <outdir>/<tag>_qa.md      the same, as a table-shaped report
+  <outdir>/<tag>_recharge.png, _discharge.png, _bankfull.png,
+  <outdir>/<tag>_recharge_diff.png
+
+What it checks
+--------------
+1. Per field: NaN / negative / zero cells inside the active domain, and NaN
+   cells outside it (which must equal the number of inactive cells -- a
+   product that is valid over the ocean is a product on the wrong grid).
+2. Recharge: area-weighted global mean (the historical value is ~227 mm/yr),
+   p5/p50/p95, and the difference against the reference product.
+3. Discharge: the outlet cell of the world's major rivers, new vs reference.
+   The outlet is taken as the cell of maximum mean discharge inside a box
+   around the river mouth, found independently in each product, so a shifted
+   outlet shows up as a shifted cell rather than as a wrong number.
+4. Bankfull: Qbank/Qmean percentiles, the fraction with Qbank < Qmean and the
+   number of zero-bankfull cells -- but STRATIFIED by mean discharge class.
+   The audit (section 2.4) records a median ratio of 26.6 with a known
+   headwater bias, so the ratio has to be read per magnitude class rather
+   than accepted as one global number.
+5. Cross-check: the daily-derived mean discharge shipped inside the bankfull
+   product against the monthly-derived DISCHARGE_INPUT. They come from
+   different files and different aggregations and should still agree.
+
+Usage example:
+    python qa_mf_ss_inputs.py \
+        --new-mean     .../mean41yr_1979_2019_natpcv_gwm_v1.nc \
+        --new-bankfull .../bankfull_discharge_daily_1979_2019_natpcv_gwm_v1.nc \
+        --ref-mean     .../mean30year_1979_2010_vicwur5min.nc \
+        --ref-bankfull .../bankfull_discharge_daily_1979_2018.nc \
+        --domain       .../vic_global_5min_domain_nogl.nc \
+        --outdir       .../qa --tag prod41_gwm_v1
+"""
+
+import argparse
+import json
+import os
+from datetime import datetime, timezone
+
+import numpy as np
+import xarray as xr
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt                                   # noqa: E402
+from matplotlib.colors import LogNorm, TwoSlopeNorm               # noqa: E402
+
+# Historical reference values, docs/MODFLOW_SteadyState_历史审计与重构方案_20260822.md
+AUDIT = {
+    'recharge_global_mean_mm_yr': 227.0,   # section 2.2
+    'ratio_qbank_qmean_median': 26.6,      # section 2.4
+    'ratio_qbank_qmean_p05': 9.2,
+    'ratio_qbank_qmean_p95': 68.5,
+    'pct_qbank_below_qmean': 0.10,
+    'n_zero_bankfull_cells': 37819,
+}
+
+# Search boxes around the river mouths: (lat0, lat1, lon0, lon1)
+RIVER_BOXES = {
+    'Amazon':      (-3.0, 1.0, -52.0, -48.0),
+    'Congo':       (-7.0, -4.0, 11.0, 14.5),
+    'Mississippi': (28.0, 31.5, -91.5, -88.0),
+    'Yangtze':     (30.0, 33.0, 118.5, 122.5),
+    'Ganges':      (21.5, 25.0, 87.5, 92.0),
+    'Nile':        (29.5, 32.0, 29.0, 32.5),
+    'Yenisei':     (66.0, 72.0, 80.0, 88.0),
+    'Lena':        (68.0, 73.0, 123.0, 130.0),
+    'Ob':          (62.0, 68.0, 65.0, 74.0),
+    'Mekong':      (8.5, 11.5, 104.5, 107.0),
+    'Niger':       (4.0, 6.5, 5.0, 7.5),
+    'Parana':      (-35.5, -32.0, -60.5, -57.5),
+    'Mackenzie':   (66.0, 70.0, -136.0, -130.0),
+    'Amur':        (51.0, 54.5, 139.0, 142.5),
+}
+
+# Mean-discharge classes for the stratified bankfull diagnostic (m3/s)
+QMEAN_EDGES = [0.0, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0, np.inf]
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--new-mean', required=True, help='New recharge/discharge product')
+    p.add_argument('--new-bankfull', required=True, help='New bankfull product')
+    p.add_argument('--ref-mean', required=True, help='Reference recharge/discharge product')
+    p.add_argument('--ref-bankfull', required=True, help='Reference bankfull product')
+    p.add_argument('--domain', required=True, help='VIC domain NetCDF (mask, area)')
+    p.add_argument('--outdir', required=True, help='Directory for the QA outputs')
+    p.add_argument('--tag', default='qa', help='Prefix for the output file names')
+    p.add_argument('--recharge-var', default='OUT_GWRECHARGE')
+    p.add_argument('--discharge-var', default='OUT_DISCHARGE')
+    p.add_argument('--bankfull-var', default='bankfull_discharge')
+    p.add_argument('--no-figures', action='store_true', help='Skip the Cartopy maps')
+    return p.parse_args()
+
+
+def get(path, var):
+    da = xr.open_dataset(path)[var]
+    return da.squeeze(drop=True)
+
+
+def field_stats(v, inside):
+    outside = ~inside
+    nan = np.isnan(v)
+    with np.errstate(invalid='ignore'):
+        neg, zero = v < 0, v == 0
+    vin = v[inside]
+    return {
+        'n_active_cells': int(inside.sum()),
+        'n_inactive_cells': int(outside.sum()),
+        'n_nan_in_domain': int((nan & inside).sum()),
+        'n_negative_in_domain': int((neg & inside).sum()),
+        'n_zero_in_domain': int((zero & inside).sum()),
+        'n_nan_outside_domain': int((nan & outside).sum()),
+        'nan_outside_equals_inactive': bool(int((nan & outside).sum()) == int(outside.sum())),
+        'min_in_domain': float(np.nanmin(vin)),
+        'max_in_domain': float(np.nanmax(vin)),
+        'p05_in_domain': float(np.nanpercentile(vin, 5)),
+        'p50_in_domain': float(np.nanpercentile(vin, 50)),
+        'p95_in_domain': float(np.nanpercentile(vin, 95)),
+        'mean_in_domain': float(np.nanmean(vin)),
+    }
+
+
+def area_weighted_mean(v, inside, area):
+    ok = inside & ~np.isnan(v)
+    return float(np.sum(v[ok] * area[ok]) / np.sum(area[ok]))
+
+
+def river_outlets(new_q, ref_q, lat, lon):
+    """Cell of maximum mean discharge inside each river-mouth box."""
+    rows = []
+    for name, (la0, la1, lo0, lo1) in RIVER_BOXES.items():
+        i = np.where((lat >= la0) & (lat <= la1))[0]
+        j = np.where((lon >= lo0) & (lon <= lo1))[0]
+        if i.size == 0 or j.size == 0:
+            continue
+        row = {'river': name, 'box': [la0, la1, lo0, lo1]}
+        for label, q in (('new', new_q), ('ref', ref_q)):
+            sub = q[np.ix_(i, j)]
+            if np.all(np.isnan(sub)):
+                row['%s_q_m3s' % label] = None
+                continue
+            k = np.unravel_index(np.nanargmax(sub), sub.shape)
+            row['%s_q_m3s' % label] = float(sub[k])
+            row['%s_lat' % label] = float(lat[i[k[0]]])
+            row['%s_lon' % label] = float(lon[j[k[1]]])
+        a, b = row.get('new_q_m3s'), row.get('ref_q_m3s')
+        if a is not None and b is not None and b != 0:
+            row['ratio_new_over_ref'] = float(a / b)
+            row['same_cell'] = bool(row['new_lat'] == row['ref_lat']
+                                    and row['new_lon'] == row['ref_lon'])
+        rows.append(row)
+    return rows
+
+
+def bankfull_diag(qb, qm, inside):
+    """Global and per-magnitude-class Qbank / Qmean diagnostics."""
+    both = inside & ~np.isnan(qb) & ~np.isnan(qm)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        below = both & (qb < qm)
+        ratio = np.full(qb.shape, np.nan)
+        ok = both & (qm > 0.01)
+        ratio[ok] = qb[ok] / qm[ok]
+    out = {
+        'n_valid_cells': int(both.sum()),
+        'n_zero_bankfull_cells': int(np.sum(both & (qb == 0))),
+        'n_qbank_below_qmean': int(below.sum()),
+        'pct_qbank_below_qmean': float(100.0 * below.sum() / max(both.sum(), 1)),
+        'n_ratio_cells': int(np.sum(~np.isnan(ratio))),
+        'ratio_p05': float(np.nanpercentile(ratio, 5)),
+        'ratio_p50': float(np.nanpercentile(ratio, 50)),
+        'ratio_p95': float(np.nanpercentile(ratio, 95)),
+        'qbank_max_m3s': float(np.nanmax(qb[both])),
+        'by_qmean_class': [],
+    }
+    for lo, hi in zip(QMEAN_EDGES[:-1], QMEAN_EDGES[1:]):
+        sel = both & (qm > lo) & (qm <= hi) if lo > 0 else both & (qm >= 0) & (qm <= hi)
+        r = ratio[sel & ~np.isnan(ratio)]
+        entry = {
+            'qmean_gt': lo, 'qmean_le': None if np.isinf(hi) else hi,
+            'n_cells': int(sel.sum()),
+            'n_qbank_below_qmean': int(np.sum(sel & below)),
+            'n_ratio_cells': int(r.size),
+        }
+        if r.size:
+            entry.update({'ratio_p05': float(np.percentile(r, 5)),
+                          'ratio_p50': float(np.percentile(r, 50)),
+                          'ratio_p95': float(np.percentile(r, 95))})
+        out['by_qmean_class'].append(entry)
+    return out
+
+
+def global_map(v, lat, lon, title, path, log=False, diverging=False, cmap=None,
+               units=''):
+    import cartopy.crs as ccrs
+    fig = plt.figure(figsize=(13, 6.2))
+    ax = plt.axes(projection=ccrs.PlateCarree())
+    if log:
+        d = np.where(np.isfinite(v) & (v > 0), v, np.nan)
+        finite = d[np.isfinite(d)]
+        if finite.size == 0:
+            plt.close(fig)
+            return None
+        norm = LogNorm(vmin=max(np.percentile(finite, 1), 1e-4),
+                       vmax=np.percentile(finite, 99.99))
+        m = ax.pcolormesh(lon, lat, d, norm=norm, cmap=cmap or 'viridis',
+                          transform=ccrs.PlateCarree(), shading='auto')
+    elif diverging:
+        finite = v[np.isfinite(v)]
+        lim = float(np.percentile(np.abs(finite), 99)) if finite.size else 1.0
+        lim = lim if lim > 0 else 1.0
+        m = ax.pcolormesh(lon, lat, v, cmap=cmap or 'RdBu_r',
+                          norm=TwoSlopeNorm(vmin=-lim, vcenter=0.0, vmax=lim),
+                          transform=ccrs.PlateCarree(), shading='auto')
+    else:
+        finite = v[np.isfinite(v)]
+        m = ax.pcolormesh(lon, lat, v, cmap=cmap or 'YlGnBu',
+                          vmin=0, vmax=float(np.percentile(finite, 99)) if finite.size else 1,
+                          transform=ccrs.PlateCarree(), shading='auto')
+    try:
+        ax.coastlines(resolution='110m', linewidth=0.4, color='0.3')
+    except Exception as exc:                                       # offline
+        print('coastlines unavailable (%s); map drawn without them' % exc)
+    ax.set_global()
+    ax.set_title(title, fontsize=12)
+    cb = fig.colorbar(m, ax=ax, orientation='vertical', shrink=0.75, pad=0.02,
+                      extend='both')
+    cb.set_label(units)
+    fig.tight_layout()
+    fig.savefig(path, dpi=130, bbox_inches='tight')
+    plt.close(fig)
+    print('figure ->', path, flush=True)
+    return path
+
+
+def md_table(headers, rows):
+    out = ['| ' + ' | '.join(headers) + ' |',
+           '| ' + ' | '.join(['---'] * len(headers)) + ' |']
+    for r in rows:
+        out.append('| ' + ' | '.join(r) + ' |')
+    return '\n'.join(out)
+
+
+def fmt(x, n=3):
+    if x is None:
+        return '-'
+    if isinstance(x, bool):
+        return 'yes' if x else 'NO'
+    if isinstance(x, int):
+        return '{:,}'.format(x)
+    if not np.isfinite(x):
+        return 'nan'
+    if x != 0 and (abs(x) >= 1e5 or abs(x) < 1e-3):
+        return '{:.{}e}'.format(x, n)
+    return '{:,.{}f}'.format(x, n)
+
+
+def main():
+    args = parse_args()
+    os.makedirs(args.outdir, exist_ok=True)
+
+    dom = xr.open_dataset(args.domain)
+    lat = dom['lat'].values
+    lon = dom['lon'].values
+    mask = dom['mask'].values
+    inside = mask == 1
+    area = dom['area'].values.astype(np.float64)
+
+    fields = {
+        'new_recharge': get(args.new_mean, args.recharge_var),
+        'new_discharge': get(args.new_mean, args.discharge_var),
+        'new_bankfull': get(args.new_bankfull, args.bankfull_var),
+        'ref_recharge': get(args.ref_mean, args.recharge_var),
+        'ref_discharge': get(args.ref_mean, args.discharge_var),
+        'ref_bankfull': get(args.ref_bankfull, args.bankfull_var),
+    }
+    for k, da in fields.items():
+        if da.shape != (lat.size, lon.size):
+            raise SystemExit('ERROR: %s has shape %s, domain is %s'
+                             % (k, da.shape, (lat.size, lon.size)))
+        if not np.allclose(da['lat'].values, lat, atol=1e-3):
+            raise SystemExit('ERROR: %s latitude does not match the domain' % k)
+    v = {k: da.values.astype(np.float64) for k, da in fields.items()}
+
+    qa = {
+        'script': os.path.basename(__file__),
+        'created_utc': datetime.now(timezone.utc).isoformat(),
+        'inputs': {'new_mean': args.new_mean, 'new_bankfull': args.new_bankfull,
+                   'ref_mean': args.ref_mean, 'ref_bankfull': args.ref_bankfull,
+                   'domain': args.domain},
+        'audit_reference_values': AUDIT,
+        'fields': {k: field_stats(v[k], inside) for k in v},
+    }
+
+    # ---- recharge ---------------------------------------------------------
+    dr = v['new_recharge'] - v['ref_recharge']
+    qa['recharge'] = {
+        'new_area_weighted_mean_mm_yr': area_weighted_mean(v['new_recharge'], inside, area),
+        'ref_area_weighted_mean_mm_yr': area_weighted_mean(v['ref_recharge'], inside, area),
+        'audit_reference_mm_yr': AUDIT['recharge_global_mean_mm_yr'],
+        'diff_area_weighted_mean_mm_yr': area_weighted_mean(dr, inside, area),
+        'diff_p05': float(np.nanpercentile(dr[inside], 5)),
+        'diff_p50': float(np.nanpercentile(dr[inside], 50)),
+        'diff_p95': float(np.nanpercentile(dr[inside], 95)),
+        'n_cells_diff_gt_50mm': int(np.sum(inside & (np.abs(dr) > 50))),
+    }
+    qa['recharge']['new_over_ref'] = (
+        qa['recharge']['new_area_weighted_mean_mm_yr']
+        / qa['recharge']['ref_area_weighted_mean_mm_yr'])
+
+    # ---- discharge --------------------------------------------------------
+    qa['river_outlets'] = river_outlets(v['new_discharge'], v['ref_discharge'], lat, lon)
+
+    # ---- bankfull ---------------------------------------------------------
+    qa['bankfull_new'] = bankfull_diag(v['new_bankfull'], v['new_discharge'], inside)
+    qa['bankfull_ref'] = bankfull_diag(v['ref_bankfull'], v['ref_discharge'], inside)
+
+    # ---- daily vs monthly mean discharge cross-check -----------------------
+    try:
+        qmean_daily = get(args.new_bankfull, 'mean_discharge').values.astype(np.float64)
+        d = qmean_daily - v['new_discharge']
+        ok = inside & np.isfinite(d) & (v['new_discharge'] > 0.01)
+        rel = d[ok] / v['new_discharge'][ok]
+        qa['daily_vs_monthly_mean_discharge'] = {
+            'note': ('mean_discharge inside the bankfull product is the mean over '
+                     'all days; DISCHARGE_INPUT is the unweighted mean over months'),
+            'n_cells_compared': int(ok.sum()),
+            'rel_diff_p05': float(np.percentile(rel, 5)),
+            'rel_diff_p50': float(np.percentile(rel, 50)),
+            'rel_diff_p95': float(np.percentile(rel, 95)),
+            'max_abs_rel_diff': float(np.max(np.abs(rel))),
+        }
+    except KeyError:
+        qa['daily_vs_monthly_mean_discharge'] = {'note': 'mean_discharge not in the bankfull product'}
+
+    # ---- figures ----------------------------------------------------------
+    figs = {}
+    if not args.no_figures:
+        pre = os.path.join(args.outdir, args.tag)
+        figs['recharge'] = global_map(
+            np.where(inside, v['new_recharge'], np.nan), lat, lon,
+            'VIC-WUR groundwater recharge, 1979-2019 mean (NAT-PCV, GWM=TRUE)',
+            pre + '_recharge.png', units='mm/year')
+        figs['discharge'] = global_map(
+            np.where(inside, v['new_discharge'], np.nan), lat, lon,
+            'VIC-WUR mean routed discharge, 1979-2019 (log scale)',
+            pre + '_discharge.png', log=True, cmap='viridis', units='m3/s')
+        figs['bankfull'] = global_map(
+            np.where(inside, v['new_bankfull'], np.nan), lat, lon,
+            'Bankfull discharge Q(RP=1.5), 1979-2019 daily AMS (log scale)',
+            pre + '_bankfull.png', log=True, cmap='magma', units='m3/s')
+        figs['recharge_diff'] = global_map(
+            np.where(inside, dr, np.nan), lat, lon,
+            'Recharge difference: 41-yr NAT-PCV minus 30-yr placeholder',
+            pre + '_recharge_diff.png', diverging=True, units='mm/year')
+    qa['figures'] = figs
+
+    json_path = os.path.join(args.outdir, '%s_qa.json' % args.tag)
+    with open(json_path, 'w') as f:
+        json.dump(qa, f, indent=2)
+    print('QA JSON ->', json_path, flush=True)
+
+    # ---- markdown ---------------------------------------------------------
+    L = ['# MODFLOW steady-state input QA — %s' % args.tag, '',
+         'Generated %s by `%s`.' % (qa['created_utc'], qa['script']), '',
+         '- new mean product: `%s`' % args.new_mean,
+         '- new bankfull product: `%s`' % args.new_bankfull,
+         '- reference mean product: `%s`' % args.ref_mean,
+         '- reference bankfull product: `%s`' % args.ref_bankfull,
+         '- domain: `%s` (%s active cells)' % (args.domain, fmt(int(inside.sum()))), '',
+         '## 1. Field integrity on the active domain', '']
+    rows = []
+    for k in ('new_recharge', 'new_discharge', 'new_bankfull',
+              'ref_recharge', 'ref_discharge', 'ref_bankfull'):
+        s = qa['fields'][k]
+        rows.append([k, fmt(s['n_nan_in_domain']), fmt(s['n_negative_in_domain']),
+                     fmt(s['n_zero_in_domain']), fmt(s['n_nan_outside_domain']),
+                     fmt(s['nan_outside_equals_inactive']),
+                     fmt(s['p05_in_domain']), fmt(s['p50_in_domain']),
+                     fmt(s['p95_in_domain']), fmt(s['max_in_domain'])])
+    L += [md_table(['field', 'NaN in', 'neg in', 'zero in', 'NaN out',
+                    'NaN out == inactive', 'p5', 'p50', 'p95', 'max'], rows), '']
+
+    r = qa['recharge']
+    L += ['## 2. Recharge', '',
+          md_table(['quantity', 'value'], [
+              ['new area-weighted global mean', '%s mm/yr' % fmt(r['new_area_weighted_mean_mm_yr'], 1)],
+              ['reference area-weighted global mean', '%s mm/yr' % fmt(r['ref_area_weighted_mean_mm_yr'], 1)],
+              ['audit reference (section 2.2)', '%s mm/yr' % fmt(r['audit_reference_mm_yr'], 1)],
+              ['new / reference', fmt(r['new_over_ref'], 3)],
+              ['area-weighted mean difference', '%s mm/yr' % fmt(r['diff_area_weighted_mean_mm_yr'], 1)],
+              ['difference p5 / p50 / p95', '%s / %s / %s mm/yr' % (
+                  fmt(r['diff_p05'], 1), fmt(r['diff_p50'], 1), fmt(r['diff_p95'], 1))],
+              ['cells with |difference| > 50 mm/yr', fmt(r['n_cells_diff_gt_50mm'])],
+          ]), '']
+
+    L += ['## 3. Mean discharge at the major river outlets', '',
+          'Outlet = cell of maximum mean discharge inside the box, located '
+          'independently in each product.', '']
+    rows = []
+    for o in qa['river_outlets']:
+        rows.append([o['river'], fmt(o.get('new_q_m3s'), 1), fmt(o.get('ref_q_m3s'), 1),
+                     fmt(o.get('ratio_new_over_ref'), 3),
+                     fmt(o.get('same_cell')),
+                     '%s, %s' % (fmt(o.get('new_lat'), 3), fmt(o.get('new_lon'), 3))])
+    L += [md_table(['river', 'new (m3/s)', 'reference (m3/s)', 'new/ref',
+                    'same cell', 'new outlet lat, lon'], rows), '']
+
+    L += ['## 4. Bankfull discharge', '']
+    rows = []
+    for label, key in (('new', 'bankfull_new'), ('reference', 'bankfull_ref')):
+        b = qa[key]
+        rows.append([label, fmt(b['ratio_p05'], 2), fmt(b['ratio_p50'], 2),
+                     fmt(b['ratio_p95'], 2), fmt(b['pct_qbank_below_qmean'], 3),
+                     fmt(b['n_qbank_below_qmean']), fmt(b['n_zero_bankfull_cells']),
+                     fmt(b['qbank_max_m3s'], 1)])
+    a = AUDIT
+    rows.append(['audit (section 2.4)', fmt(a['ratio_qbank_qmean_p05'], 2),
+                 fmt(a['ratio_qbank_qmean_median'], 2), fmt(a['ratio_qbank_qmean_p95'], 2),
+                 fmt(a['pct_qbank_below_qmean'], 3), '-',
+                 fmt(a['n_zero_bankfull_cells']), '-'])
+    L += [md_table(['product', 'ratio p5', 'ratio p50', 'ratio p95',
+                    '% Qbank<Qmean', 'n Qbank<Qmean', 'n zero bankfull',
+                    'max Qbank (m3/s)'], rows), '',
+          '### 4a. Qbank/Qmean stratified by mean discharge (new product)', '',
+          'The global median hides a strong size dependence; this is the graded '
+          'diagnostic the audit asks for instead of a single number.', '']
+    rows = []
+    for c in qa['bankfull_new']['by_qmean_class']:
+        lab = '%s < Qmean <= %s' % (fmt(c['qmean_gt'], 3),
+                                    'inf' if c['qmean_le'] is None else fmt(c['qmean_le'], 3))
+        rows.append([lab, fmt(c['n_cells']), fmt(c.get('ratio_p05'), 2),
+                     fmt(c.get('ratio_p50'), 2), fmt(c.get('ratio_p95'), 2),
+                     fmt(c['n_qbank_below_qmean'])])
+    L += [md_table(['Qmean class (m3/s)', 'n cells', 'ratio p5', 'ratio p50',
+                    'ratio p95', 'n Qbank<Qmean'], rows), '']
+
+    d = qa['daily_vs_monthly_mean_discharge']
+    if 'n_cells_compared' in d:
+        L += ['## 5. Cross-check: daily-mean vs monthly-mean discharge', '',
+              d['note'], '',
+              md_table(['quantity', 'value'], [
+                  ['cells compared (Qmean > 0.01 m3/s)', fmt(d['n_cells_compared'])],
+                  ['relative difference p5 / p50 / p95', '%s / %s / %s' % (
+                      fmt(d['rel_diff_p05'], 5), fmt(d['rel_diff_p50'], 5),
+                      fmt(d['rel_diff_p95'], 5))],
+                  ['max |relative difference|', fmt(d['max_abs_rel_diff'], 5)],
+              ]), '']
+
+    if figs:
+        L += ['## 6. Figures', '']
+        for k, p in figs.items():
+            if p:
+                L.append('- %s: `%s`' % (k, os.path.basename(p)))
+        L.append('')
+
+    md_path = os.path.join(args.outdir, '%s_qa.md' % args.tag)
+    with open(md_path, 'w') as f:
+        f.write('\n'.join(L))
+    print('QA markdown ->', md_path, flush=True)
+
+
+if __name__ == '__main__':
+    main()
