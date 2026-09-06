@@ -112,6 +112,9 @@ def parse_args():
     p.add_argument('--recharge-var', default='OUT_GWRECHARGE')
     p.add_argument('--discharge-var', default='OUT_DISCHARGE')
     p.add_argument('--bankfull-var', default='bankfull_discharge')
+    p.add_argument('--period-label', default=None,
+                   help='Period shown in the figure titles; default: the "period" '
+                        'global attribute of the new product, else its file name')
     p.add_argument('--no-figures', action='store_true', help='Skip the Cartopy maps')
     return p.parse_args()
 
@@ -396,21 +399,34 @@ def main():
     figs = {}
     if not args.no_figures:
         pre = os.path.join(args.outdir, args.tag)
+        # Titles carry the period the product itself declares, so a figure can
+        # never claim a period the data does not have.
+        mean_ds = xr.open_dataset(args.new_mean)
+        bank_ds = xr.open_dataset(args.new_bankfull)
+        period = (args.period_label or mean_ds.attrs.get('period')
+                  or os.path.basename(args.new_mean))
+        bank_period = (args.period_label
+                       or bank_ds[args.bankfull_var].attrs.get('source_years')
+                       or os.path.basename(args.new_bankfull))
+        arm = mean_ds.attrs.get('gwm_arm')
+        arm_txt = ' (GWM=%s)' % arm if arm else ''
+        ref_period = (xr.open_dataset(args.ref_mean).attrs.get('period')
+                      or os.path.basename(args.ref_mean))
         figs['recharge'] = global_map(
             np.where(inside, v['new_recharge'], np.nan), lat, lon,
-            'VIC-WUR groundwater recharge, 1979-2019 mean (NAT-PCV, GWM=TRUE)',
+            'VIC-WUR groundwater recharge, %s mean%s' % (period, arm_txt),
             pre + '_recharge.png', units='mm/year')
         figs['discharge'] = global_map(
             np.where(inside, v['new_discharge'], np.nan), lat, lon,
-            'VIC-WUR mean routed discharge, 1979-2019 (log scale)',
+            'VIC-WUR mean routed discharge, %s (log scale)' % period,
             pre + '_discharge.png', log=True, cmap='viridis', units='m3/s')
         figs['bankfull'] = global_map(
             np.where(inside, v['new_bankfull'], np.nan), lat, lon,
-            'Bankfull discharge Q(RP=1.5), 1979-2019 daily AMS (log scale)',
+            'Bankfull discharge Q(RP=1.5), %s daily AMS (log scale)' % bank_period,
             pre + '_bankfull.png', log=True, cmap='magma', units='m3/s')
         figs['recharge_diff'] = global_map(
             np.where(inside, dr, np.nan), lat, lon,
-            'Recharge difference: 41-yr NAT-PCV minus 30-yr placeholder',
+            'Recharge difference: %s minus %s' % (period, ref_period),
             pre + '_recharge_diff.png', diverging=True, units='mm/year')
     qa['figures'] = figs
 
