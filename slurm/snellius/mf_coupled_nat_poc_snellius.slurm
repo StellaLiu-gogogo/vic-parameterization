@@ -36,15 +36,22 @@
 # products cbuild, fat_genoa, fat_rome, staging; 1.5 SBU per allocated
 # core-hour with a 24-core floor. 64 cores => 96 SBU/h.
 #
-# Usage:
+# Usage (the task count in the header is the default; override it for a bigger
+# run, and keep CPL_RANKS equal to it):
 #   sbatch --export=ALL,CPL_START=1979-01-01,CPL_END=1979-01-01 \
 #          slurm/snellius/mf_coupled_nat_poc_snellius.slurm      # one-month smoke
+#   sbatch --ntasks=192 --time=5-00:00:00 \
+#          --export=ALL,CPL_START=1979-01-01,CPL_END=1988-12-01,CPL_RANKS=192 ...
 #   sbatch --export=ALL,CPL_START=1979-01-01,CPL_END=1988-12-01 ...   # ten years
 #   add CPL_RESTART=1 to continue from persisted state instead of starting cold.
 
 set -uo pipefail
 
 CPL_ROOT=${CPL_ROOT:-/projects/0/prjs2087/vic/coupled}
+# Separate Simulation tree, so a restart test can run the same months again
+# without the driver skipping them ("VIC output file already exists") or the
+# two runs overwriting each other's states. Data/ is shared either way.
+CPL_SIM=${CPL_SIM:-${CPL_ROOT}/Simulation}
 VIC_CODE=${VIC_CODE:-/projects/0/prjs2087/vic/code/VIC-e083c9f3}
 PLUGIN=${VIC_CODE}/vic/plugins/modflow
 STATIC=${CPL_ROOT}/Data/MODFLOW/static/global
@@ -59,12 +66,12 @@ export VIC_COUPLED_PROJECT_ROOT=${CPL_ROOT}
 export VIC_REPO_ROOT=${VIC_CODE}
 export VIC_MODFLOW_PLUGIN_DIR=${PLUGIN}
 export VIC_MF_DATA_ROOT=${CPL_ROOT}/Data
-export VIC_MF_SIMULATION_ROOT=${CPL_ROOT}/Simulation
-export VIC_MF_CONFIG_DIR=${CPL_ROOT}/Simulation/configuration/global
-export VIC_MF_LOG_DIR=${CPL_ROOT}/Simulation/log/global
-export VIC_MF_RESULT_DIR=${CPL_ROOT}/Simulation/result/global
-export VIC_MF_STATE_DIR=${CPL_ROOT}/Simulation/state/global
-export VIC_MF_TMP_DIR=${CPL_ROOT}/Simulation/tmp/global
+export VIC_MF_SIMULATION_ROOT=${CPL_SIM}
+export VIC_MF_CONFIG_DIR=${CPL_SIM}/configuration/global
+export VIC_MF_LOG_DIR=${CPL_SIM}/log/global
+export VIC_MF_RESULT_DIR=${CPL_SIM}/result/global
+export VIC_MF_STATE_DIR=${CPL_SIM}/state/global
+export VIC_MF_TMP_DIR=${CPL_SIM}/tmp/global
 export VIC_MF_MODFLOW_STATIC_DIR=${STATIC}
 export VIC_MF_VIC_DOMAIN_FILE=/projects/0/prjs2087/vic/data/domain/vic_global_5min_domain_nogl.nc
 # Pathconfig.load_data() opens a VIC parameter file eagerly, independently of
@@ -83,17 +90,21 @@ export MF6_EXE=/projects/0/prjs2087/vic/code/mf6-6.4.1-anunna/mf6
 export VIC_MF_CLONEMAP_FILE=${STATIC}/Clone_05min_oc.tif
 export VIC_MF_LANDMASK_FILE=${STATIC}/landmask_oc_nogl.nc
 export VIC_MF_IBOUND_FILE=${STATIC}/ibound_oc_nogl.nc
+# get_drn_param reduces Z0_floodplain per subcatchment id from the ldd. 1,422
+# of the 21,807 ids live only in Greenland, so under the no-Greenland mask they
+# reduce an empty array and the run dies an hour in. The masked ldd drops them.
+export VIC_MF_LDD_FILE=${STATIC}/ldd_oc_nogl.nc
 export VIC_MF_QBANK_FILE=${STATIC}/qbank_daily_1979_2019_natpcv_gwm_v1.nc
 export VIC_MF_INITIALHEAD_FILE=${STATIC}/initial_head_gv2p41_5min_nogl.nc
 export VIC_MF_INITIAL_STATE_FILE=/projects/0/prjs2087/vic/archive/spinup_dualtrack_10yr_v2/cycle3g_state.19890101_00000.nc
 
-mkdir -p ${CPL_ROOT}/Simulation/{configuration,log,result,state,tmp}/global \
-         ${CPL_ROOT}/Simulation/state/global/vic \
-         ${CPL_ROOT}/Simulation/tmp/global/vic_forcing
+mkdir -p ${CPL_SIM}/{configuration,log,result,state,tmp}/global \
+         ${CPL_SIM}/state/global/vic \
+         ${CPL_SIM}/tmp/global/vic_forcing
 
 echo "host=$(hostname) job=${SLURM_JOB_ID} start=$(date -Is)"
 echo "period ${CPL_START} .. ${CPL_END}   ranks=${CPL_RANKS}   restart=${CPL_RESTART}"
-echo "slurm ntasks=${SLURM_NTASKS}"
+echo "slurm ntasks=${SLURM_NTASKS}   sim tree=${CPL_SIM}"
 [ "${CPL_RANKS}" -le "${SLURM_NTASKS}" ] || { echo "PREFLIGHT: CPL_RANKS ${CPL_RANKS} > SLURM_NTASKS ${SLURM_NTASKS}; mpirun has no slots" >&2; exit 1; }
 echo "vic code: $(git -C ${VIC_CODE} rev-parse HEAD)  dirty=$(git -C ${VIC_CODE} status --porcelain | wc -l)"
 
@@ -103,6 +114,7 @@ for f in "${VIC_MF_TEMPLATE_FILE}" "${VIC_EXE}" "${MF6_EXE}" \
          "${VIC_MF_VIC_PARAMETER_FILE}" "${VIC_MF_VIC_ROUTING_FILE}" \
          "${VIC_MF_CLONEMAP_FILE}" \
          "${VIC_MF_LANDMASK_FILE}" "${VIC_MF_IBOUND_FILE}" "${VIC_MF_QBANK_FILE}" \
+         "${VIC_MF_LDD_FILE}" \
          "${VIC_MF_INITIALHEAD_FILE}" "${VIC_MF_INITIAL_STATE_FILE}" \
          "${VIC_MF_VIC_DOMAIN_FILE}"; do
     [ -e "$f" ] || { echo "PREFLIGHT: missing $f" >&2; fail=1; }

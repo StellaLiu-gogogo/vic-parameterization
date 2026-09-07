@@ -19,6 +19,15 @@ change, only a path change in `config_module.py`:
   landmask : variable `run_cell`, int32, _FillValue -9999, 1 on active land.
              The plugin tests `np.isnan(landmask)`, so inactive must decode to
              NaN -- which is what the -9999 fill does under mask_and_scale.
+  ldd      : variable as in the source, NaN off the domain. The plugin's
+             get_drn_param takes a minimum of Z0_floodplain per subcatchment id
+             (`np.unique(ldd)[:-1]`), and an id that survives in the file but
+             has no cell left under the smaller mask reduces an empty array:
+             `ValueError: zero-size array to reduction operation minimum`.
+             1,422 of the 21,807 ids are Greenland-only. Masking the ldd to the
+             domain removes them from `np.unique` and the reduction is safe.
+             (That whole BASE_S3 branch is dead -- audit section 2.7 shows it
+             collapses to Z0_floodplain -- but it still has to not crash.)
   ibound   : variable `ibound`, float64, _FillValue NaN,
              1 = active land, 2 = coastal CHD ring, 0 = inactive.
              `get_chd_input()` puts head 0 on every `ibound == 2` cell in both
@@ -65,6 +74,7 @@ def parse_args():
                    help='Inserted before .nc in the output names')
     p.add_argument('--landmask-name', default='landmask_oc.nc')
     p.add_argument('--ibound-name', default='ibound_oc.nc')
+    p.add_argument('--ldd-name', default='ldd_oc.nc')
     p.add_argument('--report', default=None, help='QA JSON path')
     p.add_argument('--overwrite', action='store_true')
     return p.parse_args()
@@ -129,6 +139,13 @@ def main():
     lm.attrs = dict(provenance)
     ib.attrs = dict(provenance)
 
+    ref_ldd = xr.open_dataarray(os.path.join(args.reference_dir, args.ldd_name))
+    ldd_v = ref_ldd.values.astype(np.float32)
+    ldd_new = np.where(land, ldd_v, np.nan).astype(np.float32)
+    ld = xr.Dataset({'ldd': (('lat', 'lon'), ldd_new)}, coords={'lat': lat, 'lon': lon})
+    ld['ldd'].attrs = dict(ref_ldd.attrs)
+
+    ld.attrs = dict(provenance)
     paths = {}
     for ds, name, enc in (
             (lm, out_name(args.landmask_name, args.suffix),
@@ -136,7 +153,10 @@ def main():
                            'zlib': True, 'complevel': 4}}),
             (ib, out_name(args.ibound_name, args.suffix),
              {'ibound': {'dtype': 'float64', '_FillValue': np.nan,
-                         'zlib': True, 'complevel': 4}})):
+                         'zlib': True, 'complevel': 4}}),
+            (ld, out_name(args.ldd_name, args.suffix),
+             {'ldd': {'dtype': 'float32', '_FillValue': np.float32(np.nan),
+                      'zlib': True, 'complevel': 4}})):
         path = os.path.join(args.outdir, name)
         if os.path.exists(path) and not args.overwrite:
             sys.exit('ERROR: %s exists (use --overwrite).' % path)
@@ -168,6 +188,21 @@ def main():
                 'ibound_counts': describe(ref_ib_v, (0, 1, 2)),
                 'landmask_equals_domain': bool(np.array_equal(ref_lm_active, land))},
     }
+    # The reduction that get_drn_param performs, checked here rather than
+    # discovered an hour into a run.
+    ldd_back = xr.open_dataarray(paths[out_name(args.ldd_name, args.suffix)]).values
+    def empty_ids(ldd, valid):
+        u = np.unique(ldd)
+        u = u[:-1] if u.size and np.isnan(u[-1]) else u
+        return [float(x) for x in u if not ((ldd == x) & valid).any()]
+    qa['ldd'] = {
+        'n_ids_source': int(np.unique(ldd_v)[:-1].size),
+        'n_ids_after_masking': int(np.unique(ldd_back)[:-1].size),
+        'n_empty_ids_source_under_new_mask': len(empty_ids(ldd_v, land)),
+        'n_empty_ids_after_masking': len(empty_ids(ldd_back, land)),
+        'n_cells_source': int(np.isfinite(ldd_v).sum()),
+        'n_cells_after_masking': int(np.isfinite(ldd_back).sum()),
+    }
     qa['change'] = {
         'landmask_cells_removed': int(ref_lm_active.sum() - lm_active.sum()),
         'cells_active_before_now_inactive': int(np.sum(ref_lm_active & ~lm_active)),
@@ -181,7 +216,9 @@ def main():
         qa['change']['removed_cells_lat_range'] = [float(lat[ii].min()), float(lat[ii].max())]
         qa['change']['removed_cells_lon_range'] = [float(lon[jj].min()), float(lon[jj].max())]
 
-    ok = (qa['new']['landmask_equals_domain'] and qa['new']['ibound_land_equals_domain']
+    ok = (qa['ldd']['n_empty_ids_after_masking'] == 0
+          and qa['ldd']['n_cells_after_masking'] == int(land.sum())
+          and qa['new']['landmask_equals_domain'] and qa['new']['ibound_land_equals_domain']
           and qa['new']['chd_disjoint_from_land']
           and qa['grid']['lat_matches_domain_bitwise']
           and qa['grid']['lon_matches_domain_bitwise']
