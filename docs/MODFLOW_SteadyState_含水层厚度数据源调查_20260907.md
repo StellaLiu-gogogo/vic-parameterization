@@ -1,0 +1,388 @@
+# MODFLOW steady state：`damc`（含水层厚度）的语义、出处与替代数据源调查
+
+日期：2026-09-07　　范围：调查，不改任何输入、不改 `mf6_steady_state.py`、不跑 steady state
+任务书：`docs/prompts/prompt_aquifer_thickness_damc_provenance.md`
+
+## 0. 结论摘要
+
+1. **`damc_ave` 是 de Graaf et al. (2015) 的全球含水层厚度图**，不是沉积层厚度、不是基岩埋深，
+   而是"**已划定的沉积盆地内、上部潜水含水层的总厚度**"，单位 m，由地形属性 + 对数正态随机场
+   生成的 100 个实现中挑出的一个。出处在本机有一手证据链（§1）。
+2. **NaN 不是"没测到"，是"这里按定义没有沉积含水层"**。该数据集把世界先分成
+   "沉积盆地"与"沉积厚度可忽略的山地"，只给前者赋值。我用 de Graaf 自己的两张 DEM
+   在我们的格网上**复原了这条判据**：厚度有值处地形起伏中位 **17.4 m**，缺口处 **133.1 m**，
+   按论文的 50 m 阈值可复现 **82.9% 的缺口**、总体一致率 84.8%（§2）。
+3. **`AQDEPTH_DEFAULT = 200 m` 的方向是反的，量级差约 20 倍。** 200 这个数是从 de Graaf
+   原始 PCR 脚本逐字继承来的，不是本项目发明的，但也从来没有依据。同一批 PCR-GLOBWB 2
+   产品里另一张厚度图在**我们缺的那些格上给出中位 9.4 m**（§3）。
+4. **没有更好的 5 arcmin 全球含水层厚度产品**：迄今最新的同类模型（H08-GM v1.0，
+   GMD 2025-12）仍然用 de Graaf et al. (2015)。但**本机磁盘上已经有一张能补 99.0% 缺口的
+   同格网产品**，不需要下载（§4）。
+5. **建议：改回退值（用那张图逐格填，加上下限），并显式标注回退格**——
+   不是换数据源（没有更好的），也不是维持现状（200 m 已被观测证伪）（§5、§6）。
+
+---
+
+## 1. `damc_ave` 是什么
+
+### 1.1 一手证据链（本机文件）
+
+| # | 证据 | 位置 |
+| --- | --- | --- |
+| 1 | 原始 PCR-GLOBWB–MODFLOW 耦合脚本读 `damc_ave` | `02research_archive/GWM_flopy/04PCRmf/test_MODFLOW_2L.py:79` |
+| 2 | 该路径是 `/lustre/backup/WUR/ESG/**graaf029**/PCRaster_dummy/toShare/inputMAPS/damc_ave` | 同上 |
+| 3 | 同一脚本把结果写到 `/projects/0/dfguu/users/**inge**/modflow_coupling_global_natural_Climate/` | 同 `:403` |
+| 4 | `07mf_input` 整批水文地质图同出于那个 `toShare/inputMAPS` 目录 | 同 `:76–87` |
+| 5 | 我们的 notebook 明确用 `damc_ave.nc` 做 `aqdepth_ini` | `01oc_natural/99input_processing/02steady_state_mf_noDRN.ipynb` cell 1（`03`、`04`、`07` 同） |
+| 6 | **数值验证**：`aqdepth_ini_oc.nc` 与 `isimip3b/inputmaps/damc_ave.nc` 在 domain 上**逐位相同**（max abs diff = 0，掩膜一致率 1.000000） | `outputs/.../qa/aqdepth_provenance.md` |
+
+`graaf029` 是 Inge de Graaf 的 WUR 账号，`dfguu` 是 Utrecht 自然地理系在 SURF 上的项目号。
+即：**这张图来自 de Graaf 的全球地下水模型输入包**，也就是 de Graaf et al. (2015/2017) 背后那一套。
+
+`aqdepth_ini_oc.nc` 自身**没有任何 provenance 元数据**（只剩 `long_name = "GDAL Band Number 1"`），
+因为链路是 `damc_ave.map`（PCRaster）→ GDAL 3.6.3 转 nc（2023-03-21）→ `sel(lat=slice(-56,84))`
+切成 1680 行，最后一步把全局属性全丢了。这解释了审计里"元数据没有"的那一条。
+
+### 1.2 定义、单位、生产方法（论文）
+
+de Graaf, I. E. M., Sutanudjaja, E. H., van Beek, L. P. H., Bierkens, M. F. P.,
+*A high-resolution global-scale groundwater model*, **Hydrol. Earth Syst. Sci. 19, 823–837, 2015**,
+<https://doi.org/10.5194/hess-19-823-2015>（访问日期 2026-09-07；PDF 全文已存
+`/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/degraaf2015.txt`）。
+
+论文 §2.2 原文（节选，第 3–5 页）：
+
+> "Since no globally consistent data set on aquifer thickness is available, this was estimated
+> using predominantly terrain attributes. Based on the assumption that unconfined productive
+> aquifers coincide with sediment basins below river valleys, the distinction was made between
+> (1) **mountain ranges with negligible sediment thickness**, consisting mainly of hard rock with
+> secondary permeability and (2) **sediment basins with thick sediment layers, presenting aquifers**."
+
+生产步骤：
+
+1. 6′ 格内取 30″ HydroSHEDS 最低高程作为**洪泛面高程**；
+   `所有 (地表高程 − 洪泛面高程) ≤ 50 m 的格` 判为**沉积盆地**，其余为山地。
+2. 盆地内用相对高程标准化得 `F'(x)`，转成标准正态分位 `Z(x)`。
+3. 由 6 项美国区域地下水研究（Central Valley、Mississippi 等）得平均厚度区间，
+   `lnD ~ U(50, 500)` m，变异系数 `CV_lnD` 全球固定。
+4. `Y(x) = lnD·(1 + CV_lnD·Z(x))`，`D(x) = exp(Y(x))`；随机抽 100 个实现，
+   用 Fan et al. (2013) 水头观测挑出表现最好的那一个 → 就是发布的这张图。
+
+**语义**：沉积盆地内**上部潜水含水层的总厚度**，单位 **m**。
+不是"沉积层厚度"，不是"基岩埋深"，也不是观测产物——是**为地下水模型定制的随机地形估计**。
+
+### 1.3 与手上这张图对账（验证而不是相信）
+
+| 项 | 论文/预期 | 我们的图（domain 内） | 判定 |
+| --- | --- | --- | --- |
+| 单位 | m | m（数量级一致） | ✓ |
+| 平均厚度参数 `lnD` | U(50, 500) | p25–p75 = 215–441，p50 = 308 | ✓ 落在区间内 |
+| 分布形状 | 对数正态、正偏 | min 16.55 / p95 728 / max 4,665，795,693 个唯一值 | ✓ 连续随机场，长右尾 |
+| 缺测编码 | 山地无定义 | 原图 −999.9，GDAL 转成 NaN；39.5% 格 | ✓（见 §2） |
+| 分辨率 | 论文写 6′ | 发布图 4320×2160 = **5 arcmin** | **不一致，见下** |
+
+**没查清的一条（据实写明）**：论文通篇写 6′，但发布的 `damc_ave.map` 明确是 5 arcmin
+（4320×2160、pixel size 0.0833333°）。是论文用词宽松，还是发布前重采样过，
+公开文献里没查到说明；本机也没有随图附带的 README。**结论：分辨率以文件为准（5′），
+论文的 "6′" 存疑但不影响使用。**
+
+**另一条没查清的**：`damc` 这四个字母的字面缩写。同一包里是 `lkmc_ave`、`kl1B_ave`、
+`kl2B_ave`、`StorCoeff_NEW`，`_ave` 与论文里"平均厚度 lnD"的参数化对得上，
+但 `damc` 本身在论文、代码注释、本机任何文件里都没有展开。**查到这一步为止。**
+
+---
+
+## 2. NaN 意味着什么
+
+**结论：意味着"该处没有（沉积）含水层"，是有意义的无定义，不是数据缺口。** 四条独立证据。
+
+### 2.1 论文明写（§1.2 引文）
+
+方法把山地与沉积盆地二分，**只给沉积盆地赋厚度**。山地被描述为
+"negligible sediment thickness, consisting mainly of hard rock with secondary permeability"。
+
+### 2.2 我在我们自己的格网上复原了那条判据 ← 本次最强的验证
+
+用 de Graaf **自己的**两张 DEM（`isimip3b/inputmaps/dem_avg_05min.map`、
+`dem_floodplain_05min.map`，与 `damc_ave.map` 同一批 PCRaster 包），
+按论文的 `relief = 地表 − 洪泛面` 逐格重算，在 2,188,551 个 active 格上：
+
+- 厚度**有值**处 relief 中位 **17.4 m**
+- 厚度**缺失**处 relief 中位 **133.1 m**
+
+| 阈值 (m) | 盆地&有值 | 盆地但缺 | 山地但有值 | 山地&缺 | 一致率 | 缺口召回 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 30 | 919,266 | 74,624 | 404,842 | 789,819 | 0.7809 | 0.9137 |
+| 40 | 1,050,482 | 110,790 | 273,626 | 753,653 | 0.8244 | 0.8718 |
+| **50（论文值）** | 1,138,384 | 148,067 | 185,724 | **716,376** | **0.8475** | **0.8287** |
+| 60 | 1,195,324 | 187,205 | 128,784 | 677,238 | **0.8556** | 0.7834 |
+| 75 | 1,245,061 | 246,637 | 79,047 | 617,806 | 0.8512 | 0.7147 |
+
+**论文写的 50 m 阈值就落在最佳点旁边**（最佳 60 m，一致率仅高 0.8 个百分点）。
+用 `dem_min_05min.map` 代替洪泛面 DEM 结果几乎相同（50 m → 0.8470，最佳仍 60 m → 0.8555）。
+
+剩下约 15% 不一致是预期内的：我们没有 de Graaf 用的那份 HydroSHEDS 30″ 原始数据，
+而且论文是**先划出连片盆地再赋值**，不是逐格套阈值。
+**这足以确认缺口的生成机制，而不只是形态相似。**
+
+### 2.3 原始 PCR 代码把"有值"当作"是含水层"
+
+`test_MODFLOW_2L.py` 里 `aqdepth > -999.9` 这个测试反复出现，注释写得很清楚：
+
+```
+:162  khoriz_l1_ini = ifthenelse(aqdepth >-999.9, max(khoriz_l1_ini,0.01), khoriz_l1_ini)
+                                                    # minimum value for aquifer areas
+:189  spe_yi_inp    = ifthenelse(aqdepth >-999.9, max(spe_yi_inp, 0.11), spe_yi_inp)
+                                    # if in aquifer spec yield is miminal fine grained
+:226  BASE_S3       = ifthenelse(aqdepth > -9999.9, max(Z0_floodplain, BASE_S3), BASE_S3)
+                                                                        ## for aquifers
+:366  totGW_used    = cover(ifthen(self.aqdepth_ini > -999.9, totGW), 0.0)
+                                                          # limited for aquifer area
+```
+
+即 **−999.9 = "非含水层区"**，作者本人用它当"含水层掩膜"。
+
+**但这套逻辑在原始实现里就是死代码**：`:94` 先做了
+`aqdepth = cover(ifthenelse(aqdepth > 0.0, aqdepth, 200.0), 200.0)`，
+所以后面 `aqdepth > -999.9` 恒真（`:366` 那条用的是未覆盖的 `aqdepth_ini`，但被注释掉了）。
+审计 §2.7 已经在 BASE_S3 那一支发现同一个 bug。
+**结论：de Graaf 的设计意图写在代码注释里，但从未真正生效，并被我们原样继承。**
+
+### 2.4 缺口不是这批产品共有的掩膜
+
+在 domain 内实测（`qa/aqdepth_provenance.md`）：
+
+| 层 | 自身缺口 | 与 aqdepth 缺口重叠 | 覆盖 aqdepth 缺口 |
+| --- | --- | --- | --- |
+| `ksat_log` | 63,736（2.9%） | 7,358 | **857,085（99.15%）** |
+| `KQ3` | 65,519（3.0%） | 7,404 | 857,039 |
+| `sy` | 80,549（3.7%） | 10,668 | 853,775 |
+| `conflayers` | 1,797,733（82.1%） | 788,340 | 76,103 |
+
+山区的岩性/K/退水/给水度**都有值，唯独厚度没有**——与"厚度产品在基底上按定义无值"一致。
+（`conflayers` 的 82% 不是缺口：它是"有无弱透水层"的布尔图，两个唯一值，设计如此。）
+
+---
+
+## 3. `AQDEPTH_DEFAULT = 200 m` 对不对
+
+**结论：方向是反的，量级差约 20 倍。**
+
+### 3.1 这个 200 是哪来的
+
+不是本项目发明的，是**从 de Graaf 原始脚本逐字继承**的：
+
+```
+test_MODFLOW_2L.py:94   aqdepth = cover(ifthenelse(aqdepth > 0.0, aqdepth, 200.0), 200.0)
+                                          ## over land max 200 m, over sea 200m
+  → 02/03/04/07*.ipynb   aqdepth = np.where(aqdepth >= 0, aqdepth, 200)
+  → mf6_steady_state.py:134  AQDEPTH_DEFAULT = 200.0        （用在 build_dis :304）
+```
+
+那句注释描述的是这行代码**做了什么**，不是**为什么是 200**。论文里没有任何地方
+为山地给出 200 m 的厚度依据；恰恰相反，论文把山地描述为"沉积厚度可忽略"。
+
+**顺带记录（不在本任务范围）**：`03Update_steady_state_mfDRN.ipynb` 比其他 notebook 多一行
+`aqdepth = np.where(aqdepth > 500, 500, aqdepth)`，即历史上有人把厚度截到 500 m
+（正好是论文 `lnD ~ U(50,500)` 的上界）。`mf6_steady_state.py` 有 `--aqdepth-cap` 参数
+但默认 `None`，所以**当前生产构建没有上限**，最大用到 4,665 m。
+
+### 3.2 独立产品给出的答案：中位 9.4 m，不是 200 m
+
+`inputmaps_vicwurmf/thickness_05min.nc` 是 **PCR-GLOBWB 2 官方输入发布**里的
+`global_05min/groundwater/**aquifer_thickness_estimate**/thickness_05min.map`
+（元数据完整，指向 Sutanudjaja et al. 2018, GMD 11, 2429）。它和 `damc_ave` 是**两张不同的图**
+（逐格无一相同，掩膜一致率 0.859），但覆盖率高得多。
+
+在 domain 内实测（`/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/gapfill.json`）：
+
+| | 在 `damc_ave` **缺失**的格上 | 在 `damc_ave` **有值**的格上 |
+| --- | --- | --- |
+| 有值格数 | **855,639 / 864,443 = 99.0%** | 1,256,765 |
+| p25 / **p50** / p75 | 0.20 / **9.38** / 27.5 m | 134 / **360** / 709 m |
+| < 10 m 的比例 | **54.7%** | 1.3% |
+| 贴近下限 1e−4 m | 13.9% | 0.06% |
+| 均值 | 121 m（被 1.8% 的 >2 km 长尾拉高） | 927 m |
+
+对照 `damc_ave` 有值处 p50 = 308 m：**两张图在"有含水层"的地方量级一致（360 vs 308 m），
+而在我们缺的那些格上，第二张图说厚度是 9.4 m 量级。**
+这是一个完全独立的产品，对"200 m 高估约 20 倍"给出了直接的数值支持。
+
+### 3.3 观测已经证伪了 200 m
+
+（前序工作，`vic_infra/runs/2026-09.md` 中 Jasechko 井深对比条目）：
+回退格上模型比观测**深 90–102 m**，中位绝对误差 92–103 m，秩相关 **0.08–0.12**（毫无技巧）；
+厚度有真值处偏差 +6–8 m、误差 14–15 m、秩相关 0.36–0.38。
+
+### 3.4 有依据的建议值
+
+- **逐格方案（首选）**：缺口格用 `clip(thickness_05min, 10, 100)` m。
+  用同格网、同项目、已在盘上的产品逐格填，而不是一个全球常数。
+- **常数方案（退而求其次）**：把 200 m 换成 **20–50 m**。
+  依据：结晶基底上的真实含水层是风化/裂隙带，量级为几十米；
+  §3.2 的独立产品在那些格上中位 9.4 m、p75 27.5 m。
+- **按岩性分区：数据不支持，不建议。** 我实测了 `ksat_log` 的 7 类
+（`qa/aqdepth_provenance.md`）：各类缺口比例 12.7%–54.6%，
+  而各类**有值处**厚度 p50 只在 254–401 m 之间，类间几乎不分离：
+
+| ksat_log 类 | domain 格数 | 缺口 | 缺口% | 占总缺口 | 有值处厚度 p25/p50/p75 (m) | 缺口/有值中位海拔 (m) |
+| --- | --- | --- | --- | --- | --- | --- |
+| −15.96 | 82,326 | 20,388 | 24.8% | 2.4% | 227 / 335 / 464 | 657 / 123 |
+| −14.41 | 493,505 | 196,769 | 39.9% | 22.8% | 203 / 291 / 399 | 595 / 157 |
+| −13.43 | 549,325 | 266,590 | 48.5% | 30.8% | 188 / 254 / 344 | 760 / 282 |
+| −12.37 | 475,343 | 142,168 | 29.9% | 16.4% | 246 / 355 / 500 | 838 / 168 |
+| −12.22 | 299,174 | 163,229 | 54.6% | 18.9% | 192 / 269 / 377 | 806 / 238 |
+| −11.33 | 147,513 | 58,116 | 39.4% | 6.7% | 221 / 319 / 432 | 667 / 234 |
+| −10.52 | 77,629 | 9,825 | 12.7% | 1.1% | 294 / 401 / 518 | 822 / 351 |
+
+  岩性类**不预测厚度**（这本来就符合 §1.2 的方法——厚度由地形而非岩性生成），
+  所以按 `ksat_log` 分区只会把噪声编码成参数表。任务书 §4.5 提的这条便宜方案，
+  **实测结论是不可行**；同样的力气花在 §3.4 第一条上更值。
+
+### 3.5 一条重要的限定：改厚度不会自动修好水位
+
+- `--icelltype 0` 是承压式，水头可以无限落到含水层底之下。**只要 icelltype=0，
+  回退格报出的"水位埋深"就仍然是数值产物，与厚度取什么值无关。**
+- `build_npf` 里 `k = max(KD_MIN, k*thick)/thick`（`KD_MIN = 30 m²/day`，每层）。
+  **导水系数被地板托住，不随厚度等比下降**：厚度从 200 m 降到 20 m，
+  上层 kD 仍然至少 30 m²/day。所以"薄含水层 → kD 变小 → 水头抬升"这条链
+  在多数回退格上会被地板截断。
+- 同时含水层**底面会抬高** 180 m，**"水头低于含水层底"的格数大概率增加**
+  （当前全域 429,796 格，其中 392,695 格是回退格）。
+
+  两个效应方向相反，**先验判断不出净效果**，必须用 subset smoke 实测。
+  因此：**改回退值必须和 `icelltype` 的决策一起做**，不能单独改。
+
+---
+
+## 4. 候选数据源对照
+
+关键列是"能否覆盖我们缺的 **864,443** 格"。
+
+| 候选 | 是什么 | 分辨率 | 覆盖缺口 | 语义是否对得上 MODFLOW 含水层厚度 | 许可 | 获取 | 体量 | 结论 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **PCR-GLOBWB 2 `thickness_05min`**（`aquifer_thickness_estimate`） | PCR-GLOBWB 2 的 "estimate of total groundwater thickness"，用于化石地下水储量与"productive aquifer area" | **5′，与我们同格网** | **855,639 / 864,443 = 99.0%** | 部分：单位同为 m，但值域 1e−4 – 20,000 m，有值处 p95 = 3.7 km → 含深盆地总厚度，**必须设上下限** | PCR-GLOBWB 2 输入包，Zenodo `10.5281/zenodo.1045338`；模型 GPLv3 | **已在本机**：`01oc_natural/99input_processing/inputmaps_vicwurmf/thickness_05min.nc` | 37 MB | **首选**，见 §5 |
+| Pelletier et al. (2016) | 基岩之上可渗透层厚度：土壤 + 完整风化层 + 沉积层，分坡地/谷底/低地三种地貌分别建模 | 30″ | 是（全陆地有值） | 山地那一半**物理上最贴近**（风化层）；但坡地被模型上限约束、且不是"含水层"厚度 | 开放，EOSDIS Data Use guidance（无限制） | `doi:10.3334/ORNLDAAC/1304`，ORNL DAAC | ~985 MB，6 个 GeoTIFF | **值得做补充**：30″→5′ 聚合后与 §3.2 交叉验证 |
+| Shangguan et al. (2017) 基岩埋深 | ML（13 万剖面 + 160 万钻孔）预测 absolute depth to bedrock | 250 m | 是 | 基岩埋深 ≠ 含水层厚度；在硬岩区可作**上界** | ISRIC SoilGrids（CC-BY / ODbL，需按发布页确认） | `data.isric.org`，SoilGrids250m 2017-03 | 大（250 m 全球） | 备选，代价高于收益 |
+| GLHYMPS 2.0（Huscroft et al. 2018） | 渗透率与孔隙度两层图，基于 GUM + SoilGrids 基岩埋深 | 多边形 | — | **不是厚度产品** | CC-BY 4.0（以 Borealis 页面为准） | `doi:10.5683/SP2/TTJNIU` | — | 不解决厚度；可用于核对硬岩 K |
+| GLiM（Hartmann & Moosdorf 2012） | 全球岩性图 | 多边形 ~1:3.75M | — | 不是厚度 | CC-BY | — | — | **已经在用**：`ksat_log` 就是 GLiM×Gleeson 查表 |
+| Zamrsky et al. (2018) | 全球海岸线未固结含水层厚度 | 海岸断面 | **否**（只有海岸带） | 对得上 | CC-BY，PANGAEA | `doi:10.1594/PANGAEA.880771` | 小 | 与我们的缺口不相干 |
+| GLOBGM v1.0（Verkaik et al. 2024） | 30″ PCR-GLOBWB–MODFLOW，5′ 版的后继 | 30″ | — | 同一血统；论文明说山区只模拟 mountain block，不解析坡地/山间小谷含水体 | 模型 GPL；数据 Yoda `10.24416/UU01-44L775` | — | 大 | **没有带来新的厚度产品** |
+| H08-GM v1.0（GMD 18, 9653, 2025-12） | 迄今最新的全球 5′ 地下水模型 | 5′ | — | **仍然用 de Graaf et al. (2015) 的厚度图** | 代码/输入 Zenodo `10.5281/zenodo.15709184` | — | — | **反证：目前没有更好的 5′ 产品** |
+
+**§4 的总结论**：截至 2026-09，**不存在比 de Graaf (2015) 更好的全球 5 arcmin 含水层厚度产品**，
+最新的同类模型仍在用它。"换数据源"这条路在强意义上走不通。
+但**同一批 PCR 产品里已经有一张能补 99% 缺口的同格网图，不需要下载**。
+
+（检索工具：WebSearch / WebFetch，访问日期均为 2026-09-07。论文正文均取自
+Copernicus 官方 PDF/HTML；GLHYMPS 2.0 的具体许可条款只查到二手描述，**未在 Borealis
+页面上亲眼确认**，若要接入需先自行核对。）
+
+---
+
+## 5. 明确建议：**改回退值**（三选一）
+
+| 选项 | 判断 |
+| --- | --- |
+| 换数据源 | **不可行**。没有更好的全球 5′ 含水层厚度产品（§4）。 |
+| **改回退值** | **推荐**。有独立产品支持、代价极低、不需下载。 |
+| 维持现状 + 显式标注 | **不够**。200 m 已被 Jasechko 观测证伪（§3.3），不只是"没依据"。 |
+
+具体做法（**属于下一个任务，本次不实施**）：
+
+1. **先加标注，这一步无风险**：在 steady-state 输出里加 `aqdepth_is_fallback` 掩膜，
+   让所有下游统计都能按"厚度有真值 / 回退"拆开报。
+   仅此一步就解决了"全域均值 133 m 被无约束高山格主导"的报数问题。
+2. **再改回退值**：`build_dis` 的缺口格从均一 200 m 改为
+   `clip(thickness_05min, AQDEPTH_MIN≈10, AQDEPTH_FALLBACK_MAX≈100)`；
+   保留 `--aqdepth-default` 以复现旧行为。
+3. **和 `icelltype` 一起决策**（§3.5），先 subset smoke，再全球 steady state，
+   验收标准是**限定在回退格上**重跑 Jasechko 对比：秩相关应从 0.08–0.12 上升，
+   中位偏差应从 +90～102 m 显著收缩。
+4. 同时检查 `KD_MIN = 30 m²/day` 在薄含水层下的绑定比例（§3.5），并在文档中报出——
+   薄化之后它很可能成为事实上的控制参数。
+
+代价：无下载；`mf6_steady_state.py` 一处改动 + 一个新常数；
+一次 subset smoke（<1 min）+ 一次全球 steady state（实测 8 min 21 s）+ 一次对比。
+
+---
+
+## 6. 这些格点在 MODFLOW 里更合理的表示
+
+任务书 §5 要求：若结论是"NaN 意味着无沉积含水层"，给出更合理的表示，并说明是否破坏 domain 一致性。
+
+### 6.1 不要设为非 active
+
+两条理由：
+
+1. **会破坏与 VIC 的逐格一致。** domain 必须保持 2,188,551 格：在线耦合是
+   VIC 的 `OUT_GWRECHARGE` 逐格喂给 MODFLOW 的 RCH、再把 RIV+DRN 合并回
+   `discharge_mf` 驱动下月 routing。去掉 864,443 格等于**静默丢掉 39.5% 的补给**，
+   而且两个模型的格网映射会从"恒等"变成"需要掩膜"，这是结构性倒退。
+2. **原作者的设计本来就保留它们为 active。** 论文明说山地块的水头**是**按硬岩
+   次生渗透率的 Darcy 流模拟的，只有其上的**上层滞水**（perched water tables）
+   不进地下水模型、改由陆面模型当作 storm flow / interflow 处理：
+
+   > "Note that for mountain ranges low permeabilities are calculated that represent the
+   > permeabilities of the bedrock... As a result perched water tables that develop in these
+   > soils are not included in the simulated lateral groundwater flow. Instead, runoff associated
+   > with these perched water tables is taken care of in the land-surface model (PCR-GLOBWB)
+   > as storm flow or interflow from the second soil reservoir."
+
+### 6.2 正确的表示是"薄含水层 + 硬岩 K"
+
+- **K 已经是对的**：`ksat_log` 在 99.15% 的缺口格上有值，携带的正是 GLiM/Gleeson 的
+  结晶岩、火山岩类渗透率（§2.4）。
+- **只有厚度是错的**：应为几十米量级而非 200 m（§3）。
+- 因此**唯一要改的是厚度**，K 不动、domain 不动、格数不动。
+
+### 6.3 顺带发现：`SY_FLOOR` 应当只在含水层区生效
+
+原始 PCR 代码 `:189` 的意图是
+`ifthenelse(aqdepth > -999.9, max(spe_yi_inp, 0.11), spe_yi_inp)`——
+**给水度地板 0.11 只在含水层区抬**。因为 `:94` 的 cover-first bug，它实际上全域生效，
+并被我们继承：`mf6_steady_state.py` 的 `build_npf` 里是无条件的
+`sy = np.maximum(sy, SY_FLOOR)`。
+
+一旦 §5 第 1 步的回退掩膜存在，这就是**一行修复**，可以恢复原作者写在注释里的意图。
+（本次不改。同理，审计 §2.7 记的 BASE_S3 死代码也源自同一个 cover-first bug。）
+
+---
+
+## 7. 复核用的产物
+
+| 产物 | 位置 |
+| --- | --- |
+| 检查脚本（可复用、无写死路径） | `vic_parameter/scripts/modflow_steadystate/qa_aqdepth_provenance.py` |
+| 出处比对 + 岩性交叉表 + 判据复原 | `vic_parameter/outputs/modflow_steadystate/inputs_prod41yr_gwm_v1/qa/aqdepth_provenance.{json,md}` |
+| 判据复原（改用 `dem_min` 的对照） | 同目录 `aqdepth_criterion_mindem.{json,md}` |
+| `thickness_05min` 补缺口的统计 | `/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/gapfill.json` |
+| de Graaf (2015) 全文（文本） | `/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/degraaf2015.txt` |
+| slurm 作业 | 42641775 / 42641778 / 42641795 / 42641796（出处比对与判据）、42641797（补缺口统计） |
+
+脚本用法示例见其 docstring；`--candidate` / `--companion` / `--crosstab` /
+`--criterion-surface|floodplain` 都是可重复的通用参数，能直接读 PCRaster `.map`。
+
+## 8. 参考文献
+
+- de Graaf, I. E. M., Sutanudjaja, E. H., van Beek, L. P. H., Bierkens, M. F. P. (2015).
+  *A high-resolution global-scale groundwater model.* HESS 19, 823–837.
+  <https://doi.org/10.5194/hess-19-823-2015>
+- de Graaf, I. E. M., van Beek, R. L. P. H., Gleeson, T., Moosdorf, N., Schmitz, O.,
+  Sutanudjaja, E. H., Bierkens, M. F. P. (2017). *A global-scale two-layer transient
+  groundwater model.* Adv. Water Resour. 102, 53–67.
+- Sutanudjaja, E. H., et al. (2018). *PCR-GLOBWB 2: a 5 arcmin global hydrological and
+  water resources model.* GMD 11, 2429–2453. <https://doi.org/10.5194/gmd-11-2429-2018>
+- Verkaik, J., et al. (2024). *GLOBGM v1.0: a parallel implementation of a 30 arcsec
+  PCR-GLOBWB-MODFLOW global-scale groundwater model.* GMD 17, 275–300.
+- *Development of a global 5 arcmin groundwater model (H08-GMv1.0).* GMD 18, 9653, 2025.
+- Pelletier, J. D., et al. (2016). *A gridded global data set of soil, intact regolith, and
+  sedimentary deposit thicknesses.* JAMES 8, 41–65. 数据：<https://doi.org/10.3334/ORNLDAAC/1304>
+- Shangguan, W., et al. (2017). *Mapping the global depth to bedrock for land surface
+  modeling.* JAMES 9, 65–88.
+- Huscroft, J., Gleeson, T., Hartmann, J., Börker, J. (2018). *GLHYMPS 2.0.* GRL 45, 1897–1904.
+- Hartmann, J., Moosdorf, N. (2012). *The new global lithological map database GLiM.* G3 13.
+- Zamrsky, D., Oude Essink, G. H. P., Bierkens, M. F. P. (2018). *Estimating the thickness of
+  unconsolidated coastal aquifers along the global coastline.* ESSD 10, 1591–1603.
+- Fan, Y., Li, H., Miguez-Macho, G. (2013). *Global patterns of groundwater table depth.*
+  Science 339, 940–943.（de Graaf 用于挑选最优实现的观测集）
