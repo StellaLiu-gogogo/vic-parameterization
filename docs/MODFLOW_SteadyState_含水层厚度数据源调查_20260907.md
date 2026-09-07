@@ -16,10 +16,12 @@
    原始 PCR 脚本逐字继承来的，不是本项目发明的，但也从来没有依据。同一批 PCR-GLOBWB 2
    产品里另一张厚度图在**我们缺的那些格上给出中位 9.4 m**（§3）。
 4. **没有更好的 5 arcmin 全球含水层厚度产品**：迄今最新的同类模型（H08-GM v1.0，
-   GMD 2025-12）仍然用 de Graaf et al. (2015)。但**本机磁盘上已经有一张能补 99.0% 缺口的
-   同格网产品**，不需要下载（§4）。
-5. **建议：改回退值（用那张图逐格填，加上下限），并显式标注回退格**——
-   不是换数据源（没有更好的），也不是维持现状（200 m 已被观测证伪）（§5、§6）。
+   GMD 2025-12）仍然用 de Graaf et al. (2015)。本机上那张覆盖率更高的
+   `thickness_05min.map` **查明是同一公式去掉盆地掩膜后的外推**，不是新信息（§3.2b）；
+   唯一真正独立的候选是 Pelletier et al. (2016)（§4）。
+5. **建议：改回退值 + 显式标注回退格**——不是换数据源（没有更好的），
+   也不是维持现状（200 m 已被观测证伪）。回退值取 **20–50 m 的常数**（诚实、立即可做），
+   或投入做 Pelletier 聚合（唯一能带来新信息的路）（§5、§6）。
 
 ---
 
@@ -187,7 +189,10 @@ test_MODFLOW_2L.py:94   aqdepth = cover(ifthenelse(aqdepth > 0.0, aqdepth, 200.0
 （正好是论文 `lnD ~ U(50,500)` 的上界）。`mf6_steady_state.py` 有 `--aqdepth-cap` 参数
 但默认 `None`，所以**当前生产构建没有上限**，最大用到 4,665 m。
 
-### 3.2 独立产品给出的答案：中位 9.4 m，不是 200 m
+### 3.2 第二张 PCR 厚度图给出的答案：中位 9.4 m——但它不是独立证据
+
+> **2026-09-07 修订。** 本节初稿把 `thickness_05min` 当作"独立产品"，**这是错的**，
+> 已按 §3.2b 的实测更正。结论的方向不变，但这条证据的分量要降级。
 
 `inputmaps_vicwurmf/thickness_05min.nc` 是 **PCR-GLOBWB 2 官方输入发布**里的
 `global_05min/groundwater/**aquifer_thickness_estimate**/thickness_05min.map`
@@ -204,9 +209,58 @@ test_MODFLOW_2L.py:94   aqdepth = cover(ifthenelse(aqdepth > 0.0, aqdepth, 200.0
 | 贴近下限 1e−4 m | 13.9% | 0.06% |
 | 均值 | 121 m（被 1.8% 的 >2 km 长尾拉高） | 927 m |
 
-对照 `damc_ave` 有值处 p50 = 308 m：**两张图在"有含水层"的地方量级一致（360 vs 308 m），
-而在我们缺的那些格上，第二张图说厚度是 9.4 m 量级。**
-这是一个完全独立的产品，对"200 m 高估约 20 倍"给出了直接的数值支持。
+对照 `damc_ave` 有值处 p50 = 308 m：两张图在"有含水层"的地方量级一致（360 vs 308 m），
+在我们缺的那些格上第二张图给出 9.4 m 量级。**但见下节：这两张图是同一个公式，
+所以这不是独立佐证。**
+
+### 3.2b `thickness_05min` 是什么：同一个估计式，去掉盆地掩膜
+
+按 §1.2 的方法，`ln D = lnD̄ · (1 + CV·Z)`，`Z = Φ⁻¹(1 − F/50)`，`F` 是地形起伏。
+所以 `ln(厚度)` 必须是 `Z` 的线性函数。在 `0 < F < 50 m` 的有效区内实测
+（`/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/whatis.json`）：
+
+| 图 | 拟合格数 | 截距 → 隐含 D̄ | 斜率 → 隐含 CV | R² |
+| --- | --- | --- | --- | --- |
+| `damc_ave` | 1,110,446 | 5.634 → **280 m** | 0.295 → 0.052 | 0.294 |
+| `thickness_05min` | 1,199,723 | 5.747 → **313 m** | 0.729 → 0.127 | 0.270 |
+
+**两张图的 D̄ 都落在论文的 `lnD ~ U(50,500)` 里**，斜率不同——即**同一公式的两个不同
+Monte-Carlo 实现**。（R² 只有 0.27–0.29，因为我用来重建 `F` 的 DEM 未必是原作者用的那两张，
+且论文是在划定的盆地内计算分位；但两图结构相同这一点不受影响。）
+
+决定性的是**越过 50 m 判据之后的行为**：
+
+| 地形起伏 F | 格数 | `thickness_05min` p25/p50/p75 (m) | 贴 1e−4 下限 | `damc_ave` 有值比例 |
+| --- | --- | --- | --- | --- |
+| 0–50（论文有效区） | 1,199,723 | 198 / **391** / 789 | 0.0% | — |
+| 50–75 | 202,967 | 16.1 / 32.2 / 68.3 | 0.7% | 52.0% |
+| 75–100 | 126,419 | 9.4 / 16.3 / 34.4 | 2.9% | 30.0% |
+| 100–200 | 264,883 | 0.83 / 9.4 / 17.0 | 10.4% | 12.2% |
+| 200–500 | 235,513 | 1e−4 / 0.83 / 9.4 | 25.7% | 3.0% |
+| > 500 | 66,306 | 1e−4 / **0.010** / 1.75 | **40.1%** | 0.7% |
+
+**六个数量级的单调衰减，末端 40% 的格贴在 0.1 毫米。** 这不是测量，是 `Φ⁻¹` 在
+`F' = 1 − F/50 → 0` 时发散。另一端对称：贴 2e4 上限的格只占 0.06%，中位起伏 4.96 m
+（`F' → 1`）。
+
+**结论：`thickness_05min.map` 就是同一个 de Graaf 估计式，在全球每一格上求值，
+没有沉积盆地掩膜。** 它在山区的数值是公式外推到作者明确声明无效的区域之后的渐近尾巴。
+
+旁证：PCR-GLOBWB 2 自己的 5′ 配置（[`config/setup_05min.ini`](https://github.com/UU-Hydro/PCR-GLOBWB_model/blob/master/config/setup_05min.ini)）写着
+
+```
+estimateOfTotalGroundwaterThickness = .../aquifer_thickness_estimate/thickness_05min.nc
+minimumTotalGroundwaterThickness    = 100.
+maximumTotalGroundwaterThickness    = None
+```
+
+**先把所有低于 100 m 的值抬到 100 m 再用**——原作者自己也不信那条尾巴；
+而且 `groundwater.py` 只用它算储量（`厚度 × Sy`）和 productive-aquifer 范围
+（`kSatAquifer × 厚度 > 阈值`），**从不用它定 MODFLOW 的层几何**。
+
+**这条证据因此降级为"与结论一致"，不是"独立佐证"。**
+"200 m 方向反了"这个结论仍然成立，但它现在站在两条**彼此独立**的腿上：
+§1.2 的论文语义（"沉积厚度可忽略的山地"）与 §3.3 的 Jasechko 观测。
 
 ### 3.3 观测已经证伪了 200 m
 
@@ -216,11 +270,21 @@ test_MODFLOW_2L.py:94   aqdepth = cover(ifthenelse(aqdepth > 0.0, aqdepth, 200.0
 
 ### 3.4 有依据的建议值
 
-- **逐格方案（首选）**：缺口格用 `clip(thickness_05min, 10, 100)` m。
-  用同格网、同项目、已在盘上的产品逐格填，而不是一个全球常数。
-- **常数方案（退而求其次）**：把 200 m 换成 **20–50 m**。
-  依据：结晶基底上的真实含水层是风化/裂隙带，量级为几十米；
-  §3.2 的独立产品在那些格上中位 9.4 m、p75 27.5 m。
+> **2026-09-07 修订**：初稿把"用 `thickness_05min` 逐格填"列为首选。
+> §3.2b 查清它是同一公式的外推之后，**这条降为不推荐**，改为下面的 A / B。
+
+- **A. 常数方案（推荐，立即可做）**：把 200 m 换成 **20–50 m** 的常数。
+  依据是 §1.2 的论文语义（"沉积厚度可忽略的山地"、硬岩次生渗透率）与结晶基底上
+  风化/裂隙带的常规量级。**优点是诚实**：这些格点本来就没有厚度信息，
+  一个明确标注的常数不会假装成空间场。
+- **B. Pelletier et al. (2016)（推荐，若愿意投入）**：30″ 的"基岩之上可渗透层厚度"，
+  在山地按坡地风化层建模，**语义有文档、在山区有定义、与 de Graaf 完全独立**。
+  这是唯一能给这些格点提供**真正新信息**的候选。代价：~1 GB 下载 + 30″→5′ 聚合。
+- **C. 用 `thickness_05min` 逐格填：不推荐。** §3.2b 表明它在这些格上是同一个
+  de Graaf 公式外推到无效区的尾巴（中位 9.4 m，40% 的高起伏格贴 0.1 mm 下限），
+  PCR-GLOBWB 自己都要先抬到 100 m 才用。若加 `clip(·, 10, 100)`，**中位 9.4 m 意味着
+  一半以上的格直接取下限 10 m**——那实际上就是 A 的常数方案，却披了一层空间场的外衣，
+  反而更难交代。
 - **按岩性分区：数据不支持，不建议。** 我实测了 `ksat_log` 的 7 类
 （`qa/aqdepth_provenance.md`）：各类缺口比例 12.7%–54.6%，
   而各类**有值处**厚度 p50 只在 254–401 m 之间，类间几乎不分离：
@@ -261,8 +325,8 @@ test_MODFLOW_2L.py:94   aqdepth = cover(ifthenelse(aqdepth > 0.0, aqdepth, 200.0
 
 | 候选 | 是什么 | 分辨率 | 覆盖缺口 | 语义是否对得上 MODFLOW 含水层厚度 | 许可 | 获取 | 体量 | 结论 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **PCR-GLOBWB 2 `thickness_05min`**（`aquifer_thickness_estimate`） | PCR-GLOBWB 2 的 "estimate of total groundwater thickness"，用于化石地下水储量与"productive aquifer area" | **5′，与我们同格网** | **855,639 / 864,443 = 99.0%** | 部分：单位同为 m，但值域 1e−4 – 20,000 m，有值处 p95 = 3.7 km → 含深盆地总厚度，**必须设上下限** | PCR-GLOBWB 2 输入包，Zenodo `10.5281/zenodo.1045338`；模型 GPLv3 | **已在本机**：`01oc_natural/99input_processing/inputmaps_vicwurmf/thickness_05min.nc` | 37 MB | **首选**，见 §5 |
-| Pelletier et al. (2016) | 基岩之上可渗透层厚度：土壤 + 完整风化层 + 沉积层，分坡地/谷底/低地三种地貌分别建模 | 30″ | 是（全陆地有值） | 山地那一半**物理上最贴近**（风化层）；但坡地被模型上限约束、且不是"含水层"厚度 | 开放，EOSDIS Data Use guidance（无限制） | `doi:10.3334/ORNLDAAC/1304`，ORNL DAAC | ~985 MB，6 个 GeoTIFF | **值得做补充**：30″→5′ 聚合后与 §3.2 交叉验证 |
+| **PCR-GLOBWB 2 `thickness_05min`**（`aquifer_thickness_estimate`） | PCR-GLOBWB 2 的 "estimate of total groundwater thickness"，用于化石地下水储量与"productive aquifer area" | **5′，与我们同格网** | **855,639 / 864,443 = 99.0%** | 部分：单位同为 m，但值域 1e−4 – 20,000 m，有值处 p95 = 3.7 km → 含深盆地总厚度，**必须设上下限** | PCR-GLOBWB 2 输入包，Zenodo `10.5281/zenodo.1045338`；模型 GPLv3 | **已在本机**：`01oc_natural/99input_processing/inputmaps_vicwurmf/thickness_05min.nc` | 37 MB | **不作为输入**（§3.2b：同一公式的外推，非独立信息）；作诊断与一致性旁证有用 |
+| **Pelletier et al. (2016)** | 基岩之上可渗透层厚度：土壤 + 完整风化层 + 沉积层，分坡地/谷底/低地三种地貌分别建模 | 30″ | 是（全陆地有值） | 山地那一半**物理上最贴近**（风化层）；但坡地被模型上限约束、且不是"含水层"厚度 | 开放，EOSDIS Data Use guidance（无限制） | `doi:10.3334/ORNLDAAC/1304`，ORNL DAAC | ~985 MB，6 个 GeoTIFF | **唯一能提供新信息的候选**（与 de Graaf 完全独立，需 30″→5′ 聚合），见 §5 选项 B |
 | Shangguan et al. (2017) 基岩埋深 | ML（13 万剖面 + 160 万钻孔）预测 absolute depth to bedrock | 250 m | 是 | 基岩埋深 ≠ 含水层厚度；在硬岩区可作**上界** | ISRIC SoilGrids（CC-BY / ODbL，需按发布页确认） | `data.isric.org`，SoilGrids250m 2017-03 | 大（250 m 全球） | 备选，代价高于收益 |
 | GLHYMPS 2.0（Huscroft et al. 2018） | 渗透率与孔隙度两层图，基于 GUM + SoilGrids 基岩埋深 | 多边形 | — | **不是厚度产品** | CC-BY 4.0（以 Borealis 页面为准） | `doi:10.5683/SP2/TTJNIU` | — | 不解决厚度；可用于核对硬岩 K |
 | GLiM（Hartmann & Moosdorf 2012） | 全球岩性图 | 多边形 ~1:3.75M | — | 不是厚度 | CC-BY | — | — | **已经在用**：`ksat_log` 就是 GLiM×Gleeson 查表 |
@@ -293,9 +357,9 @@ Copernicus 官方 PDF/HTML；GLHYMPS 2.0 的具体许可条款只查到二手描
 1. **先加标注，这一步无风险**：在 steady-state 输出里加 `aqdepth_is_fallback` 掩膜，
    让所有下游统计都能按"厚度有真值 / 回退"拆开报。
    仅此一步就解决了"全域均值 133 m 被无约束高山格主导"的报数问题。
-2. **再改回退值**：`build_dis` 的缺口格从均一 200 m 改为
-   `clip(thickness_05min, AQDEPTH_MIN≈10, AQDEPTH_FALLBACK_MAX≈100)`；
-   保留 `--aqdepth-default` 以复现旧行为。
+2. **再改回退值**：`build_dis` 的缺口格从 200 m 改为 §3.4-A 的常数（20–50 m），
+   通过 `--aqdepth-default` 暴露成参数，默认值改掉但保留复现旧行为的能力；
+   若采纳 §3.4-B，则先把 Pelletier 聚合成 5′ 产品再作为可选输入接进来。
 3. **和 `icelltype` 一起决策**（§3.5），先 subset smoke，再全球 steady state，
    验收标准是**限定在回退格上**重跑 Jasechko 对比：秩相关应从 0.08–0.12 上升，
    中位偏差应从 +90～102 m 显著收缩。
@@ -354,11 +418,13 @@ Copernicus 官方 PDF/HTML；GLHYMPS 2.0 的具体许可条款只查到二手描
 | 产物 | 位置 |
 | --- | --- |
 | 检查脚本（可复用、无写死路径） | `vic_parameter/scripts/modflow_steadystate/qa_aqdepth_provenance.py` |
+| 估计式同一性检验（§3.2b） | `vic_parameter/scripts/modflow_steadystate/qa_aqdepth_estimator_identity.py` |
+| 同一性检验结果 | `.../qa/aqdepth_estimator_identity.json` |
 | 出处比对 + 岩性交叉表 + 判据复原 | `vic_parameter/outputs/modflow_steadystate/inputs_prod41yr_gwm_v1/qa/aqdepth_provenance.{json,md}` |
 | 判据复原（改用 `dem_min` 的对照） | 同目录 `aqdepth_criterion_mindem.{json,md}` |
 | `thickness_05min` 补缺口的统计 | `/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/gapfill.json` |
 | de Graaf (2015) 全文（文本） | `/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/degraaf2015.txt` |
-| slurm 作业 | 42641775 / 42641778 / 42641795 / 42641796（出处比对与判据）、42641797（补缺口统计） |
+| slurm 作业 | 42641775 / 42641778 / 42641795 / 42641796（出处比对与判据）、42641797（缺口覆盖统计）、42641813 / 42641820（估计式同一性） |
 
 脚本用法示例见其 docstring；`--candidate` / `--companion` / `--crosstab` /
 `--criterion-surface|floodplain` 都是可重复的通用参数，能直接读 PCRaster `.map`。
