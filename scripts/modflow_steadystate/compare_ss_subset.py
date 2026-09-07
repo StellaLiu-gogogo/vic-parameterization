@@ -164,7 +164,7 @@ def main():
         cells = ['-' if v is None else ('%.6g' % v) for v in vals]
         row = '| %s | %s |' % (k, ' | '.join(cells))
         if len(sub) == 2 and all(v is not None for v in vals) and vals[0] not in (0, None):
-            row = row[:-1] + ' %.4f |' % (vals[1] / vals[0])
+            row = row + ' %.4f |' % (vals[1] / vals[0])
         L.append(row)
     L += ['', '## Package counts', '',
           '| quantity | ' + ' | '.join(sub) + ' |',
