@@ -77,13 +77,17 @@ VIC_ROOT = '/lustre/nobackup/WUR/ESG/liu297/vic_global'
 MF_INPUT = f'{VIC_ROOT}/01oc_natural/07mf_input'
 
 # --- The three VIC-WUR hydrological inputs (REQUIRED, fail-fast) -----------
-# Placeholder products from the accepted historical runs; replace with the
-# final 30-year VIC-WUR products when available. Same variable names apply.
-RECHARGE_INPUT = f'{VIC_ROOT}/01oc_natural/99input_processing/inputmaps_vicwurmf/mean30year_1979_2010_vicwur5min.nc'
+# 1979-2019 products of the 41-year NAT-PCV production, GWM=TRUE arm
+# (wur-wsg/VIC e083c9f3). See docs/MODFLOW_SteadyState_输入更新_prod41yr_20260906.md;
+# they replace the 2025 placeholders mean30year_1979_2010_vicwur5min.nc (both
+# recharge and discharge) and bankfull_discharge_daily_1979_2018.nc, which are
+# left in place untouched. Variable names are unchanged.
+MF_SS_INPUTS = f'{VIC_ROOT}/vic_parameter/outputs/modflow_steadystate/inputs_prod41yr_gwm_v1'
+RECHARGE_INPUT = f'{MF_SS_INPUTS}/mean41yr_1979_2019_natpcv_gwm_v1.nc'
 RECHARGE_VAR = 'OUT_GWRECHARGE'          # mm/year (annual sum, time-mean)
-DISCHARGE_INPUT = f'{VIC_ROOT}/01oc_natural/99input_processing/inputmaps_vicwurmf/mean30year_1979_2010_vicwur5min.nc'
+DISCHARGE_INPUT = f'{MF_SS_INPUTS}/mean41yr_1979_2019_natpcv_gwm_v1.nc'
 DISCHARGE_VAR = 'OUT_DISCHARGE'          # m3/s
-BANKFULL_DISCHARGE_INPUT = f'{VIC_ROOT}/01oc_natural/99input_processing/bankfull_discharge_daily_1979_2018.nc'
+BANKFULL_DISCHARGE_INPUT = f'{MF_SS_INPUTS}/bankfull_discharge_daily_1979_2019_natpcv_gwm_v1.nc'
 BANKFULL_VAR = 'bankfull_discharge'      # m3/s
 
 # --- Domain (single source of truth for the active domain) -----------------
