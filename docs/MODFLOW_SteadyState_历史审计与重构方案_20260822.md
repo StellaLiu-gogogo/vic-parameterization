@@ -272,3 +272,18 @@ Z0>dem+10m 格数 128,740→0。PCR 的两个 DEM 面正式退役。
 - notebook 代码提取：scratchpad `extracted/*.txt`（session 临时目录）。
 - 数据核对脚本：scratchpad `inspect_inputs.py`（mask 计数、Greenland box、bankfull 统计、单位属性均为实测）。
 - git（01oc_natural repo，只读）：`f0248de` fix rch unit error、`5895054` fix wrong negative values when saving modflow baseflow 等。
+
+## 6. 后续（2026-09-07 追加）
+
+三个 REQUIRED 水文输入已从本文档记录的 2025 占位产品换成 41 年 NAT-PCV 生产
+（GWM=TRUE 臂）的正式产品，见 `MODFLOW_SteadyState_输入更新_prod41yr_20260906.md`。
+两处需要回头修正本文档的数字：
+
+- §2.2 的"全球均值约 227 mm/yr"是**不加权、且在全部有效格上**量的。占位产品
+  在 active domain 内的面积加权均值是 243.97 mm/yr。新产品对应的两个数是
+  154.9 与 158.0 mm/yr（与 spin-up 独立量得的 G 轨 161.0 相符）。
+- §2.4 的"零流量格 37,819"同样是在全部有效格上量的，其中 **37,621 个落在
+  §2.1 说的那 100,306 个格陵兰格里**，active domain 内只有 198 个。
+  新产品是 217 个，与旧产品实质一致，不是数量级变化。
+
+`10mf_ss_rebuild/` 的 gv2 等产品未动；全球 steady-state 正式运行仍未做。
