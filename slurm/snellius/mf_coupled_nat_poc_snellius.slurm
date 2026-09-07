@@ -3,8 +3,8 @@
 #SBATCH --account=lwsei16647
 #SBATCH --partition=fat_genoa
 #SBATCH --nodes=1
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=64
+#SBATCH --ntasks=64
+#SBATCH --cpus-per-task=1
 #SBATCH --time=24:00:00
 #SBATCH --output=/projects/0/prjs2087/vic/coupled/Simulation/log/global/cpl_poc_%j.out
 #SBATCH --error=/projects/0/prjs2087/vic/coupled/Simulation/log/global/cpl_poc_%j.err
@@ -25,6 +25,12 @@
 #       same product the steady state used to build its channels
 #   VIC_MF_INITIALHEAD_FILE                     the gv2p41 steady-state head
 #   VIC_MF_INITIAL_STATE_FILE                   the accepted spin-up end state
+#
+# The allocation is ntasks, not cpus-per-task: the driver launches VIC with
+# `mpirun -np <ranks>` from Python, and PRRTE counts slots from the task count.
+# With --ntasks=1 --cpus-per-task=64 it sees one slot and refuses to start 64
+# ranks ("There are not enough slots available in the system").
+# Keep CPL_RANKS equal to the task count.
 #
 # Site facts from vic_infra/sites/snellius.yaml: account lwsei16647; budget
 # products cbuild, fat_genoa, fat_rome, staging; 1.5 SBU per allocated
@@ -61,11 +67,20 @@ export VIC_MF_STATE_DIR=${CPL_ROOT}/Simulation/state/global
 export VIC_MF_TMP_DIR=${CPL_ROOT}/Simulation/tmp/global
 export VIC_MF_MODFLOW_STATIC_DIR=${STATIC}
 export VIC_MF_VIC_DOMAIN_FILE=/projects/0/prjs2087/vic/data/domain/vic_global_5min_domain_nogl.nc
+# Pathconfig.load_data() opens a VIC parameter file eagerly, independently of
+# the PARAMETERS line in the template. Only Cv is read from it, and only by the
+# FOC state update, but it must exist and must be the same bundle VIC runs on.
+export VIC_MF_VIC_PARAMETER_FILE=/projects/0/prjs2087/vic/bundles/natural_v1/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v3.nc
+export VIC_MF_VIC_ROUTING_FILE=/projects/0/prjs2087/vic/data/routing/vic_global_5min_routing_v1.0.0_20260804.nc
 export VIC_MF_TEMPLATE_FILE=${CPL_ROOT}/Data/VIC/templates/global/vic_global_5min_nat_poc_snellius_template.txt
 export VIC_EXE=${VIC_CODE}/vic/drivers/image/vic_image.exe
 export MF6_EXE=/projects/0/prjs2087/vic/code/mf6-6.4.1-anunna/mf6
 
 # --- the four swapped inputs (see the header) ---
+# GDAL in the Snellius environment has no HDF5 plugin and returns None for the
+# NetCDF clone map, from which the plugin reads only the pixel sizes. The
+# GeoTIFF carries the identical geotransform (build_coupled_clonemap.py).
+export VIC_MF_CLONEMAP_FILE=${STATIC}/Clone_05min_oc.tif
 export VIC_MF_LANDMASK_FILE=${STATIC}/landmask_oc_nogl.nc
 export VIC_MF_IBOUND_FILE=${STATIC}/ibound_oc_nogl.nc
 export VIC_MF_QBANK_FILE=${STATIC}/qbank_daily_1979_2019_natpcv_gwm_v1.nc
@@ -78,11 +93,15 @@ mkdir -p ${CPL_ROOT}/Simulation/{configuration,log,result,state,tmp}/global \
 
 echo "host=$(hostname) job=${SLURM_JOB_ID} start=$(date -Is)"
 echo "period ${CPL_START} .. ${CPL_END}   ranks=${CPL_RANKS}   restart=${CPL_RESTART}"
+echo "slurm ntasks=${SLURM_NTASKS}"
+[ "${CPL_RANKS}" -le "${SLURM_NTASKS}" ] || { echo "PREFLIGHT: CPL_RANKS ${CPL_RANKS} > SLURM_NTASKS ${SLURM_NTASKS}; mpirun has no slots" >&2; exit 1; }
 echo "vic code: $(git -C ${VIC_CODE} rev-parse HEAD)  dirty=$(git -C ${VIC_CODE} status --porcelain | wc -l)"
 
 # ---------------------------- preflight ----------------------------------
 fail=0
 for f in "${VIC_MF_TEMPLATE_FILE}" "${VIC_EXE}" "${MF6_EXE}" \
+         "${VIC_MF_VIC_PARAMETER_FILE}" "${VIC_MF_VIC_ROUTING_FILE}" \
+         "${VIC_MF_CLONEMAP_FILE}" \
          "${VIC_MF_LANDMASK_FILE}" "${VIC_MF_IBOUND_FILE}" "${VIC_MF_QBANK_FILE}" \
          "${VIC_MF_INITIALHEAD_FILE}" "${VIC_MF_INITIAL_STATE_FILE}" \
          "${VIC_MF_VIC_DOMAIN_FILE}"; do
