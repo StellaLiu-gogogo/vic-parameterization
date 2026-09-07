@@ -1,0 +1,135 @@
+#!/bin/bash
+#SBATCH --job-name=cpl_poc
+#SBATCH --account=lwsei16647
+#SBATCH --partition=fat_genoa
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=64
+#SBATCH --time=24:00:00
+#SBATCH --output=/projects/0/prjs2087/vic/coupled/Simulation/log/global/cpl_poc_%j.out
+#SBATCH --error=/projects/0/prjs2087/vic/coupled/Simulation/log/global/cpl_poc_%j.err
+#
+# VIC-WUR <-> MODFLOW 6 coupled run, global, mode nat, coupling poc.
+# Owner instruction 2026-09-07: POC first, ten years first, on Snellius.
+#
+# The driver is the one deployed with VIC at e083c9f3
+# (code/VIC-e083c9f3/vic/plugins/modflow/vic_global_online_full.py) -- the
+# coupling layer is Python and ships inside the VIC repository, so ADR-0003 is
+# already satisfied by the production checkout. Nothing is rsynced but data.
+#
+# Everything that differs from the plugin's built-in defaults is injected
+# through the environment, so no file in the VIC checkout is edited:
+#   VIC_MF_LANDMASK_FILE / VIC_MF_IBOUND_FILE   the no-Greenland domain, so
+#       MODFLOW solves the cells VIC drives (owner decision 2026-09-07)
+#   VIC_MF_QBANK_FILE                           the 41-year DAILY bankfull, the
+#       same product the steady state used to build its channels
+#   VIC_MF_INITIALHEAD_FILE                     the gv2p41 steady-state head
+#   VIC_MF_INITIAL_STATE_FILE                   the accepted spin-up end state
+#
+# Site facts from vic_infra/sites/snellius.yaml: account lwsei16647; budget
+# products cbuild, fat_genoa, fat_rome, staging; 1.5 SBU per allocated
+# core-hour with a 24-core floor. 64 cores => 96 SBU/h.
+#
+# Usage:
+#   sbatch --export=ALL,CPL_START=1979-01-01,CPL_END=1979-01-01 \
+#          slurm/snellius/mf_coupled_nat_poc_snellius.slurm      # one-month smoke
+#   sbatch --export=ALL,CPL_START=1979-01-01,CPL_END=1988-12-01 ...   # ten years
+#   add CPL_RESTART=1 to continue from persisted state instead of starting cold.
+
+set -uo pipefail
+
+CPL_ROOT=${CPL_ROOT:-/projects/0/prjs2087/vic/coupled}
+VIC_CODE=${VIC_CODE:-/projects/0/prjs2087/vic/code/VIC-e083c9f3}
+PLUGIN=${VIC_CODE}/vic/plugins/modflow
+STATIC=${CPL_ROOT}/Data/MODFLOW/static/global
+PY=/gpfs/home2/sliu/miniforge3/envs/vic_global/bin/python
+
+CPL_START=${CPL_START:-1979-01-01}
+CPL_END=${CPL_END:-1979-01-01}
+CPL_RANKS=${CPL_RANKS:-64}
+CPL_RESTART=${CPL_RESTART:-0}
+
+export VIC_COUPLED_PROJECT_ROOT=${CPL_ROOT}
+export VIC_REPO_ROOT=${VIC_CODE}
+export VIC_MODFLOW_PLUGIN_DIR=${PLUGIN}
+export VIC_MF_DATA_ROOT=${CPL_ROOT}/Data
+export VIC_MF_SIMULATION_ROOT=${CPL_ROOT}/Simulation
+export VIC_MF_CONFIG_DIR=${CPL_ROOT}/Simulation/configuration/global
+export VIC_MF_LOG_DIR=${CPL_ROOT}/Simulation/log/global
+export VIC_MF_RESULT_DIR=${CPL_ROOT}/Simulation/result/global
+export VIC_MF_STATE_DIR=${CPL_ROOT}/Simulation/state/global
+export VIC_MF_TMP_DIR=${CPL_ROOT}/Simulation/tmp/global
+export VIC_MF_MODFLOW_STATIC_DIR=${STATIC}
+export VIC_MF_VIC_DOMAIN_FILE=/projects/0/prjs2087/vic/data/domain/vic_global_5min_domain_nogl.nc
+export VIC_MF_TEMPLATE_FILE=${CPL_ROOT}/Data/VIC/templates/global/vic_global_5min_nat_poc_snellius_template.txt
+export VIC_EXE=${VIC_CODE}/vic/drivers/image/vic_image.exe
+export MF6_EXE=/projects/0/prjs2087/vic/code/mf6-6.4.1-anunna/mf6
+
+# --- the four swapped inputs (see the header) ---
+export VIC_MF_LANDMASK_FILE=${STATIC}/landmask_oc_nogl.nc
+export VIC_MF_IBOUND_FILE=${STATIC}/ibound_oc_nogl.nc
+export VIC_MF_QBANK_FILE=${STATIC}/qbank_daily_1979_2019_natpcv_gwm_v1.nc
+export VIC_MF_INITIALHEAD_FILE=${STATIC}/initial_head_gv2p41_5min_nogl.nc
+export VIC_MF_INITIAL_STATE_FILE=/projects/0/prjs2087/vic/archive/spinup_dualtrack_10yr_v2/cycle3g_state.19890101_00000.nc
+
+mkdir -p ${CPL_ROOT}/Simulation/{configuration,log,result,state,tmp}/global \
+         ${CPL_ROOT}/Simulation/state/global/vic \
+         ${CPL_ROOT}/Simulation/tmp/global/vic_forcing
+
+echo "host=$(hostname) job=${SLURM_JOB_ID} start=$(date -Is)"
+echo "period ${CPL_START} .. ${CPL_END}   ranks=${CPL_RANKS}   restart=${CPL_RESTART}"
+echo "vic code: $(git -C ${VIC_CODE} rev-parse HEAD)  dirty=$(git -C ${VIC_CODE} status --porcelain | wc -l)"
+
+# ---------------------------- preflight ----------------------------------
+fail=0
+for f in "${VIC_MF_TEMPLATE_FILE}" "${VIC_EXE}" "${MF6_EXE}" \
+         "${VIC_MF_LANDMASK_FILE}" "${VIC_MF_IBOUND_FILE}" "${VIC_MF_QBANK_FILE}" \
+         "${VIC_MF_INITIALHEAD_FILE}" "${VIC_MF_INITIAL_STATE_FILE}" \
+         "${VIC_MF_VIC_DOMAIN_FILE}"; do
+    [ -e "$f" ] || { echo "PREFLIGHT: missing $f" >&2; fail=1; }
+done
+
+# prepare_vic rewrites whole lines by substring match, comments included, so a
+# field that appears twice - or is merely named in a comment - corrupts the
+# generated config. Refuse to start if that is true of the template.
+for field in STARTYEAR STARTMONTH STARTDAY ENDYEAR ENDMONTH ENDDAY \
+             STATENAME STATEYEAR STATEMONTH STATEDAY INIT_STATE RESULT_DIR OUTFILE; do
+    n=$(grep -c -- "${field}" "${VIC_MF_TEMPLATE_FILE}")
+    [ "$n" = "1" ] || { echo "PREFLIGHT: template has ${field} on ${n} lines, need exactly 1" >&2; fail=1; }
+done
+n=$(grep -c -- 'PLUGIN_FORCE_TYPE     DISCHARGE' "${VIC_MF_TEMPLATE_FILE}")
+[ "$n" = "1" ] || { echo "PREFLIGHT: discharge plugin-forcing line appears ${n} times, need 1" >&2; fail=1; }
+grep -qE '^STATE_COMPRESS +[1-9]' "${VIC_MF_TEMPLATE_FILE}" || \
+    { echo "PREFLIGHT: template has no STATE_COMPRESS; states would be ~98 GB each" >&2; fail=1; }
+[ $fail -eq 0 ] || { echo "PREFLIGHT FAILED"; exit 1; }
+echo "preflight ok"
+
+# ------------------------- environment ------------------------------------
+# conda first, modules second: module load prepends to PATH, so the MPI that
+# built vic_image.exe wins over any mpirun inside the conda environment.
+source /gpfs/home2/sliu/miniforge3/etc/profile.d/conda.sh
+conda activate vic_global
+module load 2024
+module load foss/2024a netCDF/4.9.2-gompi-2024a netCDF-Fortran/4.6.1-gompi-2024a
+echo "mpirun: $(which mpirun)"
+case "$(which mpirun)" in
+    *miniforge*|*conda*) echo "PREFLIGHT: mpirun resolves into the conda env, not the module" >&2; exit 1;;
+esac
+mpirun --version 2>&1 | head -1
+
+RESTART_FLAG=""
+[ "${CPL_RESTART}" = "1" ] && RESTART_FLAG="--restart"
+
+cd "${CPL_ROOT}"
+${PY} -u "${PLUGIN}/vic_global_online_full.py" \
+    --start-date "${CPL_START}" \
+    --end-date "${CPL_END}" \
+    --case global \
+    --mode nat \
+    --coupling poc \
+    --vic-out-suffix 5min_nogl \
+    --vic-processes "${CPL_RANKS}" \
+    ${RESTART_FLAG}
+rc=$?
+echo "cpl_poc exit=$rc $(date -Is)"
+exit $rc

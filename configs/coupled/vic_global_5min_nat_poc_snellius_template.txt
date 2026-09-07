@@ -1,0 +1,129 @@
+# VIC-WUR global template for the COUPLED (VIC <-> MODFLOW 6) run on Snellius.
+# Mode nat, coupling poc. Owner instruction 2026-09-07.
+#
+# Built from the accepted 41-year production config
+# (archive/prod_natpcv_41yr_gwm_v1/config/global_p1.txt) and NOT from the older
+# Anunna coupled template, so that a difference between this run and the
+# offline production is a difference made by the coupling and not by the
+# parameter set. Everything below the physics line is production's, unchanged.
+#
+# What the coupling adds, and nothing else:
+#   the routing-force switch and the monthly discharge plugin forcing -
+#       MODFLOW's baseflow comes back into VIC as a monthly forcing;
+#   one output stream at NMONTHS 1 - the driver reads exactly one monthly file
+#       per step, and production's second (daily) stream would be renamed onto
+#       the first by the driver, which matches on the output-name field;
+#   state compression level 5 - owner instruction. The coupled loop writes a
+#       state every month; uncompressed they are 98 GB each, 48 TB over 41 years.
+#
+# ===================== READ THIS BEFORE EDITING =====================
+# vic_runner.prepare_vic rewrites this file every month. It scans EVERY line,
+# INCLUDING COMMENTS, for a set of field names, and replaces the whole line
+# where it finds one. So a comment that merely mentions one of those field
+# names is turned into a configuration line.
+#
+# The fields it rewrites are: the six simulation start/end date fields, the
+# four state-file name and date fields, the initial-state field, the result
+# directory, the output file name, and the discharge plugin-forcing line
+# (matched with five spaces after the plugin keyword - keep that spacing).
+#
+# Consequences, both of which this file obeys:
+#   1. each of those fields appears on EXACTLY ONE line in this file, and
+#   2. no comment anywhere spells any of them out.
+# There is a check for both in slurm/snellius/mf_coupled_nat_poc_snellius.slurm;
+# it refuses to launch if either is broken.
+#
+# The values below for those fields are placeholders and are overwritten. The
+# initial state on the first step comes from the launcher's environment.
+# ====================================================================
+
+MODEL_STEPS_PER_DAY     1
+SNOW_STEPS_PER_DAY      1
+RUNOFF_STEPS_PER_DAY    1
+STARTYEAR               1979
+STARTMONTH              1
+STARTDAY                1
+ENDYEAR                 1979
+ENDMONTH                1
+ENDDAY                  31
+CALENDAR                STANDARD
+FULL_ENERGY             TRUE
+CLOSE_ENERGY            TRUE
+TFALLBACK               TRUE
+FROZEN_SOIL             FALSE
+GWM                     TRUE
+SNOW_BAND               TRUE
+BASEFLOW                NIJSSEN2001
+QUICK_FLUX              TRUE
+QUICK_SOLVE             FALSE
+NODES                   3
+
+INIT_STATE              /projects/0/prjs2087/vic/archive/spinup_dualtrack_10yr_v2/cycle3g_state.19890101_00000.nc
+STATENAME               /projects/0/prjs2087/vic/coupled/Simulation/state/global/vic/nat_poc_state_file_
+STATEYEAR               1979
+STATEMONTH              2
+STATEDAY                1
+STATESEC                0
+STATE_FORMAT            NETCDF4
+STATE_COMPRESS          5
+
+DOMAIN                  /projects/0/prjs2087/vic/data/domain/vic_global_5min_domain_nogl.nc
+DOMAIN_TYPE             LAT     lat
+DOMAIN_TYPE             LON     lon
+DOMAIN_TYPE             MASK    mask
+DOMAIN_TYPE             AREA    area
+DOMAIN_TYPE             FRAC    frac
+DOMAIN_TYPE             YDIM    lat
+DOMAIN_TYPE             XDIM    lon
+
+FORCE_TYPE              AIR_TEMP    tair      /projects/0/prjs2087/vic/data/forcing/climate/tair/tair_WFDE5_v2.0_5arcmin_
+FORCE_TYPE              PREC        prec      /projects/0/prjs2087/vic/data/forcing/climate/prec/prec_WFDE5_CRU+GPCC_v2.0_5arcmin_
+FORCE_TYPE              PRESSURE    psurf     /projects/0/prjs2087/vic/data/forcing/climate/psurf/psurf_WFDE5_v2.0_5arcmin_
+FORCE_TYPE              SWDOWN      swdown    /projects/0/prjs2087/vic/data/forcing/climate/swdown/swdown_WFDE5_v2.0_5arcmin_
+FORCE_TYPE              LWDOWN      lwdown    /projects/0/prjs2087/vic/data/forcing/climate/lwdown/lwdown_WFDE5_v2.0_5arcmin_
+FORCE_TYPE              VP          vp        /projects/0/prjs2087/vic/data/forcing/climate/vp/vp_WFDE5_v2.0_5arcmin_
+FORCE_TYPE              WIND        wind      /projects/0/prjs2087/vic/data/forcing/climate/wind/wind_WFDE5_v2.0_5arcmin_
+FORCE_TYPE              LAI         lai       MONTH     /projects/0/prjs2087/vic/data/forcing/veghist_monthly/natural_veghist_monthly_barren_fallback_v1_
+FORCE_TYPE              FCANOPY     fcanopy   MONTH     /projects/0/prjs2087/vic/data/forcing/veghist_monthly/natural_veghist_monthly_barren_fallback_v1_
+FORCE_TYPE              ALBEDO      albedo    MONTH     /projects/0/prjs2087/vic/data/forcing/veghist_monthly/natural_veghist_monthly_barren_fallback_v1_
+
+# --- routing plugin, plus the MODFLOW baseflow feedback ---
+ROUTING                 TRUE
+ROUT_STEPS_PER_DAY      24
+DECOMPOSITION           FILE
+ROUTING_PARAMETERS      /projects/0/prjs2087/vic/data/routing/vic_global_5min_routing_v1.0.0_20260804.nc
+DECOMPOSITION_PARAMETERS /projects/0/prjs2087/vic/data/decomposition/vic_global_5min_file_decomposition_routing_v1.0.0_20260804_groups256_v1.0.0_20260808.nc
+ROUTING_FORCE           TRUE
+PLUGIN_FORCE_TYPE     DISCHARGE         discharge_mf    MONTH   /projects/0/prjs2087/vic/coupled/Simulation/tmp/global/vic_forcing/glob_nat_poc_forcing_discharge_
+
+# --- parameters: the accepted natural_v1 bundle, as in production ---
+PARAMETERS              /projects/0/prjs2087/vic/bundles/natural_v1/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v3.nc
+LAI_SRC                 FROM_VEGHIST
+FCAN_SRC                FROM_VEGHIST
+ALB_SRC                 FROM_VEGHIST
+WFC_SRC                 FROM_VEGPARAM
+NBARE                   1
+
+# --- output: one monthly stream, production's variable list ---
+RESULT_DIR              /projects/0/prjs2087/vic/coupled/Simulation/result/global/vic/nat_poc
+OUTFILE                 nat_poc_5min_nogl
+OUT_FORMAT              NETCDF4
+COMPRESS                9
+AGGFREQ                 NMONTHS 1
+OUTVAR                  OUT_ENERGY_ERROR
+OUTVAR                  OUT_WATER_ERROR
+OUTVAR                  OUT_SOIL_MOIST
+OUTVAR                  OUT_SOIL_LIQ
+OUTVAR                  OUT_SOIL_ICE
+OUTVAR                  OUT_SOIL_TEMP
+OUTVAR                  OUT_SWE
+OUTVAR                  OUT_SURF_TEMP
+OUTVAR                  OUT_EVAP
+OUTVAR                  OUT_RUNOFF
+OUTVAR                  OUT_BASEFLOW
+OUTVAR                  OUT_AIR_TEMP
+OUTVAR                  OUT_PREC
+OUTVAR                  OUT_DISCHARGE
+OUTVAR                  OUT_STREAM_MOIST
+OUTVAR                  OUT_GWRECHARGE
+OUTVAR                  OUT_RECHARGE
