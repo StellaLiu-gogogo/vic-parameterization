@@ -95,6 +95,14 @@ export VIC_MF_IBOUND_FILE=${STATIC}/ibound_oc_nogl.nc
 # reduce an empty array and the run dies an hour in. The masked ldd drops them.
 export VIC_MF_LDD_FILE=${STATIC}/ldd_oc_nogl.nc
 export VIC_MF_QBANK_FILE=${STATIC}/qbank_daily_1979_2019_natpcv_gwm_v1.nc
+# The v2 floodplain surfaces, clamped to the VIC DEM exactly as the steady
+# state clamps them. The legacy PCR-GLOBWB pair the plugin defaults to differs
+# by a median of 8-9 m and up to 2,965 m over the domain, and it sets the
+# drain-style RIV head, the DRN elevation and the river bed - so on the legacy
+# pair the channel receiving the initial head is not the channel that produced
+# it. Clamp counts match gv2p41's report: 152 cells for z0, 0 for min_dem.
+export VIC_MF_Z0_FLOODPLAIN_FILE=${STATIC}/Z0_floodplain_oc_v2clamped.nc
+export VIC_MF_MIN_DEM_FILE=${STATIC}/min_dem_oc_v2clamped.nc
 export VIC_MF_INITIALHEAD_FILE=${STATIC}/initial_head_gv2p41_5min_nogl.nc
 export VIC_MF_INITIAL_STATE_FILE=/projects/0/prjs2087/vic/archive/spinup_dualtrack_10yr_v2/cycle3g_state.19890101_00000.nc
 
@@ -114,7 +122,7 @@ for f in "${VIC_MF_TEMPLATE_FILE}" "${VIC_EXE}" "${MF6_EXE}" \
          "${VIC_MF_VIC_PARAMETER_FILE}" "${VIC_MF_VIC_ROUTING_FILE}" \
          "${VIC_MF_CLONEMAP_FILE}" \
          "${VIC_MF_LANDMASK_FILE}" "${VIC_MF_IBOUND_FILE}" "${VIC_MF_QBANK_FILE}" \
-         "${VIC_MF_LDD_FILE}" \
+         "${VIC_MF_LDD_FILE}" "${VIC_MF_Z0_FLOODPLAIN_FILE}" "${VIC_MF_MIN_DEM_FILE}" \
          "${VIC_MF_INITIALHEAD_FILE}" "${VIC_MF_INITIAL_STATE_FILE}" \
          "${VIC_MF_VIC_DOMAIN_FILE}"; do
     [ -e "$f" ] || { echo "PREFLIGHT: missing $f" >&2; fail=1; }
