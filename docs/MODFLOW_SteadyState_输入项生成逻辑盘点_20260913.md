@@ -248,7 +248,7 @@ gv2p41：2,123,032 条；比陆地格少的 65,519 格 **恰等于 `KQ3` 的 NaN
 | `Z0_floodplain_oc.nc` / `min_dem_oc.nc`，不 clamp | `:45–46` | legacy PCR 面，与 v2 中位差 8–9 m、最大 2,965 m | `build_coupled_surfaces_v2.py` |
 | `landmask_oc.nc` / `ibound_oc.nc` | `:52, :54` | **2,288,857 格（含格陵兰 100,306）** | `build_coupled_domain_inputs.py`（复用 `build_ibound`） |
 | `OUT_GWRECHARGE` 逐月 | `vic_runner.py:284` | `/endday/1000` mm/月 → m/day | — |
-| RIV+DRN → `discharge_mf` | `mf_run.py:321` | `(RIV+DRN)/86400/days × −1`：审计 §2.7 疑似多除一次 `days`（≈30× 低估），**未核** | — |
+| RIV+DRN → `discharge_mf` | `mf_run.py:321` | `(RIV+DRN)/86400/days × −1`：**已核实为 bug，低估 28–31×**（§7-12） | — |
 
 ---
 
@@ -275,7 +275,19 @@ gv2p41：2,123,032 条；比陆地格少的 65,519 格 **恰等于 `KQ3` 的 NaN
 9. `l1/l2` 命名反转（无害，已文档化）。
 10. CHD：内陆大水体邻接格被当海洋 datum=0（审计 §2.6，未处理）。
 11. `terrain clamp`：v2 下仍 clamp 了 152 格 z0——v2 的 30″ 块与 VIC 5′ 均值并非完全同一像元集合。
-12. 耦合插件四处沿用旧输入（§6 表），以及 `mf_run.py:321` 的单位疑点，**均在 steady state 之外**，但决定耦合结果。
+12. **`mf_run.py:321` 单位 bug（2026-09-13 核实）**：`total_array = (RIV + DRN) / 86400 / self.end_date.day * -1`。
+    耦合模型 `time_units = "DAYS"`、`perlen = 月天数`（`mf_run.py:68–70`）；MF6 cbb 的 `q` 是**模型时间单位下的速率**，即 m³/day，
+    与 perlen 无关——实证：steady state 窗口 perlen 1 天 vs 30 天，RIV/DRN/RCH 的 cbb 逐位相同（作业 42833260，
+    `/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/smoke/perlen_test.json`）。m³/day → m³/s 只需 `/86400`；
+    再 `/days` 是把速率当成了月体积（原注释 `# baseflow_array is m3/month`，commit `e273d64` 2025-04-28；`7a8e9be` 只删了注释）。
+    VIC routing 端 `routing.h:73` 要的是 m³/s 的瞬时速率、每步叠加（`rout_basin_run.c:118–123`）。
+    **后果**：所有耦合运行（2025-04 起）喂给 routing 的地下水贡献只有应有的 1/28–1/31，且按月长度虚假调制。
+    量级：gv2p41 全球 RIV+DRN = −6.18e10 m³/day → 正确 7.15e5 m³/s（≈22,500 km³/yr，全球 baseflow 量级）；
+    现行代码给 2.4e4 m³/s（≈750 km³/yr，仅全球径流的 2 %）。steady state 产品不受影响（perlen = 1 时速率与体积数值相同，
+    `baseflow_mmday = -(RIV+DRN)/area·1000` 正确——这也是 bug 在 steady state 里暴露不出来的原因）。
+    **修法**：删去 `/ self.end_date.day`；并给 `discharge_mf` 加 `units = "m3 s-1"`（`vic_runner.py:54,114` 现无单位属性）。
+    本次未改 `01script/`。
+13. 耦合插件四处沿用旧输入（§6 表），**均在 steady state 之外**，但决定耦合结果。
 
 第 1–4、7 条的完整证据与实验在 [`…含水层厚度数据源调查_20260907.md`](MODFLOW_SteadyState_含水层厚度数据源调查_20260907.md) §2、§3.6、§3.7。
 第 2 条的井对比是 2026-09-12 追加，产物 `/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/relief_bias.json`。
