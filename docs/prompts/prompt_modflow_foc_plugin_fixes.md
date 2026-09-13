@@ -9,7 +9,13 @@
 基线：`e083c9f3`（Snellius 生产检出 `code/VIC-e083c9f3`）。EVT 的时间单位换算
 `5515998e` 已在其中，**不要动** `daily_volume_rate_to_monthly_depth` 与 `modflow_rate_to_vic_discharge`。
 
-## 1. `update_statefile`：每个 tile 加了 `cpr × Cv`，格平均只加了 `cpr × ΣCv²`（必修）
+> **2026-09-13 22:30 更新**：第 1 条（含第 3 条里「封顶写进缺席 tile」的部分）已由负责人指示在
+> `fix-restart-luapply-snow-state` 分支修复并推送：`64ea9129`，附单元测试
+> `vic/plugins/modflow/tests/test_update_statefile.py`（守恒、封顶、缺席 tile、其他雪带）。
+> Snellius 已按 SHA 部署为 `code/VIC-64ea9129`（只改 Python，二进制沿用 `e083c9f3` 的构建，
+> fingerprint 里写明）。**第 2、3（其余部分）、4、5 条仍未修。**
+
+## 1. `update_statefile`：每个 tile 加了 `cpr × Cv`，格平均只加了 `cpr × ΣCv²`（已修，`64ea9129`）
 
 `vic_runner.py:403`：`cpr_mm_month_input = np.expand_dims(cpr_mm_month, 0) * cv`，
 然后 `state_new[:, 2] = state[:, 2] + cpr_mm_month_input`。VIC 状态里

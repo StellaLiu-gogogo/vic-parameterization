@@ -18,8 +18,8 @@
 # cpdistinct) and update_statefile reads for the saturation cap (max_moist)
 # when it writes the month's capillary rise into STATE_SOIL_MOISTURE.
 #
-# The driver is the one deployed with VIC at e083c9f3
-# (code/VIC-e083c9f3/vic/plugins/modflow/vic_global_online_full.py) -- the
+# The driver is the one deployed with VIC at 64ea9129
+# (code/VIC-64ea9129/vic/plugins/modflow/vic_global_online_full.py) -- the
 # coupling layer is Python and ships inside the VIC repository, so ADR-0003 is
 # already satisfied by the production checkout. Nothing is rsynced but data.
 #
@@ -59,7 +59,10 @@ CPL_ROOT=${CPL_ROOT:-/projects/0/prjs2087/vic/coupled}
 # without the driver skipping them ("VIC output file already exists") or the
 # two runs overwriting each other's states. Data/ is shared either way.
 CPL_SIM=${CPL_SIM:-${CPL_ROOT}/Simulation}
-VIC_CODE=${VIC_CODE:-/projects/0/prjs2087/vic/code/VIC-e083c9f3}
+# 64ea9129 = e083c9f3 + the update_statefile fix (every present tile gets the
+# full capillary rise; the cap no longer writes into absent tiles). Python
+# only; the binary is the e083c9f3 build, see VIC-64ea9129.fingerprint.txt.
+VIC_CODE=${VIC_CODE:-/projects/0/prjs2087/vic/code/VIC-64ea9129}
 PLUGIN=${VIC_CODE}/vic/plugins/modflow
 STATIC=${CPL_ROOT}/Data/MODFLOW/static/global
 PY=/gpfs/home2/sliu/miniforge3/envs/vic_global/bin/python
