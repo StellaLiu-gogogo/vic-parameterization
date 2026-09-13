@@ -202,6 +202,28 @@ v3 的最大值 8.57 mm/月正好是 `cprate` 上限 0.276 mm/d × 31 天，说�
 剩下的两项不通过（守恒差 22%、封顶写进缺席 tile）都是插件的事（§5 第 1、3 条），与参数文件无关。
 月内 VIC 输出与 POC 逐位相同、状态里除土壤水外全部逐位相同，是「FOC 只多了这一条通路」的直接证据。
 
+### 2.2 修复 `update_statefile` 之后的第 1 个月（VIC `64ea9129`，作业 26653925，检查作业 26656839）
+
+负责人 2026-09-13 22:20 指示直接修插件的守恒缺陷（§5 第 1 条），不再等代码侧。修在
+`fix-restart-luapply-snow-state` 分支（Snellius 生产线所在的分支）：每个存在的植被 tile 加全额 `cpr`，
+封顶与上溢只碰 Cv > 0 的 tile；附单元测试 `vic/plugins/modflow/tests/test_update_statefile.py`
+（守恒、封顶、缺席 tile、其他雪带；修复前失败、修复后通过）。提交 `64ea9129`，已推送 `wur-wsg/VIC`；
+Snellius 按 SHA 部署 `code/VIC-64ea9129`（只改 Python，C 源码 `git diff` 为空，二进制沿用 `e083c9f3` 构建，
+fingerprint 写明）。在它上面重投的重启验证 A 树第 1 个月（v3 文件）：
+
+| 条目 | v3 + `e083c9f3` | **v3 + `64ea9129`** |
+| --- | --- | --- |
+| listing EVT OUT | 4.130e8 m³/d | 4.130e8 m³/d（MODFLOW 侧不变，应当如此） |
+| 导出 > 0 的格 / 最大 mm/月 | 59,733 / 8.57 | 59,733 / 8.57 |
+| **加入 / 导出** | 0.776 | **1 − 2.8e-9**（1.28018110e10 对 1.28018110e10 m³） |
+| 逐格加入 = 导出 | 11,555 格 | **59,713 格**（其余 20 格是被封顶、水推到了上层的，总量仍守恒） |
+| NaN 模式变化 | 8,333（缺席 tile） | **0** |
+| 月内 VIC 输出与 POC；其他 `STATE_*`；band 1–4 | 逐位相同 | 逐位相同 |
+| 仍未通过 | 守恒、NaN、`max_moist` 上限 | 只剩 `state_no_layer_above_max_moist`：83 格第 1 层、少数第 3 层的 Cv 加权含水（含冰）本来就超过 `max_moist`，213 个无毛管上升的格因此被封顶推水——§5 第 3 条余下的部分，不影响守恒 |
+
+**任务书 §3.3 的四条至此全部有数字、全部通过**：EVT 注册且 listing 收支闭合；量级在参数上限以内；
+状态文件可读、除土壤水外逐位不变；抽走的水等于加进的水（差 3e-9）。
+
 ---
 
 ## 3. FOC 重启验证
@@ -222,9 +244,9 @@ v3 的最大值 8.57 mm/月正好是 `cprate` 上限 0.276 mm/d × 31 天，说�
 
 | # | 位置 | 问题 | 量化 | 本次怎么绕 |
 | --- | --- | --- | --- | --- |
-| 1 | `vic_runner.update_statefile` | 每个 tile 加 `cpr × Cv`，格平均只加 `cpr × ΣCv²` | 全球少加 23.4%；单格最多少 82%（ΣCv² 最小 0.177） | **绕不过**，v3 也一样；生产前必须修 |
+| 1 | `vic_runner.update_statefile` | 每个 tile 加 `cpr × Cv`，格平均只加 `cpr × ΣCv²` | 全球少加 23.4%；单格最多少 82%（ΣCv² 最小 0.177） | **已修**：`64ea9129`（负责人指示），§2.2 实测守恒差 3e-9 |
 | 2 | `config_module.get_cpr_param` | EVT 速率不按 `cellarea/(delrow×delcol)` 缩放，与 `recharge_inp` 不对称 | 返还深度放大 1/cos(纬度)，81°N 6.7 倍 | v3 在输入里预乘同一因子 |
-| 3 | `update_statefile` 封顶 | 把 `max_moist` 写进 Cv = 0 的填充 tile；对没有毛管上升、但 VIC 自己超过 `max_moist` 的格也封顶推水 | 9,441 个元素；213 格 | 不绕；§3 看重启是否受影响 |
+| 3 | `update_statefile` 封顶 | 把 `max_moist` 写进 Cv = 0 的填充 tile；对没有毛管上升、但 VIC 自己超过 `max_moist` 的格也封顶推水 | 9,441 个元素；213 格 | 前半（填充 tile）随 `64ea9129` 一起修了，NaN 变化 0；后半（213 格）未修，量小 |
 | 4 | `update_statefile` | 只改 snow band 0 | 毛管格 `AreaFract[0]` 中位 1.0、最小 0.9 | 影响小，记录 |
 | 5 | `mf_run.get_cpr_array` | `np.full((nrow,ncol), 0)` 是 int64，m³/d 被截断成整数 | 导出与 listing 差 5.5e-5 | 记录 |
 
