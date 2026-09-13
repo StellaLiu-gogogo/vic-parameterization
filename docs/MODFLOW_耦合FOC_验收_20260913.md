@@ -1,0 +1,218 @@
+# VIC-WUR × MODFLOW 全球耦合 FOC：毛管参数处理、smoke、重启验证与 POC 对比（2026-09-13）
+
+任务书 `docs/prompts/prompt_coupled_global_handover.md`；前置状态文档
+`MODFLOW_耦合全球运行_状态与交接_20260913.md`。本文件记录 FOC（全耦合，多一条
+MODFLOW EVT 毛管上升 → 回写 VIC 土壤状态的通路）开跑前对毛管参数的处理、
+单月 smoke、重启验证，以及与 POC 同期的对比。生产的年限与时段由负责人定，本文不涉及。
+
+---
+
+## 0. 结论摘要
+
+（待 smoke 与重启验证完成后填写。）
+
+---
+
+## 1. 毛管参数：负责人的 `capillary_rise_benchmark.nc` 能不能直接用
+
+负责人指向的文件：
+`/lustre/nobackup/WUR/ESG/becke042/0_thesis/caprise_param/02_mfEVTinput/capillary_rise_benchmark.nc`
+（md5 `cc4a3c22…`，2026-07-09）。生成它的 notebook 是同目录
+`01_scripts/01CapillaryRiseParameterization_Eileen_cleanqc.ipynb`；同目录下还有
+`parameter_sets_for_coupled/caprise_param_set01..07.nc`（`cprate`/`cpdistinct` 不同，
+`cpsurface`/`max_moist` 与 benchmark 逐格相同）。
+
+插件对这个文件读四个变量，分两处用：
+
+| 变量 | 谁读 | 用途 |
+| --- | --- | --- |
+| `cpsurface`、`cprate`、`cpdistinct` | `config_module.get_cpr_param()` | MODFLOW EVT 包：面、最大速率、消光深度；`rate==0` 或任一 NaN 的格不注册 |
+| `max_moist(nlayer)` | `vic_runner.update_statefile()` | 把 `cpr_mm_month × Cv` 加进第 3 层后按此上限查饱和、逐层上溢 |
+
+### 1.1 网格与覆盖
+
+- 网格与 `vic_global_5min_domain_nogl.nc` 完全相同（lat/lon 逐值相等，1680 × 4320），
+  domain 2,188,551 格，与插件 `landmask_oc_nogl.nc` 一致。
+- 按 `get_cpr_param` 的过滤规则，**会注册 EVT 的格 1,728,678 个（domain 的 79.0%）**；
+  对比在用的 `capillary_rise_oc.nc` 514,928、`_updated.nc` 531,773。多出来的格来自
+  benchmark 用 `Ksat 均值 < 860 mm/d` 做掩膜，而不是旧文件的掩膜。
+- domain 内 `cprate` NaN 228,999 格（Clapp–Hornberger 的 b 或饱和基质势为 0 → 通量 NaN，
+  60°N 以北 92,318 格、中纬 130,805 格）；`cprate == 0` 230,874 格（掩膜关闭，其中 230,608 格
+  是旧文件 Ksat 均值 ≥ 860 mm/d 的砂质格）。这两类格安静地没有 EVT。
+
+### 1.2 `cprate` 与 `cpdistinct`：量级合理、偏保守
+
+| 量 | EVT 格内统计 |
+| --- | --- |
+| `cprate` | 中位 0.023 mm/d，均值 0.075，p95 = 最大 0.276 mm/d（notebook 按箱线图上须截顶）→ 满速率最多 **8.3 mm/月** |
+| `cpdistinct` | 中位 1.71 m，范围 1.12–4.57 m |
+
+对比 `_updated.nc` 的 `cprate` 中位 2.4 mm/d、最大 100 mm/d，benchmark 低两个量级。
+按 `gv2p41` 初始水头套 MODFLOW EVT 的线性规则（水头 ≥ 面则满速率，低于面减消光深度则 0）：
+
+| | benchmark 原样 | 用 bundle 重算 `cpsurface` 后 |
+| --- | --- | --- |
+| EVT > 0 的格 | 132,861 | 67,026 |
+| 满速率的格 | 88,611 | 37,058 |
+| 活跃格 mm/月 中位 / 均值 / 最大 | 1.43 / 3.17 / 8.29 | 1.21 / 2.85 / 8.29 |
+| 全球 EVT | 8.9e8 m³/d（domain 平均 2.4 mm/yr） | 4.2e8 m³/d（1.1 mm/yr） |
+
+都在「几 mm/月」的量级，没有一个格超过 50 mm/月。作为对照，41 年生产线的补给是
+158 mm/yr，EVT 约为其 1%。**这两个变量是负责人的参数，本次逐格照抄，不改。**
+但要说明：它们由 2025 参数文件的 `Ksat` 算出（掩膜与速率都是），而生产在用的
+`soil-v10` bundle 的 `Ksat` 中位只有旧值的 0.86 倍（p5 0.30、p95 1.59，仅 51 格相同）；
+若按 bundle 的 Ksat 重做，掩膜关闭的格会从 230,608 降到 92,292。这是负责人的决定，本次未动。
+
+### 1.3 `cpsurface` 与 `max_moist`：来自 2025 参数文件，不能用
+
+notebook 的来源是 `03_inputdata/vic_global_5min_params_nogl.nc`（2025-10-20），
+即已被 `natural_v1` bundle 取代的那份。benchmark 的 `max_moist` 与由它推出的
+`depth × (1 − bulk_density/soil_density) × 1000` **三层逐格差 0**，`cpsurface` 与它的
+`elev − Σdepth` 逐格差 0。`elev` 新旧相同（最大差 4.4e-16 m），差的是 `depth`：
+
+| 层 | 旧 depth 中位 | bundle depth 中位 | bundle/旧 | benchmark `max_moist` 中位 | bundle 推出 | benchmark − bundle（EVT 格） |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.30 m | 0.30 m | 1.00 | 129.4 mm | 130.0 mm | 中位 −1.0，范围 −38…+21，76% 格 >1 mm（孔隙度变了） |
+| 2 | **5.0 m** | **1.7 m** | **0.39** | 2099 mm | 720.5 mm | **中位 +1,103，范围 −1,327…+2,142，100% 格** |
+| 3 | 0.233 m | 0.230 m | 0.99 | 100.0 mm | 100.0 mm | 中位 +0.007，最大 0.74，0 格 >1 mm |
+
+状态文档 §6.2 的假设「第 2 层差异来自 depth」**成立**：孔隙度中位 0.430 对 0.434 几乎不变，
+第 2 层 `max_moist` 差就是 depth 差。总土柱旧 5.5 m 对 bundle 2.24 m，所以 benchmark 的
+`cpsurface` 比 bundle 土柱底面**低中位 2.5 m（范围 −4.6…+2.9 m）**：EVT 会在水头还在真实土柱底下
+2.5 m 时就以满速率抽水，活跃格数因此翻倍（上表 132,861 对 67,026）。
+
+**更要紧的一条：benchmark 把 `max_moist` 在掩膜关闭的 230,608 个 domain 格置 0**
+（三层都是 0，占 domain 面积 12.8%）。`update_statefile` 对整个网格查饱和，不只查 EVT 格：
+`Cv 加权土壤水 > max_moist` 即判饱和，把该层写成 `max_moist`（= 0）、超出部分推给上一层；
+第 1 层无处可推则丢弃。也就是说这 23 万格**每个月都会被清空三层土壤水**。这不是参数取舍，
+是文件不能直接喂给 `update_statefile`。
+
+### 1.4 处理：`capillary_rise_oc_v2.nc`
+
+`scripts/modflow_steadystate/build_coupled_capillary.py`（commit `152048ed`）：
+
+- `cprate`、`cpdistinct`：逐格照抄 benchmark，domain 外置 NaN；
+- `cpsurface = elev − Σdepth`、`max_moist = depth × (1 − bulk_density/soil_density) × 1000`：
+  由 `natural_v1/vic_global_5min_natural_static_soil-v10_root-b-zeng2001_v3.nc` 在**每个 domain 格**重算
+  （VIC 内部 `soil_con.max_moist` 就是这个定义），不做任何掩膜置零；
+- 自带十项验证并写 `.qa.json`（网格、`max_moist` domain 内全为有限正值、`cpsurface < elev`、
+  `cprate ≥ 0`、EVT 格 `cpdistinct > 0`、按插件自己的调用读回一致、`cprate`/`cpdistinct` 与源逐格相同），
+  失败非零退出；`--initial-head` 给出上表右列的预期 EVT。
+
+产物：`vic_coupled/Data/MODFLOW/static/global/capillary_rise_oc_v2.nc`（md5 `015677f6…`，77 MB）
+与 `.qa.json`；Snellius 同路径，md5 相同。通过 `VIC_MF_CAPILLARY_FILE` 挂接，插件源码未动。
+三个 EVT 场与三层 `max_moist` 的图、以及 v2 − benchmark 的差图：
+`docs/figures/modflow_foc/capillary_v2_fields.png`、`capillary_v2_diff.png`
+（`plot_coupled_capillary.py`）。看图的结论：`cprate` 稀疏、量级小；`cpdistinct` 1–4 m；
+`cpsurface` 就是 DEM 减两米多；第 2 层 `max_moist` 的块状结构是 bundle 自己的 depth 分区。
+
+新旧四版 `max_moist` domain 内中位（mm），最右列是 VIC 实际用的：
+
+| 层 | `capillary_rise_oc.nc`（插件默认） | `_updated.nc` | benchmark | **v2 = bundle** |
+| --- | --- | --- | --- | --- |
+| 1 | 170.6 | 129.4 | 129.4（23 万格为 0） | 130.0 |
+| 2 | 2804.0 | 2098.7 | 2099（同上） | 720.5 |
+| 3 | 132.6 | 100.0 | 100.0（同上） | 100.0 |
+
+### 1.5 smoke 暴露的第二个问题：EVT 速率没有按 DIS 方格缩放 → v3
+
+v2 的单月 smoke（§2）跑通了，但毛管导出最大 57.5 mm/月，超过参数允许的上限 8.6 mm/月
+（`cprate` 最大 0.276 mm/d × 31），9 格 > 50 mm/月，全在 80–82°N。原因在插件的网格约定：
+
+- `config_module.py:239` 把 DIS 的 `delr = delc` 设成 clonemap 像元 × 111 km = **9,250 m**，每格一样
+  （85.6 km²，只在赤道等于真实面积）；
+- 补给交给 MODFLOW 前乘了 `cellarea/(delrow×delcol)`（`recharge_inp`），体积按真实面积算是对的；
+- **`get_cpr_param` 把 EVT 速率原样交出**，MODFLOW 按 85.6 km² 抽水，`get_cpr_array` 再除以真实面积换算深度，
+  返还给 VIC 的毛管上升 = 物理速率 × 85.6 km² / 真实面积 = **1/cos(纬度)**，81°N 放大 6.7 倍。
+  实测导出/(cprate × 31) 在有 EVT 的格中位 1.01、最大 6.72。
+
+路径本身守恒：listing 的 EVT 收支 5.364e8 m³/d（累计 1.663e10 m³）与驱动导出的体积 1.6629e10 m³
+一致到 5 位。错的只是每格的量。按 `vic_coupled/AGENTS.md`「改输入不改源码」，
+`build_coupled_capillary.py --scale-rate-to-dis-cell --cell-area --clonemap` 用与插件完全相同的算式
+（像元 × 111 × 1000）把 `cprate` 预乘 `cellarea/(delrow×delcol)`（EVT 格中位 0.754，范围 0.133–0.999），
+写成 **`capillary_rise_oc_v3.nc`**（md5 `86eba96c…`），物理速率保留为 `cprate_physical`（插件不读）。
+这样 EVT 体积 = 物理速率 × 真实面积，返还深度 = 物理速率。启动脚本默认 v3，`CPL_CAPILLARY` 可换。
+用 v2 投出的重启验证三作业在 2:48 取消（约 30 SBU），按 v3 重投；A 的第 1 个月兼作 v3 的 smoke。
+**插件侧的正确修法**是在 `get_cpr_param` 里做同样的缩放，与 `recharge_inp` 对称——交代码侧 agent（§5）。
+
+### 1.6 顺带澄清一处矛盾
+
+`vic_infra/runs/2026-09.md` 2026-09-13 的叙述说「耦合 baseflow forcing 小 28–31 倍，
+Snellius 的 POC 会继承」。那条针对的是 Anunna 上 `01oc_natural/01script/mf_run.py:321`
+（`/86400 / self.end_date.day`）。Snellius 生产检出 `VIC-e083c9f3` 的 `mf_run.py`
+（md5 `2a663a45…`，与本地 `vic_coupled/VIC` 相同）已含 `5515998e` 的修复：
+RIV+DRN 走 `modflow_rate_to_vic_discharge = −q / 86400`，不再除月天数；EVT 走
+`daily_volume_rate_to_monthly_depth = q × 月天数 / 面积 × 1000`。**正在跑的 POC 与本次 FOC 都没有那个 bug。**
+
+---
+
+## 2. FOC 单月 smoke（v2 文件，作业 26645008）
+
+1979-01，冷启动，独立目录树 `Simulation_focsmoke/`，192 ranks，**1:37:36，exit 0，约 470 SBU**
+（VIC 18 min + 状态写 9 min + MODFLOW 8 min + 毛管提取与状态改写约 1 min）。
+量化检查 `check_coupled_foc_smoke.py`（作业 26649448，fat_rome 16 核 60 GB，28 min），
+参照树是 POC 的 `Simulation_rstA/`——同一代码、同一输入跑的同一个月，FOC 与它的唯一差别就是
+月末对状态文件的那次改写。结果 `coupled/accept/focsmoke_26645008.json`。任务书 §3.3 的四条：
+
+| 条目 | 结果 | 数字 |
+| --- | --- | --- |
+| EVT 包注册 | **是** | `.evt` 的 `MAXBOUND 1,728,678` = 参数文件会注册的格数；listing 收支出现 `EVT` 项：OUT 5.364e8 m³/d、累计 1.663e10 m³；`PERCENT DISCREPANCY −0.00` |
+| `cpr_mm_month` 量级 | 中位合理，**高纬偏大**（→ §1.5） | 59,955 格 > 0（都在注册格内）；中位 2.57、均值 4.70、p95 15.5、**最大 57.5 mm/月**，9 格 > 50，全在 80–82°N。驱动导出体积 1.6629e10 m³ 与 listing 一致到 5.5e-5 |
+| 状态文件 | 可读、可继续 | 2,545,860,452 B（POC 同月 2,540,193,901 B）；`STATE_SOIL_MOISTURE` 以外的全部 `STATE_*` 变量逐位相同；snow band 1–4 逐位相同；驱动打印「layer 3 saturated / layer 2 not saturated / updated the state file」 |
+| 守恒 | **不守恒，差 23.4%** | 加进 VIC 土柱（Cv 加权，band 0，三层合计）1.274e10 m³，导出 1.663e10 m³。逐格看：`加入/导出 = ΣCv²`，59,955 格里 59,935 格严格成立（其余 20 格是被封顶的）；只有 11,586 个单 tile 格（ΣCv² = 1）拿到全额 |
+
+守恒差的来源在 `update_statefile`：`cpr_mm_month_input = cpr × Cv`，然后加到**每个植被 tile** 上。
+VIC 状态里的 tile 土壤水是 tile 自己的 mm，格平均是 Σ Cv × tile，所以格平均只加了 cpr × ΣCv²。
+正确做法是每个 tile 加 cpr（不乘 Cv）。这是插件的事（§5）。
+
+其他观察：
+
+- 月内 VIC 输出 17 个变量与 POC 同月**最大绝对差全为 0**——FOC 在第 1 个月的 VIC 运行里什么都没改，
+  改的只有月末状态；这也是「A 树的第 1 个月可以当 smoke」的依据。
+- 改写后的状态有 **9,441 个数组元素的 NaN/填充模式与 POC 不同**。饱和封顶把 `max_moist` 写进了
+  被封顶格里所有 14 个 tile，包括 Cv = 0、原本是填充值的 tile（方向与所在层在 v3 检查里量化）。
+  VIC 不读 Cv = 0 的 tile，本身无害；重启能不能读、下个月能不能算，由 §3 回答。
+- 改写后仍有 83 格第 1 层、49 格第 3 层的 Cv 加权土壤水 > `max_moist`；有 213 个没有毛管上升的格
+  也被改了——它们是 VIC 自己的状态本来就超过 `max_moist` 的格（含冰），被封顶并把「超出」推到了上一层。
+  这一步也改变了没有毛管上升的格，是 `update_statefile` 全网格查饱和的副作用。
+- `AreaFract` band 0 在有毛管上升的格中位 1.0、最小 0.9：只改 band 0 在实践中影响很小
+  （毛管上升发生在低地，几乎都是单雪带格）。
+
+---
+
+## 3. FOC 重启验证
+
+（待填。）
+
+---
+
+## 4. 与 POC 的同期对比
+
+（待填。）
+
+---
+
+## 5. 插件里本次量化到、但按 ADR-0003 不在此修的问题
+
+任务书交代码侧 agent：`docs/prompts/prompt_modflow_foc_plugin_fixes.md`。按影响排序：
+
+| # | 位置 | 问题 | 量化 | 本次怎么绕 |
+| --- | --- | --- | --- | --- |
+| 1 | `vic_runner.update_statefile` | 每个 tile 加 `cpr × Cv`，格平均只加 `cpr × ΣCv²` | 全球少加 23.4%；单格最多少 82%（ΣCv² 最小 0.177） | **绕不过**，v3 也一样；生产前必须修 |
+| 2 | `config_module.get_cpr_param` | EVT 速率不按 `cellarea/(delrow×delcol)` 缩放，与 `recharge_inp` 不对称 | 返还深度放大 1/cos(纬度)，81°N 6.7 倍 | v3 在输入里预乘同一因子 |
+| 3 | `update_statefile` 封顶 | 把 `max_moist` 写进 Cv = 0 的填充 tile；对没有毛管上升、但 VIC 自己超过 `max_moist` 的格也封顶推水 | 9,441 个元素；213 格 | 不绕；§3 看重启是否受影响 |
+| 4 | `update_statefile` | 只改 snow band 0 | 毛管格 `AreaFract[0]` 中位 1.0、最小 0.9 | 影响小，记录 |
+| 5 | `mf_run.get_cpr_array` | `np.full((nrow,ncol), 0)` 是 int64，m³/d 被截断成整数 | 导出与 listing 差 5.5e-5 | 记录 |
+
+---
+
+## 6. 产物与路径
+
+| 项 | 路径 |
+| --- | --- |
+| 毛管文件 v2 + QA | `vic_coupled/Data/MODFLOW/static/global/capillary_rise_oc_v2.nc{,.qa.json}`；Snellius `coupled/Data/MODFLOW/static/global/` 同名 |
+| 生成脚本 | `scripts/modflow_steadystate/build_coupled_capillary.py`、`plot_coupled_capillary.py` |
+| FOC 启动脚本 | `slurm/snellius/mf_coupled_nat_foc_snellius.slurm`（Snellius `coupled/` 同名） |
+| 检查脚本 | `scripts/modflow_steadystate/check_coupled_foc_smoke.py`、`compare_coupled_restart.py`、`compare_coupled_foc_poc.py` |
+| 图 | `docs/figures/modflow_foc/` |
+| 运行记录 | `vic_infra/runs/2026-09.md`，`20260913-snel-cplfoc-*` 行 |
