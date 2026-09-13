@@ -147,11 +147,21 @@
 </figure>
 <table>
 <tr><th style="width:16%">是什么</th><td>无量纲给水度（潜水储水系数）。</td></tr>
-<tr><th>原始数据</th><td>de Graaf 2015 Table 1 第四列：<em>"Sy is the storage coefficient, average per category"</em>——按 9 个水文岩性类取的平均值：未固结 0.235（粗 0.36，细 0.11）；碎屑岩 0.055（粗 0.10，细 0.010）；碳酸盐 0.14；结晶岩 0.010；火山岩 0.05。<strong>论文没有给这些平均值更原始的出处</strong>（GLHYMPS 的孔隙度图 Gleeson et al. 2014 在参考文献里，但正文未说 Sy 由它导出）。</td></tr>
-<tr><th>主要数值</th><td>p5 / p25 / p50 / p75 / p95 = 0.010 / 0.037 / 0.055 / 0.14 / 0.30；36,785 个唯一值——不是纯查表，应是格内按面积混合后的值。<strong>1,162 格 &gt; 1（最大 10.96）</strong>，物理上不可能，被 clip 到 1。</td></tr>
+<tr><th>原始数据</th><td>de Graaf 2015 Table 1 第四列：<em>"Sy is the storage coefficient, average per category"</em>——按 9 个水文岩性类取的平均值：未固结 0.235（粗 0.36，细 0.11）；碎屑岩 0.055（粗 0.10，细 0.010）；碳酸盐 0.14；结晶岩 0.010；火山岩 0.05。论文没有给这些平均值更原始的出处；PCR-GLOBWB 的 2009 技术报告（van Beek &amp; Bierkens）同样是"按岩性类做文献调研，给出每类的 min/mean/max 可排水孔隙度"。<strong>结论：按类的 Sy 值来自文献汇编，没有单一的原始观测数据集。</strong>追溯见下文。</td></tr>
+<tr><th>主要数值</th><td>p5 / p25 / p50 / p75 / p95 = 0.010 / 0.037 / 0.055 / 0.14 / 0.30；36,785 个唯一值——不是纯查表，是格内按面积混合后的值（见下）。<strong>1,162 格 &gt; 1（最大 10.96）</strong>，物理上不可能，被 clip 到 1。</td></tr>
 <tr><th>进入模型</th><td><code>build_npf</code>：clip [0.01, 1]，再 <code>max(Sy, 0.11)</code>——0.11 正是细粒未固结沉积的 Sy，PCR 注释 "if in aquifer spec yield is minimal fine grained"，原意只在含水层区抬，现在全域生效。<strong>模型没有 STO 包，Sy 不进储量方程，只进 DRN 传导度</strong>（§6.4）。</td></tr>
 </table>
 
+<h4>Sy 的追溯：它就是 PCR-GLOBWB 2 的 <code>specificYield</code>，按类的值是 Table 1</h4>
+<p>本机 <code>inputmaps_vicwurmf/groundwaterProperties5ArcMin.nc</code> 是 PCR-GLOBWB 2 的官方输入（<code>version_2019_10_beta_1_extended</code>，元数据完整）。逐格比对（作业 42834619，<code>/lustre/scratch/WUR/ESG/liu297/aqdepth_prov/trace_sy_j_slope.json</code>）：</p>
+<table>
+<tr><th style="width:34%">检验</th><th>结果</th></tr>
+<tr><td><code>StorCoeff_NEW</code> vs 官方 <code>specificYield</code></td><td>2,107,044 格共有；<strong>42 % 逐位相同，98.4 % 在 1 % 以内</strong>，log 相关 0.9987。差别只在官方版把值截到 [0.01, 0.36]（其 min/max 正是 0.01 / 0.36），我们这份没截。<strong>即 StorCoeff_NEW = 官方 specificYield 的未截断版本。</strong></td></tr>
+<tr><td>Sy 与 7 个 lkmc 岩性类的关系</td><td>每类的 Sy <strong>众数恰是 Table 1 的值</strong>：−15.96 → 0.010（细粒碎屑岩）；−14.41 → 0.055（碎屑岩）；−13.43 → 0.010（结晶岩）；−12.37 → 0.235（未固结）；−12.22 → 0.05（火山岩）；−11.33 → 0.14（碳酸盐）；−10.52 → 0.36（粗粒未固结）。<strong>这把 7 个 lkmc 类的身份钉死了</strong>——顺带发现 lkmc 的 log k 比 Table 1 各类高 0.3–0.7（−16.5→−15.96、−15.2→−14.41、−14.1→−13.43、−13.0→−12.37、−12.5→−12.22、−11.8→−11.33、−10.9→−10.52），这个系统性偏移的来源未查到（可能是 <code>_ave</code> 版本的均值定义不同）。</td></tr>
+<tr><td>为什么有 36,785 个唯一值</td><td>60.7 % 的格 Sy 精确等于某个 Table 1 值；其余是混合值——同一 lkmc 类内 Sy 有多达 14,844 个唯一值（如 −12.37 类 p5–p95 = 0.026–0.235）。即 <strong>Sy 是格内子像元岩性的面积加权平均，而 lkmc 取的是主导类</strong>。</td></tr>
+<tr><td>弱透水层区</td><td>Sy 中位 0.228（未固结沉积）vs 其他 0.055——与 §3.2b 的掩膜一致。</td></tr>
+<tr><td>&gt; 1 的 1,162 格</td><td>全部在碳酸盐类（1,008）与粗粒未固结类（154），中位 3.4；碳酸盐 Sy 0.14 怎么平均也到不了 1，<strong>是产品瑕疵</strong>。官方版把它们截到了 0.36；我们的 <code>build_npf</code> 只截到 1，对这 1,162 格 DRN 传导度偏大约 3–10 倍——建议上限改为 0.36。</td></tr>
+</table>
 <h3 id="s34">3.4　J — KQ3 / Recess_NEW（退水系数）</h3>
 <figure>
   <img src="figures/modflow_hydrogeology/map_kq3_recess.png" alt="KQ3 map">
@@ -159,11 +169,23 @@
 </figure>
 <table>
 <tr><th style="width:16%">是什么</th><td>PCR-GLOBWB 地下水线性水库 <code>Q<sub>bf</sub> = J · S<sub>3</sub></code> 的比例系数，单位 day<sup>−1</sup>；1/J 是地下水的 e 折时间。</td></tr>
-<tr><th>原始理论与数据</th><td>Kraijenhoff van de Leur (1958) 的非稳定排水理论：<code>J = π² · kD / (4 · Sy · L²)</code>，L 为排水（河道）间距的一半。PCR-GLOBWB 用它逐格计算（van Beek, Wada &amp; Bierkens 2011, WRR）：kD 来自 GLiM×Gleeson 的 K 与厚度，Sy 同上，L 由 HydroSHEDS 衍生的河网密度得到。<code>_NEW</code> 后缀对应一次重新校准；审计把它定为"PCR 校准继承，可用但存疑"。</td></tr>
+<tr><th>原始理论与数据</th><td>Kraijenhoff van de Leur (1958) 的非稳定排水理论。PCR-GLOBWB 的实现见 van Beek &amp; Bierkens (2009) 技术报告 §3.4 式 (18)：<code>J = π² · k<sub>s3</sub> · D<sub>c</sub> / (4 · f · B<sub>c</sub>²)</code>，k<sub>s3</sub> 含水层导水率、f 可排水孔隙度、D<sub>c</sub> 含水层厚度、B<sub>c</sub> 排水长度。<strong>它不是由我们的 K、D、Sy 算出来的</strong>（见下文追溯）；<code>_NEW</code> 是 PCR 自己的再参数化版本。</td></tr>
 <tr><th>主要数值</th><td>p5 / p50 / p95 = 2.4×10<sup>−4</sup> / 1.0×10<sup>−2</sup> / 0.114 day<sup>−1</sup>（e 折时间约 9 天 – 11 年，中位 100 天）；极值 1.6×10<sup>−11</sup> – 0.999；1,908,405 个唯一值（连续场）。</td></tr>
 <tr><th>进入模型</th><td><code>build_drn</code>：clip [10<sup>−4</sup>, 1]；DRN 传导度 <code>cond = J · Sy · A</code>。缺 J 的 65,519 格没有 DRN 条目。</td></tr>
 </table>
 
+<h4>J 的追溯：逐位等于 PCR-GLOBWB 2 的 <code>recessionCoeff</code>，推导链在 2009 报告里</h4>
+<table>
+<tr><th style="width:34%">检验 / 出处</th><th>结果</th></tr>
+<tr><td><code>Recess_NEW</code> vs 官方 <code>recessionCoeff</code>（<code>groundwaterProperties5ArcMin.nc</code>）</td><td>2,123,032 格共有，<strong>最大差 0.0，100 % 逐位相同</strong>（官方版多 47,576 格有值）。<strong>KQ3 就是 PCR-GLOBWB 2 发布的退水系数场。</strong>在 5′ 配置里它是预计算输入（<code>groundwaterPropertiesNC</code>），运行时再取 <code>max(1e-4, min(0.9999, J))</code>（<code>groundwater.py:215–221</code>，注释"1e-4 是 van Beek et al. (2011) 用的最小值"）。我们的 <code>build_drn</code> 同样 clip [1e-4, 1]。</td></tr>
+<tr><td>公式与每个量的来源（van Beek &amp; Bierkens 2009，§3.4 与"Intermezzo: calculating drainage density"）</td><td>
+<strong>B<sub>c</sub>（排水长度）</strong>：用 Hydro1k（USGS，1 km）划出约 1000 km² 的集水区；用 VMAP0（FAO 1997）常年河道矢量图算排水密度 D = 河道总长 / 集水区面积（面积扣除 GLWD 的湖泊湿地，Lehner &amp; Döll 2004）；因制图漏掉小河，按 Holdridge 生命带 × Dürr 岩性的组合把密度重标定到 Gregory (1976) 的野外值；转成 0.5° 图；<code>B = 1/(2D)</code>。<br>
+<strong>k<sub>s3</sub>、f</strong>：把 Dürr et al. (2005) 的世界岩性图简化成 <strong>7 类</strong>，每类经文献调研给 min/mean/max 的 K 与可排水孔隙度（报告 Table 1）。<br>
+<strong>D<sub>c</sub>（厚度）</strong>：原文"没有可靠的厚度信息……<em>我们武断地假定含水层厚度为常数 50 m</em>"。<br>
+<strong>校准</strong>：报告说可用低流量数据在 min/max 之间调 k、f，"本版尚未做"。5′ 版（Sutanudjaja 2018 §2.3.3）沿用同一理论："J 按 Kraijenhoff van de Leur (1958) 由河网密度与含水层属性计算"；哪一次再参数化产生了 <code>_NEW</code>，本地无记录。</td></tr>
+<tr><td>能否用我们自己的 K、D、Sy 复现</td><td>不能。<code>log KQ3</code> 与 <code>log(K·D/Sy)</code>（K 自 lkmc、D 自 damc_ave、Sy 自 StorCoeff）的相关系数 <strong>−0.05</strong>，与 log K −0.01、与 log D +0.03。若假定公式成立反解 B<sub>c</sub>，得到 1.6 m 到 29,000 km、中位 319 m 的无意义分布。<strong>即 KQ3 建立在 PCR-GLOBWB 自己那条链上（Dürr 7 类 K/f、50 m 常数厚度、VMAP0 排水密度），与 de Graaf 的 K、D、Sy 图无关。</strong>模型里 DRN 传导度 = J·Sy·A 于是混用了两套不相干的参数体系——这是审计把它定为"可用但存疑"的实质。</td></tr>
+<tr><td>数值特征</td><td>1,908,405 个唯一值（连续场，来自 B<sub>c</sub> 与 0.5°→5′ 的处理）；min 1.6×10<sup>−11</sup> 低于运行时地板；max 0.999。</td></tr>
+</table>
 <!-- ============================================================ 4 -->
 <h2 id="s4">4. 沉积盆地内赋厚度的机理（详细）</h2>
 <p>§2 说了"哪些格有值"，这里说"值是怎么来的"。论文 §2.2 的第 2–4 步：</p>
@@ -219,7 +241,7 @@
 <tr><th style="width:15%">源图</th><th style="width:22%">文件</th><th>是什么 / 怎么算</th><th>原始数据</th><th>主要数值（active 格）</th></tr>
 <tr><td><strong>Qbank</strong></td><td><code>bankfull_discharge_daily_1979_2019_natpcv_gwm_v1.nc</code></td><td>平滩流量 = 重现期 1.5 年的日流量。<code>bankfull_preprocessing.py</code>：逐格取日历年<strong>年最大日流量</strong>序列 → 经验 Weibull 位置 RP = (n+1)/rank → 在 RP = 1.5 处线性插值；有效年 &lt; 10 → NaN。</td><td>VIC-WUR 41 年（1979–2019）逐日 routed discharge，NAT-PCV，GWM=TRUE 臂（VIC e083c9f3）。"1.5 年重现期 = 平滩"是 Leopold &amp; Wolman (1957)、Dunne &amp; Leopold (1978) 的经验。</td><td class="num">p5 / p50 / p95 = 1.1 / 13.2 / 733 m³/s；max 165,443；零流量 217 格</td></tr>
 <tr><td><strong>Qmean</strong></td><td><code>mean41yr_1979_2019_natpcv_gwm_v1.nc</code>（<code>OUT_DISCHARGE</code>）</td><td>41 年的 492 个月均值不加权平均。</td><td>同一 VIC 生产的逐月输出。</td><td class="num">p5 / p50 / p95 = 0.017 / 0.47 / 52 m³/s；max 80,028</td></tr>
-<tr><td><strong>riv_slope</strong></td><td><code>07mf_input/riv_slope_oc.nc</code></td><td>河道纵坡 S [-]。</td><td>PCR-GLOBWB 的 <code>gradient_05min</code>（de Graaf 输入包，<code>test_MODFLOW_2L.py:77</code>），沿 HydroSHEDS 衍生河网算的坡度；2025-03-25 GDAL 转换。无元数据，具体算法未追溯。</td><td class="num">p5 / p50 / p95 = 6.6×10<sup>−5</sup> / 1.7×10<sup>−3</sup> / 1.6×10<sup>−2</sup>；min 5×10<sup>−6</sup>；26,416 个真河道格低于地板 5×10<sup>−5</sup></td></tr>
+<tr><td><strong>riv_slope</strong></td><td><code>07mf_input/riv_slope_oc.nc</code></td><td>河道纵坡 S [-]。</td><td>与 de Graaf 输入包的 <code>gradient_05min</code> <strong>逐位相同</strong>（2,188,551 格，max diff 0.0；<code>test_MODFLOW_2L.py:77</code>）；<strong>不是</strong>同包里的地形坡度图 <code>slope05min_avgFrom30sec</code>（相关 0.69，后者 p50 0.012，陡 7 倍）。是 PCR-GLOBWB 的<strong>河道纵坡</strong>：2009 报告 §3.5 用 Hydro1k 1 km DEM 沿 DDM30 河网求；5′ 版（Sutanudjaja 2018 §2.3.4）河网取自 30″ HydroSHEDS + GTOPO30，坡度以 <code>channel_gradient.nc</code> 输入。产品自带 5×10<sup>−6</sup> 地板（57,298 格贴着它）——即 PCR 旧版 <code>minGradient</code>（<code>routing.py:209</code> 注释里的 0.000005），PCR-GLOBWB 2 现用 5×10<sup>−5</sup>，我们的脚本也是。<strong>用 5′ DEM 沿 5′ LDD 重算复现不出它</strong>：四张 DEM（dem_avg/dem_min/demfrom30s/dem_floodplain）的 (Δz/距离) 与它 log 相关只有 0.46–0.49、12–18 % 的格沿流向反而上坡——说明它是在 30″ 河网上算完再聚合到 5′ 的；官方 <code>channel_gradient.nc</code> 不在本机，身份检验做不了。</td><td class="num">p5 / p50 / p95 = 6.6×10<sup>−5</sup> / 1.7×10<sup>−3</sup> / 1.6×10<sup>−2</sup>；min 5×10<sup>−6</sup>；26,416 个真河道格低于地板 5×10<sup>−5</sup></td></tr>
 <tr><td><strong>min_dem</strong></td><td><code>surfaces_v2/floodplain_surfaces_v2.nc</code></td><td>格内最低的 30″ 像元高程，见 §6.2。</td><td>HydroSHEDS 30″ DEM（<code>hyd_glo_dem_30s.tif</code>）。</td><td class="num">dem − min_dem：p50 36 m，p95 401 m，max 2,220 m</td></tr>
 <tr><td><strong>z0_floodplain</strong></td><td>同上</td><td>格内 30″ 高程的 P1 分位，见 §6.2。</td><td>同上；分位值对 PCR legacy 图定标。</td><td class="num">dem − z0：p50 34 m，p95 381 m，max 2,022 m</td></tr>
 <tr><td>dem（辅助）</td><td><code>07mf_input/dem_ini_oc.nc</code></td><td>格平均高程 = 模型顶；drain 式条目的 stage/bed。</td><td>VIC <code>05Elevation</code>，HydroSHEDS 30″ 均值。</td><td></td></tr>
@@ -273,9 +295,9 @@ z0_floodplain_v2(cell) = P 分位( 有效子像元 )</pre>
 <tr><td>aqdepth (D)</td><td>damc_ave</td><td>de Graaf et al. 2015 §2.2</td><td>HydroSHEDS 30″ DEM（Lehner et al. 2008）；GLiM（岩性统计）；Faunt 2009、Clark &amp; Hart 2009 等六项美国研究（厚度先验）；Fan et al. 2013（选优）</td></tr>
 <tr><td>ksat_log (log k)</td><td>lkmc_ave</td><td>de Graaf 2015 Table 1</td><td>GLiM（Hartmann &amp; Moosdorf 2012）→ Gleeson et al. 2011 区域模型校准渗透率汇编（几何均值）</td></tr>
 <tr><td>ksat_l1/l2_log</td><td>kl1B_ave / kl2B_ave</td><td>de Graaf et al. 2017 §2.3.2–2.3.3</td><td>掩膜：GLiM 粒径描述（细粒 + 含黏土/粉砂/冰碛的混合粒径）+ 全新世海岸平原重建（河道曲率定顶点、海底深度定厚度）；常数：Gleeson 2011 细粒（−14.0）/粗粒（−10.9）未固结类；厚度 = 0.1·D</td></tr>
-<tr><td>sy</td><td>StorCoeff_NEW</td><td>de Graaf 2015 Table 1 脚注 c</td><td>"按类平均"；论文未给更原始出处</td></tr>
-<tr><td>kq3 (J)</td><td>Recess_NEW</td><td>PCR-GLOBWB（van Beek et al. 2011）</td><td>Kraijenhoff van de Leur 1958 排水理论；kD、Sy 同上；河网密度自 HydroSHEDS；校准</td></tr>
-<tr><td>riv_slope (S)</td><td>gradient_05min</td><td>PCR-GLOBWB 河道坡度</td><td>HydroSHEDS 河网；算法未追溯</td></tr>
+<tr><td>sy</td><td>StorCoeff_NEW</td><td>= PCR-GLOBWB 2 <code>specificYield</code> 未截断版（98.4 % 在 1 % 内）</td><td>de Graaf 2015 Table 1 按 9 类的 Sy（文献汇编，无单一原始数据集），格内按面积加权；1,162 格 &gt; 1 为瑕疵，官方截到 0.36</td></tr>
+<tr><td>kq3 (J)</td><td>Recess_NEW</td><td>= PCR-GLOBWB 2 <code>recessionCoeff</code>（逐位相同）</td><td>van Beek &amp; Bierkens 2009 式 (18)，Kraijenhoff van de Leur 1958：K、f 按 Dürr et al. 2005 的 7 类岩性文献查表，厚度常数 50 m，排水长度自 Hydro1k 集水区 + VMAP0 常年河道 + GLWD + Gregory 1976 重标定；与 de Graaf 的 K/D/Sy 无关（相关 −0.05）</td></tr>
+<tr><td>riv_slope (S)</td><td>gradient_05min（逐位相同）</td><td>PCR-GLOBWB 河道纵坡</td><td>2009：Hydro1k + DDM30；5′：30″ HydroSHEDS + GTOPO30 河网（Sutanudjaja 2018 §2.3.4）；地板 5×10<sup>−6</sup>；5′ DEM 沿 LDD 重算不能复现（相关 0.46–0.49）</td></tr>
 <tr><td>min_dem / z0_floodplain</td><td>dem_min_05min / dem_floodplain_05min（已退役）</td><td>v2 重算</td><td>HydroSHEDS 30″（<code>hyd_glo_dem_30s.tif</code>），P1 对 legacy 定标</td></tr>
 <tr><td>Qbank / Qmean</td><td>—</td><td>bankfull_preprocessing.py / monthly_mean_recharge_discharge.py</td><td>VIC-WUR 41 年生产（NAT-PCV, GWM=TRUE, e083c9f3）；Leopold &amp; Wolman 1957 的 RP 1.5</td></tr>
 <tr><td>w, d</td><td>—</td><td>Lacey 1930；Manning 1891</td><td>n = 0.045，Lacey 系数 4.8（PCR 取值）</td></tr>
@@ -293,7 +315,7 @@ Clark, B. R., Hart, R. M. (2009). The Mississippi Embayment Regional Aquifer Stu
 Kraijenhoff van de Leur, D. A. (1958). A study of non-steady groundwater flow with special reference to a reservoir coefficient. <em>De Ingenieur</em> 70, 87–94.<br>
 van Beek, L. P. H., Wada, Y., Bierkens, M. F. P. (2011). Global monthly water stress: 1. Water balance and water availability. <em>WRR</em> 47, W07517.<br>
 Lacey, G. (1930). Stable channels in alluvium. <em>Proc. ICE</em> 229, 259–292.<br>
-Sutanudjaja, E. H., et al. (2018). PCR-GLOBWB 2. <em>GMD</em> 11, 2429–2453. doi:10.5194/gmd-11-2429-2018.
+Sutanudjaja, E. H., et al. (2018). PCR-GLOBWB 2. <em>GMD</em> 11, 2429–2453. doi:10.5194/gmd-11-2429-2018.<br>van Beek, L. P. H., Bierkens, M. F. P. (2009). The Global Hydrological Model PCR-GLOBWB: Conceptualization, Parameterization and Verification. Report, Dept. of Physical Geography, Utrecht University（<code>vanbeek.geo.uu.nl/suppinfo/vanbeekbierkens2009.pdf</code>）。<br>Dürr, H. H., Meybeck, M., Dürr, S. H. (2005). Lithologic composition of the Earth's continental surfaces derived from a new digital map emphasizing riverine material transfer. <em>Global Biogeochem. Cycles</em> 19, GB4S10.<br>Gregory, K. J. (1976). Drainage networks and climate. In: Derbyshire, E. (ed.), <em>Geomorphology and Climate</em>.<br>Lehner, B., Döll, P. (2004). Development and validation of a global database of lakes, reservoirs and wetlands (GLWD). <em>J. Hydrol.</em> 296, 1–22.<br>USGS EROS (2006). Hydro1k Elevation Derivative Database. FAO (1997). VMAP0 digital chart of the world.
 </p>
 
 <!-- ============================================================ 8 -->
@@ -307,7 +329,7 @@ Sutanudjaja, E. H., et al. (2018). PCR-GLOBWB 2. <em>GMD</em> 11, 2429–2453. d
     --hydro-means outputs/modflow_steadystate/inputs_prod41yr_gwm_v1/mean41yr_1979_2019_natpcv_gwm_v1.nc \
     --bankfull outputs/modflow_steadystate/inputs_prod41yr_gwm_v1/bankfull_discharge_daily_1979_2019_natpcv_gwm_v1.nc \
     --outdir docs/figures/modflow_hydrogeology</pre>
-<p class="kv">Anunna 作业 42833556（main，2 核 64 GB，约 3 分钟）。四张示意图 <code>fig_*.svg</code> 手绘。<strong>本页是自包含文件</strong>：图片由 <code>scripts/modflow_steadystate/inline_html_figures.py</code> 从 <code>…_20260913.src.html</code>（相对路径版）内嵌生成，改文字请改 <code>.src.html</code> 再重建。相关文档：<a href="MODFLOW_SteadyState_输入项生成逻辑盘点_20260913.md">输入项生成逻辑盘点</a>、<a href="MODFLOW_SteadyState_含水层厚度数据源调查_20260907.md">含水层厚度数据源调查</a>、<a href="MODFLOW_SteadyState_历史审计与重构方案_20260822.md">历史审计与重构方案</a>。</p>
+<p class="kv">Anunna 作业 42833556（渲染，2 核 64 GB，约 3 分钟）、42834577/42834578（弱透水层）、42834619（Sy / J / 坡度追溯）。四张示意图 <code>fig_*.svg</code> 手绘。<strong>本页是自包含文件</strong>：图片由 <code>scripts/modflow_steadystate/inline_html_figures.py</code> 从 <code>…_20260913.src.html</code>（相对路径版）内嵌生成，改文字请改 <code>.src.html</code> 再重建。相关文档：<a href="MODFLOW_SteadyState_输入项生成逻辑盘点_20260913.md">输入项生成逻辑盘点</a>、<a href="MODFLOW_SteadyState_含水层厚度数据源调查_20260907.md">含水层厚度数据源调查</a>、<a href="MODFLOW_SteadyState_历史审计与重构方案_20260822.md">历史审计与重构方案</a>。</p>
 
 </main>
 </body>

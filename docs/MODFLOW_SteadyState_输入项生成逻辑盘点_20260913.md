@@ -92,7 +92,7 @@ CHD 入/出 4.18e8 / −1.53e9；残差 **−4.8e−6 %**。求解 8 min 21 s（
 | `dem` | `07mf_input/dem_ini_oc.nc` (`elev`) | 同 | VIC `05Elevation/elevation_params_5min_global.nc` ← HydroSHEDS 30″ 格内均值；lat 切 −56…84 | 模型顶 top；`wtd_landsurface` 基准；drain 式 RIV 的 stage/bed |
 | `min_dem` | `10mf_ss_rebuild/surfaces_v2/floodplain_surfaces_v2.nc` (`min_dem`) | `07mf_input/min_dem_oc.nc` ← `dem_min_5min.nc`（2025-03-19 GDAL）← PCR `dem_min_05min` | v2：HydroSHEDS 30″ 每格 10×10 子像元**最小值** | RIV 河床 `bed = min_dem − depth_bkfl` |
 | `z0_floodplain` | 同上 (`z0_floodplain`) | `07mf_input/Z0_floodplain_oc.nc` ← `dem_floodplain_5min.nc` ← PCR `dem_floodplain_05min` | v2：子像元 **P1 分位**（见下） | **DRN 排水高程**；宽河 drain 式 RIV 的 stage/bed；`--top-source floodplain` 时为 top |
-| `riv_slope` | `07mf_input/riv_slope_oc.nc` | 同 | `riv_slope05min.nc`（2025-03-25 GDAL）← PCR `gradient_05min`（`test_MODFLOW_2L.py:77`） | Manning 深度 |
+| `riv_slope` | `07mf_input/riv_slope_oc.nc` | 同 | `riv_slope05min.nc`（2025-03-25 GDAL）← PCR `gradient_05min`（**逐位相同**；不是地形坡度图 `slope05min_avgFrom30sec`）：PCR-GLOBWB 河道纵坡，5′ 版由 30″ HydroSHEDS+GTOPO30 河网求得再聚合，产品地板 5e-6（57,298 格），5′ DEM 沿 LDD 重算不能复现 | Manning 深度 |
 
 **v2 重算**（`recompute_floodplain_surfaces.py`，2026-08-22，job 42131616）：legacy 两面来自 PCR DEM，与 VIC DEM
 在陡峭地形错配达 2,400 m、128,740 格 Z0 高于本格地表 10 m 以上——这是旧运行承压极值的直接机制。
@@ -119,8 +119,8 @@ gv2p41：clamp 了 152 格 z0、0 格 min_dem（legacy 时是十万量级）。
 | `ksat_log` | `ksat_log_oc.nc` | `lkmc_ave` | log10 渗透率 [m²]，GLiM 岩性 × Gleeson et al. (2011) 查表 | **7 个唯一值**（−15.96…−10.52）；2.9 % NaN | NPF bulk K |
 | `ksat_l1_log` | `ksat_l1_conf_log_oc.nc` | `kl1B_ave` | 弱透水层之下承压含水层的 log k：**单一常数 −10.80**（K 13.4 m/day ≈ Gleeson 2011 粗粒未固结类） | 定义于 `conflayers4 == 1` 的 260,636 格（11.9 %），其余 NaN 设计如此 | NPF **下层**覆盖 |
 | `ksat_l2_log` | `ksat_l2_conf_log_oc.nc` | `kl2B_ave` | 弱透水层本身的 log k：**单一常数 −13.88**（K 0.011 m/day ≈ 细粒未固结类） | 同上掩膜 | NPF **上层**覆盖 |
-| `sy` | `spe_yi_inp_oc.nc` | `StorCoeff_NEW` | 给水度 [-] | 3.7 % NaN；**1,162 格 > 1（最大 10.96）** | DRN 传导度（无 STO 包，不进储量） |
-| `kq3` | `KQ3_oc.nc` | `Recess_NEW` | PCR 线性水库退水系数 [day⁻¹]，校准产物 | 3.0 % NaN | DRN 传导度 |
+| `sy` | `spe_yi_inp_oc.nc` | `StorCoeff_NEW` | 给水度 [-]；**= PCR-GLOBWB 2 `specificYield` 的未截断版**（98.4 % 在 1 % 内）；按 de Graaf Table 1 的 9 类值格内面积加权，各 lkmc 类的众数恰为 Table 1 值 | 3.7 % NaN；**1,162 格 > 1（最大 10.96）**，官方版截到 0.36 | DRN 传导度（无 STO 包，不进储量） |
+| `kq3` | `KQ3_oc.nc` | `Recess_NEW` | PCR 线性水库退水系数 [day⁻¹]；**与 PCR-GLOBWB 2 `recessionCoeff` 逐位相同**；van Beek & Bierkens 2009 式 (18) `J = π²·k·D_c/(4·f·B_c²)`，K/f 按 Dürr 2005 七类文献查表、D_c = 50 m 常数、B_c 自 Hydro1k+VMAP0 排水密度；**与我们的 K/D/Sy 无关**（log 相关 −0.05） | 3.0 % NaN | DRN 传导度 |
 | —（不用） | `conflayers_oc.nc` | `conflayers4` | 有无弱透水层，布尔 | 耦合插件读，steady state 不读 | — |
 
 **l1/l2 命名反转**：脚本注释写 kl1B "fine"、kl2B "coarse"，数值恰相反；但赋层（上层 ← kl2B 细粒 0.011 m/day，下层 ← kl1B 粗粒 13.4 m/day）与 de Graaf 2017 Fig. 4 一致。掩膜来自 GLiM 粒径描述 + 全新世海岸平原重建（de Graaf 2017 §2.3.2）。**`TOP_LAYER_FRACTION = 0.1` 的出处也在这里**：论文取弱透水层厚度 = 总厚度的 10 %（归档 `thick_confLayers/damc_ave` 逐格恰为 0.1），历史实现把它推广到了每一格。详见 `MODFLOW_水文地质参数构造说明_20260913.html` §3.2b。
