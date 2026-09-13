@@ -1,0 +1,43 @@
+<svg width="680" height="330" viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title>两个格柱的垂向概化：沉积盆地格与山地回退格</title>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="680" height="330" fill="#ffffff"/>
+<text x="60" y="48" font-size="14" font-weight="600" fill="#1f1f1f">沉积盆地格：damc_ave 有值</text>
+<text x="380" y="48" font-size="14" font-weight="600" fill="#1f1f1f">山地回退格：damc_ave 缺，D = 200 m</text>
+<line x1="100" y1="62" x2="100" y2="86" stroke="#378ADD" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="108" y="76" font-size="12" fill="#5c5c5c">RCH → 第 1 层</text>
+<text x="190" y="84" font-size="12" fill="#5c5c5c">top = 格平均 DEM</text>
+<line x1="60" y1="90" x2="300" y2="90" stroke="#8B8580" stroke-width="2"/>
+<rect x="60" y="90" width="240" height="24" rx="2" fill="#E6F1FB" stroke="#378ADD"/>
+<text x="68" y="106" font-size="12" fill="#185FA5">第 1 层 0.1D · K ← kl2B | lkmc</text>
+<rect x="60" y="114" width="240" height="156" rx="2" fill="#E6F1FB" stroke="#378ADD"/>
+<text x="68" y="160" font-size="12" fill="#185FA5">第 2 层 0.9D · K ← kl1B | lkmc</text>
+<text x="68" y="178" font-size="12" fill="#185FA5">T₁ = max(30, K·0.1D)，87% 触地板</text>
+<text x="68" y="196" font-size="12" fill="#185FA5">T₂ = max(30, K·0.9D)，48% 触地板</text>
+<text x="68" y="214" font-size="12" fill="#185FA5">k33 = 0.1k · icelltype 0 承压</text>
+<line x1="60" y1="120" x2="300" y2="120" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="68" y="138" font-size="12" fill="#5c5c5c">DRN 排水面 z0：中位低于顶 18 m</text>
+<circle cx="262" cy="120" r="5" fill="#FDE7C2" stroke="#D97706" stroke-width="1.5"/>
+<text x="271" y="124" font-size="12" fill="#5c5c5c">水头</text>
+<line x1="60" y1="270" x2="300" y2="270" stroke="#8B8580" stroke-width="2"/>
+<text x="60" y="288" font-size="12" fill="#5c5c5c">bot = top − D，D = damc_ave（p50 308 m）</text>
+<text x="60" y="306" font-size="12" fill="#5c5c5c">RIV：stage/bed 由 min_dem、Qbank 算，每格都有</text>
+<line x1="420" y1="62" x2="420" y2="86" stroke="#378ADD" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="428" y="76" font-size="12" fill="#5c5c5c">RCH → 第 1 层</text>
+<text x="510" y="84" font-size="12" fill="#5c5c5c">top = 格平均 DEM</text>
+<line x1="380" y1="90" x2="620" y2="90" stroke="#8B8580" stroke-width="2"/>
+<rect x="380" y="90" width="240" height="24" rx="2" fill="#E6F1FB" stroke="#378ADD"/>
+<text x="388" y="106" font-size="12" fill="#185FA5">第 1 层 0.1D · K ← kl2B | lkmc</text>
+<rect x="380" y="114" width="240" height="156" rx="2" fill="#E6F1FB" stroke="#378ADD"/>
+<text x="388" y="160" font-size="12" fill="#185FA5">第 2 层 0.9D · K ← kl1B | lkmc</text>
+<text x="388" y="178" font-size="12" fill="#185FA5">T₁ = 30 m²/d 地板（92% 触地板）</text>
+<text x="388" y="196" font-size="12" fill="#185FA5">T₂ = 30 m²/d 地板（55% 触地板）</text>
+<text x="388" y="214" font-size="12" fill="#185FA5">k33 = 0.1k · icelltype 0 承压</text>
+<line x1="380" y1="232" x2="620" y2="232" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="388" y="247" font-size="12" fill="#5c5c5c">DRN 排水面 z0：中位低于顶 128 m</text>
+<circle cx="582" cy="232" r="5" fill="#FDE7C2" stroke="#D97706" stroke-width="1.5"/>
+<text x="591" y="236" font-size="12" fill="#5c5c5c">水头</text>
+<line x1="380" y1="270" x2="620" y2="270" stroke="#8B8580" stroke-width="2"/>
+<text x="380" y="288" font-size="12" fill="#5c5c5c">bot = top − 200（回退常数，无依据）</text>
+<text x="380" y="306" font-size="12" fill="#5c5c5c">RIV 同左；排水面 32.7% 在含水层底之下</text>
+</svg>

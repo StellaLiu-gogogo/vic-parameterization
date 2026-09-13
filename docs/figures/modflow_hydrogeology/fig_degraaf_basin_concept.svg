@@ -1,0 +1,24 @@
+<svg width="680" height="340" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title>de Graaf (2015) 的厚度概化：只给沉积盆地赋值</title>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8B8580" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="680" height="340" fill="#ffffff"/>
+<text x="40" y="56" font-size="14" font-weight="600" fill="#1f1f1f">de Graaf et al. (2015)：只给沉积盆地赋厚度</text>
+<text x="44" y="78" font-size="12" fill="#5c5c5c">山地：起伏 > 50 m</text>
+<text x="44" y="94" font-size="12" fill="#5c5c5c">沉积厚度可忽略 → 无定义</text>
+<text x="44" y="110" font-size="12" fill="#5c5c5c">本流程：回退 200 m</text>
+<text x="430" y="78" font-size="12" fill="#5c5c5c">lnD ~ U(50, 500) m</text>
+<text x="430" y="94" font-size="12" fill="#5c5c5c">Z(x) = Φ⁻¹(1 − 起伏/50)</text>
+<text x="430" y="110" font-size="12" fill="#5c5c5c">D(x) = exp[lnD·(1 + CV·Z)]</text>
+<path d="M205 240 L240 252 L300 260 L340 264 L380 260 L440 252 L475 240 Q410 300 340 300 Q270 300 205 240 Z" fill="#378ADD" fill-opacity="0.3" stroke="#378ADD" stroke-width="1.5"/>
+<path d="M40 120 L100 150 L160 205 L205 240 L240 252 L300 260 L340 264 L380 260 L440 252 L475 240 L520 205 L580 150 L640 125" fill="none" stroke="#8B8580" stroke-width="2" stroke-linejoin="round"/>
+<line x1="150" y1="264" x2="530" y2="264" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="536" y="268" font-size="12" fill="#5c5c5c">洪泛面</text>
+<line x1="150" y1="239" x2="530" y2="239" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="536" y="243" font-size="12" fill="#5c5c5c">洪泛面 + 50 m</text>
+<line x1="205" y1="239" x2="205" y2="272" stroke="#C2410C" stroke-width="1.5"/>
+<line x1="475" y1="239" x2="475" y2="272" stroke="#C2410C" stroke-width="1.5"/>
+<line x1="166" y1="209" x2="166" y2="261" stroke="#8B8580" stroke-width="1.5" marker-start="url(#ag)" marker-end="url(#ag)"/>
+<text x="172" y="232" font-size="12" fill="#5c5c5c">起伏 = 地表 − 洪泛面</text>
+<text x="340" y="288" font-size="12" fill="#5c5c5c" text-anchor="middle">D(x)：靠河厚，向盆地边缘变薄</text>
+<text x="340" y="318" font-size="12" fill="#5c5c5c" text-anchor="middle">沉积盆地 = 起伏 ≤ 50 m 的格 → 有厚度</text>
+</svg>

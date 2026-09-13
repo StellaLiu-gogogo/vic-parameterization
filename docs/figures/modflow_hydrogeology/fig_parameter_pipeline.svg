@@ -1,0 +1,24 @@
+<svg width="680" height="400" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title>四个水文地质参数的流水线</title>
+<defs><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8B8580" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>.g{fill:#F1F0EE;stroke:#8B8580}.b{fill:#E6F1FB;stroke:#378ADD}.tg{font-size:14px;font-weight:600;fill:#3d3a37}.sg{font-size:12px;fill:#5c5c5c}.tb{font-size:14px;font-weight:600;fill:#185FA5}.sb{font-size:12px;fill:#2a6fb0}.ar{stroke:#8B8580;stroke-width:1.5;marker-end:url(#ap)}</style></defs>
+<rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
+<rect class="g" x="40" y="50" width="140" height="52" rx="4"/><text class="tg" x="48" y="72">GLiM × Gleeson</text><text class="sg" x="48" y="90">岩性 → 渗透率查表</text>
+<rect class="g" x="192" y="50" width="140" height="52" rx="4"/><text class="tg" x="200" y="72">HydroSHEDS 地形</text><text class="sg" x="200" y="90">地表 − 洪泛面起伏</text>
+<rect class="g" x="344" y="50" width="140" height="52" rx="4"/><text class="tg" x="352" y="72">StorCoeff_NEW</text><text class="sg" x="352" y="90">按岩性类的给水度</text>
+<rect class="g" x="496" y="50" width="140" height="52" rx="4"/><text class="tg" x="504" y="72">Recess_NEW</text><text class="sg" x="504" y="90">PCR 校准退水系数</text>
+<line class="ar" x1="110" y1="102" x2="110" y2="138"/><line class="ar" x1="262" y1="102" x2="262" y2="138"/><line class="ar" x1="414" y1="102" x2="414" y2="138"/><line class="ar" x1="566" y1="102" x2="566" y2="138"/>
+<rect class="b" x="40" y="140" width="140" height="52" rx="4"/><text class="tb" x="48" y="162">lkmc, kl1B, kl2B</text><text class="sb" x="48" y="180">log10 k [m²]，7 类</text>
+<rect class="b" x="192" y="140" width="140" height="52" rx="4"/><text class="tb" x="200" y="162">damc_ave</text><text class="sb" x="200" y="180">D [m]，39.5 % 缺</text>
+<rect class="b" x="344" y="140" width="140" height="52" rx="4"/><text class="tb" x="352" y="162">spe_yi_inp</text><text class="sb" x="352" y="180">Sy [-]，1,162 格 > 1</text>
+<rect class="b" x="496" y="140" width="140" height="52" rx="4"/><text class="tb" x="504" y="162">KQ3</text><text class="sb" x="504" y="180">J [day⁻¹]</text>
+<line class="ar" x1="110" y1="192" x2="110" y2="228"/><line class="ar" x1="262" y1="192" x2="262" y2="228"/><line class="ar" x1="414" y1="192" x2="414" y2="228"/><line class="ar" x1="566" y1="192" x2="566" y2="228"/>
+<rect class="g" x="40" y="230" width="140" height="52" rx="4"/><text class="tg" x="48" y="252">K = ρg/μ·10^logk</text><text class="sg" x="48" y="270">×86400 · ≥0.01 · T≥30/层</text>
+<rect class="g" x="192" y="230" width="140" height="52" rx="4"/><text class="tg" x="200" y="252">缺 → 200 m</text><text class="sg" x="200" y="270">0.1D / 0.9D 两层</text>
+<rect class="g" x="344" y="230" width="140" height="52" rx="4"/><text class="tg" x="352" y="252">clip [0.01, 1]</text><text class="sg" x="352" y="270">地板 0.11（全域）</text>
+<rect class="g" x="496" y="230" width="140" height="52" rx="4"/><text class="tg" x="504" y="252">clip [1e-4, 1]</text><text class="sg" x="504" y="270">线性水库 J</text>
+<line class="ar" x1="110" y1="282" x2="110" y2="318"/><line class="ar" x1="262" y1="282" x2="262" y2="318"/><line class="ar" x1="414" y1="282" x2="414" y2="318"/><line class="ar" x1="566" y1="282" x2="566" y2="318"/>
+<rect class="b" x="40" y="320" width="140" height="52" rx="4"/><text class="tb" x="48" y="342">NPF</text><text class="sb" x="48" y="360">k 两层，k33 = 0.1k</text>
+<rect class="b" x="192" y="320" width="140" height="52" rx="4"/><text class="tb" x="200" y="342">DIS</text><text class="sb" x="200" y="360">top，botm 两层</text>
+<rect class="b" x="344" y="320" width="292" height="52" rx="4"/><text class="tb" x="352" y="342">DRN</text><text class="sb" x="352" y="360">cond = J · Sy · A，每个陆地格</text>
+</svg>
