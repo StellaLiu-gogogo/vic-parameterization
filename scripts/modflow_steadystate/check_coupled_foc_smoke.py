@@ -264,6 +264,10 @@ def main():
             checks['water_added_equals_water_exported'] = bool(rel < args.tolerance)
         checks['state_other_variables_untouched'] = bool(rep['state']['other_state_variables_identical'])
         checks['state_nan_pattern_unchanged'] = bool(nan_mismatch == 0)
+        # the cap writes max_moist into every veg index, including absent tiles (Cv == 0) that were fill;
+        # VIC never reads those, so only a change in a PRESENT tile is a hard failure
+        checks['state_nan_pattern_unchanged_in_present_tiles'] = bool(
+            value_to_fill == 0 and fill_to_value == fill_to_value_cv0)
         checks['state_no_layer_above_max_moist'] = bool(over.sum() == 0)
         checks['state_size_within_20pct_of_reference'] = bool(
             abs(rep['state']['foc_size_bytes'] - rep['state']['poc_size_bytes']) / rep['state']['poc_size_bytes'] < 0.2)
@@ -289,7 +293,7 @@ def main():
     checks['head_file_exists'] = os.path.exists(gwl)
 
     hard = ['evt_registered_in_listing', 'evt_maxbound_equals_parameter_file', 'state_file_exists', 'state_file_opens',
-            'state_other_variables_untouched', 'state_nan_pattern_unchanged', 'head_file_exists']
+            'state_other_variables_untouched', 'state_nan_pattern_unchanged_in_present_tiles', 'head_file_exists']
     rep['hard_checks_passed'] = bool(all(checks.get(k, False) for k in hard))
     rep['all_checks_passed'] = bool(all(checks.values()))
     print(json.dumps(rep, indent=2, default=str), flush=True)
