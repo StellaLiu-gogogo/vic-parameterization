@@ -178,6 +178,11 @@ def main():
     ap.add_argument('--hydro-means', required=True,
                     help='OUT_GWRECHARGE / OUT_DISCHARGE long-term means')
     ap.add_argument('--bankfull', required=True)
+    ap.add_argument('--conf-map', default=None,
+                    help='optional PCRaster boolean conflayers4.map: where a confining '
+                         'layer is assumed (kl1B/kl2B are defined exactly there)')
+    ap.add_argument('--conf-thick-map', default=None,
+                    help='optional PCRaster thick_confLayers.map, to report its ratio to damc_ave')
     ap.add_argument('--outdir', required=True)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
@@ -279,6 +284,48 @@ def main():
             'kl2_unique': [float(v) for v in np.unique(kl2[act & np.isfinite(kl2)])]}
     except Exception:
         traceback.print_exc()
+
+    # ---- 3b. confining layers (kl1B / kl2B mask) ------------------------------
+    if args.conf_map:
+        try:
+            cf = onto(pcr(args.conf_map), lat, lon)
+            cls = np.full(cf.shape, np.nan)
+            cls[act & (cf == 0)] = 0
+            cls[act & (cf == 1)] = 1
+            n0, n1 = int((cls == 0).sum()), int((cls == 1).sum())
+            nn = int((act & ~np.isfinite(cf)).sum())
+            K1 = RHO * (10.0 ** np.nanmedian(kl1[act])) * (G / MU) * 86400.0
+            K2 = RHO * (10.0 ** np.nanmedian(kl2[act])) * (G / MU) * 86400.0
+            cmap = ListedColormap(['#e8e4dc', '#185FA5'])
+            map_figure(O('map_confining_layers.png'), cls, lat, lon,
+                       'conflayers4 -- where a confining layer is assumed (de Graaf et al. 2017); '
+                       'kl1B / kl2B are defined exactly there',
+                       cmap, '', norm=BoundaryNorm([-0.5, 0.5, 1.5], 2), cbar_ticks=[0, 1],
+                       cbar_ticklabels=[f'mapped, no confining layer  {n0:,}',
+                                        f'confining layer present  {n1:,}'],
+                       note=f'grey = not mapped ({nn:,} cells). Where present: top layer K <- kl2B = '
+                            f'10^{np.nanmedian(kl2[act]):.2f} m2 ({K2:.3f} m/d), bottom layer K <- kl1B = '
+                            f'10^{np.nanmedian(kl1[act]):.2f} m2 ({K1:.1f} m/d)')
+            e = {'n_present': n1, 'n_mapped_absent': n0, 'n_not_mapped': nn,
+                 'kl1_defined_exactly_where_present': bool(np.array_equal(np.isfinite(kl1) & act, cls == 1)),
+                 'kl1_logk': float(np.nanmedian(kl1[act])), 'kl1_K_mday': float(K1),
+                 'kl2_logk': float(np.nanmedian(kl2[act])), 'kl2_K_mday': float(K2),
+                 'lkmc_classes_under_confining': {f'{v:.2f}': int(np.sum(np.isclose(lk[cls == 1], v)))
+                                                  for v in np.unique(lk[act & np.isfinite(lk)])},
+                 'damc_p50_under_confining': float(np.nanmedian(aq[cls == 1])),
+                 'damc_missing_under_confining': int(np.sum((cls == 1) & ~np.isfinite(aq)))}
+            if args.conf_thick_map:
+                th = onto(pcr(args.conf_thick_map), lat, lon)
+                b = act & np.isfinite(th) & np.isfinite(aq)
+                r = th[b] / aq[b]
+                e['thick_confLayers'] = {'n_defined': int((act & np.isfinite(th)).sum()),
+                                         'n_also_confining': int(np.sum((cls == 1) & np.isfinite(th))),
+                                         'ratio_to_damc_min': float(r.min()), 'ratio_to_damc_max': float(r.max()),
+                                         'ratio_to_damc_p50': float(np.median(r)),
+                                         'thick_p50_m': float(np.median(th[act & np.isfinite(th)]))}
+            stats['confining'] = e
+        except Exception:
+            traceback.print_exc()
 
     # ---- 4. specific yield ----------------------------------------------------
     try:

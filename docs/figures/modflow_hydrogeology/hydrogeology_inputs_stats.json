@@ -90,6 +90,35 @@
    -13.875462532043457
   ]
  },
+ "confining": {
+  "n_present": 260636,
+  "n_mapped_absent": 130182,
+  "n_not_mapped": 1797733,
+  "kl1_defined_exactly_where_present": true,
+  "kl1_logk": -10.800366401672363,
+  "kl1_K_mday": 13.421972608854887,
+  "kl2_logk": -13.875462532043457,
+  "kl2_K_mday": 0.011290683093590926,
+  "lkmc_classes_under_confining": {
+   "-15.96": 1556,
+   "-14.41": 12388,
+   "-13.43": 25308,
+   "-12.37": 184057,
+   "-12.22": 32935,
+   "-11.33": 2874,
+   "-10.52": 153
+  },
+  "damc_p50_under_confining": 373.9855041503906,
+  "damc_missing_under_confining": 52016,
+  "thick_confLayers": {
+   "n_defined": 169235,
+   "n_also_confining": 63140,
+   "ratio_to_damc_min": 0.09999999761581853,
+   "ratio_to_damc_max": 0.1000000071523848,
+   "ratio_to_damc_p50": 0.10000000168766504,
+   "thick_p50_m": 39.45407485961914
+  }
+ },
  "sy": {
   "n": 2108002,
   "nan_frac_in_mask": 0.036804716910869284,

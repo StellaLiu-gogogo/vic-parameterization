@@ -117,13 +117,13 @@ gv2p41：clamp 了 152 格 z0、0 格 min_dem（legacy 时是十万量级）。
 | --- | --- | --- | --- | --- | --- |
 | `aqdepth` | `aqdepth_ini_oc.nc` | `damc_ave` | de Graaf et al. (2015) **沉积盆地内上部潜水含水层总厚度** m；地形驱动的对数正态随机场，100 实现中挑 1 | **39.5 % NaN**（山地，按定义无沉积盆地）；有值处 16.6–4,665 m，p50 308，795,693 唯一值 | DIS 层厚 |
 | `ksat_log` | `ksat_log_oc.nc` | `lkmc_ave` | log10 渗透率 [m²]，GLiM 岩性 × Gleeson et al. (2011) 查表 | **7 个唯一值**（−15.96…−10.52）；2.9 % NaN | NPF bulk K |
-| `ksat_l1_log` | `ksat_l1_conf_log_oc.nc` | `kl1B_ave` | 弱透水层 log k（"fine grained"） | 1 唯一值，**88.1 % NaN（设计如此）** | NPF **下层**覆盖 |
-| `ksat_l2_log` | `ksat_l2_conf_log_oc.nc` | `kl2B_ave` | 弱透水层 log k（"coarse grained"） | 同上 | NPF **上层**覆盖 |
+| `ksat_l1_log` | `ksat_l1_conf_log_oc.nc` | `kl1B_ave` | 弱透水层之下承压含水层的 log k：**单一常数 −10.80**（K 13.4 m/day ≈ Gleeson 2011 粗粒未固结类） | 定义于 `conflayers4 == 1` 的 260,636 格（11.9 %），其余 NaN 设计如此 | NPF **下层**覆盖 |
+| `ksat_l2_log` | `ksat_l2_conf_log_oc.nc` | `kl2B_ave` | 弱透水层本身的 log k：**单一常数 −13.88**（K 0.011 m/day ≈ 细粒未固结类） | 同上掩膜 | NPF **上层**覆盖 |
 | `sy` | `spe_yi_inp_oc.nc` | `StorCoeff_NEW` | 给水度 [-] | 3.7 % NaN；**1,162 格 > 1（最大 10.96）** | DRN 传导度（无 STO 包，不进储量） |
 | `kq3` | `KQ3_oc.nc` | `Recess_NEW` | PCR 线性水库退水系数 [day⁻¹]，校准产物 | 3.0 % NaN | DRN 传导度 |
 | —（不用） | `conflayers_oc.nc` | `conflayers4` | 有无弱透水层，布尔 | 耦合插件读，steady state 不读 | — |
 
-**l1/l2 命名反转**：历史实现把 `kl2B` 给上层、`kl1B` 给下层（:334–335），脚本注释已写明，原样继承。
+**l1/l2 命名反转**：脚本注释写 kl1B "fine"、kl2B "coarse"，数值恰相反；但赋层（上层 ← kl2B 细粒 0.011 m/day，下层 ← kl1B 粗粒 13.4 m/day）与 de Graaf 2017 Fig. 4 一致。掩膜来自 GLiM 粒径描述 + 全新世海岸平原重建（de Graaf 2017 §2.3.2）。**`TOP_LAYER_FRACTION = 0.1` 的出处也在这里**：论文取弱透水层厚度 = 总厚度的 10 %（归档 `thick_confLayers/damc_ave` 逐格恰为 0.1），历史实现把它推广到了每一格。详见 `MODFLOW_水文地质参数构造说明_20260913.html` §3.2b。
 
 `aqdepth` 的完整调查（出处、NaN 语义、200 m 回退的后果）见
 [`MODFLOW_SteadyState_含水层厚度数据源调查_20260907.md`](MODFLOW_SteadyState_含水层厚度数据源调查_20260907.md)。
@@ -272,7 +272,7 @@ gv2p41：2,123,032 条；比陆地格少的 65,519 格 **恰等于 `KQ3` 的 NaN
    等于该格排水高程低于格顶的落差——排水高程在含水层底之下时可转换单元脱水→DRN 关闭→反弹→震荡。
    另两处结构原因：RCH 打在 20 m 表层（:370）；`KD_MIN` 按整层厚度算，部分饱和时失效。审计 §5c 已列为"不再计划"。
 8. `SLOPE_MIN = 5e-5`（26,416 大河格触地板，legacy 是丢弃条目）；`min_dem` 截 ≥ 0（里海/死海失真）；均一 DELR + 面积补偿（PCR 传统）。
-9. `l1/l2` 命名反转（无害，已文档化）。
+9. `l1/l2` 命名反转（注释与数值相反，赋层正确；已追溯，见 §4）。0.1/0.9 分层是弱透水层厚度规则的全域推广，88 % 的格并无弱透水层。
 10. CHD：内陆大水体邻接格被当海洋 datum=0（审计 §2.6，未处理）。
 11. `terrain clamp`：v2 下仍 clamp 了 152 格 z0——v2 的 30″ 块与 VIC 5′ 均值并非完全同一像元集合。
 12. **`mf_run.py:321` 单位 bug（2026-09-13 核实）**：`total_array = (RIV + DRN) / 86400 / self.end_date.day * -1`。
