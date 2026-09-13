@@ -147,7 +147,8 @@ def main():
     evt_rate = budget['terms'].get('EVT', {}).get('out_rate_m3_day') if budget else None
     checks['evt_registered_in_listing'] = bool(budget and 'EVT' in budget['terms'])
     checks['evt_maxbound_equals_parameter_file'] = bool(maxbound == int(registered.sum()))
-    checks['listing_discrepancy_below_0.1pct'] = bool(budget and abs(budget['percent_discrepancy'] or 99) < 0.1)
+    checks['listing_discrepancy_below_0.1pct'] = bool(
+        budget and budget['percent_discrepancy'] is not None and abs(budget['percent_discrepancy']) < 0.1)
 
     # ---- 2. magnitude ---------------------------------------------------------------
     cpr_file = os.path.join(args.tree, 'result/global/modflow/capillary/global_%s_capillary_rise.nc' % foc)
@@ -196,10 +197,16 @@ def main():
             delta_w = np.zeros((nlay,) + va.shape[3:])          # Cv-weighted delta, band 0
             after_w = np.zeros_like(delta_w)                    # Cv-weighted moisture after, band 0
             other_bands_diff, nan_mismatch, band0_masked_changed = 0, 0, 0
+            fill_to_value, value_to_fill = 0, 0          # direction of NaN-pattern changes
+            fill_to_value_cv0, fill_to_value_layers = 0, np.zeros(nlay, dtype=int)
             for v in range(nveg):
                 xa = np.ma.filled(va[v, :, :, :, :].astype(np.float64), np.nan)
                 xb = np.ma.filled(vb[v, :, :, :, :].astype(np.float64), np.nan)
                 nan_mismatch += int(np.sum(np.isnan(xa) != np.isnan(xb)))
+                f2v = np.isnan(xb) & ~np.isnan(xa)
+                fill_to_value += int(f2v.sum()); value_to_fill += int(np.sum(~np.isnan(xb) & np.isnan(xa)))
+                fill_to_value_cv0 += int(np.sum(f2v & (cv[v][None, None] == 0)))
+                fill_to_value_layers += f2v.sum(axis=(0, 2, 3)).astype(int)
                 d = np.where(np.isnan(xa) | np.isnan(xb), 0.0, xa - xb)
                 other_bands_diff += int(np.sum(d[1:] != 0))
                 delta_w += np.nan_to_num(d[0]) * cv[v][None]
@@ -228,6 +235,10 @@ def main():
         one_match = land & (cpr0 > 0) & np.isfinite(ratio) & (np.abs(ratio - 1.0) < 1e-6)
         rep['state'].update({
             'nan_pattern_mismatch': nan_mismatch,
+            'nan_pattern_fill_to_value': fill_to_value,
+            'nan_pattern_fill_to_value_in_absent_tiles_Cv0': fill_to_value_cv0,
+            'nan_pattern_fill_to_value_per_layer': fill_to_value_layers.tolist(),
+            'nan_pattern_value_to_fill': value_to_fill,
             'snow_bands_1_to_n_cells_changed': other_bands_diff,
             'other_state_variables_identical': all(v is True for v in other_vars.values()),
             'other_state_variables_not_identical': [k for k, v in other_vars.items() if v is not True],
