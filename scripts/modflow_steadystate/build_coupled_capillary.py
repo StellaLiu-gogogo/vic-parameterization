@@ -26,6 +26,21 @@ owner's file, recomputes `cpsurface = elev - sum(depth)` and
 definition) from the bundle on every domain cell, restricts everything to the
 VIC domain, and writes the four variables in the layout the plugin reads.
 
+One more thing the smoke run of 2026-09-13 (job 26645008) exposed. The
+plugin's DIS is a uniform square of `clonemap pixel x 111 km` (9,250 m) on
+every cell, and it rescales the recharge it hands MODFLOW by
+`cellarea / (delrow*delcol)` so the volume comes out right on the true cell
+area (`config_module.py`, `recharge_inp`). `get_cpr_param` passes the EVT
+rate raw, so MODFLOW draws `rate x 85.6 km2` everywhere and `get_cpr_array`
+then divides the volume by the true area: the capillary rise returned to VIC
+is the physical rate times `85.6 km2 / true area`, i.e. 1/cos(lat), up to
+6.7x at 81 N (measured: 57 mm/month against an 8.6 mm/month ceiling). With
+`--scale-rate-to-dis-cell` the written `cprate` is the physical rate times
+`cellarea / (delrow*delcol)`, computed exactly as the plugin computes its DIS
+cell, so the EVT volume equals physical rate x true area and the depth that
+comes back is the physical rate. The physical rate is kept as
+`cprate_physical` for traceability; the plugin ignores it.
+
 Verification (fails non-zero): grid identical to domain and to the plugin's
 reference file; `max_moist` finite and > 0 on every domain cell; `cpsurface`
 below `elev` everywhere; `cprate` >= 0, `cpdistinct` > 0 on every EVT cell;
@@ -67,6 +82,11 @@ def parse_args():
                    help="The plugin's current capillary file; grid and attributes are matched to it")
     p.add_argument('--initial-head', default=None,
                    help='Plugin initial-head file (gwl[layer,lat,lon]); enables the expected-EVT report')
+    p.add_argument('--scale-rate-to-dis-cell', action='store_true',
+                   help='write cprate * cellarea/(delrow*delcol) so MODFLOW EVT volumes come out on the true cell area')
+    p.add_argument('--cell-area', default=None, help="the plugin's cellarea file (cell_area_oc.nc); needed with --scale-rate-to-dis-cell")
+    p.add_argument('--clonemap', default=None, help='the plugin clonemap GeoTIFF; DIS cell = pixel size * 111 * 1000, as config_module does')
+    p.add_argument('--dis-cell-size', type=float, default=None, help='override the DIS cell size in m (delr = delc)')
     p.add_argument('--outdir', required=True)
     p.add_argument('--name', default='capillary_rise_oc_v2.nc')
     p.add_argument('--report', default=None, help='QA json path (default: <output>.qa.json)')
@@ -112,8 +132,29 @@ def main():
             sys.exit('ERROR: %s is not on the domain grid.' % name)
 
     # --- the owner's parameters, verbatim, restricted to the domain --------------
-    cprate = np.where(land, src['cprate'].values.astype(np.float64), np.nan)
+    cprate_phys = np.where(land, src['cprate'].values.astype(np.float64), np.nan)
     cpdistinct = np.where(land, src['cpdistinct'].values.astype(np.float64), np.nan)
+    factor, dis_cell = None, None
+    if args.scale_rate_to_dis_cell:
+        if not args.cell_area:
+            sys.exit('ERROR: --scale-rate-to-dis-cell needs --cell-area')
+        if args.dis_cell_size:
+            dis_cell = float(args.dis_cell_size)
+        elif args.clonemap:
+            from osgeo import gdal
+            gt = gdal.Open(args.clonemap).GetGeoTransform()
+            dis_cell = (gt[1] * 111 * 1000, abs(gt[5]) * 111 * 1000)   # delrow, delcol as config_module
+        else:
+            sys.exit('ERROR: --scale-rate-to-dis-cell needs --clonemap or --dis-cell-size')
+        drow, dcol = (dis_cell, dis_cell) if np.isscalar(dis_cell) else dis_cell
+        cellarea = xr.open_dataarray(args.cell_area).values.astype(np.float64)   # the plugin's own call
+        if cellarea.ndim == 3:
+            cellarea = cellarea[0]
+        factor = cellarea / (drow * dcol)
+        cprate = np.where(land, cprate_phys * factor, np.nan)
+        dis_cell = (float(drow), float(dcol))
+    else:
+        cprate = cprate_phys
 
     # --- geometry and capacity from the bundle the run uses ---------------------
     depth = bun['depth'].values.astype(np.float64)             # m, (nlayer, lat, lon)
@@ -136,11 +177,18 @@ def main():
         {'cpsurface': (('lat', 'lon'), cpsurface),
          'cprate': (('lat', 'lon'), cprate),
          'cpdistinct': (('lat', 'lon'), cpdistinct),
-         'max_moist': (('nlayer', 'lat', 'lon'), max_moist)},
+         'max_moist': (('nlayer', 'lat', 'lon'), max_moist),
+         'cprate_physical': (('lat', 'lon'), cprate_phys)},
         coords={'lat': lat, 'lon': lon, 'nlayer': np.array([1, 2, 3], dtype=np.int32)})
     for v in ('cpsurface', 'cprate', 'cpdistinct', 'max_moist'):
         ds[v].attrs = attrs_of(v)
     ds['cpsurface'].attrs['description'] = 'bundle elev minus total bundle soil depth (bottom of the VIC soil column)'
+    ds['cprate_physical'].attrs = dict(attrs_of('cprate'), description="the owner's maximum capillary flux, unscaled (not read by the plugin)")
+    if factor is not None:
+        ds['cprate'].attrs['description'] = ('physical maximum capillary flux x cellarea/(delrow*delcol): MODFLOW EVT '
+                                             'multiplies the rate by the uniform DIS cell, so this makes the EVT volume '
+                                             'equal physical rate x true cell area')
+        ds['cprate'].attrs['dis_cell_m'] = list(dis_cell)
     ds['max_moist'].attrs['description'] = 'depth * (1 - bulk_density/soil_density) * 1000 from the bundle, every domain cell'
     ds['lat'].attrs = {'standard_name': 'latitude', 'long_name': 'latitude', 'units': 'degrees_north', 'axis': 'Y'}
     ds['lon'].attrs = {'standard_name': 'longitude', 'long_name': 'longitude', 'units': 'degrees_east', 'axis': 'X'}
@@ -155,7 +203,7 @@ def main():
     }
     enc = {v: {'dtype': 'float64', '_FillValue': np.nan, 'zlib': True, 'complevel': 4,
                'chunksizes': (3, 240, 480) if v == 'max_moist' else (240, 480)}
-           for v in ('cpsurface', 'cprate', 'cpdistinct', 'max_moist')}
+           for v in ('cpsurface', 'cprate', 'cpdistinct', 'max_moist', 'cprate_physical')}
     ds.to_netcdf(out_path, encoding=enc)
     print('written ->', out_path, flush=True)
 
@@ -176,9 +224,12 @@ def main():
                                         np.allclose(b_cs, cpsurface, equal_nan=True) and
                                         np.allclose(b_cr, cprate, equal_nan=True) and
                                         np.allclose(b_cd, cpdistinct, equal_nan=True)),
-        'cprate_cpdistinct_unchanged_from_source_in_domain': bool(
-            np.allclose(b_cr[land], src['cprate'].values[land], equal_nan=True) and
+        'cpdistinct_unchanged_from_source_in_domain': bool(
             np.allclose(b_cd[land], src['cpdistinct'].values[land], equal_nan=True)),
+        'cprate_physical_unchanged_from_source_in_domain': bool(
+            np.allclose(back['cprate_physical'].values[land], src['cprate'].values[land], equal_nan=True)),
+        'cprate_equals_physical_times_dis_factor': bool(
+            np.allclose(b_cr[evt], (cprate_phys * factor)[evt]) if factor is not None else np.allclose(b_cr[evt], cprate_phys[evt])),
     }
 
     src_mm = src['max_moist'].values.astype(np.float64) if 'max_moist' in src else None
@@ -207,7 +258,9 @@ def main():
         'evt_fraction_of_domain': float(evt.sum() / land.sum()),
         'cprate_nan_in_domain': int(np.sum(land & np.isnan(cprate))),
         'cprate_zero_in_domain': int(np.sum(land & (cprate == 0))),
-        'cprate_mm_per_day_on_evt_cells': stats(cprate * 1000.0, evt),
+        'cprate_physical_mm_per_day_on_evt_cells': stats(cprate_phys * 1000.0, evt),
+        'cprate_written_mm_per_day_on_evt_cells': stats(cprate * 1000.0, evt),
+        'dis_cell_m': dis_cell, 'dis_scale_factor_on_evt_cells': stats(factor, evt) if factor is not None else None,
         'cpdistinct_m_on_evt_cells': stats(cpdistinct, evt),
         'cpsurface_m': stats(cpsurface, land),
         'soil_column_m_new': stats(depth.sum(axis=0), land),
@@ -224,8 +277,8 @@ def main():
         with np.errstate(divide='ignore', invalid='ignore'):
             frac = np.clip((h - (cpsurface - cpdistinct)) / cpdistinct, 0.0, 1.0)
         frac = np.where(evt, frac, 0.0)
-        q_m3_d = cprate * frac * area                           # what the EVT budget would hold
-        mm_month = cprate * frac * 1000.0 * 30.0
+        q_m3_d = cprate_phys * frac * area                      # what the EVT budget would hold
+        mm_month = cprate_phys * frac * 1000.0 * 30.0
         active = evt & (frac > 0)
         qa['expected_evt_at_initial_head'] = {
             'head_variable': hv,

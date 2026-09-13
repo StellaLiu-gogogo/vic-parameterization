@@ -118,8 +118,13 @@ export VIC_MF_INITIAL_STATE_FILE=/projects/0/prjs2087/vic/archive/spinup_dualtra
 # cells, which update_statefile reads as "saturated" and empties upward every
 # month. v2 keeps the owner's cprate/cpdistinct and rebuilds cpsurface and
 # max_moist from the bundle VIC runs on (build_coupled_capillary.py; the QA
-# json beside the file must say all_checks_passed).
-export VIC_MF_CAPILLARY_FILE=${STATIC}/capillary_rise_oc_v2.nc
+# json beside the file must say all_checks_passed). v3 additionally scales
+# cprate by cellarea/(delrow*delcol): the DIS is a uniform 9,250 m square and
+# get_cpr_param passes the rate raw, so on v2 the capillary rise came back as
+# rate x 85.6 km2 / true area (up to 6.7x at 81 N, job 26645008). Override
+# with CPL_CAPILLARY=<file name in STATIC> for a different parameter set.
+CPL_CAPILLARY=${CPL_CAPILLARY:-capillary_rise_oc_v3.nc}
+export VIC_MF_CAPILLARY_FILE=${STATIC}/${CPL_CAPILLARY}
 
 mkdir -p ${CPL_SIM}/{configuration,log,result,state,tmp}/global \
          ${CPL_SIM}/state/global/vic \
