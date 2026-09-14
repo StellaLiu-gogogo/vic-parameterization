@@ -9,7 +9,18 @@ MODFLOW EVT 毛管上升 → 回写 VIC 土壤状态的通路）开跑前对毛�
 
 ## 0. 结论摘要
 
-（待 smoke 与重启验证完成后填写。）
+- **负责人的 `capillary_rise_benchmark.nc` 一半能用**：`cprate`/`cpdistinct` 量级合理、偏保守，逐格照抄；
+  `cpsurface`/`max_moist` 来自 2025 参数文件且在 23 万格被置 0，不能喂给 `update_statefile`，
+  由生产 bundle 重算（§1.3–1.4）。
+- **smoke 暴露两个插件问题**：EVT 速率没按 DIS 方格缩放（高纬放大 6.7 倍，输入侧预乘因子绕过，v3，§1.5）；
+  `update_statefile` 每 tile 乘 Cv 导致 22–23% 的水消失（负责人指示直接修，`64ea9129`，§2.2）。
+- **修复后四条 smoke 判据全部通过**：EVT 注册、量级 ≤ 参数上限、状态可读且除土壤水外逐位不变、守恒差 3e-9。
+- **FOC 重启逐位一致**（§3）：第 3 个月 18 个 VIC 变量、水头、毛管导出、27 个状态变量最大绝对差全为 0。**分段生产可开。**
+- **FOC 相对 POC 改变很小**（§4）：三个月内毛管上升给第 3 层加了每月 1.5–2.1 mm（有毛管上升的格），
+  其中绝大部分当月又作为补给回到含水层；蒸发、径流、流量、水头的差都在千分之一以下。
+- **可以开始生产**：代码 `wur-wsg/VIC` `64ea9129`，毛管文件 `capillary_rise_oc_v3.nc`，
+  启动脚本 `mf_coupled_nat_foc_snellius.slurm`，`CPL_SIM` 指向新树。年限与时段由负责人定。
+  插件仍有 4 个小问题（§5），不阻断。
 
 ---
 
@@ -226,15 +237,52 @@ fingerprint 写明）。在它上面重投的重启验证 A 树第 1 个月（v3
 
 ---
 
-## 3. FOC 重启验证
+## 3. FOC 重启验证（`64ea9129` + v3；作业 26653925 / 26653926 → 26653927）
 
-（待填。）
+POC 的逐位一致不能推广到 FOC：FOC 每月改写状态文件，重启读的是被改过的状态。做法照 POC：
+A 树连续跑 1979-01..03（5:15:30）；B 树跑 01..02（3:26:36）后 `CPL_RESTART=1` 跑 03（1:49:58）。
+三作业 exit 0，约 3,030 SBU。比对 `compare_coupled_restart.py`（作业 26659869，fat_rome 120 GB，55 min，
+第一次 60 GB 被 OOM 杀掉后改成逐片比对），结果 `coupled/accept/focrst_26653925_26653927.json`：
+
+| 比对项 | 变量数 | 最大绝对差 | 有差异格数 |
+| --- | --- | --- | --- |
+| 1979-03 VIC 月输出 | 18（17 个 OUTVAR + `time_bnds`） | **0** | 0 |
+| 1979-03 MODFLOW 水头 `gwl` | 1 | **0** | 0 |
+| 1979-03 毛管导出 `capillary_rise` | 1 | **0** | 0 |
+| 1979-04-01 状态文件（被 `update_statefile` 改写过的） | 27 个 `STATE_*` | **0** | 0 |
+
+**结论：FOC 的重启与连续运行逐位一致，分段生产可以开。**
 
 ---
 
-## 4. 与 POC 的同期对比
+## 4. 与 POC 的同期对比（1979-01..03）
 
-（待填。）
+参照必须是**同一套静态输入**的 POC。`Simulation_rstA`（09-07）用的还是 legacy 的 `Z0_floodplain`/`min_dem`，
+拿它比会把面产品的差异算到 FOC 头上（第一次比对：流量差 15 倍、水头差 2.6 m，全是那个原因）。
+改用生产树 `Simulation_10yr/` 的头三个月（v2clamped 面，与 FOC 除 EVT 外逐项相同）。
+`compare_coupled_foc_poc.py`（作业 26659871），结果 `coupled/accept/foc_vs_poc10yr_197901_03.json`，
+数值为 domain 面积加权平均，「毛管格」指该月毛管上升 > 0 的约 6 万格：
+
+| 变量 | 1979-01 | 1979-02：FOC − POC 全域 / 毛管格 / 最大 | 1979-03：全域 / 毛管格 / 最大 |
+| --- | --- | --- | --- |
+| 第 3 层土壤水 mm | 0（逐位相同） | +0.044 / **+1.48** / 8.6 | +0.062 / **+2.07** / 16.3 |
+| 第 2 层土壤水 mm | 0 | −0.0002 / −0.006 / 2.3 | −0.0004 / −0.015 / 2.6 |
+| 第 1 层土壤水 mm | 0 | −0.0001 / −0.002 / 0.6 | −0.0001 / −0.002 / 0.6 |
+| 蒸发 mm | 0 | +0.00007 / +0.002 / 2.0 | +0.00005 / +0.002 / 2.9 |
+| 径流 mm | 0 | +0.0006 / +0.020 / 6.4 | +0.0012 / +0.039 / 5.4 |
+| 补给 `OUT_GWRECHARGE` mm | 0 | +0.049 / **+1.65** / 8.6 | +0.068 / **+2.29** / 15.6 |
+| 流量 m³/s（格平均） | 0 | −0.038（100.35 对 100.39）/ −0.10 / 38 | −0.024（82.21 对 82.23）/ −0.15 / 125 |
+| 水头 m | −0.0003（最大 0.069，80,319 格） | −0.0004（最大 0.23） | −0.0004（最大 0.18） |
+| 水量误差 mm | 0 | +3e-10 | +2e-12 |
+
+读法：
+
+- 第 1 个月 VIC 输出逐位相同、水头只差 EVT 抽走的那点（−0.3 mm 平均），再次证明 FOC 只多了这一条通路。
+- 毛管上升进了第 3 层（毛管格 +1.5 到 +2.1 mm，与导出量级一致），**当月大部分又作为补给回到含水层**
+  （毛管格补给 +1.65 / +2.29 mm）——水在第 3 层与含水层之间打转，蒸发只多了 0.002 mm/月，
+  流量与水头几乎不动。这是当前参数（速率上限 0.28 mm/d、只加进最底层）下的物理结果，
+  要不要让毛管水到得了根区（例如加进第 2 层或按根系分配）是负责人的科学决定，不在本次范围。
+- 全域水量误差没有变化，FOC 没有引入新的不守恒。
 
 ---
 
@@ -256,7 +304,10 @@ fingerprint 写明）。在它上面重投的重启验证 A 树第 1 个月（v3
 
 | 项 | 路径 |
 | --- | --- |
-| 毛管文件 v2 + QA | `vic_coupled/Data/MODFLOW/static/global/capillary_rise_oc_v2.nc{,.qa.json}`；Snellius `coupled/Data/MODFLOW/static/global/` 同名 |
+| 毛管文件 **v3**（生产用）+ QA | `vic_coupled/Data/MODFLOW/static/global/capillary_rise_oc_v3.nc{,.qa.json}`（md5 `86eba96c…`）；Snellius `coupled/Data/MODFLOW/static/global/` 同名；v2 保留作对照 |
+| VIC 代码 | `wur-wsg/VIC` 分支 `fix-restart-luapply-snow-state` **`64ea9129`**；Snellius `code/VIC-64ea9129` + fingerprint |
+| 验收产物 | Snellius `coupled/accept/focsmoke_26645008.json`、`focsmoke_v3_26649755.json`、`focsmoke_fix_26653925.json`、`focrst_26653925_26653927.json`、`foc_vs_poc10yr_197901_03.json` |
+| 运行树 | Snellius `coupled/Simulation_focsmoke/`（v2 smoke）、`Simulation_focrstA/`、`Simulation_focrstB/`（`64ea9129` + v3） |
 | 生成脚本 | `scripts/modflow_steadystate/build_coupled_capillary.py`、`plot_coupled_capillary.py` |
 | FOC 启动脚本 | `slurm/snellius/mf_coupled_nat_foc_snellius.slurm`（Snellius `coupled/` 同名） |
 | 检查脚本 | `scripts/modflow_steadystate/check_coupled_foc_smoke.py`、`compare_coupled_restart.py`、`compare_coupled_foc_poc.py` |
