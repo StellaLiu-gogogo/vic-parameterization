@@ -18,8 +18,8 @@
 # cpdistinct) and update_statefile reads for the saturation cap (max_moist)
 # when it writes the month's capillary rise into STATE_SOIL_MOISTURE.
 #
-# The driver is the one deployed with VIC at 64ea9129
-# (code/VIC-64ea9129/vic/plugins/modflow/vic_global_online_full.py) -- the
+# The driver is the one deployed with VIC at 39e21ff5
+# (code/VIC-39e21ff5/vic/plugins/modflow/vic_global_online_full.py) -- the
 # coupling layer is Python and ships inside the VIC repository, so ADR-0003 is
 # already satisfied by the production checkout. Nothing is rsynced but data.
 #
@@ -59,10 +59,12 @@ CPL_ROOT=${CPL_ROOT:-/projects/0/prjs2087/vic/coupled}
 # without the driver skipping them ("VIC output file already exists") or the
 # two runs overwriting each other's states. Data/ is shared either way.
 CPL_SIM=${CPL_SIM:-${CPL_ROOT}/Simulation}
-# 64ea9129 = e083c9f3 + the update_statefile fix (every present tile gets the
-# full capillary rise; the cap no longer writes into absent tiles). Python
-# only; the binary is the e083c9f3 build, see VIC-64ea9129.fingerprint.txt.
-VIC_CODE=${VIC_CODE:-/projects/0/prjs2087/vic/code/VIC-64ea9129}
+# 39e21ff5 = e083c9f3 + the FOC capillary-rise fixes: every present tile in
+# every snow band gets the full capillary rise, the cap only touches cells
+# that received it, get_cpr_param scales the EVT rate to the uniform DIS
+# square (so the capillary file carries the physical rate), float budget.
+# Python only; the binary is the e083c9f3 build, see VIC-39e21ff5.fingerprint.txt.
+VIC_CODE=${VIC_CODE:-/projects/0/prjs2087/vic/code/VIC-39e21ff5}
 PLUGIN=${VIC_CODE}/vic/plugins/modflow
 STATIC=${CPL_ROOT}/Data/MODFLOW/static/global
 PY=/gpfs/home2/sliu/miniforge3/envs/vic_global/bin/python
@@ -121,12 +123,12 @@ export VIC_MF_INITIAL_STATE_FILE=/projects/0/prjs2087/vic/archive/spinup_dualtra
 # cells, which update_statefile reads as "saturated" and empties upward every
 # month. v2 keeps the owner's cprate/cpdistinct and rebuilds cpsurface and
 # max_moist from the bundle VIC runs on (build_coupled_capillary.py; the QA
-# json beside the file must say all_checks_passed). v3 additionally scales
-# cprate by cellarea/(delrow*delcol): the DIS is a uniform 9,250 m square and
-# get_cpr_param passes the rate raw, so on v2 the capillary rise came back as
-# rate x 85.6 km2 / true area (up to 6.7x at 81 N, job 26645008). Override
-# with CPL_CAPILLARY=<file name in STATIC> for a different parameter set.
-CPL_CAPILLARY=${CPL_CAPILLARY:-capillary_rise_oc_v3.nc}
+# json beside the file must say all_checks_passed). v2 carries the PHYSICAL
+# rate: since 39e21ff5 (VIC_CODE above) get_cpr_param scales it to the uniform
+# 9,250 m DIS square itself. v3 (rate pre-scaled in the file) was the
+# workaround for 64ea9129 and earlier; using it with the fixed plugin would
+# scale twice. Override with CPL_CAPILLARY=<file name in STATIC>.
+CPL_CAPILLARY=${CPL_CAPILLARY:-capillary_rise_oc_v2.nc}
 export VIC_MF_CAPILLARY_FILE=${STATIC}/${CPL_CAPILLARY}
 
 mkdir -p ${CPL_SIM}/{configuration,log,result,state,tmp}/global \
