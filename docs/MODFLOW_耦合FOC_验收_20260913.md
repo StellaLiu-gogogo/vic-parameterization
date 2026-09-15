@@ -293,10 +293,10 @@ A 树连续跑 1979-01..03（5:15:30）；B 树跑 01..02（3:26:36）后 `CPL_R
 | # | 位置 | 问题 | 量化 | 本次怎么绕 |
 | --- | --- | --- | --- | --- |
 | 1 | `vic_runner.update_statefile` | 每个 tile 加 `cpr × Cv`，格平均只加 `cpr × ΣCv²` | 全球少加 23.4%；单格最多少 82%（ΣCv² 最小 0.177） | **已修**：`64ea9129`（负责人指示），§2.2 实测守恒差 3e-9 |
-| 2 | `config_module.get_cpr_param` | EVT 速率不按 `cellarea/(delrow×delcol)` 缩放，与 `recharge_inp` 不对称 | 返还深度放大 1/cos(纬度)，81°N 6.7 倍 | v3 在输入里预乘同一因子 |
-| 3 | `update_statefile` 封顶 | 把 `max_moist` 写进 Cv = 0 的填充 tile；对没有毛管上升、但 VIC 自己超过 `max_moist` 的格也封顶推水 | 9,441 个元素；213 格 | 前半（填充 tile）随 `64ea9129` 一起修了，NaN 变化 0；后半（213 格）未修，量小 |
-| 4 | `update_statefile` | 只改 snow band 0 | 毛管格 `AreaFract[0]` 中位 1.0、最小 0.9 | 影响小，记录 |
-| 5 | `mf_run.get_cpr_array` | `np.full((nrow,ncol), 0)` 是 int64，m³/d 被截断成整数 | 导出与 listing 差 5.5e-5 | 记录 |
+| 2 | `config_module.get_cpr_param` | EVT 速率不按 `cellarea/(delrow×delcol)` 缩放，与 `recharge_inp` 不对称 | 返还深度放大 1/cos(纬度)，81°N 6.7 倍 | 先由 v3 在输入里预乘；**`39e21ff5` 修在插件里**，文件换回物理速率 v2 |
+| 3 | `update_statefile` 封顶 | 把 `max_moist` 写进 Cv = 0 的填充 tile；对没有毛管上升、但 VIC 自己超过 `max_moist` 的格也封顶推水 | 9,441 个元素；213 格 | 前半随 `64ea9129` 修；后半 **`39e21ff5` 修**（只封顶本月有毛管上升的格） |
+| 4 | `update_statefile` | 只改 snow band 0 | 毛管格 `AreaFract[0]` 中位 1.0、最小 0.9 | **`39e21ff5` 修**：逐带写入，每带都加全额深度 |
+| 5 | `mf_run.get_cpr_array` | `np.full((nrow,ncol), 0)` 是 int64，m³/d 被截断成整数 | 导出与 listing 差 5.5e-5 | **`39e21ff5` 修**：浮点累加 |
 
 ---
 

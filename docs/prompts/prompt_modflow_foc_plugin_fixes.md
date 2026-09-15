@@ -13,7 +13,12 @@
 > `fix-restart-luapply-snow-state` 分支修复并推送：`64ea9129`，附单元测试
 > `vic/plugins/modflow/tests/test_update_statefile.py`（守恒、封顶、缺席 tile、其他雪带）。
 > Snellius 已按 SHA 部署为 `code/VIC-64ea9129`（只改 Python，二进制沿用 `e083c9f3` 的构建，
-> fingerprint 里写明）。**第 2、3（其余部分）、4、5 条仍未修。**
+> fingerprint 里写明）。
+>
+> **2026-09-15 更新**：负责人指示「先修了再推生产」，第 2、3（其余部分）、4、5 条也已修：**`39e21ff5`**
+> （同一分支；`get_cpr_param` 乘 `cellarea/(delrow×delcol)`；`update_statefile` 逐雪带、只封顶本月有毛管上升的格、
+> 不碰缺席 tile/带；`get_cpr_array` 浮点）。单元测试扩到逐带守恒、封顶范围、填充模式。Snellius `code/VIC-39e21ff5`。
+> **毛管文件换回物理速率的 v2**（v3 与修后插件同用会缩放两次）。本任务书的五条至此全部关闭，仅留作记录。
 
 ## 1. `update_statefile`：每个 tile 加了 `cpr × Cv`，格平均只加了 `cpr × ΣCv²`（已修，`64ea9129`）
 
