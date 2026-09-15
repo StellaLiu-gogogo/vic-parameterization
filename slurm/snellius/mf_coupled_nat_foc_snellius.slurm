@@ -187,6 +187,27 @@ mpirun --version 2>&1 | head -1
 RESTART_FLAG=""
 [ "${CPL_RESTART}" = "1" ] && RESTART_FLAG="--restart"
 
+# Optional rolling cleanup of the MODFLOW workspace. The driver keeps every
+# month's cell-by-cell budget (753 MB) and head (116 MB) file and reads only
+# the newest ones (the previous month's head seeds the next month, the
+# restart validation looks at the last head). With CPL_PRUNE=1 a background
+# loop deletes all but the newest 3 of each every 30 minutes: ~0.9 GB/month
+# instead of ~440 GB over 41 years. Default off.
+CPL_PRUNE=${CPL_PRUNE:-0}
+if [ "${CPL_PRUNE}" = "1" ]; then
+    (
+        ws="${CPL_SIM}/tmp/global/modflow_workspace/mf_nat_foc"
+        while true; do
+            sleep 1800
+            for ext in cbb hds; do
+                ls -t "${ws}"/mf_nat_foc_*.${ext} 2>/dev/null | tail -n +4 | xargs -r rm -f
+            done
+        done
+    ) &
+    PRUNE_PID=$!
+    echo "workspace prune loop pid=${PRUNE_PID} (keeps newest 3 cbb/hds)"
+fi
+
 cd "${CPL_ROOT}"
 ${PY} -u "${PLUGIN}/vic_global_online_full.py" \
     --start-date "${CPL_START}" \
@@ -198,5 +219,6 @@ ${PY} -u "${PLUGIN}/vic_global_online_full.py" \
     --vic-processes "${CPL_RANKS}" \
     ${RESTART_FLAG}
 rc=$?
+[ -n "${PRUNE_PID:-}" ] && kill "${PRUNE_PID}" 2>/dev/null
 echo "cpl_foc exit=$rc $(date -Is)"
 exit $rc
