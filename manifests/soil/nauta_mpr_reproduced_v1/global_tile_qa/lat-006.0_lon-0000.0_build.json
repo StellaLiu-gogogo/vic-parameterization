@@ -1,0 +1,18 @@
+{
+  "active_cell_count": 648,
+  "bounds": {
+    "east": 10.0,
+    "north": 4.0,
+    "south": -6.0,
+    "west": -0.0
+  },
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/candidates/soil/nauta_mpr_reproduced_5m_candidate_v1/tiles/lat-006.0_lon-0000.0.nc",
+  "product_id": "nauta_mpr_reproduced_v1",
+  "schema_version": 1,
+  "shape": {
+    "lat": 120,
+    "lon": 120,
+    "nlayer": 3
+  },
+  "status": "built_not_yet_reference_regressed"
+}

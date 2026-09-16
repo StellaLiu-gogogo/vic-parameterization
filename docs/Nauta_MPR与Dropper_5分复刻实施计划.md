@@ -1,7 +1,7 @@
 # Nauta MPR 与 Dropper 5′ soil 双路线复刻实施计划
 
 > 日期：2026-08-04
-> 状态：实施设计；未授权启动完整全球生产。
+> 状态：Nauta MPR 路线已于 2026-09-06 完成全球候选、全局审计及 VIC smoke；Dropper 路线仍为实施设计。
 > 写入边界：所有代码、配置、诊断和候选产品仅写入
 > `/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter`。Nauta、Dropper、
 > Marin 及现有 VIC 工程全部只读。
@@ -20,7 +20,8 @@
 所有产品固定使用目标网格 `lon=4320`、`lat=1680`、中心点经度
 `-179.958333333333 ... 179.958333333333`、纬度
 `-55.9583333333333 ... 83.9583333333333`，并使用当前工程的 no-Greenland
-active mask。最终 soil 文件不附加 vegetation 变量。
+active mask。MPR tile 中间产品不附加 vegetation 变量；供 VIC image driver 验收的
+完整候选则从已冻结模板复制非 soil 字段，并只替换明确属于 MPR 路线的字段。
 
 ## 2. 共同工程结构
 
@@ -75,7 +76,9 @@ predictor 层计算 transfer function，再按变量物理意义聚合；改变�
 
 ### 3.2 空间聚合
 
-- 经纬度网格采用球面格点面积权重，而不是未加权像元平均。
+- 通用新路线默认采用球面格点面积权重。Nauta 精确复刻是明确例外：锁定的 MPR
+  executable 使用经纬坐标区间重叠权重、没有额外 `cos(latitude)` 因子，复刻产品
+  必须保持该实际执行行为。
 - texture、bulk density、water-content fraction 使用有效土壤覆盖面积加权算术平均。
 - `Ksat` 同时保存算术、几何和调和聚合诊断；生产值由原路线证据决定。
 - 离散来源、gap-fill 和土层截断生成独立 source flag，不与科学值混在一起。
@@ -167,6 +170,48 @@ vic_driver = "image"
 - texture sum、density/porosity、FC/WP、layer depth 和 baseflow 约束全部通过；
 - image driver 读取并初始化；
 - 有 forcing 后才做 water/energy balance，不从参数统计推断水文优劣。
+
+### 4.5 2026-09-06 实施记录
+
+本次按用户指示恢复并执行 `nauta_mpr_reproduced_v1`。A0 中四个阻断歧义均已由
+成功日志、MPR 源码和逐格数值反演锁定：
+
+- `theta_fc` 使用负指数；
+- 第二层厚度在原生格点按 `clip(0.5 * BDTICM_cm / 100, 0.3, 5.0)` 计算，之后聚合；
+- 成功 stage2 的 D2 使用历史表达式 `1**D4`，冻结参数下 D2 与 D1 数值相同；
+- MPR `1.0` 为算术 generalized mean，`-1.0` 为调和 generalized mean；Ksat、D1、D2
+  使用后者。
+
+另外，精确复刻保留两项容易被“合理化修正”但与历史输出不一致的行为：临界含水量
+来自 Cosby retention 在 100 kPa 的取值，不是 `0.7 * field capacity`；历史 namelist
+对 `phi_s` 的单位因子执行了 `gravity/100`，而最终 VIC 组装又把 `phi_s` 写为零兼容场。
+
+实现及证据位置：
+
+- 冻结配置：`configs/soil/nauta_mpr_reproduced_v1.yaml`；
+- 输入、binary、日志 SHA-256：
+  `manifests/soil/nauta_mpr_reproduced_v1/source_inventory_v1.json`；
+- 复刻核心：`src/vic_parameter/soil/mpr_reproduction.py`；
+- 七个代表区回归：`manifests/soil/nauta_mpr_reproduced_v1/tile_qa/`，全部通过；
+- 10°生产块基准：约 40.2 秒、峰值 RSS 约 2.29 GB；
+- 全球 303 个 active tile：Slurm job `42637664`，全部 `COMPLETED/0:0`，303 份生产
+  QA 全部 `ok=true`；
+- 完整 VIC 候选拼装：job `42637967`；独立全局审计 v2：job `42638034`，
+  `ok=true`。v1 audit job `42637968` 的失败源于把独立聚合后的 bulk density 和
+  particle density 比值误当作 MPR porosity，失败报告保留为审计口径修正记录。
+- VIC 首次读取复刻值时发现 2,038 个第二层厚度因浮点舍入比第一层薄最多
+  `1.665e-16 m`。独立 v2 job `42638440` 只在 `1e-12 m` 容差内 snap 这些值，任何
+  更大偏差均 fail closed；全局 audit v3 job `42638441` 随后 `ok=true`，新增
+  `top_layer_thicker_than_second=0` 门禁。
+- VIC image-driver 一日 cold-start smoke job `42638442` 使用 checksum 固定、ABI
+  匹配的历史 MPICH binary 完整成功，生成非空 NetCDF、checksum 清单和
+  `SMOKE_SUCCESS`；仓库完整测试为 414 passed。
+
+完整候选仅继承模板中的 vegetation、snow-band、`avg_T`、`annual_prec`、`dp`、
+`rough`、`snow_rough` 和 `fs_active`；MPR 产生的三层 soil、`infilt`、Nijssen
+D1--D4 及 `elev` 全部替换。候选仍带
+`not_authorized_for_global_production=true`。全局审计和 VIC image-driver smoke 已
+通过，因此该候选已进入人工接受/发布决策阶段；本流程不会自动去除该发布保护属性。
 
 ## 5. 路线 B：Dropper-compatible 5′
 

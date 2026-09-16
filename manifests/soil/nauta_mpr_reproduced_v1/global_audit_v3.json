@@ -1,0 +1,153 @@
+{
+  "active_cell_count": 2188551,
+  "attribute_mismatches": {},
+  "candidate": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/candidates/soil/nauta_mpr_reproduced_5m_image_driver_candidate_v2/vic_global_5min_nauta_mpr_reproduced_image_driver_candidate_v2.nc",
+  "domain": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+  "maximum_density_vs_storage_porosity_difference": 0.004668444373569558,
+  "maximum_init_moist_closure_error_mm": 4.547473508864641e-13,
+  "missing_schema_variables": [],
+  "non_route_template_differences": [],
+  "ok": true,
+  "schema_version": 1,
+  "template": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc",
+  "variables": {
+    "Ds": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 1.0,
+      "minimum": 9.999999999999995e-05
+    },
+    "Dsmax": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 1.0,
+      "minimum": 9.999999999999995e-05
+    },
+    "Ksat": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 2797.379720443036,
+      "minimum": 59.811200263374886
+    },
+    "Wcr_FRACT": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.5734410892018935,
+      "minimum": 0.0264223639179451
+    },
+    "Wfc_FRACT": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.6221397766872351,
+      "minimum": 0.039258253680821975
+    },
+    "Wpwp_FRACT": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.46940196517997634,
+      "minimum": 0.009815870471891147
+    },
+    "Ws": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 55.6266100566526,
+      "minimum": 3.5336098829188773
+    },
+    "bubble": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 14.384086948823631,
+      "minimum": 7.051999999999997
+    },
+    "bulk_density": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 1921.689143031113,
+      "minimum": 158.26203628676663
+    },
+    "c": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 2.0,
+      "minimum": 2.0
+    },
+    "depth": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 5.000000000000003,
+      "minimum": 0.2030728337181272
+    },
+    "elev": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 6489.469999999461,
+      "minimum": -413.9200000000009
+    },
+    "expt": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 31.512771715073836,
+      "minimum": 8.599999999999998
+    },
+    "infilt": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.5,
+      "minimum": 0.01
+    },
+    "init_moist": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 1486.7294311866892,
+      "minimum": 3.9262332032431977
+    },
+    "max_moist": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 2458.196897875667,
+      "minimum": 99.9999999999999
+    },
+    "phi_s": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.0,
+      "minimum": 0.0
+    },
+    "quartz": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 1.0,
+      "minimum": 0.010408241646689435
+    },
+    "resid_moist": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 0.13929509972755647,
+      "minimum": 0.00035752537127356195
+    },
+    "soil_density": {
+      "active_missing_count": 0,
+      "inactive_nonfill_count": 0,
+      "maximum": 3539.9574315809577,
+      "minimum": 279.5900331229726
+    }
+  },
+  "violations": {
+    "D1_D2_identity": 0,
+    "Ds_bounds": 0,
+    "Dsmax_bounds": 0,
+    "Ksat_nonpositive": 0,
+    "c_not_two": 0,
+    "density_order": 0,
+    "density_porosity_bounds": 0,
+    "depth_nonpositive": 0,
+    "infilt_bounds": 0,
+    "init_moist_closure_gt_1e-8_mm": 0,
+    "max_moist_nonpositive": 0,
+    "moisture_fraction_order": 0,
+    "phi_s_not_zero": 0,
+    "run_cell_domain_mismatch": 0,
+    "storage_porosity_bounds": 0,
+    "top_layer_thicker_than_second": 0
+  }
+}

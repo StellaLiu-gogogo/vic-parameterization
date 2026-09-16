@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=root_reg_audit_v1
+#SBATCH --partition=main
+#SBATCH --time=01:00:00
+#SBATCH --mem=16G
+#SBATCH --cpus-per-task=1
+#SBATCH --output=logs/soil/root_regolith_depth_v1/%x_%j.out
+#SBATCH --error=logs/soil/root_regolith_depth_v1/%x_%j.err
+
+set -euo pipefail
+project=/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter
+candidate=${project}/candidates/soil/nauta_mpr_root_regolith_depth_sensitivity_5m_v1/vic_global_5min_nauta_mpr_root_regolith_depth_sensitivity_v1.nc
+template=/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_params_nogl.nc
+domain=/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc
+report_root=${project}/manifests/soil/root_regolith_depth_sensitivity_5m_v1
+report=${report_root}/global_audit_v1.json
+python=/home/WUR/liu297/miniconda3/envs/vic_global/bin/python
+
+cd "${project}"
+export PYTHONPATH=src
+mkdir -p logs/soil/root_regolith_depth_v1 "${report_root}"
+sha256sum -c "${candidate}.sha256"
+test ! -e "${report}"
+"${python}" tools/audit_global_nauta_mpr_candidate.py \
+  "${candidate}" "${template}" "${domain}" "${report}" \
+  --lat-chunk 120 --expected-product-id nauta_mpr_root_regolith_depth_sensitivity_5m_v1
+grep -q '"ok": true' "${report}"
+sha256sum "${report}" > "${report}.sha256"

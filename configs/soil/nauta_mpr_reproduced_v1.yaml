@@ -1,0 +1,48 @@
+product_id: nauta_mpr_reproduced_v1
+route_family: nauta_mpr_historical_execution_reproduction
+status: global_candidate_production
+canonical_domain: /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc
+
+source_project: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr
+mpr:
+  executable: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/libs/MPR/build/MPR-1.0.8
+  reported_version: 1.0.8-dev0+ecddfcf
+  source_commit: ecddfcfc0dc605be06b0da3db0c4c63cdd7502de
+  binary_sha256: caa2615c4820862ae5a1b1663e99ca3cebcfe75bd1d78ea6c570c5c0586819e2
+  source_dirty: true
+  upscale_operator_1: arithmetic_generalized_mean
+  upscale_operator_minus_1: harmonic_generalized_mean
+
+inputs:
+  clay: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/CLYPPT_M_1km_ll.nc
+  sand: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/SNDPPT_M_1km_ll.nc
+  silt: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/SLTPPT_M_1km_ll.nc
+  bedrock: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/BDTICM_M_1km_ll.nc
+  bulk_density: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/BLDFIE_M_1km_ll.nc
+  dem: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/hydrosheds_v11/30s/hyd_glo_dem_30s.nc
+  slope: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/hydrosheds_v11/30s/hyd_glo_slope_p_30s_soilgrids.nc
+
+references:
+  stage1: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/041_mpr/vic-mpr_stage1.nc
+  stage2: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/041_mpr/vic-mpr_stage2.nc
+  infilt: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/041_mpr/vic-mpr_infilt.nc
+  final: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/04_priori/042_params/vic/vic_params_priori_5m_global.nc
+  successful_stage1_log: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/logs/04_priori/041_mpr/03_mpr_stage1_56109534.log
+  successful_stage2_log: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/logs/04_priori/041_mpr/03_mpr_stage2_56009857.log
+  successful_infilt_log: /lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/logs/04_priori/041_mpr/03_mpr_infilt_56175433.log
+
+grid:
+  resolution_degrees: 0.08333333333333333
+  global_bounds: [-180.0, 180.0, -56.0, 84.0]
+  predictor_depth_bounds_m: [0.0, 0.05, 0.15, 0.30, 0.60, 1.00, 2.00]
+  target_depth_bounds_m: [0.0, 0.30, 1.00, 2.00]
+
+historical_execution_contract:
+  theta_fc: theta_s*(33/phi_s)**(-1/b)
+  phi_s: (0.0980665/100)*10**log_phi_s
+  depth_layer_2_m: arithmetic_upscale(clip(0.5*BDTICM_cm/100,0.3,5.0))
+  depth_layer_3_m: arithmetic_upscale(0.1/theta_s_bottom)
+  Wcr_FRACT: arithmetic_upscale(theta_at_100kPa/theta_s)
+  Ksat: harmonic_upscale(native_Ksat)
+  D1: harmonic_upscale(clip(10**-2*Ksat_bottom*slope_percent/100,0.0001,1))
+  D2: harmonic_upscale(clip(1**-2*10**-2*Ksat_bottom*slope_percent/100,0.0001,1))

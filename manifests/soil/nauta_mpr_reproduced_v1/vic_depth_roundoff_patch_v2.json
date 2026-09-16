@@ -1,0 +1,10 @@
+{
+  "maximum_adjustment_m": 1.6653345369377348e-16,
+  "output": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/candidates/soil/nauta_mpr_reproduced_5m_image_driver_candidate_v2/vic_global_5min_nauta_mpr_reproduced_image_driver_candidate_v2.nc",
+  "product_id": "nauta_mpr_reproduced_5m_candidate_v2",
+  "roundoff_snap_count": 2038,
+  "schema_version": 1,
+  "source": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/candidates/soil/nauta_mpr_reproduced_5m_image_driver_candidate_v1/vic_global_5min_nauta_mpr_reproduced_image_driver_candidate_v1.nc",
+  "status": "patched_candidate_pending_global_audit",
+  "tolerance_m": 1e-12
+}

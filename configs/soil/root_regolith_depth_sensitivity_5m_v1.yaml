@@ -1,0 +1,30 @@
+product_id: nauta_mpr_root_regolith_depth_sensitivity_5m_v1
+status: diagnostic_sensitivity_not_production
+base_parameter_product: nauta_mpr_reproduced_5m_candidate_v2
+
+inputs:
+  pelletier_material_thickness: /lustre/backup/WUR/ESG/dropp001/Data/Primary/Pelletier2016/average_soil_and_sedimentary-deposit_thickness.tif
+  stocker_root_storage_forcing: inputs/soil/root_zone_storage_stocker_v1/cwdx80_forcing.nc
+  stocker_apparent_root_depth_forcing: inputs/soil/root_zone_storage_stocker_v1/zroot_cwdx80_forcing.nc
+  groundwater_depth_diagnostic: /lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/10Analysis/01paper/isimip_gw_paper_script/mean_ensemble_WTD.tif
+
+depth_contract:
+  top_layer_m: 0.3
+  minimum_layer2_m: 0.3
+  maximum_upper_profile_m: 3.0
+  upper_profile_formula: max(0.6,min(Pelletier_material,Stocker_root_if_available,3.0))
+  layer2_formula: upper_profile_depth_m - 0.3
+  stocker_missing_fallback: max(0.6,min(Pelletier_material,3.0))
+  pelletier_gap_fill: nearest valid value within 0.5 degree
+  pelletier_no_bounded_donor_fallback: nonrestricting 3.0 m plus source flag
+  layer3: unchanged_Nauta_100mm_storage_layer
+  groundwater_depth_role: diagnostic_only
+
+scientific_boundary:
+  - This is a one-factor depth sensitivity; all Nauta MPR hydraulic and baseflow parameters are retained.
+  - Pelletier values are used as published thickness values, without the legacy 1.2/2.8 m recoding.
+  - Stocker apparent root depth is supplied in mm and converted to m.
+  - Static WTD does not constrain VIC depth because it would duplicate a dynamic groundwater boundary.
+  - Cells shallower than the VIC-required 0.6 m upper profile are raised to 0.6 m and explicitly flagged.
+  - Pelletier gaps use a bounded 0.5-degree nearest fill; cells without a bounded donor use a flagged non-restricting 3 m fallback.
+  - The candidate is not authorized for production.

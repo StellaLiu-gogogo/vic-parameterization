@@ -1,0 +1,136 @@
+{
+  "active_cell_count": 2188551,
+  "experiment_layer2_ge_2p699_fraction": 0.17507337046292273,
+  "inputs": {
+    "domain": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/03vic_input/vic_global_5min_domain_nogl.nc",
+      "sha256": "7cb6bb028d733299f2ad91f38a3049ac565e42aced1a6ff585135a10d7ef2e26"
+    },
+    "pelletier": {
+      "path": "/lustre/backup/WUR/ESG/dropp001/Data/Primary/Pelletier2016/average_soil_and_sedimentary-deposit_thickness.tif",
+      "sha256": "9ba08f1c45ee38ed2f22316c51de9fdb218fe42256415ef3b90b4c53bf768181"
+    },
+    "root_depth": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/inputs/soil/root_zone_storage_stocker_v1/zroot_cwdx80_forcing.nc",
+      "sha256": "66e8bd8bb374081d413a520728f8f1e0e92a2d7c2f18162ec9d2206532a2e5dc"
+    },
+    "root_storage": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/inputs/soil/root_zone_storage_stocker_v1/cwdx80_forcing.nc",
+      "sha256": "8d48777430bf5e35e4c0f815cea52550bc94e74607c364e95d9571211ea72e28"
+    },
+    "source_candidate": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/candidates/soil/nauta_mpr_reproduced_5m_image_driver_candidate_v2/vic_global_5min_nauta_mpr_reproduced_image_driver_candidate_v2.nc",
+      "sha256": "1f949aa37e4d8c938d54a1971490ca7e2618017bad174a229a88bdd571ea0775"
+    },
+    "wtd": {
+      "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/01oc_natural/10Analysis/01paper/isimip_gw_paper_script/mean_ensemble_WTD.tif",
+      "sha256": "1bb20cef7c97495fc533900e0876944838ddb5f0bc1168dfe541682274fdeb1c"
+    }
+  },
+  "limiting_source_counts": {
+    "0": 0,
+    "1": 510430,
+    "2": 573301,
+    "3": 381905,
+    "4": 722915
+  },
+  "nauta_layer2_ge_4p999_fraction": 0.6282056027024273,
+  "ok": true,
+  "outputs": {
+    "candidate": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/candidates/soil/nauta_mpr_root_regolith_depth_sensitivity_5m_candidate_v2/vic_global_5min_nauta_mpr_root_regolith_depth_sensitivity_candidate_v2.nc",
+    "diagnostic": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/diagnostics/soil/root_regolith_depth_sensitivity_5m_v1/global_depth_diagnostic_v2.nc"
+  },
+  "pelletier_maximum_nearest_distance_degrees": 0.5,
+  "pelletier_source_flag_counts": {
+    "0": 2154375,
+    "1": 33365,
+    "2": 811
+  },
+  "schema_version": 1,
+  "shallow_material_override_count": 722915,
+  "statistics": {
+    "layer2_depth_delta_m": {
+      "count": 2188551,
+      "maximum": 2.4000000000000004,
+      "mean": -3.3397838851260566,
+      "median": -3.780000019073487,
+      "minimum": -4.700000000000003,
+      "q05": -4.700000000000001,
+      "q95": -0.677562298206273
+    },
+    "layer2_depth_experiment_m": {
+      "count": 2188551,
+      "maximum": 2.7,
+      "mean": 1.066951135047986,
+      "median": 0.7199999809265136,
+      "minimum": 0.3,
+      "q05": 0.3,
+      "q95": 2.7
+    },
+    "layer2_depth_nauta_m": {
+      "count": 2188551,
+      "maximum": 5.000000000000003,
+      "mean": 4.406735020174037,
+      "median": 5.0,
+      "minimum": 0.3,
+      "q05": 1.2009277705878116,
+      "q95": 5.000000000000002
+    },
+    "pelletier_material_depth_m": {
+      "count": 2188551,
+      "maximum": 50.0,
+      "mean": 15.912647967752013,
+      "median": 3.7200000286102295,
+      "minimum": 0.0,
+      "q05": 0.5899999737739563,
+      "q95": 50.0
+    },
+    "pelletier_nearest_distance_degrees": {
+      "count": 2188551,
+      "maximum": 6.391183376312256,
+      "mean": 0.0022580298638731153,
+      "median": 0.0,
+      "minimum": 0.0,
+      "q05": 0.0,
+      "q95": 0.0
+    },
+    "stocker_apparent_root_depth_m": {
+      "count": 2094560,
+      "maximum": 619.0173950195312,
+      "mean": 3.7374224735067227,
+      "median": 1.4833790063858032,
+      "minimum": 0.0014288978418335319,
+      "q05": 0.09225425571203232,
+      "q95": 14.310500812530515
+    },
+    "stocker_root_storage_mm": {
+      "count": 2094560,
+      "maximum": 26418.26953125,
+      "mean": 288.5673608465306,
+      "median": 207.4220199584961,
+      "minimum": 49.32032012939453,
+      "q05": 141.35806274414062,
+      "q95": 735.1423828124998
+    },
+    "upper_profile_depth_m": {
+      "count": 2188551,
+      "maximum": 3.0,
+      "mean": 1.3669511350479873,
+      "median": 1.0199999809265137,
+      "minimum": 0.6,
+      "q05": 0.6,
+      "q95": 3.0
+    },
+    "wtd_ensemble_m_diagnostic_only": {
+      "count": 2143282,
+      "maximum": 1213.0294189453125,
+      "mean": 5.644915215533555,
+      "median": -0.5970178246498108,
+      "minimum": -501.4414367675781,
+      "q05": -31.535352802276613,
+      "q95": 67.07873764038082
+    }
+  },
+  "strict_root_coverage_count": 2094560,
+  "strict_root_coverage_fraction": 0.9570533197535721
+}

@@ -1,0 +1,84 @@
+{
+  "config": {
+    "mtime_ns": 1788708273000000000,
+    "path": "/lustre/nobackup/WUR/ESG/liu297/vic_global/vic_parameter/configs/soil/nauta_mpr_reproduced_v1.yaml",
+    "sha256": "1339f5807d601fd5949673b8f7dbddbadee522f6fdcb312875f0b426ccc8b9f0",
+    "size_bytes": 3117
+  },
+  "evidence": {
+    "mpr_executable": {
+      "mtime_ns": 1744017691000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/libs/MPR/build/MPR-1.0.8",
+      "sha256": "caa2615c4820862ae5a1b1663e99ca3cebcfe75bd1d78ea6c570c5c0586819e2",
+      "size_bytes": 2374776
+    },
+    "successful_infilt_log": {
+      "mtime_ns": 1741269764000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/logs/04_priori/041_mpr/03_mpr_infilt_56175433.log",
+      "sha256": "28aff3dc0ce19df70b51064aa5c8aa652705ca2ece5142ba66b5d54305cfe5ad",
+      "size_bytes": 14148
+    },
+    "successful_stage1_log": {
+      "mtime_ns": 1741030074000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/logs/04_priori/041_mpr/03_mpr_stage1_56109534.log",
+      "sha256": "ef443398bb7e838b4d1492dc22fcca77e376c671e83afa15aafec43806f01378",
+      "size_bytes": 141152
+    },
+    "successful_stage2_log": {
+      "mtime_ns": 1740586227000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/logs/04_priori/041_mpr/03_mpr_stage2_56009857.log",
+      "sha256": "8eecaedfe9e93faec28bf3c94b476cdd02280f22a44e27af5940e8a7784fb52a",
+      "size_bytes": 26764
+    }
+  },
+  "inputs": {
+    "bedrock": {
+      "mtime_ns": 1738599044000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/BDTICM_M_1km_ll.nc",
+      "sha256": "6d9c9dfce2230e080bf9cd8f9cb042d4026dd83c875cda66d489ce204f1c0b79",
+      "size_bytes": 2903695656
+    },
+    "bulk_density": {
+      "mtime_ns": 1738599057000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/BLDFIE_M_1km_ll.nc",
+      "sha256": "83f8ca5dd637142f07d3662fe41b57dbff8d73f39b85d5ac2c84ac26bfe224b9",
+      "size_bytes": 8715791533
+    },
+    "clay": {
+      "mtime_ns": 1738599073000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/CLYPPT_M_1km_ll.nc",
+      "sha256": "57613c2ce7f579809220ba9ee4fdcf2dd84b74559c5addfa64a456e1729e42c4",
+      "size_bytes": 8715791533
+    },
+    "dem": {
+      "mtime_ns": 1741270790000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/hydrosheds_v11/30s/hyd_glo_dem_30s.nc",
+      "sha256": "2b6bb2204ea8993e1567ba6413c8397f817f55d13c6a5353dbca70769c25cdd9",
+      "size_bytes": 1452002132
+    },
+    "sand": {
+      "mtime_ns": 1738599109000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/SNDPPT_M_1km_ll.nc",
+      "sha256": "d8ba0847fa2e9c746ec129f702437c0312eef8efae8e532f7341050579233c2d",
+      "size_bytes": 8715791533
+    },
+    "silt": {
+      "mtime_ns": 1738599092000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/soilgrids_2017/1km/filled/SLTPPT_M_1km_ll.nc",
+      "sha256": "a507173fa5cbcf41181daa261655f36bde4c8d201b40d407d2a45e2b5ee4e827",
+      "size_bytes": 8715791533
+    },
+    "slope": {
+      "mtime_ns": 1738659741000000000,
+      "path": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr/workdir/01_input/hydrosheds_v11/30s/hyd_glo_slope_p_30s_soilgrids.nc",
+      "sha256": "dec45c1dbf848f712186ffc5abfcfa15b09ef48f02d321b5138a342235229bec",
+      "size_bytes": 2903694272
+    }
+  },
+  "large_inputs_hashed": true,
+  "mpr_source_commit": "ecddfcfc0dc605be06b0da3db0c4c63cdd7502de",
+  "mpr_source_dirty": true,
+  "product_id": "nauta_mpr_reproduced_v1",
+  "schema_version": 1,
+  "source_project": "/lustre/nobackup/WUR/ESG/nauta008/projects/vic-mpr"
+}
