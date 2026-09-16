@@ -187,25 +187,39 @@ mpirun --version 2>&1 | head -1
 RESTART_FLAG=""
 [ "${CPL_RESTART}" = "1" ] && RESTART_FLAG="--restart"
 
-# Optional rolling cleanup of the MODFLOW workspace. The driver keeps every
-# month's cell-by-cell budget (753 MB) and head (116 MB) file and reads only
-# the newest ones (the previous month's head seeds the next month, the
-# restart validation looks at the last head). With CPL_PRUNE=1 a background
-# loop deletes all but the newest 3 of each every 30 minutes: ~0.9 GB/month
-# instead of ~440 GB over 41 years. Default off.
+# Optional rolling cleanup (owner decision 2026-09-16). Every 30 minutes a
+# background loop deletes:
+#   * MODFLOW workspace cbb (753 MB) and hds (116 MB) files except the newest 3
+#     of each -- the driver reads only the previous month's head;
+#   * VIC state files (2.4 GB each) except the newest 3 (a restart needs the
+#     start month's state) and one checkpoint per ten simulated years, the
+#     state dated 1 January of every (CPL_PRUNE_EPOCH + 10k)-th year, which is
+#     the state at the END of each decade (1989-01-01 for a 1979 start).
+# Monthly VIC output, heads (gwl) and the capillary export are never touched.
+# ~1 GB/month is kept instead of ~3.3 GB. Default off.
 CPL_PRUNE=${CPL_PRUNE:-0}
+CPL_PRUNE_EPOCH=${CPL_PRUNE_EPOCH:-1979}
 if [ "${CPL_PRUNE}" = "1" ]; then
     (
         ws="${CPL_SIM}/tmp/global/modflow_workspace/mf_nat_foc"
+        st="${CPL_SIM}/state/global/vic"
         while true; do
             sleep 1800
             for ext in cbb hds; do
                 ls -t "${ws}"/mf_nat_foc_*.${ext} 2>/dev/null | tail -n +4 | xargs -r rm -f
             done
+            for f in $(ls -t "${st}"/nat_foc_state_file_.*_00000.nc 2>/dev/null | tail -n +4); do
+                d=$(basename "$f" | sed -E 's/.*_\.([0-9]{8})_00000\.nc/\1/')
+                y=${d:0:4}; md=${d:4:4}
+                if [ "$md" = "0101" ] && [ $(( (10#$y - CPL_PRUNE_EPOCH) % 10 )) -eq 0 ] && [ "$y" -gt "$CPL_PRUNE_EPOCH" ]; then
+                    continue      # decade checkpoint, keep
+                fi
+                rm -f "$f"
+            done
         done
     ) &
     PRUNE_PID=$!
-    echo "workspace prune loop pid=${PRUNE_PID} (keeps newest 3 cbb/hds)"
+    echo "prune loop pid=${PRUNE_PID}: keeps newest 3 cbb/hds/states + decade states (epoch ${CPL_PRUNE_EPOCH})"
 fi
 
 cd "${CPL_ROOT}"
