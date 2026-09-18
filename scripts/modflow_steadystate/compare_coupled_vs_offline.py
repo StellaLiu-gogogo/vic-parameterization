@@ -177,10 +177,6 @@ def main():
                               'off_m3s': float(so[k]), 'cpl_m3s': float(sc[k]),
                               'ratio': float(sc[k] / so[k]) if so[k] else None})
     jp = os.path.join(args.outdir, '%s.json' % args.tag)
-    with open(jp, 'w') as f:
-        json.dump(rep, f, indent=2)
-    print('JSON ->', jp, flush=True)
-
     figs = {}
     if not args.no_figures:
         import cartopy.crs as ccrs
@@ -193,9 +189,11 @@ def main():
             ax.plot(x, [r[v]['cpl'] for r in rows], color='tab:blue', lw=1.6, label='coupled')
             ax.set_ylabel('%s\n[%s]' % (v.replace('OUT_', ''), unit)); ax.grid(alpha=0.3); ax.legend(fontsize=8)
         if 'returned_baseflow_forcing' in rows[0]:
-            axes[0].plot(x, [r.get('returned_baseflow_forcing', {}).get('area_weighted_mean_m3s', np.nan) for r in rows],
-                         color='tab:red', lw=1, ls='--', label='returned MODFLOW baseflow (forcing)')
-            axes[0].legend(fontsize=8)
+            ax2 = axes[0].twinx()
+            ax2.plot(x, [r.get('returned_baseflow_forcing', {}).get('global_sum_m3s', np.nan) / 1e3 for r in rows],
+                     color='tab:red', lw=1, ls='--', label='returned MODFLOW baseflow, global sum')
+            ax2.set_ylabel('returned baseflow\n[10^3 m3/s, global sum]', color='tab:red')
+            ax2.legend(fontsize=8, loc='lower right')
         axes[0].set_title('Coupled POC vs offline production, area-weighted means, %d months' % n_used)
         axes[-1].set_xticks(tick); axes[-1].set_xticklabels([lab[i] for i in tick], rotation=45)
         fig.tight_layout(); figs['series'] = pre + '_series.png'
@@ -254,19 +252,37 @@ def main():
         L.append('| %s | %s | %s | %s | %s, %s |' % (e['river'], f2(e['off_m3s'], 1), f2(e['cpl_m3s'], 1),
                                                      f2(e['ratio'], 3), f2(e['lat'], 3), f2(e['lon'], 3)))
     if 'returned_baseflow_forcing' in rows[-1]:
-        rb = [r['returned_baseflow_forcing']['area_weighted_mean_m3s'] for r in rows if 'returned_baseflow_forcing' in r]
-        dq = [r['OUT_DISCHARGE']['diff'] for r in rows if 'returned_baseflow_forcing' in r]
-        L += ['', '## 4. 回灌闭合：注入的 MODFLOW baseflow vs 流量增量（面积加权，m3/s）', '',
-              '| | 十年均值 |', '| --- | --- |',
-              '| 注入的 baseflow forcing | %s |' % f2(float(np.mean(rb)), 3),
-              '| OUT_DISCHARGE 耦合 − 离线 | %s |' % f2(float(np.mean(dq)), 3),
-              '| 比 | %s |' % f2(float(np.mean(dq) / np.mean(rb)) if np.mean(rb) else None, 3)]
+        # The injected forcing is a LOCAL rate per cell while OUT_DISCHARGE is
+        # ROUTED and accumulates downstream, so their area-weighted means are
+        # not comparable (a unit injected at a headwater appears in the
+        # discharge of every cell below it). The closure that means something
+        # is volumetric: what MODFLOW returned to the rivers over the whole
+        # domain against what VIC gave it as recharge.
+        S_PER_YR = 365.25 * 86400.0
+        inj = np.array([r['returned_baseflow_forcing']['global_sum_m3s'] for r in rows
+                        if 'returned_baseflow_forcing' in r])
+        rch_km3 = rep['ten_year_mean']['OUT_GWRECHARGE']['cpl_area_weighted'] * 12 / 1000.0 * A / 1e9
+        inj_km3 = float(inj.mean()) * S_PER_YR / 1e9
+        rep['closure'] = {'returned_baseflow_global_km3_yr': inj_km3, 'recharge_global_km3_yr': rch_km3,
+                          'returned_over_recharge': inj_km3 / rch_km3 if rch_km3 else None,
+                          'returned_first_month_m3s': float(inj[0]), 'returned_last_month_m3s': float(inj[-1]),
+                          'note': ('returned/recharge < 1 is aquifer storage gain plus coastal CHD outflow; '
+                                   'the first year is the feedback spin-up (month one injects nothing)')}
+        L += ['', '## 4. 回灌闭合（体积，全域）', '',
+              '注入 forcing 是逐格本地速率，OUT_DISCHARGE 沿河累积，两者面积平均不可比；用全域体积闭合。', '',
+              '| | km3/yr |', '| --- | --- |',
+              '| MODFLOW 还给河道的 baseflow（十年均） | %s |' % f2(inj_km3, 0),
+              '| VIC 给含水层的补给（十年均） | %s |' % f2(rch_km3, 0),
+              '| 回灌 / 补给 | %s |' % f2(rep['closure']['returned_over_recharge'], 3)]
     if figs:
         L += ['', '## 5. 图', ''] + ['- `%s`' % os.path.basename(v) for v in figs.values()]
     mp = os.path.join(args.outdir, '%s.md' % args.tag)
     with open(mp, 'w') as f:
         f.write('\n'.join(L) + '\n')
     print('markdown ->', mp, flush=True)
+    with open(jp, 'w') as f:
+        json.dump(rep, f, indent=2)
+    print('JSON ->', jp, flush=True)
 
 
 if __name__ == '__main__':
