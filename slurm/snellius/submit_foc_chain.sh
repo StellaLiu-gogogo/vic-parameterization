@@ -13,13 +13,15 @@
 #   ./submit_foc_chain.sh <start YYYY> <end YYYY> <years per segment> <sim dir> [extra sbatch args]
 #   ./submit_foc_chain.sh 1979 2019 3 /projects/0/prjs2087/vic/coupled/Simulation_foc_41yr
 # Environment passed through to the launcher: CPL_CAPILLARY, VIC_CODE, CPL_PRUNE.
+# CPL_FIRST_RESTART=1 makes the first segment a restart too (continuing an
+# existing tree from its last state, e.g. 1989 after a 1979-1988 run).
 set -euo pipefail
 START_Y=$1; END_Y=$2; SEG=$3; SIM=$4; shift 4
 LAUNCHER=${LAUNCHER:-/projects/0/prjs2087/vic/coupled/mf_coupled_nat_foc_snellius.slurm}
 RANKS=${CPL_RANKS:-192}
 WALL=${CPL_WALL:-72:00:00}
 cd "$(dirname "$LAUNCHER")"
-dep=""; restart=0; y=$START_Y; n=0
+dep=""; restart=${CPL_FIRST_RESTART:-0}; y=$START_Y; n=0
 echo "chain: $START_Y..$END_Y, $SEG-year segments, ranks=$RANKS, wall=$WALL, sim=$SIM"
 while [ "$y" -le "$END_Y" ]; do
     y2=$(( y + SEG - 1 )); [ "$y2" -gt "$END_Y" ] && y2=$END_Y
